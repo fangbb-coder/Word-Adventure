@@ -189,6 +189,37 @@ export function speakEnglish(text: string, rate = 0.85): Promise<boolean> {
   })
 }
 
+/** 中文语音（宠物台词等）：不可用或播放失败时返回 false，调用方静默降级 */
+export function speakChinese(text: string): Promise<boolean> {
+  return new Promise((resolve) => {
+    if (!isSpeechSupported() || !text.trim()) {
+      resolve(false)
+      return
+    }
+    const synth = window.speechSynthesis
+    synth.cancel()
+    const utterance = new SpeechSynthesisUtterance(text)
+    utterance.lang = 'zh-CN'
+    utterance.rate = 1.05
+    utterance.pitch = 1.25
+    const voices = loadVoices()
+    const voice =
+      voices.find((item) => item.lang === 'zh-CN') ??
+      voices.find((item) => item.lang.toLowerCase().startsWith('zh'))
+    if (voice) utterance.voice = voice
+    let settled = false
+    const finish = (ok: boolean) => {
+      if (settled) return
+      settled = true
+      resolve(ok)
+    }
+    utterance.onend = () => finish(true)
+    utterance.onerror = () => finish(false)
+    window.setTimeout(() => finish(true), Math.max(3000, text.length * 260))
+    synth.speak(utterance)
+  })
+}
+
 export function stopSpeaking(): void {
   stopAudio?.()
   if (isSpeechSupported()) window.speechSynthesis.cancel()

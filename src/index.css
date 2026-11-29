@@ -131,6 +131,82 @@ button:disabled {
   animation: shake 0.3s ease-in-out;
 }
 
+/* 喂食时小狐狸的可爱动作：开心蹦跳 */
+@keyframes pet-bounce {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  30% {
+    transform: translateY(-16px) rotate(-7deg);
+  }
+  55% {
+    transform: translateY(0) rotate(5deg);
+  }
+  75% {
+    transform: translateY(-8px) rotate(0deg);
+  }
+}
+
+.animate-pet-bounce {
+  animation: pet-bounce 1.4s ease-in-out;
+}
+
+/* 吃饱后满足地扭一扭 */
+@keyframes pet-sway {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  30% {
+    transform: rotate(-7deg) scale(1.06);
+  }
+  70% {
+    transform: rotate(7deg) scale(1.06);
+  }
+}
+
+.animate-pet-sway {
+  animation: pet-sway 1.4s ease-in-out;
+}
+
+/* 拒绝（金币不够等）时摇头 */
+@keyframes pet-shake-head {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-8px);
+  }
+  75% {
+    transform: translateX(8px);
+  }
+}
+
+.animate-pet-shake {
+  animation: pet-shake-head 0.9s ease-in-out;
+}
+
+/* 喂食时爱心 / 星光上浮渐隐 */
+@keyframes float-up {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.5);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-52px) scale(1.15);
+  }
+}
+
+.animate-float-up {
+  animation: float-up 1.5s ease-out forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
