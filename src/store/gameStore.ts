@@ -2,7 +2,8 @@ import { create } from 'zustand'
 import type { CustomBook, CustomWord, GameData, LevelResult, Settings } from '../types'
 import { nextAfterCorrect, nextAfterIncorrect } from '../services/learning'
 import { computeLevelReward, levelFromXp } from '../services/reward'
-import { createDefaultData, loadData, saveData, todayString } from '../services/storage'
+import { createDefaultData, loadData, normalizeData, saveData, todayString } from '../services/storage'
+import { fetchRemote, pushRemote, schedulePush, cancelPush, type SyncStatus } from '../services/sync'
 
 interface GameActions {
   /** 记录单题结果：更新掌握度、错词本，并持久化 */
@@ -16,10 +17,12 @@ interface GameActions {
   removeCustomBook: (id: string) => void
   updateSettings: (patch: Partial<Settings>) => void
   renamePlayer: (name: string) => void
+  /** 从服务器拉取最新数据；本地更新时改为上传 */
+  pullFromServer: () => Promise<void>
   reset: () => void
 }
 
-export type GameStore = GameData & GameActions
+export type GameStore = GameData & GameActions & { syncStatus: SyncStatus }
 
 const PET_XP_PER_LEVEL = 50
 const FEED_COST = 10
@@ -43,6 +46,7 @@ function snapshot(state: GameStore): GameData {
     customBooks,
     settings,
     lastResult,
+    updatedAt,
   } = state
   return {
     schemaVersion,
@@ -61,11 +65,14 @@ function snapshot(state: GameStore): GameData {
     customBooks,
     settings,
     lastResult,
+    updatedAt,
   }
 }
 
 function persist(next: GameStore): void {
-  saveData(snapshot(next))
+  const data = { ...snapshot(next), updatedAt: new Date().toISOString() }
+  saveData(data)
+  schedulePush(data, (status) => useGame.setState({ syncStatus: status }))
 }
 
 function yesterdayOf(today: string): string {
@@ -78,6 +85,7 @@ const initialData = loadData()
 
 export const useGame = create<GameStore>()((set, get) => ({
   ...initialData,
+  syncStatus: 'idle',
 
   recordAnswer: (wordId, correct) => {
     const state = get()
@@ -229,9 +237,36 @@ export const useGame = create<GameStore>()((set, get) => ({
     persist(next)
   },
 
+  pullFromServer: async () => {
+    const remote = await fetchRemote()
+    const localData = loadData()
+    if (!remote) {
+      if (!localData.updatedAt) {
+        // 服务器与本地都还没有数据，保持待同步状态，避免首次打开就显示离线
+        set({ syncStatus: 'idle' })
+        return
+      }
+      const ok = await pushRemote(localData)
+      set({ syncStatus: ok ? 'synced' : 'offline' })
+      return
+    }
+    const remoteData = normalizeData(remote.data)
+    if ((remoteData.updatedAt ?? '') >= (localData.updatedAt ?? '')) {
+      // 服务器更新：丢弃本地尚未发出的旧数据，避免回写覆盖
+      cancelPush()
+      set({ ...remoteData, syncStatus: 'synced' })
+      saveData(remoteData)
+    } else {
+      const ok = await pushRemote(localData)
+      set({ syncStatus: ok ? 'synced' : 'offline' })
+    }
+  },
+
   reset: () => {
-    const fresh = createDefaultData()
+    const fresh = { ...createDefaultData(), updatedAt: new Date().toISOString() }
     set({ ...fresh } as GameStore)
     saveData(fresh)
+    // 清除记录也要同步到服务器，否则下次拉取会把旧数据带回来
+    schedulePush(fresh, (status) => useGame.setState({ syncStatus: status }))
   },
 }))

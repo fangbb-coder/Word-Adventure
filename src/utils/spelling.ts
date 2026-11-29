@@ -15,6 +15,26 @@ export function lettersOf(answer: string): string[] {
   return answer.replace(/\s/g, '').split('')
 }
 
+/** 可填写的字符（字母）；连字符、撇号等固定显示 */
+export function isLetterChar(char: string): boolean {
+  return /[A-Za-z]/.test(char)
+}
+
+/** 初始化槽位：固定符号预填，字母留空 */
+export function initialFilled(answer: string): (string | null)[] {
+  return lettersOf(answer).map((char) => (isLetterChar(char) ? null : char))
+}
+
+/** 固定不可编辑的槽位下标 */
+export function fixedSlots(answer: string): boolean[] {
+  return lettersOf(answer).map((char) => !isLetterChar(char))
+}
+
+/** 可填字母数量 */
+export function fillableCount(answer: string): number {
+  return lettersOf(answer).filter(isLetterChar).length
+}
+
 export interface SlotWord {
   /** 单词文本，用于分组渲染 */
   text: string
@@ -63,7 +83,7 @@ export function buildLetterTiles(
   decoyCount = 2,
   random: () => number = Math.random,
 ): LetterTile[] {
-  const chars = lettersOf(answer)
+  const chars = lettersOf(answer).filter(isLetterChar)
   const decoys: string[] = []
   for (let i = 0; i < decoyCount; i += 1) {
     decoys.push(DECOY_POOL[Math.floor(random() * DECOY_POOL.length)])

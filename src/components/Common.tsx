@@ -3,10 +3,14 @@ import type { ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import type { WordEntry } from '../types'
 
-export function PageShell({ children }: { children: ReactNode }) {
+export function PageShell({ children, narrow = false }: { children: ReactNode; narrow?: boolean }) {
   return (
     <div className="min-h-screen w-full px-4 pb-10 pt-6">
-      <div className="mx-auto w-full max-w-md sm:max-w-lg">{children}</div>
+      <div
+        className={`mx-auto w-full ${narrow ? 'max-w-xl' : 'max-w-md sm:max-w-2xl lg:max-w-4xl'}`}
+      >
+        {children}
+      </div>
     </div>
   )
 }

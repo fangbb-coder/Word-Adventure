@@ -123,7 +123,7 @@ export default function WordBookPage() {
       {filtered.length === 0 ? (
         <EmptyState icon="🔍" title="没有符合条件的单词" hint="换个筛选条件试试" />
       ) : (
-        <div className="space-y-2.5">
+        <div className="grid gap-2.5 sm:grid-cols-2">
           {filtered.map((word) => {
             const progress = game.wordProgress[word.id]
             const mastery = progress?.masteryLevel ?? 0

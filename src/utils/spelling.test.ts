@@ -2,7 +2,11 @@ import { describe, expect, it } from 'vitest'
 import {
   buildLetterTiles,
   composeAnswer,
+  fillableCount,
+  fixedSlots,
+  initialFilled,
   isAnswerCorrect,
+  isLetterChar,
   lettersOf,
   normalizeAnswer,
   questionTypeFor,
@@ -85,6 +89,31 @@ describe('buildLetterTiles', () => {
     const tiles = buildLetterTiles('basketball', 3, () => 0.25)
     const ids = new Set(tiles.map((tile) => tile.id))
     expect(ids.size).toBe(tiles.length)
+  })
+})
+
+describe('isLetterChar / 固定字符槽', () => {
+  it('只有字母算可填写字符', () => {
+    expect(isLetterChar('a')).toBe(true)
+    expect(isLetterChar('Z')).toBe(true)
+    expect(isLetterChar('-')).toBe(false)
+    expect(isLetterChar(' ')).toBe(false)
+  })
+
+  it('连字符预填为固定槽位，字母留空', () => {
+    expect(fixedSlots('T-shirt')).toEqual([false, true, false, false, false, false, false])
+    expect(initialFilled('T-shirt')).toEqual([null, '-', null, null, null, null, null])
+  })
+
+  it('可填字母数量不计固定符号', () => {
+    expect(fillableCount('T-shirt')).toBe(6)
+    expect(fillableCount('PE')).toBe(2)
+  })
+
+  it('字母池不包含连字符', () => {
+    const tiles = buildLetterTiles('T-shirt', 0, () => 0.5)
+    expect(tiles).toHaveLength(6)
+    expect(tiles.every((tile) => isLetterChar(tile.char))).toBe(true)
   })
 })
 

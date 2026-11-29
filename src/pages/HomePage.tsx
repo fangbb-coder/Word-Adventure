@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import { WORDS, LEVELS } from '../data/words'
 import { xpInLevel } from '../services/reward'
 import { useGame } from '../store/gameStore'
+import { nextLevelToPlay } from '../utils/course'
 import { EntryButton, PageShell, ProgressBar } from '../components/Common'
 
 export default function HomePage() {
@@ -9,7 +10,7 @@ export default function HomePage() {
   const game = useGame()
   const xp = xpInLevel(game.xp)
   const cleared = Object.keys(game.levelClears).length
-  const nextLevel = LEVELS.find((level) => !game.levelClears[String(level.id)]) ?? LEVELS[LEVELS.length - 1]
+  const nextLevel = nextLevelToPlay(game)
   const dueToday = WORDS.filter((word) => {
     const item = game.wordProgress[word.id]
     return !item || !item.nextReviewAt || new Date(item.nextReviewAt).getTime() <= Date.now()
@@ -37,7 +38,10 @@ export default function HomePage() {
         </div>
         <ProgressBar percent={xp.percent} />
         <p className="mt-2 text-xs text-[var(--color-ink-soft)]">
-          已通关 {cleared} / {LEVELS.length} 关 · 连续学习 {game.streak} 天
+          已通关 {cleared} / {LEVELS.length} 关 · 连续学习 {game.streak} 天 · 起始 Unit {game.settings.startUnit}
+          {game.syncStatus === 'synced' && ' · ☁️ 已同步'}
+          {game.syncStatus === 'syncing' && ' · ⟳ 同步中'}
+          {game.syncStatus === 'offline' && ' · ⚠️ 离线'}
         </p>
       </section>
 

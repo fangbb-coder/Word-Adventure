@@ -1,13 +1,14 @@
 import { useNavigate } from 'react-router-dom'
 import { PageShell, StarRow } from '../components/Common'
-import { LEVELS } from '../data/words'
 import { useGame } from '../store/gameStore'
+import { nextLevelAfter } from '../utils/course'
 
 export default function ResultPage() {
   const navigate = useNavigate()
   const result = useGame((state) => state.lastResult)
   const coins = useGame((state) => state.coins)
   const streak = useGame((state) => state.streak)
+  const startUnit = useGame((state) => state.settings.startUnit)
 
   if (!result) {
     return (
@@ -22,7 +23,7 @@ export default function ResultPage() {
     )
   }
 
-  const nextLevel = LEVELS.find((level) => level.id === result.levelId + 1)
+  const nextLevel = nextLevelAfter(result.levelId, startUnit)
   const accuracy = result.total > 0 ? Math.round((result.correct / result.total) * 100) : 0
 
   return (

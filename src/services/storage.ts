@@ -13,6 +13,7 @@ export function todayString(date = new Date()): string {
 export function createDefaultData(): GameData {
   return {
     schemaVersion: SCHEMA_VERSION,
+    updatedAt: '',
     nickname: '小冒险家',
     level: 1,
     xp: 0,
@@ -40,13 +41,14 @@ export function createDefaultData(): GameData {
       pin: '1234',
       sound: true,
       reduceMotion: false,
+      startUnit: 1,
     },
     lastResult: null,
   }
 }
 
 /** 跨版本读取：缺字段用默认值补齐，避免旧数据导致页面崩溃 */
-function migrate(raw: unknown): GameData {
+export function normalizeData(raw: unknown): GameData {
   const base = createDefaultData()
   if (!raw || typeof raw !== 'object') return base
   const source = raw as Partial<GameData>
@@ -75,7 +77,7 @@ export function loadData(): GameData {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY)
     if (!raw) return createDefaultData()
-    return migrate(JSON.parse(raw))
+    return normalizeData(JSON.parse(raw))
   } catch {
     return createDefaultData()
   }

@@ -4,6 +4,7 @@ import { PageShell, TopBar } from '../components/Common'
 import { WORDS } from '../data/words'
 import { speakEnglish } from '../services/speech'
 import { useGame } from '../store/gameStore'
+import { orderedUnits } from '../utils/course'
 import { parseWordCsv, type CsvParseResult } from '../utils/csv'
 
 export default function ParentPage() {
@@ -262,6 +263,49 @@ export default function ParentPage() {
           </div>
         )}
         {importMessage && <p className="mt-2 text-xs font-bold text-[var(--color-primary-deep)]">{importMessage}</p>}
+      </section>
+
+      <section className="card mb-4 px-5 py-4">
+        <h2 className="text-sm font-extrabold">学习顺序</h2>
+        <p className="mt-1 text-[11px] text-[var(--color-ink-soft)]">
+          选择起始单元，学完后面的单元会自动轮回到第一单元。
+        </p>
+        <div className="mt-3 grid grid-cols-6 gap-2">
+          {[1, 2, 3, 4, 5, 6].map((unit) => (
+            <button
+              key={unit}
+              type="button"
+              onClick={() => game.updateSettings({ startUnit: unit })}
+              className={`h-10 rounded-xl text-sm font-extrabold ${
+                game.settings.startUnit === unit
+                  ? 'bg-[var(--color-primary)] text-white'
+                  : 'bg-white/80 text-[var(--color-ink-soft)]'
+              }`}
+            >
+              U{unit}
+            </button>
+          ))}
+        </div>
+        <p className="mt-2 text-xs font-bold text-[var(--color-primary-deep)]">
+          当前顺序：{orderedUnits(game.settings.startUnit).map((unit) => `Unit ${unit}`).join(' → ')}
+        </p>
+      </section>
+
+      <section className="card mb-4 px-5 py-4">
+        <h2 className="text-sm font-extrabold">数据同步</h2>
+        <p className="mt-1 text-xs text-[var(--color-ink-soft)]">
+          学习记录自动保存在服务器，换手机或平板打开同一网址即可继续。
+        </p>
+        <p className="mt-2 text-xs font-bold">
+          状态：
+          {game.syncStatus === 'synced'
+            ? '☁️ 已同步'
+            : game.syncStatus === 'syncing'
+              ? '⟳ 同步中…'
+              : game.syncStatus === 'offline'
+                ? '⚠️ 离线（将重试）'
+                : '等待同步'}
+        </p>
       </section>
 
       <section className="card mb-4 px-5 py-4">

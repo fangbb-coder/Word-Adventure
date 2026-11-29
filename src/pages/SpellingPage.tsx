@@ -10,6 +10,9 @@ import { useGame } from '../store/gameStore'
 import {
   buildLetterTiles,
   composeAnswer,
+  fillableCount,
+  fixedSlots,
+  initialFilled,
   isAnswerCorrect,
   questionTypeFor,
   slotCount,
@@ -61,6 +64,8 @@ export default function SpellingPage() {
   const word = words[index]
   const layout = useMemo(() => (word ? slotLayout(word.word) : []), [word])
   const totalSlots = word ? slotCount(word.word) : 0
+  const fixed = useMemo(() => (word ? fixedSlots(word.word) : []), [word])
+  const letterCount = word ? fillableCount(word.word) : 0
 
   const [type, setType] = useState<QuestionType>('picture')
   const [tiles, setTiles] = useState<LetterTile[]>([])
@@ -86,7 +91,7 @@ export default function SpellingPage() {
     if (!word) return
     setType(questionTypeFor(index, words.length))
     setTiles(buildLetterTiles(word.word, decoyCountFor(word)))
-    setFilled(Array(slotCount(word.word)).fill(null))
+    setFilled(initialFilled(word.word))
     setUsed([])
     setAttempts(0)
     setStatus('answering')
@@ -148,7 +153,7 @@ export default function SpellingPage() {
 
   function undo() {
     if (status !== 'answering' || showAnswer || used.length === 0) return
-    const slotIndex = filled.findLastIndex((char) => char !== null)
+    const slotIndex = filled.findLastIndex((char, index) => char !== null && !fixed[index])
     if (slotIndex < 0) return
     const next = [...filled]
     next[slotIndex] = null
@@ -157,7 +162,7 @@ export default function SpellingPage() {
   }
 
   function resetInput() {
-    setFilled(Array(totalSlots).fill(null))
+    setFilled(initialFilled(word.word))
     setUsed([])
   }
 
@@ -251,7 +256,7 @@ export default function SpellingPage() {
   const title = isCustom ? customBook?.name ?? '自定义练习' : level?.title ?? '拼写练习'
 
   return (
-    <PageShell>
+    <PageShell narrow>
       <div className="mb-3 flex items-center gap-3">
         <button
           type="button"
@@ -324,7 +329,7 @@ export default function SpellingPage() {
 
         {showHintFirstLetter && !showAnswer && (
           <p className="mt-3 text-xs font-bold text-[var(--color-primary-deep)]">
-            提示：共 {totalSlots} 个字母{word.word.includes(' ') ? '（含空格）' : ''}，以 “{word.word[0]}” 开头
+            提示：共 {letterCount} 个字母{word.word.includes(' ') ? '（含空格）' : ''}，以 “{word.word[0]}” 开头
           </p>
         )}
 
@@ -342,14 +347,19 @@ export default function SpellingPage() {
               {Array.from({ length: group.length }).map((_, offset) => {
                 const slotIndex = group.start + offset
                 const char = filled[slotIndex]
+                const isFixed = fixed[slotIndex]
                 return (
                   <span
                     key={slotIndex}
-                    className={`grid h-11 w-9 place-items-center rounded-xl border-2 text-lg font-extrabold uppercase sm:h-12 sm:w-10 ${
-                      char
-                        ? 'border-[var(--color-primary)] bg-[#eef1ff] text-[var(--color-primary-deep)]'
-                        : 'border-dashed border-[#c9c3e0] bg-white/70 text-transparent'
-                    }`}
+                    className={
+                      isFixed
+                        ? 'grid h-11 w-5 place-items-center text-lg font-extrabold text-[var(--color-ink)] sm:h-12 sm:w-6'
+                        : `grid h-11 w-9 place-items-center rounded-xl border-2 text-lg font-extrabold sm:h-12 sm:w-10 ${
+                            char
+                              ? 'border-[var(--color-primary)] bg-[#eef1ff] text-[var(--color-primary-deep)]'
+                              : 'border-dashed border-[#c9c3e0] bg-white/70 text-transparent'
+                          }`
+                    }
                   >
                     {char ?? '·'}
                   </span>
@@ -368,7 +378,7 @@ export default function SpellingPage() {
                 type="button"
                 disabled={isUsed || status === 'correct' || showAnswer}
                 onClick={() => pickTile(tile)}
-                className={`grid h-12 w-10 place-items-center rounded-xl border-2 text-lg font-extrabold uppercase transition sm:h-13 sm:w-11 ${
+                className={`grid h-12 w-10 place-items-center rounded-xl border-2 text-lg font-extrabold transition sm:h-14 sm:w-12 sm:text-xl ${
                   isUsed
                     ? 'border-transparent bg-white/40 text-transparent'
                     : 'border-white bg-white text-[var(--color-ink)] shadow-[0_4px_12px_rgba(84,74,140,0.14)] active:scale-95'

@@ -95,11 +95,15 @@ export interface Settings {
   pin: string
   sound: boolean
   reduceMotion: boolean
+  /** 起始单元 1-6：学习顺序从此单元开始，到 6 后轮回到 1 */
+  startUnit: number
 }
 
 /** 本地持久化的全部游戏数据 */
 export interface GameData {
   schemaVersion: number
+  /** 最后一次修改时间，用于多设备同步时判断新旧 */
+  updatedAt: string
   nickname: string
   level: number
   xp: number

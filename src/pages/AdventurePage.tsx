@@ -1,19 +1,19 @@
 import { useNavigate } from 'react-router-dom'
 import { EmptyState, PageShell, StarRow, TopBar } from '../components/Common'
 import { LEVELS, UNIT_TITLES, wordsOfLevel } from '../data/words'
-import { isLevelUnlocked } from '../services/reward'
+import { isLevelUnlocked, orderedUnits } from '../utils/course'
 import { useGame } from '../store/gameStore'
 
 export default function AdventurePage() {
   const navigate = useNavigate()
   const game = useGame()
-  const units = [1, 2, 3, 4, 5, 6]
+  const units = orderedUnits(game.settings.startUnit)
 
   return (
     <PageShell>
       <TopBar title="冒险地图" />
       <p className="mb-4 text-sm text-[var(--color-ink-soft)]">
-        完成前一关即可解锁下一关，三星需要正确率 90% 以上。
+        按 Unit {game.settings.startUnit} 开始轮换学习，完成前一关即可解锁下一关；三星需要正确率 90% 以上。
       </p>
 
       {units.map((unit) => {
@@ -23,7 +23,7 @@ export default function AdventurePage() {
             <h2 className="mb-2 px-1 text-sm font-extrabold text-[var(--color-primary-deep)]">
               {UNIT_TITLES[unit]}
             </h2>
-            <div className="space-y-3">
+            <div className="grid gap-3 sm:grid-cols-2">
               {levels.map((level) => {
                 const unlocked = isLevelUnlocked(level.id, game)
                 const clear = game.levelClears[String(level.id)]

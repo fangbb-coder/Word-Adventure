@@ -1,5 +1,3 @@
-import type { GameData } from '../types'
-
 export const COIN_PER_CORRECT = 2
 export const XP_PER_CORRECT = 2
 export const PET_XP_PER_CORRECT = 1
@@ -54,10 +52,4 @@ export function levelFromXp(xp: number): number {
 export function xpInLevel(xp: number): { current: number; required: number; percent: number } {
   const current = xp % XP_PER_LEVEL
   return { current, required: XP_PER_LEVEL, percent: Math.round((current / XP_PER_LEVEL) * 100) }
-}
-
-/** 关卡是否解锁：第 1 关默认解锁，其余需通过前一关 */
-export function isLevelUnlocked(levelId: number, data: Pick<GameData, 'levelClears'>): boolean {
-  if (levelId <= 1) return true
-  return Boolean(data.levelClears[String(levelId - 1)])
 }

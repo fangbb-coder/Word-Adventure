@@ -26,14 +26,19 @@ npm test
 
 - **14 个关卡**：按教材单元划分，共 110 词，每关 6–10 词；通关解锁下一关
 - **三种题型**：看图拼写、听音拼写、字母拼图；支持点击选字母，无需拖拽
-- **判定规则**：忽略大小写与首尾空格，字母顺序严格；短语自动补空格；重复字母独立卡片
+- **小写字母**：单词与候选字母卡统一小写；专有名词保留原大小写（如 PE、Chinese、Ms、Sydney、T-shirt）
+- **起始单元**：家长可选择从 Unit 1–6 任一开始，学完 Unit 6 后自动轮回到 Unit 1
+- **多设备同步**：进度自动保存到服务器，换手机或平板打开同一网址即可继续（最后写入优先）
+- **响应式布局**：手机单列、平板两列，拼写页限宽保证字母卡可点按
+- **判定规则**：忽略大小写与首尾空格，字母顺序严格；短语自动补空格；重复字母独立卡片；连字符等固定字符预填
+
 - **三次提示策略**：第一次鼓励重试；第二次提示字母数量与首字母；第三次展示正确拼写并要求重拼
 - **复习算法**：连续答对 1/2/3/4/5 次后分别间隔 1/3/7/14/30 天复习；答错进入错词本，10 分钟后可再次复习
 - **奖励**：答对得金币与经验；按正确率评星（≥90% 三星、≥70% 两星）；当日首次通关额外金币；结算只发生一次
 - **宠物**：喂食消耗金币，提升饱食度与宠物经验
 - **单词图鉴**：按全部/待复习/错词本/已掌握与单元筛选，支持发音
 - **家长中心**：密码保护（默认 1234）、学习统计、高频错词、自定义词表、CSV 导入预览与校验
-- **本地持久化**：全部进度存储在 localStorage，带 `schemaVersion` 与缺字段兼容迁移
+- **本地持久化**：全部进度同时写入 localStorage（key `word-adventure:data`），带 `schemaVersion` 与缺字段兼容迁移；联网时增量同步到服务器
 
 ## 技术栈
 
@@ -49,10 +54,34 @@ npm test
 ```
 public/assets/words/        57 张具象词插画（512px WebP）
 src/data/words.ts           110 个词条与 14 个关卡定义
-src/services/               存储、复习算法、奖励、发音、音效
+src/services/               存储、复习算法、奖励、发音、音效、服务器同步
 src/store/gameStore.ts      全局游戏状态与持久化
-src/utils/                  拼写判定、字母池、CSV 解析
+src/utils/                  拼写判定、字母池、关卡轮换、CSV 解析
 src/pages/                  首页、地图、拼写、结算、宠物、图鉴、家长中心
+server/server.mjs           零依赖 Node 同步 API（GET/PUT /api/data）
+```
+
+## 数据同步
+
+前端启动和回到前台时调用 `GET /api/data`，与本地 `updatedAt` 比较：服务器较新则覆盖本地，本地较新则上传。修改会做 700ms 防抖后 `PUT /api/data` 全量写入。
+
+服务端为单家庭共享数据，不做登录鉴权；数据文件为 `/var/lib/word-adventure/data.json`（环境变量 `DATA_DIR` 可改）。
+
+部署步骤（Ubuntu + Caddy）：
+
+```bash
+# 1. 同步服务
+sudo mkdir -p /opt/word-adventure /var/lib/word-adventure
+sudo cp server/server.mjs /opt/word-adventure/server.mjs
+sudo chown -R www-data:www-data /var/lib/word-adventure
+
+# 2. systemd（示例见部署环境；监听 127.0.0.1:3001）
+sudo systemctl daemon-reload
+sudo systemctl enable --now word-adventure-api
+
+# 3. Caddy：/api/* 反代到 127.0.0.1:3001，其余走静态文件
+sudo caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+sudo systemctl reload caddy
 ```
 
 ## 词库
@@ -73,8 +102,9 @@ src/pages/                  首页、地图、拼写、结算、宠物、图鉴�
 ## 已知限制
 
 - 发音依赖设备系统语音；没有 `en-GB` 语音时会回退到任意英语语音，仍不可用时界面会提示但拼写练习可继续。
-- MVP 未实现 PWA 离线安装、云端同步与多孩子档案。
-- 数据保存在浏览器 localStorage，清理站点数据会丢失进度。
+- MVP 未实现 PWA 离线安装与多孩子档案。
+- 同步服务为单家庭共享数据，无账号体系；同一时间只保留一份进度，多设备并发修改时按 `updatedAt` 最后写入优先。
+- 清理浏览器站点数据后，重新打开会从服务器恢复进度；服务器数据文件损坏或被删除时只能依赖本地数据回传。
 
 ## 内容说明
 
