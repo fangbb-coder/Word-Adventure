@@ -21,6 +21,12 @@ body,
   min-height: 100%;
 }
 
+html {
+  /* 禁止移动端自动放大文字，避免字体缩放把布局撑出屏幕 */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
   font-family: var(--font-display);
@@ -31,6 +37,17 @@ body {
     linear-gradient(180deg, #fdf9f3 0%, #f6f4ff 100%);
   background-attachment: fixed;
   -webkit-tap-highlight-color: transparent;
+  /* 兜底：任何子元素超宽都不产生横向滚动 */
+  overflow-x: clip;
+}
+
+/* iOS Safari 对小于 16px 的输入框聚焦时会自动放大页面，这里统一提升到 16px */
+@media (max-width: 767px) {
+  input:not([type='checkbox']):not([type='radio']):not([type='file']),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
 }
 
 button {

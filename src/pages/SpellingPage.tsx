@@ -340,9 +340,9 @@ export default function SpellingPage() {
       </section>
 
       <section className="card mb-4 px-4 py-5">
-        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+        <div className="flex max-w-full flex-wrap items-center justify-center gap-x-4 gap-y-2">
           {layout.map((group) => (
-            <div key={group.start} className="flex flex-wrap justify-center gap-1 sm:gap-1.5">
+            <div key={group.start} className="flex max-w-full flex-wrap justify-center gap-1 sm:gap-1.5">
               {Array.from({ length: group.length }).map((_, offset) => {
                 const slotIndex = group.start + offset
                 const char = filled[slotIndex]
@@ -351,8 +351,8 @@ export default function SpellingPage() {
                   <span
                     key={slotIndex}
                     style={{
-                      width: isFixed ? 'clamp(10px, 3.5vw, 20px)' : 'clamp(20px, 6.5vw, 40px)',
-                      height: 'clamp(38px, 11vw, 48px)',
+                      width: isFixed ? 'clamp(8px, 3.5vw, 20px)' : 'clamp(18px, 6.5vw, 40px)',
+                      height: 'clamp(36px, 11vw, 48px)',
                       fontSize: 'clamp(14px, 4vw, 18px)',
                     }}
                     className={

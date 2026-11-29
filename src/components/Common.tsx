@@ -5,7 +5,13 @@ import type { WordEntry } from '../types'
 
 export function PageShell({ children, narrow = false }: { children: ReactNode; narrow?: boolean }) {
   return (
-    <div className="min-h-screen w-full px-4 pb-10 pt-6">
+    <div
+      className="min-h-screen w-full pb-10 pt-6"
+      style={{
+        paddingLeft: 'max(1rem, env(safe-area-inset-left))',
+        paddingRight: 'max(1rem, env(safe-area-inset-right))',
+      }}
+    >
       <div
         className={`mx-auto w-full ${narrow ? 'max-w-xl' : 'max-w-md sm:max-w-2xl lg:max-w-4xl'}`}
       >
