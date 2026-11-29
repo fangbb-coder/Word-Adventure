@@ -1,5 +1,5 @@
-import { LEVELS } from '../data/words'
-import type { GameData, LevelDef } from '../types'
+import { LEVELS, WORDS, wordsOfLevel } from '../data/words'
+import type { GameData, LevelDef, WordEntry } from '../types'
 
 /** 单元学习顺序：从 startUnit 开始，6 之后轮回到 1 */
 export function orderedUnits(startUnit: number): number[] {
@@ -34,4 +34,22 @@ export function nextLevelAfter(levelId: number, startUnit: number): LevelDef | n
   const index = ordered.findIndex((level) => level.id === levelId)
   if (index < 0 || index >= ordered.length - 1) return null
   return ordered[index + 1]
+}
+
+/**
+ * 一次闯关的单词：本关全部单词 + 错词本中不属于本关的词。
+ * 错词在下一次闯关时自动追加，练熟后由掌握度提升移出错词本。
+ */
+export function wordsForLevelWithWrong(levelId: number, wrongBook: readonly string[]): WordEntry[] {
+  const base = wordsOfLevel(levelId)
+  const covered = new Set(base.map((word) => word.id))
+  const extra: WordEntry[] = []
+  for (const id of wrongBook) {
+    if (covered.has(id)) continue
+    const word = WORDS.find((entry) => entry.id === id)
+    if (!word) continue
+    covered.add(id)
+    extra.push(word)
+  }
+  return [...base, ...extra]
 }

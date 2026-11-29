@@ -264,9 +264,12 @@ export const useGame = create<GameStore>()((set, get) => ({
 
   reset: () => {
     const fresh = { ...createDefaultData(), updatedAt: new Date().toISOString() }
-    set({ ...fresh } as GameStore)
+    cancelPush()
+    set({ ...fresh, syncStatus: 'syncing' } as GameStore)
     saveData(fresh)
-    // 清除记录也要同步到服务器，否则下次拉取会把旧数据带回来
-    schedulePush(fresh, (status) => useGame.setState({ syncStatus: status }))
+    // 清零必须立刻覆盖服务器，否则下次拉取会把旧数据带回来
+    void pushRemote(fresh).then((ok) => {
+      useGame.setState({ syncStatus: ok ? 'synced' : 'offline' })
+    })
   },
 }))

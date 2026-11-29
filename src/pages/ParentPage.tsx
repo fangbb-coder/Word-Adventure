@@ -19,6 +19,7 @@ export default function ParentPage() {
   const [parsed, setParsed] = useState<CsvParseResult | null>(null)
   const [importMessage, setImportMessage] = useState('')
   const [newPin, setNewPin] = useState('')
+  const [confirmReset, setConfirmReset] = useState(false)
 
   const stats = useMemo(() => {
     const progressList = Object.values(game.wordProgress)
@@ -44,6 +45,13 @@ export default function ParentPage() {
     } else {
       setPinError('密码不正确，请重试')
     }
+  }
+
+  /** 清零全部数据并同步到服务器，然后回到首页重新开始 */
+  function handleReset() {
+    game.reset()
+    setConfirmReset(false)
+    navigate('/', { replace: true })
   }
 
   function parseInput() {
@@ -319,6 +327,18 @@ export default function ParentPage() {
             className="h-5 w-5 accent-[var(--color-primary)]"
           />
         </label>
+        <label className="mt-3 flex items-center justify-between text-sm">
+          <span>单词发音自动播报</span>
+          <input
+            type="checkbox"
+            checked={game.settings.autoSpeak}
+            onChange={(event) => game.updateSettings({ autoSpeak: event.target.checked })}
+            className="h-5 w-5 accent-[var(--color-primary)]"
+          />
+        </label>
+        <p className="mt-1 text-[11px] text-[var(--color-ink-soft)]">
+          关闭后进入听音题和答对时不会自动发音，需要点击「🔊 听发音」。
+        </p>
         <div className="mt-3 flex items-center gap-2">
           <input
             value={newPin}
@@ -343,19 +363,40 @@ export default function ParentPage() {
             修改密码
           </button>
         </div>
-        <button
-          type="button"
-          onClick={() => {
-            if (window.confirm('确定要清除全部学习记录、金币和自定义词表吗？此操作不可恢复。')) {
-              game.reset()
-              setUnlocked(false)
-              window.alert('已恢复初始状态')
-            }
-          }}
-          className="mt-4 h-10 w-full rounded-xl border border-[#f3c6c6] text-xs font-bold text-[#c0392b]"
-        >
-          清除全部数据
-        </button>
+        <div className="mt-4 rounded-xl border border-[#f3c6c6] px-3 py-3">
+          {!confirmReset ? (
+            <button
+              type="button"
+              onClick={() => setConfirmReset(true)}
+              className="h-10 w-full text-xs font-bold text-[#c0392b]"
+            >
+              清除全部学习数据
+            </button>
+          ) : (
+            <>
+              <p className="text-xs font-bold text-[#c0392b]">确定要清零全部学习数据吗？</p>
+              <p className="mt-1 text-[11px] text-[var(--color-ink-soft)]">
+                关卡进度、金币、错词本、自定义词表和设置都会恢复初始状态，无法撤销。
+              </p>
+              <div className="mt-3 flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setConfirmReset(false)}
+                  className="btn-soft h-9 flex-1 text-xs"
+                >
+                  取消
+                </button>
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  className="h-9 flex-1 rounded-xl bg-[#c0392b] text-xs font-bold text-white"
+                >
+                  确认清零
+                </button>
+              </div>
+            </>
+          )}
+        </div>
       </section>
     </PageShell>
   )

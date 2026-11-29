@@ -97,6 +97,8 @@ export interface Settings {
   reduceMotion: boolean
   /** 起始单元 1-6：学习顺序从此单元开始，到 6 后轮回到 1 */
   startUnit: number
+  /** 进入听音题、答对后是否自动播报单词发音 */
+  autoSpeak: boolean
 }
 
 /** 本地持久化的全部游戏数据 */

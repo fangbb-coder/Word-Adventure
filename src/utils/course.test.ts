@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { GameData } from '../types'
-import { isLevelUnlocked, nextLevelAfter, nextLevelToPlay, orderedLevels, orderedUnits } from './course'
+import { isLevelUnlocked, nextLevelAfter, nextLevelToPlay, orderedLevels, orderedUnits, wordsForLevelWithWrong } from './course'
 
 type UnlockData = Pick<GameData, 'levelClears' | 'settings'>
 
@@ -9,7 +9,7 @@ function makeData(startUnit: number, clearedLevels: number[] = []): UnlockData {
     levelClears: Object.fromEntries(
       clearedLevels.map((id) => [String(id), { stars: 1, bestAccuracy: 1, clearedAt: '2026-01-01' }]),
     ),
-    settings: { pin: '1234', sound: true, reduceMotion: false, startUnit },
+    settings: { pin: '1234', sound: true, reduceMotion: false, startUnit, autoSpeak: true },
   }
 }
 
@@ -66,5 +66,24 @@ describe('nextLevelAfter', () => {
 
   it('轮换顺序的最后一关没有下一关', () => {
     expect(nextLevelAfter(8, 5)).toBeNull()
+  })
+})
+
+describe('wordsForLevelWithWrong', () => {
+  it('保留本关全部单词，并追加其他关卡的错词', () => {
+    const base = wordsForLevelWithWrong(1, [])
+    const withWrong = wordsForLevelWithWrong(1, ['cook-verb'])
+    expect(withWrong).toHaveLength(base.length + 1)
+    expect(withWrong.map((word) => word.id)).toContain('cook-verb')
+  })
+
+  it('错词已在本关时不重复追加', () => {
+    const base = wordsForLevelWithWrong(1, [])
+    expect(wordsForLevelWithWrong(1, ['pe'])).toHaveLength(base.length)
+  })
+
+  it('忽略自定义词或已删除的错词 id', () => {
+    const base = wordsForLevelWithWrong(1, [])
+    expect(wordsForLevelWithWrong(1, ['cw-123-0', 'missing'])).toHaveLength(base.length)
   })
 })

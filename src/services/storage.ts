@@ -42,6 +42,7 @@ export function createDefaultData(): GameData {
       sound: true,
       reduceMotion: false,
       startUnit: 1,
+      autoSpeak: true,
     },
     lastResult: null,
   }

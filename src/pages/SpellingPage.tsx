@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { PageShell, WordArt } from '../components/Common'
-import { LEVELS, wordsOfLevel } from '../data/words'
+import { LEVELS } from '../data/words'
 import type { LevelDef, QuestionType, WordEntry } from '../types'
 import { sfx } from '../services/audio'
 import { orderForPractice } from '../services/learning'
 import { speakWord, stopSpeaking } from '../services/speech'
 import { useGame } from '../store/gameStore'
+import { wordsForLevelWithWrong } from '../utils/course'
 import {
   buildLetterTiles,
   composeAnswer,
@@ -57,7 +58,7 @@ export default function SpellingPage() {
         difficulty: 2,
       }))
     }
-    return orderForPractice(wordsOfLevel(level?.id ?? 1), game.wordProgress)
+    return orderForPractice(wordsForLevelWithWrong(level?.id ?? 1, game.wrongBook), game.wordProgress)
   })
 
   const [index, setIndex] = useState(0)
@@ -98,7 +99,7 @@ export default function SpellingPage() {
     setCheckedKey('')
     setShowAnswer(false)
     advancingRef.current = false
-    if (questionTypeFor(index, words.length) === 'listen') {
+    if (game.settings.autoSpeak && questionTypeFor(index, words.length) === 'listen') {
       void playWord(word.word, word.id, true)
     }
     return () => {
@@ -175,7 +176,7 @@ export default function SpellingPage() {
       correctRef.current += 1
       game.recordAnswer(word.id, true)
       if (game.settings.sound) sfx.correct()
-      void playWord(word.word, word.id, true)
+      if (game.settings.autoSpeak) void playWord(word.word, word.id, true)
       return
     }
 
@@ -186,26 +187,24 @@ export default function SpellingPage() {
     if (game.settings.sound) sfx.wrong()
 
     if (nextAttempts >= 3) {
-      // 第三次错误：展示标准拼写，稍后清空让孩子重拼一次
+      // 连续 3 次错误：展示正确拼写，3 秒后自动进入下一个单词（错词已记入错词本）
       setShowAnswer(true)
       if (resetTimer.current) window.clearTimeout(resetTimer.current)
       resetTimer.current = window.setTimeout(() => {
-        setShowAnswer(false)
-        resetInput()
-        setStatus('answering')
-        setCheckedKey('')
-      }, 2600)
-    } else {
-      if (nextAttempts === 2) {
-        // 第二次错误：清空并保留提示，帮助孩子重新观察
-        resetInput()
-      }
-      if (resetTimer.current) window.clearTimeout(resetTimer.current)
-      resetTimer.current = window.setTimeout(() => {
-        setStatus('answering')
-        setCheckedKey('')
-      }, 700)
+        goNext()
+      }, 3000)
+      return
     }
+
+    if (nextAttempts === 2) {
+      // 第二次错误：清空并保留提示，帮助孩子重新观察
+      resetInput()
+    }
+    if (resetTimer.current) window.clearTimeout(resetTimer.current)
+    resetTimer.current = window.setTimeout(() => {
+      setStatus('answering')
+      setCheckedKey('')
+    }, 700)
   }
 
   function goNext() {
@@ -343,7 +342,7 @@ export default function SpellingPage() {
       <section className="card mb-4 px-4 py-5">
         <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
           {layout.map((group) => (
-            <div key={group.start} className="flex gap-1.5">
+            <div key={group.start} className="flex flex-wrap justify-center gap-1 sm:gap-1.5">
               {Array.from({ length: group.length }).map((_, offset) => {
                 const slotIndex = group.start + offset
                 const char = filled[slotIndex]
@@ -351,10 +350,15 @@ export default function SpellingPage() {
                 return (
                   <span
                     key={slotIndex}
+                    style={{
+                      width: isFixed ? 'clamp(10px, 3.5vw, 20px)' : 'clamp(20px, 6.5vw, 40px)',
+                      height: 'clamp(38px, 11vw, 48px)',
+                      fontSize: 'clamp(14px, 4vw, 18px)',
+                    }}
                     className={
                       isFixed
-                        ? 'grid h-11 w-5 place-items-center text-lg font-extrabold text-[var(--color-ink)] sm:h-12 sm:w-6'
-                        : `grid h-11 w-9 place-items-center rounded-xl border-2 text-lg font-extrabold sm:h-12 sm:w-10 ${
+                        ? 'grid place-items-center font-extrabold text-[var(--color-ink)]'
+                        : `grid place-items-center rounded-xl border-2 font-extrabold ${
                             char
                               ? 'border-[var(--color-primary)] bg-[#eef1ff] text-[var(--color-primary-deep)]'
                               : 'border-dashed border-[#c9c3e0] bg-white/70 text-transparent'
