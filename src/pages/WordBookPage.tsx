@@ -1,0 +1,178 @@
+import { useMemo, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
+import { EmptyState, PageShell, TopBar, WordArt } from '../components/Common'
+import { LEVELS, UNIT_TITLES, WORDS } from '../data/words'
+import { speakEnglish } from '../services/speech'
+import { useGame } from '../store/gameStore'
+import type { WordEntry } from '../types'
+
+type Filter = 'all' | 'wrong' | 'mastered' | 'due'
+
+const FILTERS: { key: Filter; label: string }[] = [
+  { key: 'all', label: '全部' },
+  { key: 'due', label: '待复习' },
+  { key: 'wrong', label: '错词本' },
+  { key: 'mastered', label: '已掌握' },
+]
+
+export default function WordBookPage() {
+  const game = useGame()
+  const [params, setParams] = useSearchParams()
+  const initial = (params.get('filter') as Filter | null) ?? 'all'
+  const [filter, setFilter] = useState<Filter>(initial)
+  const [unit, setUnit] = useState<number>(0)
+  const [query, setQuery] = useState('')
+
+  const allWords: WordEntry[] = useMemo(
+    () => [
+      ...WORDS,
+      ...game.customBooks.flatMap((book) =>
+        book.words.map((item) => ({
+          id: item.id,
+          word: item.word,
+          meaning: item.meaning,
+          phonetic: item.phonetic ?? '',
+          unit: 0,
+          levelId: 0,
+          category: '自定义',
+          emoji: '✏️',
+          difficulty: 2,
+        })),
+      ),
+    ],
+    [game.customBooks],
+  )
+
+  const filtered = allWords.filter((word) => {
+    const progress = game.wordProgress[word.id]
+    const due = !progress?.nextReviewAt || new Date(progress.nextReviewAt).getTime() <= Date.now()
+    if (filter === 'wrong' && !game.wrongBook.includes(word.id)) return false
+    if (filter === 'due' && !due) return false
+    if (filter === 'mastered' && (progress?.masteryLevel ?? 0) < 3) return false
+    if (unit > 0 && word.unit !== unit) return false
+    if (query.trim()) {
+      const keyword = query.trim().toLowerCase()
+      if (!word.word.toLowerCase().includes(keyword) && !word.meaning.includes(query.trim())) return false
+    }
+    return true
+  })
+
+  function changeFilter(next: Filter) {
+    setFilter(next)
+    if (next === 'all') setParams({})
+    else setParams({ filter: next })
+  }
+
+  return (
+    <PageShell>
+      <TopBar title="单词图鉴" />
+
+      <input
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+        placeholder="搜索英文或中文"
+        className="mb-3 h-11 w-full rounded-2xl border border-white bg-white/85 px-4 text-sm font-bold outline-none focus:border-[var(--color-primary)]"
+      />
+
+      <div className="mb-3 flex gap-2 overflow-x-auto pb-1">
+        {FILTERS.map((item) => (
+          <button
+            key={item.key}
+            type="button"
+            onClick={() => changeFilter(item.key)}
+            className={`h-9 shrink-0 rounded-full px-4 text-xs font-extrabold ${
+              filter === item.key
+                ? 'bg-[var(--color-primary)] text-white'
+                : 'bg-white/80 text-[var(--color-ink-soft)]'
+            }`}
+          >
+            {item.label}
+            {item.key === 'wrong' && game.wrongBook.length > 0 ? ` ${game.wrongBook.length}` : ''}
+          </button>
+        ))}
+      </div>
+
+      <div className="mb-4 flex gap-2 overflow-x-auto pb-1">
+        <button
+          type="button"
+          onClick={() => setUnit(0)}
+          className={`h-8 shrink-0 rounded-full px-3 text-[11px] font-bold ${
+            unit === 0 ? 'bg-[var(--color-primary-deep)] text-white' : 'bg-white/80 text-[var(--color-ink-soft)]'
+          }`}
+        >
+          全部册内
+        </button>
+        {[1, 2, 3, 4, 5, 6].map((item) => (
+          <button
+            key={item}
+            type="button"
+            onClick={() => setUnit(item)}
+            className={`h-8 shrink-0 rounded-full px-3 text-[11px] font-bold ${
+              unit === item
+                ? 'bg-[var(--color-primary-deep)] text-white'
+                : 'bg-white/80 text-[var(--color-ink-soft)]'
+            }`}
+          >
+            {UNIT_TITLES[item].split(' · ')[1]}
+          </button>
+        ))}
+      </div>
+
+      <p className="mb-2 text-xs text-[var(--color-ink-soft)]">共 {filtered.length} 个词</p>
+
+      {filtered.length === 0 ? (
+        <EmptyState icon="🔍" title="没有符合条件的单词" hint="换个筛选条件试试" />
+      ) : (
+        <div className="space-y-2.5">
+          {filtered.map((word) => {
+            const progress = game.wordProgress[word.id]
+            const mastery = progress?.masteryLevel ?? 0
+            const level = LEVELS.find((item) => item.id === word.levelId)
+            return (
+              <div key={word.id} className="card flex items-center gap-3 px-4 py-3">
+                <div className="grid h-12 w-12 shrink-0 place-items-center">
+                  <WordArt word={word} className="h-11 w-11" emojiClass="text-3xl" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-base font-extrabold">{word.word}</p>
+                  {word.phonetic && <p className="truncate text-xs text-[var(--color-ink-soft)]">{word.phonetic}</p>}
+                  <p className="truncate text-xs">{word.meaning}</p>
+                  <p className="mt-0.5 text-[10px] text-[var(--color-ink-soft)]">
+                    {level ? `${level.title} · Unit ${word.unit}` : '自定义词表'}
+                    {game.wrongBook.includes(word.id) ? ' · 错词本' : ''}
+                  </p>
+                </div>
+                <div className="flex shrink-0 flex-col items-end gap-2">
+                  <button
+                    type="button"
+                    aria-label={`播放 ${word.word}`}
+                    onClick={() => void speakEnglish(word.word)}
+                    className="btn-soft h-9 w-9 rounded-full"
+                  >
+                    🔊
+                  </button>
+                  <span className="flex gap-0.5" aria-label={`掌握度 ${mastery}`}>
+                    {[1, 2, 3, 4].map((dot) => (
+                      <span
+                        key={dot}
+                        className={`h-1.5 w-1.5 rounded-full ${
+                          dot <= mastery ? 'bg-[var(--color-mint)]' : 'bg-[#d9d5ea]'
+                        }`}
+                      />
+                    ))}
+                  </span>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      )}
+
+      <div className="mt-5 text-center">
+        <Link to="/map" className="btn-soft h-12 w-full">
+          去冒险地图练习
+        </Link>
+      </div>
+    </PageShell>
+  )
+}

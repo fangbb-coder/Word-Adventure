@@ -1,0 +1,327 @@
+import { useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { PageShell, TopBar } from '../components/Common'
+import { WORDS } from '../data/words'
+import { speakEnglish } from '../services/speech'
+import { useGame } from '../store/gameStore'
+import { parseWordCsv, type CsvParseResult } from '../utils/csv'
+
+export default function ParentPage() {
+  const game = useGame()
+  const navigate = useNavigate()
+  const [unlocked, setUnlocked] = useState(false)
+  const [pin, setPin] = useState('')
+  const [pinError, setPinError] = useState('')
+
+  const [bookName, setBookName] = useState('')
+  const [csvText, setCsvText] = useState('')
+  const [parsed, setParsed] = useState<CsvParseResult | null>(null)
+  const [importMessage, setImportMessage] = useState('')
+  const [newPin, setNewPin] = useState('')
+
+  const stats = useMemo(() => {
+    const progressList = Object.values(game.wordProgress)
+    const correct = progressList.reduce((sum, item) => sum + item.correctCount, 0)
+    const incorrect = progressList.reduce((sum, item) => sum + item.incorrectCount, 0)
+    const attempts = correct + incorrect
+    const due = WORDS.filter((word) => {
+      const item = game.wordProgress[word.id]
+      return !item?.nextReviewAt || new Date(item.nextReviewAt).getTime() <= Date.now()
+    }).length
+    const topWrong = progressList
+      .filter((item) => item.incorrectCount > 0)
+      .sort((a, b) => b.incorrectCount - a.incorrectCount)
+      .slice(0, 5)
+      .map((item) => ({ id: item.wordId, count: item.incorrectCount }))
+    return { correct, incorrect, attempts, due, topWrong }
+  }, [game.wordProgress])
+
+  function tryUnlock() {
+    if (pin === game.settings.pin) {
+      setUnlocked(true)
+      setPinError('')
+    } else {
+      setPinError('密码不正确，请重试')
+    }
+  }
+
+  function parseInput() {
+    const result = parseWordCsv(csvText)
+    setParsed(result)
+    setImportMessage('')
+  }
+
+  function saveBook() {
+    if (!parsed || parsed.words.length === 0) {
+      setImportMessage('没有可保存的单词，请先解析')
+      return
+    }
+    const now = Date.now()
+    game.addCustomBook(
+      bookName.trim() || '我的词表',
+      parsed.words.map((word, index) => ({
+        id: `cw-${now}-${index}`,
+        word: word.word,
+        meaning: word.meaning,
+        phonetic: word.phonetic,
+      })),
+    )
+    setBookName('')
+    setCsvText('')
+    setParsed(null)
+    setImportMessage('词表已保存，可从词表直接开始练习')
+  }
+
+  async function readFile(file: File | undefined) {
+    if (!file) return
+    try {
+      const text = await file.text()
+      setCsvText(text)
+      setParsed(parseWordCsv(text))
+      setImportMessage('')
+    } catch {
+      setImportMessage('文件读取失败，请确认是 CSV 文本文件')
+    }
+  }
+
+  if (!unlocked) {
+    return (
+      <PageShell>
+        <TopBar title="家长中心" />
+        <section className="card px-6 py-8 text-center">
+          <div className="text-4xl">🔒</div>
+          <h2 className="mt-2 text-lg font-extrabold">请输入家长密码</h2>
+          <p className="mt-1 text-xs text-[var(--color-ink-soft)]">默认密码 1234，可在家长中心内修改</p>
+          <input
+            value={pin}
+            onChange={(event) => {
+              setPin(event.target.value.replace(/\D/g, '').slice(0, 6))
+              setPinError('')
+            }}
+            inputMode="numeric"
+            type="password"
+            placeholder="····"
+            className="mt-4 h-12 w-40 rounded-2xl border-2 border-white bg-white/90 text-center text-xl font-extrabold tracking-[0.4em] outline-none focus:border-[var(--color-primary)]"
+          />
+          {pinError && <p className="mt-2 text-xs font-bold text-[#c0392b]">{pinError}</p>}
+          <button type="button" onClick={tryUnlock} className="btn-primary mt-4 h-12 w-full">
+            进入家长中心
+          </button>
+        </section>
+      </PageShell>
+    )
+  }
+
+  return (
+    <PageShell>
+      <TopBar title="家长中心" />
+
+      <section className="card mb-4 px-5 py-4">
+        <h2 className="text-sm font-extrabold">学习概况</h2>
+        <div className="mt-3 grid grid-cols-2 gap-2 text-center">
+          <Stat label="学过的单词" value={`${Object.keys(game.wordProgress).length} / ${WORDS.length}`} />
+          <Stat label="今日待复习" value={`${stats.due}`} />
+          <Stat
+            label="累计正确率"
+            value={stats.attempts ? `${Math.round((stats.correct / stats.attempts) * 100)}%` : '—'}
+          />
+          <Stat label="错词本" value={`${game.wrongBook.length}`} />
+        </div>
+        <p className="mt-2 text-[11px] text-[var(--color-ink-soft)]">
+          累计作答 {stats.attempts} 次，答对 {stats.correct} 次，答错 {stats.incorrect} 次。
+        </p>
+      </section>
+
+      {stats.topWrong.length > 0 && (
+        <section className="card mb-4 px-5 py-4">
+          <h2 className="text-sm font-extrabold">高频错词</h2>
+          <div className="mt-2 space-y-1.5">
+            {stats.topWrong.map((item) => {
+              const word = WORDS.find((entry) => entry.id === item.id)
+              if (!word) return null
+              return (
+                <div key={item.id} className="flex items-center justify-between text-sm">
+                  <span className="font-bold">
+                    {word.word}
+                    <span className="ml-2 text-xs font-normal text-[var(--color-ink-soft)]">{word.meaning}</span>
+                  </span>
+                  <span className="flex items-center gap-2 text-xs text-[var(--color-ink-soft)]">
+                    错 {item.count} 次
+                    <button
+                      type="button"
+                      aria-label={`播放 ${word.word}`}
+                      onClick={() => void speakEnglish(word.word)}
+                      className="btn-soft h-7 w-7 rounded-full text-xs"
+                    >
+                      🔊
+                    </button>
+                  </span>
+                </div>
+              )
+            })}
+          </div>
+        </section>
+      )}
+
+      <section className="card mb-4 px-5 py-4">
+        <h2 className="text-sm font-extrabold">我的词表</h2>
+        {game.customBooks.length === 0 ? (
+          <p className="mt-2 text-xs text-[var(--color-ink-soft)]">还没有自定义词表，可在下方导入。</p>
+        ) : (
+          <div className="mt-2 space-y-2">
+            {game.customBooks.map((book) => (
+              <div key={book.id} className="flex items-center gap-2 rounded-2xl bg-white/70 px-3 py-2">
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-extrabold">{book.name}</p>
+                  <p className="text-[11px] text-[var(--color-ink-soft)]">{book.words.length} 个单词</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => navigate(`/play/${book.id}`)}
+                  disabled={book.words.length === 0}
+                  className="btn-soft h-8 px-3 text-xs"
+                >
+                  练习
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (window.confirm(`确定删除词表「${book.name}」？`)) game.removeCustomBook(book.id)
+                  }}
+                  className="h-8 rounded-xl px-2 text-xs font-bold text-[#c0392b]"
+                >
+                  删除
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className="card mb-4 px-5 py-4">
+        <h2 className="text-sm font-extrabold">导入词表</h2>
+        <p className="mt-1 text-[11px] text-[var(--color-ink-soft)]">
+          格式：word,meaning,phonetic（音标可选）。每行一个单词，支持 CSV 文件或直接粘贴。
+        </p>
+        <input
+          value={bookName}
+          onChange={(event) => setBookName(event.target.value)}
+          placeholder="词表名称，如：四上 Unit 1"
+          className="mt-3 h-10 w-full rounded-xl border border-white bg-white/85 px-3 text-sm outline-none focus:border-[var(--color-primary)]"
+        />
+        <textarea
+          value={csvText}
+          onChange={(event) => {
+            setCsvText(event.target.value)
+            setParsed(null)
+          }}
+          placeholder={'doctor,医生\nnurse,护士,/nɜːs/'}
+          rows={5}
+          className="mt-2 w-full rounded-xl border border-white bg-white/85 px-3 py-2 text-sm outline-none focus:border-[var(--color-primary)]"
+        />
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <label className="btn-soft h-9 cursor-pointer px-3 text-xs">
+            选择 CSV 文件
+            <input
+              type="file"
+              accept=".csv,text/csv,text/plain"
+              className="hidden"
+              onChange={(event) => void readFile(event.target.files?.[0])}
+            />
+          </label>
+          <button type="button" onClick={parseInput} className="btn-soft h-9 px-3 text-xs">
+            解析预览
+          </button>
+          {parsed && parsed.words.length > 0 && (
+            <button type="button" onClick={saveBook} className="btn-primary h-9 px-4 text-xs">
+              保存词表
+            </button>
+          )}
+        </div>
+
+        {parsed && (
+          <div className="mt-3 rounded-xl bg-white/70 px-3 py-2 text-xs">
+            <p className="font-bold">
+              可导入 {parsed.words.length} 个词
+              {parsed.duplicates.length > 0 && ` · 重复 ${parsed.duplicates.length} 个已跳过`}
+              {parsed.errors.length > 0 && ` · 错误 ${parsed.errors.length} 行`}
+            </p>
+            <div className="mt-1 max-h-32 space-y-0.5 overflow-y-auto">
+              {parsed.words.slice(0, 8).map((word) => (
+                <p key={word.word} className="text-[var(--color-ink-soft)]">
+                  {word.word} — {word.meaning}
+                </p>
+              ))}
+              {parsed.words.length > 8 && <p className="text-[var(--color-ink-soft)]">…</p>}
+              {parsed.errors.map((error) => (
+                <p key={`${error.line}-${error.message}`} className="text-[#c0392b]">
+                  第 {error.line} 行：{error.message}
+                </p>
+              ))}
+            </div>
+          </div>
+        )}
+        {importMessage && <p className="mt-2 text-xs font-bold text-[var(--color-primary-deep)]">{importMessage}</p>}
+      </section>
+
+      <section className="card mb-4 px-5 py-4">
+        <h2 className="text-sm font-extrabold">设置</h2>
+        <label className="mt-3 flex items-center justify-between text-sm">
+          <span>游戏音效</span>
+          <input
+            type="checkbox"
+            checked={game.settings.sound}
+            onChange={(event) => game.updateSettings({ sound: event.target.checked })}
+            className="h-5 w-5 accent-[var(--color-primary)]"
+          />
+        </label>
+        <div className="mt-3 flex items-center gap-2">
+          <input
+            value={newPin}
+            onChange={(event) => setNewPin(event.target.value.replace(/\D/g, '').slice(0, 6))}
+            inputMode="numeric"
+            placeholder="新密码（4-6 位数字）"
+            className="h-10 flex-1 rounded-xl border border-white bg-white/85 px-3 text-sm outline-none focus:border-[var(--color-primary)]"
+          />
+          <button
+            type="button"
+            onClick={() => {
+              if (newPin.length >= 4) {
+                game.updateSettings({ pin: newPin })
+                setNewPin('')
+                window.alert('家长密码已更新')
+              } else {
+                window.alert('密码至少 4 位数字')
+              }
+            }}
+            className="btn-soft h-10 px-3 text-xs"
+          >
+            修改密码
+          </button>
+        </div>
+        <button
+          type="button"
+          onClick={() => {
+            if (window.confirm('确定要清除全部学习记录、金币和自定义词表吗？此操作不可恢复。')) {
+              game.reset()
+              setUnlocked(false)
+              window.alert('已恢复初始状态')
+            }
+          }}
+          className="mt-4 h-10 w-full rounded-xl border border-[#f3c6c6] text-xs font-bold text-[#c0392b]"
+        >
+          清除全部数据
+        </button>
+      </section>
+    </PageShell>
+  )
+}
+
+function Stat({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-2xl bg-white/70 px-2 py-3">
+      <p className="text-lg font-extrabold">{value}</p>
+      <p className="text-[11px] text-[var(--color-ink-soft)]">{label}</p>
+    </div>
+  )
+}

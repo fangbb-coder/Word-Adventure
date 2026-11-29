@@ -1,0 +1,102 @@
+import { useNavigate } from 'react-router-dom'
+import { WORDS, LEVELS } from '../data/words'
+import { xpInLevel } from '../services/reward'
+import { useGame } from '../store/gameStore'
+import { EntryButton, PageShell, ProgressBar } from '../components/Common'
+
+export default function HomePage() {
+  const navigate = useNavigate()
+  const game = useGame()
+  const xp = xpInLevel(game.xp)
+  const cleared = Object.keys(game.levelClears).length
+  const nextLevel = LEVELS.find((level) => !game.levelClears[String(level.id)]) ?? LEVELS[LEVELS.length - 1]
+  const dueToday = WORDS.filter((word) => {
+    const item = game.wordProgress[word.id]
+    return !item || !item.nextReviewAt || new Date(item.nextReviewAt).getTime() <= Date.now()
+  }).length
+
+  return (
+    <PageShell>
+      <header className="mb-4 flex items-center justify-between">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-ink-soft)]">Word Adventure</p>
+          <h1 className="text-2xl font-extrabold">你好，{game.nickname}</h1>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="card px-3 py-1.5 text-sm font-bold">Lv.{game.level}</span>
+          <span className="card px-3 py-1.5 text-sm font-bold">🪙 {game.coins}</span>
+        </div>
+      </header>
+
+      <section className="card mb-4 px-5 py-4">
+        <div className="mb-2 flex items-center justify-between text-xs font-bold text-[var(--color-ink-soft)]">
+          <span>经验值</span>
+          <span>
+            {xp.current} / {xp.required}
+          </span>
+        </div>
+        <ProgressBar percent={xp.percent} />
+        <p className="mt-2 text-xs text-[var(--color-ink-soft)]">
+          已通关 {cleared} / {LEVELS.length} 关 · 连续学习 {game.streak} 天
+        </p>
+      </section>
+
+      <section className="card mb-4 flex items-center gap-4 px-5 py-4">
+        <div className="grid h-16 w-16 place-items-center rounded-3xl bg-gradient-to-br from-[#ffe9cf] to-[#ffd3b0] text-4xl">
+          🦊
+        </div>
+        <div className="flex-1">
+          <p className="font-extrabold">{game.pet.name}</p>
+          <p className="text-xs text-[var(--color-ink-soft)]">Lv.{game.pet.level} · 饱食度 {game.pet.fullness}%</p>
+          <div className="mt-2">
+            <ProgressBar percent={game.pet.fullness} tone="sun" />
+          </div>
+        </div>
+        <EntryButton to="/pet" icon="🍎" label="喂养" />
+      </section>
+
+      <section className="card mb-5 px-5 py-4">
+        <div className="flex items-center justify-between">
+          <div>
+            <p className="text-xs font-bold text-[var(--color-ink-soft)]">每日任务</p>
+            <p className="font-extrabold">
+              {game.dailyTask.clearedLevels > 0 ? '今日已完成 ✅' : '完成 1 个关卡'}
+            </p>
+          </div>
+          <span className="rounded-full bg-[#fff3d6] px-3 py-1 text-xs font-bold text-[#a4711b]">
+            +{game.dailyTask.claimed ? 0 : 20} 金币
+          </span>
+        </div>
+        <p className="mt-2 text-xs text-[var(--color-ink-soft)]">
+          今日到期复习 {dueToday} 个单词，先复习再学新词效果更好。
+        </p>
+      </section>
+
+      <button
+        type="button"
+        onClick={() => navigate(`/play/${nextLevel.id}`)}
+        className="btn-primary mb-4 h-16 w-full text-lg"
+      >
+        ⚔️ 开始冒险 · 第 {nextLevel.id} 关
+      </button>
+
+      <div className="mb-4 grid grid-cols-4 gap-3">
+        <EntryButton to="/map" icon="🗺️" label="冒险地图" />
+        <EntryButton to="/words" icon="📖" label="单词图鉴" />
+        <EntryButton to="/pet" icon="🦊" label="我的宠物" />
+        <EntryButton to="/parent" icon="👨‍👩‍👧" label="家长中心" />
+      </div>
+
+      {game.wrongBook.length > 0 && (
+        <button
+          type="button"
+          onClick={() => navigate('/words?filter=wrong')}
+          className="card w-full px-5 py-4 text-left"
+        >
+          <p className="text-sm font-extrabold">📕 错词本 · {game.wrongBook.length} 个</p>
+          <p className="text-xs text-[var(--color-ink-soft)]">去复习这些还不熟的单词 →</p>
+        </button>
+      )}
+    </PageShell>
+  )
+}
