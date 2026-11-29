@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { PageShell, TopBar } from '../components/Common'
 import { WORDS } from '../data/words'
-import { speakEnglish } from '../services/speech'
+import { speakWord } from '../services/speech'
 import { useGame } from '../store/gameStore'
 import { orderedUnits } from '../utils/course'
 import { parseWordCsv, type CsvParseResult } from '../utils/csv'
@@ -151,7 +151,7 @@ export default function ParentPage() {
                     <button
                       type="button"
                       aria-label={`播放 ${word.word}`}
-                      onClick={() => void speakEnglish(word.word)}
+                      onClick={() => void speakWord(word.word, word.id)}
                       className="btn-soft h-7 w-7 rounded-full text-xs"
                     >
                       🔊

@@ -5,7 +5,7 @@ import { LEVELS, wordsOfLevel } from '../data/words'
 import type { LevelDef, QuestionType, WordEntry } from '../types'
 import { sfx } from '../services/audio'
 import { orderForPractice } from '../services/learning'
-import { isSpeechSupported, speakEnglish, stopSpeaking } from '../services/speech'
+import { speakWord, stopSpeaking } from '../services/speech'
 import { useGame } from '../store/gameStore'
 import {
   buildLetterTiles,
@@ -99,7 +99,7 @@ export default function SpellingPage() {
     setShowAnswer(false)
     advancingRef.current = false
     if (questionTypeFor(index, words.length) === 'listen') {
-      void playWord(word.word)
+      void playWord(word.word, word.id, true)
     }
     return () => {
       stopSpeaking()
@@ -129,15 +129,13 @@ export default function SpellingPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [answerComplete, inputKey, status, showAnswer, checkedKey])
 
-  async function playWord(text: string) {
-    if (!isSpeechSupported()) {
-      setTtsError(true)
-      return
-    }
+  async function playWord(text: string, wordId?: string, silent = false) {
     setSpeaking(true)
-    const ok = await speakEnglish(text)
+    if (!silent) setTtsError(false)
+    const ok = await speakWord(text, wordId)
     setSpeaking(false)
-    if (!ok) setTtsError(true)
+    // 自动播放被系统拦截时静默降级，等孩子主动点"听发音"
+    if (!ok && !silent) setTtsError(true)
   }
 
   function pickTile(tile: LetterTile) {
@@ -177,7 +175,7 @@ export default function SpellingPage() {
       correctRef.current += 1
       game.recordAnswer(word.id, true)
       if (game.settings.sound) sfx.correct()
-      void playWord(word.word)
+      void playWord(word.word, word.id, true)
       return
     }
 
@@ -305,7 +303,7 @@ export default function SpellingPage() {
         <div className="mt-3 flex items-center justify-center gap-2">
           <button
             type="button"
-            onClick={() => void playWord(word.word)}
+            onClick={() => void playWord(word.word, word.id)}
             disabled={speaking}
             className="btn-soft h-11 rounded-full px-4 text-sm"
           >
@@ -318,7 +316,9 @@ export default function SpellingPage() {
           )}
         </div>
         {ttsError && (
-          <p className="mt-2 text-xs text-[#c0392b]">当前设备没有可用的英语语音，可继续拼写或检查系统语音设置。</p>
+          <p className="mt-2 text-xs text-[#c0392b]">
+            语音暂时无法播放，请点击 🔊 再试一次；仍可继续拼写。
+          </p>
         )}
 
         {showAnswer && (
@@ -396,7 +396,7 @@ export default function SpellingPage() {
           </button>
           <button
             type="button"
-            onClick={() => void playWord(word.word)}
+            onClick={() => void playWord(word.word, word.id)}
             disabled={speaking}
             className="btn-soft h-11 px-5 text-sm"
           >

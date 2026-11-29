@@ -46,19 +46,36 @@ npm test
 - Tailwind CSS 4
 - Zustand
 - Vitest
-- 发音：浏览器 Web Speech API（优先 `en-GB`）
+- 发音：预生成 mp3（`public/assets/audio`）优先，Web Speech API 兜底
 - 音效：Web Audio 合成，无外部音频文件
 
 ## 目录
 
 ```
 public/assets/words/        57 张具象词插画（512px WebP）
+public/assets/audio/        110 个内置词发音（en-GB mp3，按词条 id 命名）
+scripts/generate-audio.mjs  批量生成发音音频（edge-tts）
 src/data/words.ts           110 个词条与 14 个关卡定义
 src/services/               存储、复习算法、奖励、发音、音效、服务器同步
 src/store/gameStore.ts      全局游戏状态与持久化
 src/utils/                  拼写判定、字母池、关卡轮换、CSV 解析
 src/pages/                  首页、地图、拼写、结算、宠物、图鉴、家长中心
 server/server.mjs           零依赖 Node 同步 API（GET/PUT /api/data）
+```
+
+## 发音
+
+微信内置浏览器与部分 Android WebView 没有可用的英语语音（`speechSynthesis.getVoices()` 为空），因此内置词条统一预生成 mp3：
+
+- 播放顺序：`/assets/audio/{词条id}.mp3` → 失败时回退 Web Speech API
+- 自动播放被系统拦截时静默降级，不提示错误，等孩子点击「🔊 听发音」
+- 自定义词表（id 以 `cw-` 开头）没有音频，直接使用 Web Speech
+
+重新生成（需要 Python 3 与 `pip install edge-tts`）：
+
+```bash
+node scripts/generate-audio.mjs          # 增量生成，已存在则跳过
+node scripts/generate-audio.mjs --force  # 全部重新生成
 ```
 
 ## 数据同步

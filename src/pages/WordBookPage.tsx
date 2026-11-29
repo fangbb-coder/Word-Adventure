@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { EmptyState, PageShell, TopBar, WordArt } from '../components/Common'
 import { LEVELS, UNIT_TITLES, WORDS } from '../data/words'
-import { speakEnglish } from '../services/speech'
+import { speakWord } from '../services/speech'
 import { useGame } from '../store/gameStore'
 import type { WordEntry } from '../types'
 
@@ -146,7 +146,7 @@ export default function WordBookPage() {
                   <button
                     type="button"
                     aria-label={`播放 ${word.word}`}
-                    onClick={() => void speakEnglish(word.word)}
+                    onClick={() => void speakWord(word.word, word.id)}
                     className="btn-soft h-9 w-9 rounded-full"
                   >
                     🔊
