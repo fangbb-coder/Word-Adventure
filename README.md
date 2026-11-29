@@ -24,7 +24,11 @@ npm test
 
 ## 功能
 
-- **14 个关卡**：按教材单元划分，共 110 词，每关 6–10 词；通关解锁下一关
+- **14 个关卡**：按教材单元划分，共 110 词；通关解锁下一关
+- **每次 8 个单词**：5 个本关新词 + 3 个前面关卡的复习词；不足时自动互补，首关即为 8 个新词
+- **先学后拼**：进入关卡先逐个认读 8 个单词（完整拼写 + 音节彩色 + 发音），学完再开始拼写
+- **音节彩色**：单词按音节拆分成不同颜色（如 bas·ket·ball），帮助建立音节意识；短语按单词分组
+- **错词回炉**：拼写中错过的词全部记入错题本；本轮结束后再学一遍并重拼一次（最多两轮）
 - **三种题型**：看图拼写、听音拼写、字母拼图；支持点击选字母，无需拖拽
 - **小写字母**：单词与候选字母卡统一小写；专有名词保留原大小写（如 PE、Chinese、Ms、Sydney、T-shirt）
 - **起始单元**：家长可选择从 Unit 1–6 任一开始，学完 Unit 6 后自动轮回到 Unit 1
@@ -32,7 +36,7 @@ npm test
 - **响应式布局**：手机单列、平板两列；拼写槽位按屏宽自适应缩放，长单词也不会超出屏幕；移动端输入框统一 16px 字号，避免 iOS 聚焦自动放大；适配刘海屏安全区
 - **判定规则**：忽略大小写与首尾空格，字母顺序严格；短语自动补空格；重复字母独立卡片；连字符等固定字符预填
 - **三次提示策略**：第一次鼓励重试；第二次提示字母数量与首字母；第三次展示正确拼写，3 秒后自动进入下一个单词
-- **错词追加**：连续 3 次错误的词记入错词本，下次闯关时自动追加到本关单词之后一起练
+- **通关条件**：本关所有单词都学习过（拼过或答过）才算通关；没学完则继续本关再练一组
 - **复习算法**：连续答对 1/2/3/4/5 次后分别间隔 1/3/7/14/30 天复习；答错进入错词本，10 分钟后可再次复习
 - **奖励**：答对得金币与经验；按正确率评星（≥90% 三星、≥70% 两星）；当日首次通关额外金币；结算只发生一次
 - **宠物**：喂食消耗金币，提升饱食度与宠物经验
@@ -55,11 +59,14 @@ npm test
 public/assets/words/        57 张具象词插画（512px WebP）
 public/assets/audio/        110 个内置词发音（en-GB mp3，按词条 id 命名）
 scripts/generate-audio.mjs  批量生成发音音频（edge-tts）
+scripts/generate-syllables.py  按音节拆分词库（pyphen，en_US）
 src/data/words.ts           110 个词条与 14 个关卡定义
-src/services/               存储、复习算法、奖励、发音、音效、服务器同步
+src/data/syllables.ts       音节拆分数据（由脚本生成）
+src/components/             学习页（StudyRound）与拼写页（SpellRound）组件
+src/services/               存储、复习算法、奖励、发音、音效、服务器同步、8 词计划
 src/store/gameStore.ts      全局游戏状态与持久化
 src/utils/                  拼写判定、字母池、关卡轮换、CSV 解析
-src/pages/                  首页、地图、拼写、结算、宠物、图鉴、家长中心
+src/pages/                  首页、地图、关卡流程、结算、宠物、图鉴、家长中心
 server/server.mjs           零依赖 Node 同步 API（GET/PUT /api/data）
 ```
 
@@ -77,6 +84,16 @@ server/server.mjs           零依赖 Node 同步 API（GET/PUT /api/data）
 node scripts/generate-audio.mjs          # 增量生成，已存在则跳过
 node scripts/generate-audio.mjs --force  # 全部重新生成
 ```
+
+## 音节
+
+学习页按音节给单词分色，数据由 `pyphen`（离线音节词典，en_US）生成，例如 `basketball → bas·ket·ball`、`office worker → of·fice work·er`。
+
+```bash
+python scripts/generate-syllables.py   # 重新生成 src/data/syllables.ts
+```
+
+脚本会校验音节拼接后与单词一致；连字符保留在所在音节末尾，专有名词保持原大小写。
 
 ## 数据同步
 

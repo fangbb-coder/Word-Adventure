@@ -9,7 +9,7 @@ interface GameActions {
   /** 记录单题结果：更新掌握度、错词本，并持久化 */
   recordAnswer: (wordId: string, correct: boolean) => void
   /** 关卡结束结算一次（幂等由调用方一次性触发保证） */
-  completeLevel: (levelId: number, correct: number, total: number) => LevelResult
+  completeLevel: (levelId: number, correct: number, total: number, markCleared?: boolean) => LevelResult
   /** 喂食：花费 10 金币，恢复 25 饱食度并给宠物加经验 */
   feedPet: () => 'ok' | 'no-coins' | 'full'
   addCustomBook: (name: string, words: CustomWord[]) => void
@@ -107,10 +107,11 @@ export const useGame = create<GameStore>()((set, get) => ({
     persist(next)
   },
 
-  completeLevel: (levelId, correct, total) => {
+  completeLevel: (levelId, correct, total, markCleared = true) => {
     const state = get()
     const today = todayString()
-    const dailyAlreadyCleared = state.dailyTask.date === today && state.dailyTask.clearedLevels > 0
+    const dailyAlreadyCleared =
+      !markCleared || (state.dailyTask.date === today && state.dailyTask.clearedLevels > 0)
     const reward = computeLevelReward(correct, total, dailyAlreadyCleared)
     const sessionId = `L${levelId}-${Date.now()}-${Math.floor(Math.random() * 1e6)}`
 
@@ -129,14 +130,16 @@ export const useGame = create<GameStore>()((set, get) => ({
 
     const previousClear = state.levelClears[String(levelId)]
     const accuracy = total > 0 ? correct / total : 0
-    const levelClears = {
-      ...state.levelClears,
-      [String(levelId)]: {
-        stars: Math.max(previousClear?.stars ?? 0, reward.stars),
-        bestAccuracy: Math.max(previousClear?.bestAccuracy ?? 0, accuracy),
-        clearedAt: today,
-      },
-    }
+    const levelClears = markCleared
+      ? {
+          ...state.levelClears,
+          [String(levelId)]: {
+            stars: Math.max(previousClear?.stars ?? 0, reward.stars),
+            bestAccuracy: Math.max(previousClear?.bestAccuracy ?? 0, accuracy),
+            clearedAt: today,
+          },
+        }
+      : state.levelClears
 
     const result: LevelResult = {
       levelId,
@@ -157,11 +160,13 @@ export const useGame = create<GameStore>()((set, get) => ({
       lastStudyDate: today,
       pet: { ...state.pet, xp: petXp, level: petLevel },
       levelClears,
-      dailyTask: {
-        date: today,
-        clearedLevels: state.dailyTask.date === today ? state.dailyTask.clearedLevels + 1 : 1,
-        claimed: state.dailyTask.claimed || !dailyAlreadyCleared,
-      },
+      dailyTask: markCleared
+        ? {
+            date: today,
+            clearedLevels: state.dailyTask.date === today ? state.dailyTask.clearedLevels + 1 : 1,
+            claimed: state.dailyTask.claimed || !dailyAlreadyCleared,
+          }
+        : { ...state.dailyTask, date: today },
       claimedSessions: [...state.claimedSessions, sessionId].slice(-200),
       lastResult: result,
     }

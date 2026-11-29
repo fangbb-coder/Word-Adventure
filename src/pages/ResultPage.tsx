@@ -9,6 +9,7 @@ export default function ResultPage() {
   const coins = useGame((state) => state.coins)
   const streak = useGame((state) => state.streak)
   const startUnit = useGame((state) => state.settings.startUnit)
+  const cleared = useGame((state) => Boolean(state.levelClears[String(result?.levelId ?? 0)]))
 
   if (!result) {
     return (
@@ -29,14 +30,27 @@ export default function ResultPage() {
   return (
     <PageShell>
       <div className="card animate-pop mt-4 px-6 py-8 text-center">
-        <p className="text-sm font-bold text-[var(--color-ink-soft)]">关卡完成</p>
+        <p className="text-sm font-bold text-[var(--color-ink-soft)]">
+          {cleared ? '关卡完成' : '本轮学习完成'}
+        </p>
         <StarRow stars={result.stars} size="text-4xl" />
         <h1 className="mt-2 text-2xl font-extrabold">
-          {result.stars === 3 ? '完美通关！' : result.stars === 2 ? '表现不错！' : '坚持完成啦！'}
+          {!cleared
+            ? '还差一点就通关！'
+            : result.stars === 3
+              ? '完美通关！'
+              : result.stars === 2
+                ? '表现不错！'
+                : '坚持完成啦！'}
         </h1>
         <p className="mt-1 text-sm text-[var(--color-ink-soft)]">
           答对 {result.correct} / {result.total} · 正确率 {accuracy}%
         </p>
+        {!cleared && (
+          <p className="mt-2 rounded-xl bg-[#fff7e6] px-3 py-2 text-xs font-bold text-[#a4711b]">
+            本关还有单词没学过，再练一组（8 个）就能通关。
+          </p>
+        )}
 
         <div className="mt-5 grid grid-cols-3 gap-2 text-center">
           <div className="rounded-2xl bg-[#fff7e6] px-2 py-3">
@@ -59,7 +73,7 @@ export default function ResultPage() {
       </div>
 
       <div className="mt-5 space-y-3">
-        {nextLevel && (
+        {cleared && nextLevel && (
           <button
             type="button"
             onClick={() => navigate(`/play/${nextLevel.id}`, { replace: true })}
@@ -68,13 +82,24 @@ export default function ResultPage() {
             下一关：{nextLevel.title} →
           </button>
         )}
-        <button
-          type="button"
-          onClick={() => navigate(`/play/${result.levelId}`, { replace: true })}
-          className="btn-soft h-13 w-full"
-        >
-          🔁 再练一次
-        </button>
+        {!cleared && (
+          <button
+            type="button"
+            onClick={() => navigate(`/play/${result.levelId}`, { replace: true })}
+            className="btn-primary h-14 w-full text-base"
+          >
+            继续本关 → 再学 8 个单词
+          </button>
+        )}
+        {cleared && (
+          <button
+            type="button"
+            onClick={() => navigate(`/play/${result.levelId}`, { replace: true })}
+            className="btn-soft h-13 w-full"
+          >
+            🔁 再练一次
+          </button>
+        )}
         <div className="flex gap-3">
           <button type="button" onClick={() => navigate('/map')} className="btn-soft h-13 flex-1">
             冒险地图

@@ -81,7 +81,7 @@ export default function HomePage() {
         onClick={() => navigate(`/play/${nextLevel.id}`)}
         className="btn-primary mb-4 h-16 w-full text-lg"
       >
-        ⚔️ 开始冒险 · 第 {nextLevel.id} 关
+        ⚔️ 开始学习 · 第 {nextLevel.id} 关 · 8 词
       </button>
 
       <div className="mb-4 grid grid-cols-4 gap-3">
