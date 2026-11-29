@@ -7,6 +7,7 @@ import PetPage from './pages/PetPage'
 import ResultPage from './pages/ResultPage'
 import SpellingPage from './pages/SpellingPage'
 import WordBookPage from './pages/WordBookPage'
+import { unlockAudio } from './services/speech'
 import { useGame } from './store/gameStore'
 
 export default function App() {
@@ -18,6 +19,13 @@ export default function App() {
     }
     document.addEventListener('visibilitychange', onVisible)
     return () => document.removeEventListener('visibilitychange', onVisible)
+  }, [])
+
+  // 首次点击时解锁音频，保证进入关卡后首个单词能自动播报
+  useEffect(() => {
+    const onPointerDown = () => unlockAudio()
+    window.addEventListener('pointerdown', onPointerDown, { once: true })
+    return () => window.removeEventListener('pointerdown', onPointerDown)
   }, [])
 
   return (

@@ -75,6 +75,8 @@ server/server.mjs           零依赖 Node 同步 API（GET/PUT /api/data）
 微信内置浏览器与部分 Android WebView 没有可用的英语语音（`speechSynthesis.getVoices()` 为空），因此内置词条统一预生成 mp3：
 
 - 播放顺序：`/assets/audio/{词条id}.mp3` → 失败时回退 Web Speech API
+- 进入关卡自动预热本组 8 个单词的音频，播放时不再等待网络
+- 首次点击页面时解锁音频播放，学习页首个单词也能自动播报
 - 自动播放被系统拦截时静默降级，不提示错误，等孩子点击「🔊 听发音」
 - 自定义词表（id 以 `cw-` 开头）没有音频，直接使用 Web Speech
 

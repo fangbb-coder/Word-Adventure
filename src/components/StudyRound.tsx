@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { SYLLABLES } from '../data/syllables'
 import { speakWord, stopSpeaking } from '../services/speech'
 import { useGame } from '../store/gameStore'
@@ -31,6 +31,15 @@ export default function StudyRound({
 
   const word = words[index]
   const progressPercent = ((index + 1) / Math.max(1, words.length)) * 100
+
+  // 进入学习页自动播报第一个单词（首次点击已解锁音频）
+  useEffect(() => {
+    if (game.settings.autoSpeak && words[0]) void play(words[0])
+    return () => {
+      stopSpeaking()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   async function play(target: WordEntry) {
     setSpeaking(true)

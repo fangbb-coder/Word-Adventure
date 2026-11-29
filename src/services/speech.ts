@@ -7,6 +7,82 @@ const AUDIO_TIMEOUT_MS = 6000
 let currentAudio: HTMLAudioElement | null = null
 let stopAudio: (() => void) | null = null
 
+/** 已加载的音频对象缓存：复用可避免重复下载与解码延迟 */
+const audioCache = new Map<string, HTMLAudioElement>()
+const MAX_CACHED_AUDIO = 40
+let audioUnlocked = false
+
+function audioUrlFor(wordId: string): string {
+  return `${AUDIO_BASE}/${encodeURIComponent(wordId)}.mp3`
+}
+
+function getAudio(url: string): HTMLAudioElement {
+  const cached = audioCache.get(url)
+  if (cached) {
+    try {
+      cached.currentTime = 0
+    } catch {
+      // 元数据尚未加载时忽略
+    }
+    return cached
+  }
+  const audio = new Audio()
+  audio.preload = 'auto'
+  audio.src = url
+  audioCache.set(url, audio)
+  if (audioCache.size > MAX_CACHED_AUDIO) {
+    const oldest = audioCache.keys().next().value
+    if (oldest && oldest !== url) audioCache.delete(oldest)
+  }
+  return audio
+}
+
+/**
+ * 预热本关单词音频：进入关卡时调用，把 mp3 提前下载并解码，
+ * 播放时不再等待网络，避免手机弱网下发音延迟。
+ */
+export function preloadWords(wordIds: readonly string[]): void {
+  if (typeof window === 'undefined' || typeof window.Audio !== 'function') return
+  for (const id of wordIds) {
+    if (!id || id.startsWith('cw-')) continue
+    const url = audioUrlFor(id)
+    if (audioCache.has(url)) continue
+    const audio = getAudio(url)
+    try {
+      audio.load()
+    } catch {
+      // 预加载失败不影响后续播放时重试
+    }
+  }
+}
+
+/**
+ * 在用户首次点击时解锁音频播放。
+ * 移动端浏览器禁止无用户操作时自动播放，提前在手势内播放一段静音，
+ * 后续学习页自动播报首词才不会被拦截。
+ */
+export function unlockAudio(): void {
+  if (audioUnlocked || typeof window === 'undefined') return
+  audioUnlocked = true
+  try {
+    const silence = new Audio(
+      'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=',
+    )
+    silence.volume = 0
+    void silence.play().catch(() => undefined)
+    const Ctx =
+      window.AudioContext ??
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+    if (Ctx) {
+      const context = new Ctx()
+      void context.resume()
+      window.setTimeout(() => void context.close().catch(() => undefined), 800)
+    }
+  } catch {
+    // 解锁失败时保持静默，用户仍可手动点击发音
+  }
+}
+
 function loadVoices(): SpeechSynthesisVoice[] {
   if (typeof window === 'undefined' || !window.speechSynthesis) return []
   const voices = window.speechSynthesis.getVoices()
@@ -39,7 +115,7 @@ function playAudio(url: string): Promise<boolean> {
     return Promise.resolve(false)
   }
   return new Promise<boolean>((resolve) => {
-    const audio = new Audio()
+    const audio = getAudio(url)
     currentAudio = audio
     let settled = false
     let timer = 0
@@ -64,7 +140,6 @@ function playAudio(url: string): Promise<boolean> {
     audio.onerror = () => finish(false)
     // 移动端首次加载可能较慢，超时后回退到系统语音
     timer = window.setTimeout(() => finish(false), AUDIO_TIMEOUT_MS)
-    audio.src = url
     const started = audio.play()
     if (started) started.catch(() => finish(false))
   })
@@ -79,7 +154,7 @@ export async function speakWord(text: string, wordId?: string, rate = 0.85): Pro
   stopSpeaking()
   if (!text.trim()) return false
   if (wordId && !wordId.startsWith('cw-')) {
-    const played = await playAudio(`${AUDIO_BASE}/${encodeURIComponent(wordId)}.mp3`)
+    const played = await playAudio(audioUrlFor(wordId))
     if (played) return true
   }
   return speakEnglish(text, rate)

@@ -1,9 +1,10 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import SpellRound, { type SpellRoundResult } from '../components/SpellRound'
 import StudyRound from '../components/StudyRound'
 import { LEVELS } from '../data/words'
 import { buildSessionPlan, isLevelCompleted } from '../services/session'
+import { preloadWords } from '../services/speech'
 import { useGame } from '../store/gameStore'
 import type { LevelDef, WordEntry } from '../types'
 
@@ -30,6 +31,11 @@ function PlaySession({ levelId }: { levelId?: string }) {
   const [wrongWords, setWrongWords] = useState<WordEntry[]>([])
   const [phase, setPhase] = useState<Phase>('study')
   const statsRef = useRef({ correct: 0, total: 0 })
+
+  // 进入关卡即预热本组 8 个单词的发音，播放时不再等待网络
+  useEffect(() => {
+    if (plan) preloadWords(plan.words.map((word) => word.id))
+  }, [plan])
 
   function exit() {
     navigate(-1)
