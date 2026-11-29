@@ -97,25 +97,47 @@ python scripts/generate-syllables.py   # 重新生成 src/data/syllables.ts
 
 脚本会校验音节拼接后与单词一致；连字符保留在所在音节末尾，专有名词保持原大小写。
 
-## 数据同步
+## 数据同步与安全
 
 前端启动和回到前台时调用 `GET /api/data`，与本地 `updatedAt` 比较：服务器较新则覆盖本地，本地较新则上传。修改会做 700ms 防抖后 `PUT /api/data` 全量写入。
 
-服务端为单家庭共享数据，不做登录鉴权；数据文件为 `/var/lib/word-adventure/data.json`（环境变量 `DATA_DIR` 可改）。
+### API 鉴权
+
+服务端不做登录，但 `/api/data` 读写都必须携带共享密钥（`x-api-key` 或 `Authorization: Bearer`）：
+
+- 密钥在服务器上由 systemd `EnvironmentFile=/etc/word-adventure/api.env`（权限 600）提供，未配置时服务拒绝启动（fail closed）
+- 前端构建时通过本地 `.env.production` 的 `VITE_API_TOKEN` 注入，`.env*` 已加入 `.gitignore`
+- 密钥比较使用 `crypto.timingSafeEqual` 时间恒定比较，防逐位探测
+- 认证失败按 IP 限速（60 秒窗口内最多 10 次失败，超出返回 429），防暴力猜测
+- `PUT` 写入前做结构校验：字段类型、取值范围（如 `startUnit` 1–6、`updatedAt` 必须是可解析时间戳）、数组长度上限，拒绝任意 JSON 灌入
+- `GET /api/health` 无鉴权，仅返回 `{ ok: true }`
+
+局限说明：密钥会内联进前端 JS 包，能挡住普通访问者随手读写数据，但无法防有意逆向 JS 提取密钥的人。如需更强隔离，再引入账号体系。
+
+### 服务器加固清单
+
+- systemd：`NoNewPrivileges` / `PrivateTmp` / `ProtectSystem=strict` / `ProtectHome`，只放开 `/var/lib/word-adventure` 写权限
+- Caddy：仅 80 端口对外；`/api/*` 反代到 127.0.0.1:3001，其余为只读静态文件；响应带 CSP、`X-Frame-Options: DENY`、`nosniff` 等安全头
+- 数据文件 `/var/lib/word-adventure/data.json`（环境变量 `DATA_DIR` 可改），原子写入（tmp + rename）
 
 部署步骤（Ubuntu + Caddy）：
 
 ```bash
 # 1. 同步服务
-sudo mkdir -p /opt/word-adventure /var/lib/word-adventure
+sudo mkdir -p /opt/word-adventure /var/lib/word-adventure /etc/word-adventure
 sudo cp server/server.mjs /opt/word-adventure/server.mjs
 sudo chown -R www-data:www-data /var/lib/word-adventure
 
-# 2. systemd（示例见部署环境；监听 127.0.0.1:3001）
+# 2. 生成 API 密钥并写入（本地 .env.production 放同一个值用于前端构建）
+TOKEN=$(openssl rand -hex 32)
+echo "API_TOKEN=$TOKEN" | sudo tee /etc/word-adventure/api.env >/dev/null
+sudo chmod 600 /etc/word-adventure/api.env
+
+# 3. systemd（EnvironmentFile=/etc/word-adventure/api.env，监听 127.0.0.1:3001）
 sudo systemctl daemon-reload
 sudo systemctl enable --now word-adventure-api
 
-# 3. Caddy：/api/* 反代到 127.0.0.1:3001，其余走静态文件
+# 4. Caddy：/api/* 反代到 127.0.0.1:3001，其余走静态文件
 sudo caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
 sudo systemctl reload caddy
 ```
