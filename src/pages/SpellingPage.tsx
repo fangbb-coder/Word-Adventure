@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
+import MeaningRound, { type MeaningRoundResult } from '../components/MeaningRound'
 import SpellRound, { type SpellRoundResult } from '../components/SpellRound'
 import StudyRound from '../components/StudyRound'
 import { LEVELS } from '../data/words'
@@ -8,7 +9,7 @@ import { preloadWords } from '../services/speech'
 import { useGame } from '../store/gameStore'
 import type { LevelDef, WordEntry } from '../types'
 
-type Phase = 'study' | 'spell' | 'restudy' | 'respell'
+type Phase = 'study' | 'meaning' | 'spell' | 'restudy' | 'remeaning' | 'respell'
 
 export default function SpellingPage() {
   const { levelId } = useParams()
@@ -26,7 +27,7 @@ function PlaySession({ levelId }: { levelId?: string }) {
     : LEVELS.find((item) => item.id === Number(levelId))
   const customBook = isCustom ? game.customBooks.find((book) => book.id === levelId) : undefined
 
-  // 进入关卡时生成一次：5 个新词 + 3 个前面关卡的复习词
+  // 进入关卡时生成一次：4 个新词 + 4 个前面关卡的复习词
   const [plan] = useState(() => (level ? buildSessionPlan(level.id, game) : null))
   const [wrongWords, setWrongWords] = useState<WordEntry[]>([])
   const [phase, setPhase] = useState<Phase>('study')
@@ -92,6 +93,13 @@ function PlaySession({ levelId }: { levelId?: string }) {
     navigate('/result', { replace: true })
   }
 
+  function handleMeaningFinish(result: MeaningRoundResult) {
+    statsRef.current.correct += result.correct
+    statsRef.current.total += result.total
+    // 学完词 → 选意思 → 拼写；错词回炉同样先选意思再重拼
+    setPhase(phase === 'meaning' ? 'spell' : 'respell')
+  }
+
   function handleSpellFinish(result: SpellRoundResult) {
     statsRef.current.correct += result.correct
     statsRef.current.total += result.total
@@ -117,7 +125,20 @@ function PlaySession({ levelId }: { levelId?: string }) {
         words={plan.words}
         title={level.title}
         subtitle={subtitle}
-        onDone={() => setPhase('spell')}
+        doneLabel="选意思"
+        onDone={() => setPhase('meaning')}
+        onExit={exit}
+      />
+    )
+  }
+
+  if (phase === 'meaning') {
+    return (
+      <MeaningRound
+        words={plan.words}
+        title={level.title}
+        subtitle={`${plan.words.length} 个单词 · 选出正确的汉语意思`}
+        onFinish={handleMeaningFinish}
         onExit={exit}
       />
     )
@@ -141,8 +162,20 @@ function PlaySession({ levelId }: { levelId?: string }) {
         words={wrongWords}
         title={`${level.title} · 错词回炉`}
         subtitle={`${wrongWords.length} 个错过的单词`}
-        doneLabel="重新拼写"
-        onDone={() => setPhase('respell')}
+        doneLabel="选意思"
+        onDone={() => setPhase('remeaning')}
+        onExit={exit}
+      />
+    )
+  }
+
+  if (phase === 'remeaning') {
+    return (
+      <MeaningRound
+        words={wrongWords}
+        title={`${level.title} · 错词选意思`}
+        subtitle={`${wrongWords.length} 个错过的单词`}
+        onFinish={handleMeaningFinish}
         onExit={exit}
       />
     )

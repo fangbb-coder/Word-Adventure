@@ -1,31 +1,24 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import type { ChangeEvent } from 'react'
 import type { QuestionType, WordEntry } from '../types'
 import { sfx } from '../services/audio'
 import { speakWord, stopSpeaking } from '../services/speech'
 import { useGame } from '../store/gameStore'
 import { PageShell, WordArt } from './Common'
 import {
-  buildLetterTiles,
   composeAnswer,
   fillableCount,
   fixedSlots,
   initialFilled,
   isAnswerCorrect,
   questionTypeFor,
-  slotCount,
   slotLayout,
-  type LetterTile,
 } from '../utils/spelling'
 
 const TYPE_LABEL: Record<QuestionType, { title: string; hint: string }> = {
-  picture: { title: '看图拼单词', hint: '看看图片，拼出英文单词' },
-  listen: { title: '听音拼单词', hint: '听发音，试着拼出来' },
-  puzzle: { title: '字母拼图', hint: '把打乱的字母排成正确顺序' },
-}
-
-function decoyCountFor(word: WordEntry): number {
-  if (word.word.includes(' ')) return 1
-  return word.difficulty >= 3 ? 3 : 2
+  picture: { title: '看图拼单词', hint: '看看图片，用键盘拼出英文单词' },
+  listen: { title: '听音拼单词', hint: '听发音，用键盘拼出来' },
+  puzzle: { title: '快速拼写', hint: '看中文意思，用键盘拼出单词' },
 }
 
 export interface SpellRoundResult {
@@ -49,14 +42,11 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
   const [index, setIndex] = useState(0)
   const word = words[index]
   const layout = useMemo(() => (word ? slotLayout(word.word) : []), [word])
-  const totalSlots = word ? slotCount(word.word) : 0
   const fixed = useMemo(() => (word ? fixedSlots(word.word) : []), [word])
   const letterCount = word ? fillableCount(word.word) : 0
 
   const [type, setType] = useState<QuestionType>('picture')
-  const [tiles, setTiles] = useState<LetterTile[]>([])
-  const [filled, setFilled] = useState<(string | null)[]>([])
-  const [used, setUsed] = useState<string[]>([])
+  const [typed, setTyped] = useState('')
   const [attempts, setAttempts] = useState(0)
   const [status, setStatus] = useState<'answering' | 'correct' | 'wrong'>('answering')
   const [checkedKey, setCheckedKey] = useState('')
@@ -64,22 +54,34 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
   const [speaking, setSpeaking] = useState(false)
   const [ttsError, setTtsError] = useState(false)
 
+  const inputRef = useRef<HTMLInputElement>(null)
   const correctRef = useRef(0)
   const wrongIdsRef = useRef<Set<string>>(new Set())
   const advancingRef = useRef(false)
   const finishedRef = useRef(false)
   const resetTimer = useRef<number | null>(null)
 
-  const answerComplete = totalSlots > 0 && filled.every((char) => char !== null)
-  const inputKey = filled.join('|')
+  /** 已输入的字母按顺序填进可填槽位（连字符等固定符号保持预填） */
+  const filled = useMemo(() => {
+    if (!word) return []
+    const result = initialFilled(word.word)
+    let cursor = 0
+    for (let slot = 0; slot < result.length && cursor < typed.length; slot += 1) {
+      if (fixed[slot]) continue
+      result[slot] = typed[cursor]
+      cursor += 1
+    }
+    return result
+  }, [word, typed, fixed])
 
-  // 切题：初始化字母池与状态，听音题自动播放
+  const answerComplete = letterCount > 0 && typed.length >= letterCount
+  const inputKey = typed
+
+  // 切题：初始化状态并聚焦输入框（PC 直接键盘输入；移动端点击方框唤起系统键盘）
   useEffect(() => {
     if (!word) return
     setType(questionTypeFor(index, words.length))
-    setTiles(buildLetterTiles(word.word, decoyCountFor(word)))
-    setFilled(initialFilled(word.word))
-    setUsed([])
+    setTyped('')
     setAttempts(0)
     setStatus('answering')
     setCheckedKey('')
@@ -88,7 +90,9 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
     if (game.settings.autoSpeak && questionTypeFor(index, words.length) === 'listen') {
       void playWord(word.word, word.id, true)
     }
+    const focusTimer = window.setTimeout(() => inputRef.current?.focus(), 50)
     return () => {
+      window.clearTimeout(focusTimer)
       stopSpeaking()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -116,6 +120,11 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [answerComplete, inputKey, status, showAnswer, checkedKey])
 
+  // 删掉某个字母后允许重新判定同一答案，避免"改回原样"时卡住
+  useEffect(() => {
+    if (typed.length < letterCount) setCheckedKey('')
+  }, [typed, letterCount])
+
   async function playWord(text: string, wordId?: string, silent = false) {
     setSpeaking(true)
     if (!silent) setTtsError(false)
@@ -125,30 +134,17 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
     if (!ok && !silent) setTtsError(true)
   }
 
-  function pickTile(tile: LetterTile) {
-    if (status !== 'answering' || showAnswer || used.includes(tile.id)) return
-    const emptyIndex = filled.findIndex((char) => char === null)
-    if (emptyIndex < 0) return
-    const next = [...filled]
-    next[emptyIndex] = tile.char
-    setFilled(next)
-    setUsed([...used, tile.id])
-    if (game.settings.sound) sfx.tap()
-  }
-
-  function undo() {
-    if (status !== 'answering' || showAnswer || used.length === 0) return
-    const slotIndex = filled.findLastIndex((char, index) => char !== null && !fixed[index])
-    if (slotIndex < 0) return
-    const next = [...filled]
-    next[slotIndex] = null
-    setFilled(next)
-    setUsed(used.slice(0, -1))
+  function handleTyping(event: ChangeEvent<HTMLInputElement>) {
+    if (status === 'correct' || showAnswer) return
+    const letters = event.target.value
+      .toLowerCase()
+      .replace(/[^a-z]/g, '')
+      .slice(0, letterCount)
+    setTyped(letters)
   }
 
   function resetInput() {
-    setFilled(initialFilled(word.word))
-    setUsed([])
+    setTyped('')
   }
 
   function evaluate() {
@@ -190,7 +186,6 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
     if (resetTimer.current) window.clearTimeout(resetTimer.current)
     resetTimer.current = window.setTimeout(() => {
       setStatus('answering')
-      setCheckedKey('')
     }, 700)
   }
 
@@ -232,6 +227,7 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
   const label = TYPE_LABEL[type]
   const progressPercent = ((index + (status === 'correct' ? 1 : 0)) / words.length) * 100
   const showHintFirstLetter = attempts >= 2 && status !== 'correct'
+  const inputLocked = status === 'correct' || showAnswer
 
   return (
     <PageShell narrow>
@@ -321,68 +317,68 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
       </section>
 
       <section className="card mb-4 px-4 py-5">
-        <div className="flex max-w-full flex-wrap items-center justify-center gap-x-4 gap-y-2">
-          {layout.map((group) => (
-            <div key={group.start} className="flex max-w-full flex-wrap justify-center gap-1 sm:gap-1.5">
-              {Array.from({ length: group.length }).map((_, offset) => {
-                const slotIndex = group.start + offset
-                const char = filled[slotIndex]
-                const isFixed = fixed[slotIndex]
-                return (
-                  <span
-                    key={slotIndex}
-                    style={{
-                      width: isFixed ? 'clamp(8px, 3.5vw, 20px)' : 'clamp(18px, 6.5vw, 40px)',
-                      height: 'clamp(36px, 11vw, 48px)',
-                      fontSize: 'clamp(14px, 4vw, 18px)',
-                    }}
-                    className={
-                      isFixed
-                        ? 'grid place-items-center font-extrabold text-[var(--color-ink)]'
-                        : `grid place-items-center rounded-xl border-2 font-extrabold ${
-                            char
-                              ? 'border-[var(--color-primary)] bg-[#eef1ff] text-[var(--color-primary-deep)]'
-                              : 'border-dashed border-[#c9c3e0] bg-white/70 text-transparent'
-                          }`
-                    }
-                  >
-                    {char ?? '·'}
-                  </span>
-                )
-              })}
-            </div>
-          ))}
+        <div className="relative">
+          <input
+            ref={inputRef}
+            value={typed}
+            onChange={handleTyping}
+            disabled={inputLocked}
+            type="text"
+            inputMode="text"
+            lang="en"
+            autoComplete="off"
+            autoCorrect="off"
+            autoCapitalize="none"
+            spellCheck={false}
+            enterKeyHint="done"
+            aria-label="输入英文单词，输入完整后自动判定"
+            className="absolute inset-0 z-10 h-full w-full cursor-text rounded-xl bg-transparent text-transparent caret-transparent opacity-0"
+          />
+          <div className="flex max-w-full flex-wrap items-center justify-center gap-x-4 gap-y-2">
+            {layout.map((group) => (
+              <div key={group.start} className="flex max-w-full flex-wrap justify-center gap-1 sm:gap-1.5">
+                {Array.from({ length: group.length }).map((_, offset) => {
+                  const slotIndex = group.start + offset
+                  const char = filled[slotIndex]
+                  const isFixed = fixed[slotIndex]
+                  return (
+                    <span
+                      key={slotIndex}
+                      style={{
+                        width: isFixed ? 'clamp(8px, 3.5vw, 20px)' : 'clamp(18px, 6.5vw, 40px)',
+                        height: 'clamp(36px, 11vw, 48px)',
+                        fontSize: 'clamp(14px, 4vw, 18px)',
+                      }}
+                      className={
+                        isFixed
+                          ? 'grid place-items-center font-extrabold text-[var(--color-ink)]'
+                          : `grid place-items-center rounded-xl border-2 font-extrabold ${
+                              char
+                                ? 'border-[var(--color-primary)] bg-[#eef1ff] text-[var(--color-primary-deep)]'
+                                : 'border-dashed border-[#c9c3e0] bg-white/70 text-transparent'
+                            }`
+                      }
+                    >
+                      {char ?? '·'}
+                    </span>
+                  )
+                })}
+              </div>
+            ))}
+          </div>
         </div>
 
-        <div className="mt-5 flex flex-wrap justify-center gap-2">
-          {tiles.map((tile) => {
-            const isUsed = used.includes(tile.id)
-            return (
-              <button
-                key={tile.id}
-                type="button"
-                disabled={isUsed || status === 'correct' || showAnswer}
-                onClick={() => pickTile(tile)}
-                className={`grid h-12 w-10 place-items-center rounded-xl border-2 text-lg font-extrabold transition sm:h-14 sm:w-12 sm:text-xl ${
-                  isUsed
-                    ? 'border-transparent bg-white/40 text-transparent'
-                    : 'border-white bg-white text-[var(--color-ink)] shadow-[0_4px_12px_rgba(84,74,140,0.14)] active:scale-95'
-                }`}
-              >
-                {tile.char}
-              </button>
-            )
-          })}
-        </div>
+        <p className="mt-3 text-center text-xs font-bold text-[var(--color-ink-soft)]">
+          点击方框，用键盘直接输入字母；输入完整会自动判定
+        </p>
 
         <div className="mt-4 flex items-center justify-center gap-3">
           <button
             type="button"
-            onClick={undo}
-            disabled={used.length === 0 || status !== 'answering'}
+            onClick={() => inputRef.current?.focus()}
             className="btn-soft h-11 px-5 text-sm"
           >
-            ⌫ 撤回
+            ⌨️ 键盘输入
           </button>
           <button
             type="button"
