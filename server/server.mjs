@@ -5,45 +5,52 @@
  * 零依赖 Node HTTP 服务，部署在 Caddy 之后（127.0.0.1:3001）。
  * 仅面向单个家庭账号场景：服务器保存一份全量数据，前端以 updatedAt 判断新旧。
  *
+ * 认证方式：同步口令只存在服务端（SYNC_CODE），前端通过 POST /api/session 校验一次，
+ * 成功后由服务端下发 HttpOnly + SameSite=Strict 的会话 Cookie；前端产物中不包含任何密钥。
+ *
  * 接口：
- *   GET  /api/health  → { ok: true }
- *   GET  /api/data    → 有数据时 { data, revision }；无数据时 204
- *   PUT  /api/data    → 请求体 { data }，落盘后返回 { ok: true, revision }
+ *   GET    /api/health   → { ok: true }
+ *   POST   /api/session  → 请求体 { code }，校验口令并下发会话 Cookie
+ *   GET    /api/session  → { authorized: boolean }
+ *   DELETE /api/session  → 注销当前会话
+ *   GET    /api/data     → 有数据时 { data, revision }；无数据时 204
+ *   PUT    /api/data     → 请求体 { data }，落盘后返回 { ok: true, revision }
  */
+import { createHash, randomBytes, timingSafeEqual } from 'node:crypto'
+import { copyFile, mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
-import { timingSafeEqual } from 'node:crypto'
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
 const HOST = process.env.HOST ?? '127.0.0.1'
 const PORT = Number(process.env.PORT ?? 3001)
 const DATA_DIR = process.env.DATA_DIR ?? '/var/lib/word-adventure'
 const DATA_FILE = join(DATA_DIR, 'data.json')
+const SESSION_FILE = join(DATA_DIR, 'sessions.json')
 const MAX_BODY_BYTES = 2 * 1024 * 1024
-/** 共享密钥：前端与服务器一致才可读写；未配置时一律拒绝（fail closed） */
-const API_TOKEN = process.env.API_TOKEN ?? ''
-/** 认证失败限速：每个 IP 在时间窗口内最多失败次数，超出即 429，防止暴力猜密钥 */
-const AUTH_FAILURE_LIMIT = 10
-const AUTH_WINDOW_MS = 60_000
+/** 同步口令：仅存于服务端 EnvironmentFile（0600 root），绝不下发给浏览器 */
+const SYNC_CODE = process.env.SYNC_CODE ?? ''
+/** 会话有效期 180 天，设备授权一次后日常无感 */
+const SESSION_TTL_MS = 180 * 24 * 60 * 60 * 1000
+const COOKIE_NAME = 'wa_session'
+/** 只接受这个自定义请求头，配合 SameSite=Strict 阻断跨站写入 */
+const CLIENT_HEADER = 'word-adventure'
+/** 允许的客户端时间漂移；超过即拒绝，防止用远期 updatedAt 压制真实数据 */
+const MAX_FUTURE_SKEW_MS = 10 * 60 * 1000
+/** 登录失败限速：每个 IP 在时间窗口内最多失败次数，超出即 429 */
+const LOGIN_LIMIT = 5
+const LOGIN_WINDOW_MS = 5 * 60 * 1000
+const MAX_SESSIONS = 50
 
-const authFailures = new Map()
+const loginFailures = new Map()
+/** token → 过期时间戳 */
+const sessions = new Map()
 
-/** 时间恒定比较，避免通过响应时差逐位猜测密钥 */
-function tokenMatches(provided) {
-  if (!API_TOKEN) return false
-  const a = Buffer.from(String(provided))
-  const b = Buffer.from(API_TOKEN)
-  return a.length === b.length && timingSafeEqual(a, b)
-}
-
-function isAuthorized(request) {
-  const apiKey = request.headers['x-api-key']
-  const authorization = request.headers['authorization']
-  const bearer =
-    typeof authorization === 'string' && authorization.startsWith('Bearer ')
-      ? authorization.slice(7)
-      : ''
-  return tokenMatches(apiKey) || tokenMatches(bearer)
+/** 时间恒定比较；先做哈希，长度不一致也不会泄露信息 */
+function codeMatches(provided) {
+  if (!SYNC_CODE) return false
+  const a = createHash('sha256').update(String(provided)).digest()
+  const b = createHash('sha256').update(SYNC_CODE).digest()
+  return timingSafeEqual(a, b)
 }
 
 function clientIp(request) {
@@ -52,35 +59,98 @@ function clientIp(request) {
   return request.socket.remoteAddress ?? 'unknown'
 }
 
-function registerAuthFailure(ip) {
+function registerLoginFailure(ip) {
   const now = Date.now()
-  const record = authFailures.get(ip)
+  const record = loginFailures.get(ip)
   if (!record || now > record.resetAt) {
-    authFailures.set(ip, { count: 1, resetAt: now + AUTH_WINDOW_MS })
+    loginFailures.set(ip, { count: 1, resetAt: now + LOGIN_WINDOW_MS })
     return
   }
   record.count += 1
 }
 
-function isRateLimited(ip) {
-  const record = authFailures.get(ip)
-  return Boolean(record && record.count > AUTH_FAILURE_LIMIT && Date.now() <= record.resetAt)
+function isLoginRateLimited(ip) {
+  const record = loginFailures.get(ip)
+  return Boolean(record && record.count > LOGIN_LIMIT && Date.now() <= record.resetAt)
 }
 
-/** 认证失败统一走 401/429，不区分"密钥错误"与"缺少密钥"，避免探测 */
-function rejectUnauthorized(response, ip) {
-  registerAuthFailure(ip)
-  json(response, 401, { error: 'unauthorized' })
+function readCookie(request, name) {
+  const header = request.headers.cookie
+  if (!header) return ''
+  for (const part of header.split(';')) {
+    const index = part.indexOf('=')
+    if (index < 0) continue
+    if (part.slice(0, index).trim() === name) return decodeURIComponent(part.slice(index + 1).trim())
+  }
+  return ''
+}
+
+/** 返回有效会话 token；过期会话顺手清理 */
+function currentSession(request) {
+  const token = readCookie(request, COOKIE_NAME)
+  if (!token) return ''
+  const expiresAt = sessions.get(token)
+  if (!expiresAt) return ''
+  if (expiresAt <= Date.now()) {
+    sessions.delete(token)
+    persistSessions()
+    return ''
+  }
+  return token
+}
+
+function pruneSessions() {
+  const now = Date.now()
+  for (const [token, expiresAt] of sessions) {
+    if (expiresAt <= now) sessions.delete(token)
+  }
+  // 超出上限时丢弃最早写入的会话，避免会话文件无限增长
+  while (sessions.size > MAX_SESSIONS) {
+    const oldest = sessions.keys().next().value
+    if (!oldest) break
+    sessions.delete(oldest)
+  }
+}
+
+let sessionSaveChain = Promise.resolve()
+
+function persistSessions() {
+  const payload = JSON.stringify({ tokens: Object.fromEntries(sessions) })
+  sessionSaveChain = sessionSaveChain
+    .catch(() => {})
+    .then(async () => {
+      await mkdir(DATA_DIR, { recursive: true })
+      const tmp = `${SESSION_FILE}.${process.pid}.tmp`
+      await writeFile(tmp, payload, 'utf8')
+      await rename(tmp, SESSION_FILE)
+    })
+    .catch((error) => console.error('[api] 保存会话失败', error))
+}
+
+async function loadSessions() {
+  try {
+    const raw = await readFile(SESSION_FILE, 'utf8')
+    const parsed = JSON.parse(raw)
+    const now = Date.now()
+    for (const [token, expiresAt] of Object.entries(parsed?.tokens ?? {})) {
+      if (typeof token === 'string' && token.length >= 32 && Number.isFinite(expiresAt) && expiresAt > now) {
+        sessions.set(token, Number(expiresAt))
+      }
+    }
+  } catch (error) {
+    if (error?.code !== 'ENOENT') console.error('[api] 读取会话失败', error)
+  }
 }
 
 /** 写入串行化，避免并发 PUT 交错覆盖 */
 let writeChain = Promise.resolve()
 
-function json(response, status, payload) {
+function json(response, status, payload, extraHeaders = {}) {
   const body = JSON.stringify(payload)
   response.writeHead(status, {
     'content-type': 'application/json; charset=utf-8',
     'cache-control': 'no-store',
+    ...extraHeaders,
     'content-length': Buffer.byteLength(body),
   })
   response.end(body)
@@ -119,6 +189,12 @@ function readBody(request) {
 
 async function saveState(state) {
   await mkdir(DATA_DIR, { recursive: true })
+  // 覆盖前保留上一版，误写/投毒时可人工回滚
+  try {
+    await copyFile(DATA_FILE, `${DATA_FILE}.bak`)
+  } catch (error) {
+    if (error?.code !== 'ENOENT') throw error
+  }
   const tmp = `${DATA_FILE}.${process.pid}.tmp`
   await writeFile(tmp, JSON.stringify(state), 'utf8')
   await rename(tmp, DATA_FILE)
@@ -133,8 +209,10 @@ function validateData(data) {
   if (!data || typeof data !== 'object' || Array.isArray(data)) return false
   if (!Number.isFinite(data.schemaVersion)) return false
   if (typeof data.nickname !== 'string' || data.nickname.length === 0 || data.nickname.length > 40) return false
-  // updatedAt 是同步时序判断依据，必须是能被解析的时间戳
-  if (typeof data.updatedAt !== 'string' || Number.isNaN(Date.parse(data.updatedAt))) return false
+  // updatedAt 是同步时序判断依据，必须是能被解析的时间戳，且不允许未来时间（防投毒）
+  if (typeof data.updatedAt !== 'string') return false
+  const updatedAt = Date.parse(data.updatedAt)
+  if (Number.isNaN(updatedAt) || updatedAt > Date.now() + MAX_FUTURE_SKEW_MS) return false
   if (!Number.isFinite(data.level) || data.level < 0) return false
   if (!Number.isFinite(data.xp) || data.xp < 0) return false
   if (!Number.isFinite(data.coins) || data.coins < 0) return false
@@ -184,6 +262,7 @@ function validateData(data) {
 const server = createServer(async (request, response) => {
   const url = new URL(request.url ?? '/', `http://${request.headers.host ?? 'localhost'}`)
   const path = url.pathname
+  const ip = clientIp(request)
 
   if (path === '/api/health') {
     if (request.method !== 'GET') {
@@ -194,18 +273,74 @@ const server = createServer(async (request, response) => {
     return
   }
 
+  if (path === '/api/session') {
+    if (request.method === 'POST') {
+      if (isLoginRateLimited(ip)) {
+        json(response, 429, { error: 'too many attempts' })
+        return
+      }
+      let code = ''
+      try {
+        const payload = JSON.parse(await readBody(request))
+        code = typeof payload?.code === 'string' ? payload.code : ''
+      } catch {
+        json(response, 400, { error: 'invalid json' })
+        return
+      }
+      if (!codeMatches(code)) {
+        registerLoginFailure(ip)
+        console.warn(`[api] 同步口令校验失败 ip=${ip}`)
+        json(response, 401, { error: 'unauthorized' })
+        return
+      }
+      const token = randomBytes(32).toString('hex')
+      sessions.set(token, Date.now() + SESSION_TTL_MS)
+      pruneSessions()
+      persistSessions()
+      loginFailures.delete(ip)
+      console.log(`[api] 设备授权成功 ip=${ip}`)
+      json(
+        response,
+        200,
+        { ok: true },
+        {
+          'set-cookie': `${COOKIE_NAME}=${token}; Path=/api; HttpOnly; SameSite=Strict; Max-Age=${Math.floor(
+            SESSION_TTL_MS / 1000,
+          )}`,
+        },
+      )
+      return
+    }
+
+    if (request.method === 'GET') {
+      json(response, 200, { authorized: Boolean(currentSession(request)) })
+      return
+    }
+
+    if (request.method === 'DELETE') {
+      const token = currentSession(request)
+      if (token) {
+        sessions.delete(token)
+        persistSessions()
+      }
+      json(response, 200, { ok: true }, {
+        'set-cookie': `${COOKIE_NAME}=; Path=/api; HttpOnly; SameSite=Strict; Max-Age=0`,
+      })
+      return
+    }
+
+    json(response, 405, { error: 'method not allowed' })
+    return
+  }
+
   if (path !== '/api/data') {
     json(response, 404, { error: 'not found' })
     return
   }
 
-  // 读写学习数据都需要密钥；未带或错误统一 401，失败过多返回 429
-  if (!isAuthorized(request)) {
-    if (isRateLimited(clientIp(request))) {
-      json(response, 429, { error: 'too many attempts' })
-      return
-    }
-    rejectUnauthorized(response, clientIp(request))
+  // 读写学习数据都必须持有有效会话 Cookie
+  if (!currentSession(request)) {
+    json(response, 401, { error: 'unauthorized' })
     return
   }
 
@@ -226,6 +361,12 @@ const server = createServer(async (request, response) => {
   }
 
   if (request.method === 'PUT') {
+    // 自定义请求头 + SameSite=Strict：阻断跨站写入
+    if (request.headers['x-requested-with'] !== CLIENT_HEADER) {
+      json(response, 403, { error: 'forbidden' })
+      return
+    }
+
     let payload
     try {
       const raw = await readBody(request)
@@ -252,6 +393,7 @@ const server = createServer(async (request, response) => {
           await saveState({ revision, savedAt: new Date().toISOString(), data })
         }))
       await task
+      console.log(`[api] 保存数据 ip=${ip} revision=${revision}`)
       json(response, 200, { ok: true, revision })
     } catch (error) {
       console.error('[api] 保存数据失败', error)
@@ -263,11 +405,14 @@ const server = createServer(async (request, response) => {
   json(response, 405, { error: 'method not allowed' })
 })
 
+if (!SYNC_CODE || SYNC_CODE.length < 16) {
+  console.error('[api] 缺少 SYNC_CODE（至少 16 位），拒绝启动（fail closed）。请在 EnvironmentFile 中配置')
+  process.exit(1)
+}
+
+await loadSessions()
+
 server.listen(PORT, HOST, () => {
-  if (!API_TOKEN) {
-    console.error('[api] 缺少 API_TOKEN，拒绝启动（fail closed）。请在环境变量或 EnvironmentFile 中配置')
-    process.exit(1)
-  }
   console.log(`[api] word-adventure sync listening on http://${HOST}:${PORT}, data: ${DATA_FILE}`)
 })
 

@@ -43,7 +43,7 @@ npm test
 - **奖励**：答对得金币与经验；按正确率评星（≥90% 三星、≥70% 两星）；当日首次通关额外金币；结算只发生一次
 - **宠物**：喂食消耗金币，提升饱食度与宠物经验；喂食有小狐狸台词（如「谢谢你的食物，真好吃呀！」「Yummy！」）、中文语音朗读、蹦跳摇摆摇头等可爱动作、爱心星光粒子上浮与上扬音效；吃饱或金币不够时各有不同反馈
 - **单词图鉴**：按全部/待复习/错词本/已掌握与单元筛选，支持发音
-- **家长中心**：密码保护（默认 1234）、学习统计、高频错词、自定义词表、CSV 导入、起始单元、发音自动播报开关、一键清零恢复初始状态
+- **家长中心**：密码保护（默认密码可在中心内修改）、学习统计、高频错词、自定义词表、CSV 导入、起始单元、发音自动播报开关、同步设备授权、一键清零恢复初始状态
 - **本地持久化**：全部进度同时写入 localStorage（key `word-adventure:data`），带 `schemaVersion` 与缺字段兼容迁移；联网时增量同步到服务器
 
 ## 技术栈
@@ -69,7 +69,7 @@ src/services/               存储、复习算法、奖励、发音、音效、�
 src/store/gameStore.ts      全局游戏状态与持久化
 src/utils/                  拼写判定、字母池、关卡轮换、CSV 解析
 src/pages/                  首页、地图、关卡流程、结算、宠物、图鉴、家长中心
-server/server.mjs           零依赖 Node 同步 API（GET/PUT /api/data）
+server/server.mjs           零依赖 Node 同步 API（/api/session 授权、GET/PUT /api/data）
 ```
 
 ## 发音
@@ -91,7 +91,7 @@ node scripts/generate-audio.mjs --force  # 全部重新生成
 
 ## 音节
 
-学习页按音节给单词分色，数据由 `pyphen`（离线音节词典，en_US）生成，例如 `basketball → bas·ket·ball`、`office worker → of·fice work·er`。
+学习页按音节给单词分色，数据已按教材人工校对（`src/data/syllables.ts`），例如 `basketball → bas·ket·ball`、`office worker → of·fice work·er`。
 
 ```bash
 python scripts/generate-syllables.py   # 重新生成 src/data/syllables.ts
@@ -103,24 +103,25 @@ python scripts/generate-syllables.py   # 重新生成 src/data/syllables.ts
 
 前端启动和回到前台时调用 `GET /api/data`，与本地 `updatedAt` 比较：服务器较新则覆盖本地，本地较新则上传。修改会做 700ms 防抖后 `PUT /api/data` 全量写入。
 
-### API 鉴权
+### 设备授权（不使用账号，不使用 HTTPS）
 
-服务端不做登录，但 `/api/data` 读写都必须携带共享密钥（`x-api-key` 或 `Authorization: Bearer`）：
-
-- 密钥在服务器上由 systemd `EnvironmentFile=/etc/word-adventure/api.env`（权限 600）提供，未配置时服务拒绝启动（fail closed）
-- 前端构建时通过本地 `.env.production` 的 `VITE_API_TOKEN` 注入，`.env*` 已加入 `.gitignore`
-- 密钥比较使用 `crypto.timingSafeEqual` 时间恒定比较，防逐位探测
-- 认证失败按 IP 限速（60 秒窗口内最多 10 次失败，超出返回 429），防暴力猜测
-- `PUT` 写入前做结构校验：字段类型、取值范围（如 `startUnit` 1–6、`updatedAt` 必须是可解析时间戳）、数组长度上限，拒绝任意 JSON 灌入
+- **前端产物中没有任何密钥**：已移除 `VITE_API_TOKEN` 构建注入，匿名下载 JS 拿不到任何凭据
+- 服务端保存同步口令 `SYNC_CODE`（`/etc/word-adventure/api.env`，600 root），只用于 `POST /api/session` 校验一次
+- 校验通过后下发 `wa_session` Cookie：`HttpOnly; SameSite=Strict; Path=/api; Max-Age=180 天`，网页脚本读不到，之后请求自动携带
+- 新设备或清除缓存后，需在家长中心「数据同步」输入一次同步口令；已授权设备日常无感
+- 口令比较使用 SHA-256 + `timingSafeEqual`；登录失败按 IP 限速（5 分钟内最多 5 次，超出 429）
+- `PUT /api/data` 必须携带 `x-requested-with: word-adventure`，否则 403；配合 `SameSite=Strict` 阻断跨站写入
+- `updatedAt` 不允许超过服务器时间 10 分钟，阻止用 2099 时间戳永久压制真实数据（防投毒）
+- 每次写入前把上一版保存为 `data.json.bak`，误写时可人工回滚
 - `GET /api/health` 无鉴权，仅返回 `{ ok: true }`
 
-局限说明：密钥会内联进前端 JS 包，能挡住普通访问者随手读写数据，但无法防有意逆向 JS 提取密钥的人。如需更强隔离，再引入账号体系。
+已知局限：未启用 HTTPS，同步口令与会话 Cookie 在传输途中为明文，同一网络内可能被嗅探；如需更高强度，可加域名后启用 Caddy 自动 HTTPS。
 
 ### 服务器加固清单
 
 - systemd：`NoNewPrivileges` / `PrivateTmp` / `ProtectSystem=strict` / `ProtectHome`，只放开 `/var/lib/word-adventure` 写权限
 - Caddy：仅 80 端口对外；`/api/*` 反代到 127.0.0.1:3001，其余为只读静态文件；响应带 CSP、`X-Frame-Options: DENY`、`nosniff` 等安全头
-- 数据文件 `/var/lib/word-adventure/data.json`（环境变量 `DATA_DIR` 可改），原子写入（tmp + rename）
+- 数据文件 `/var/lib/word-adventure/data.json`（环境变量 `DATA_DIR` 可改），原子写入（tmp + rename）并保留 `data.json.bak`
 
 部署步骤（Ubuntu + Caddy）：
 
@@ -130,9 +131,9 @@ sudo mkdir -p /opt/word-adventure /var/lib/word-adventure /etc/word-adventure
 sudo cp server/server.mjs /opt/word-adventure/server.mjs
 sudo chown -R www-data:www-data /var/lib/word-adventure
 
-# 2. 生成 API 密钥并写入（本地 .env.production 放同一个值用于前端构建）
-TOKEN=$(openssl rand -hex 32)
-echo "API_TOKEN=$TOKEN" | sudo tee /etc/word-adventure/api.env >/dev/null
+# 2. 生成同步口令（前端构建不需要任何密钥变量）
+CODE=$(openssl rand -hex 16)
+echo "SYNC_CODE=$CODE" | sudo tee /etc/word-adventure/api.env >/dev/null
 sudo chmod 600 /etc/word-adventure/api.env
 
 # 3. systemd（EnvironmentFile=/etc/word-adventure/api.env，监听 127.0.0.1:3001）

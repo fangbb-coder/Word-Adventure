@@ -3,7 +3,7 @@ import type { CustomBook, CustomWord, GameData, LevelResult, Settings } from '..
 import { nextAfterCorrect, nextAfterIncorrect } from '../services/learning'
 import { computeLevelReward, levelFromXp } from '../services/reward'
 import { createDefaultData, loadData, normalizeData, saveData, todayString } from '../services/storage'
-import { fetchRemote, pushRemote, schedulePush, cancelPush, type SyncStatus } from '../services/sync'
+import { fetchRemote, pushRemote, schedulePush, cancelPush, syncStatusFromPush, type SyncStatus } from '../services/sync'
 
 interface GameActions {
   /** 记录单题结果：更新掌握度、错词本，并持久化 */
@@ -251,8 +251,8 @@ export const useGame = create<GameStore>()((set, get) => ({
         set({ syncStatus: 'idle' })
         return
       }
-      const ok = await pushRemote(localData)
-      set({ syncStatus: ok ? 'synced' : 'offline' })
+      const result = await pushRemote(localData)
+      set({ syncStatus: syncStatusFromPush(result) })
       return
     }
     const remoteData = normalizeData(remote.data)
@@ -262,8 +262,8 @@ export const useGame = create<GameStore>()((set, get) => ({
       set({ ...remoteData, syncStatus: 'synced' })
       saveData(remoteData)
     } else {
-      const ok = await pushRemote(localData)
-      set({ syncStatus: ok ? 'synced' : 'offline' })
+      const result = await pushRemote(localData)
+      set({ syncStatus: syncStatusFromPush(result) })
     }
   },
 
@@ -273,8 +273,8 @@ export const useGame = create<GameStore>()((set, get) => ({
     set({ ...fresh, syncStatus: 'syncing' } as GameStore)
     saveData(fresh)
     // 清零必须立刻覆盖服务器，否则下次拉取会把旧数据带回来
-    void pushRemote(fresh).then((ok) => {
-      useGame.setState({ syncStatus: ok ? 'synced' : 'offline' })
+    void pushRemote(fresh).then((result) => {
+      useGame.setState({ syncStatus: syncStatusFromPush(result) })
     })
   },
 }))

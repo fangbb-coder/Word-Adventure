@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { PageShell, TopBar } from '../components/Common'
 import { WORDS } from '../data/words'
 import { speakWord } from '../services/speech'
+import { authorizeSync, checkSyncAuthorized, clearSyncSession } from '../services/sync'
 import { useGame } from '../store/gameStore'
 import { orderedUnits } from '../utils/course'
 import { parseWordCsv, type CsvParseResult } from '../utils/csv'
@@ -20,6 +21,49 @@ export default function ParentPage() {
   const [importMessage, setImportMessage] = useState('')
   const [newPin, setNewPin] = useState('')
   const [confirmReset, setConfirmReset] = useState(false)
+  const [syncCode, setSyncCode] = useState('')
+  const [syncAuthorized, setSyncAuthorized] = useState<boolean | null>(null)
+  const [syncBusy, setSyncBusy] = useState(false)
+  const [syncMessage, setSyncMessage] = useState('')
+
+  useEffect(() => {
+    if (!unlocked) return
+    let active = true
+    void checkSyncAuthorized().then((authorized) => {
+      if (active) setSyncAuthorized(authorized)
+    })
+    return () => {
+      active = false
+    }
+  }, [unlocked])
+
+  async function handleAuthorize() {
+    const code = syncCode.trim()
+    if (code.length < 16) {
+      setSyncMessage('请输入完整的同步口令')
+      return
+    }
+    setSyncBusy(true)
+    const ok = await authorizeSync(code)
+    setSyncBusy(false)
+    if (!ok) {
+      setSyncMessage('口令不正确或尝试次数过多，请稍后再试')
+      return
+    }
+    setSyncCode('')
+    setSyncAuthorized(true)
+    setSyncMessage('已授权，正在同步…')
+    await game.pullFromServer()
+    setSyncMessage('已授权，本设备可以同步数据了')
+  }
+
+  async function handleLogout() {
+    setSyncBusy(true)
+    await clearSyncSession()
+    setSyncBusy(false)
+    setSyncAuthorized(false)
+    setSyncMessage('已解除本设备授权')
+  }
 
   const stats = useMemo(() => {
     const progressList = Object.values(game.wordProgress)
@@ -100,7 +144,6 @@ export default function ParentPage() {
         <section className="card px-6 py-8 text-center">
           <div className="text-4xl">🔒</div>
           <h2 className="mt-2 text-lg font-extrabold">请输入家长密码</h2>
-          <p className="mt-1 text-xs text-[var(--color-ink-soft)]">默认密码 1234，可在家长中心内修改</p>
           <input
             value={pin}
             onChange={(event) => {
@@ -310,10 +353,56 @@ export default function ParentPage() {
             ? '☁️ 已同步'
             : game.syncStatus === 'syncing'
               ? '⟳ 同步中…'
-              : game.syncStatus === 'offline'
-                ? '⚠️ 离线（将重试）'
-                : '等待同步'}
+              : game.syncStatus === 'unauthorized'
+                ? '🔒 本设备未授权'
+                : game.syncStatus === 'offline'
+                  ? '⚠️ 离线（将重试）'
+                  : '等待同步'}
         </p>
+
+        {syncAuthorized === false && (
+          <div className="mt-3 rounded-2xl bg-white/70 px-3 py-3">
+            <p className="text-xs font-bold text-[var(--color-ink-soft)]">
+              新设备首次使用，请让家长输入同步口令完成授权；口令只保存在服务器，不会出现在网页代码里。
+            </p>
+            <div className="mt-2 flex gap-2">
+              <input
+                value={syncCode}
+                onChange={(event) => {
+                  setSyncCode(event.target.value.slice(0, 64))
+                  setSyncMessage('')
+                }}
+                type="password"
+                autoComplete="new-password"
+                placeholder="同步口令"
+                className="h-10 min-w-0 flex-1 rounded-xl border border-white bg-white px-3 text-sm outline-none focus:border-[var(--color-primary)]"
+              />
+              <button
+                type="button"
+                onClick={() => void handleAuthorize()}
+                disabled={syncBusy}
+                className="btn-primary h-10 shrink-0 px-4 text-sm"
+              >
+                {syncBusy ? '校验中…' : '授权'}
+              </button>
+            </div>
+          </div>
+        )}
+
+        {syncAuthorized === true && (
+          <button
+            type="button"
+            onClick={() => void handleLogout()}
+            disabled={syncBusy}
+            className="btn-soft mt-3 h-10 px-4 text-sm"
+          >
+            解除本设备授权
+          </button>
+        )}
+
+        {syncMessage && (
+          <p className="mt-2 text-xs font-bold text-[var(--color-primary-deep)]">{syncMessage}</p>
+        )}
       </section>
 
       <section className="card mb-4 px-5 py-4">
