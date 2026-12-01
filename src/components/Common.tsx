@@ -139,7 +139,7 @@ export function EntryButton({
   hint,
 }: {
   to: string
-  icon: string
+  icon: ReactNode
   label: string
   hint?: string
 }) {

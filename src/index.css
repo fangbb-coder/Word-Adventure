@@ -554,6 +554,25 @@ button:disabled {
   animation: none !important;
 }
 
+/* 紧凑版小狐狸图标（首页卡片 / 入口）：待机呼吸 + 摇尾，复用 Kiko keyframes */
+.kiko-icon {
+  display: block;
+  overflow: visible;
+}
+.kiko-icon .kiko-body-group {
+  animation: kiko-breathing 2.8s ease-in-out infinite;
+  transform-origin: 150px 215px;
+}
+.kiko-icon .kiko-tail {
+  animation: kiko-tail-idle 2.6s ease-in-out infinite;
+  transform-origin: 210px 185px;
+}
+/* 静态模式（小入口 / 减弱动效）：停掉待机动画 */
+.kiko-icon.kiko-static .kiko-body-group,
+.kiko-icon.kiko-static .kiko-tail {
+  animation: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

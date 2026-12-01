@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom'
+import KikoIcon from '../components/KikoIcon'
 import { WORDS, LEVELS } from '../data/words'
 import { getDecayedFullness, petLevelFromXp, xpInLevel } from '../services/reward'
 import { useGame } from '../store/gameStore'
@@ -47,8 +48,8 @@ export default function HomePage() {
       </section>
 
       <section className="card mb-4 flex items-center gap-4 px-5 py-4">
-        <div className="grid h-16 w-16 place-items-center rounded-3xl bg-gradient-to-br from-[#ffe9cf] to-[#ffd3b0] text-4xl">
-          🦊
+        <div className="grid h-16 w-16 place-items-center rounded-3xl bg-gradient-to-br from-[#ffe9cf] to-[#ffd3b0]">
+          <KikoIcon className="h-14 w-14" animate={!game.settings.reduceMotion} />
         </div>
         <div className="flex-1">
           <p className="font-extrabold">{game.pet.name}</p>
@@ -88,7 +89,7 @@ export default function HomePage() {
       <div className="mb-4 grid grid-cols-4 gap-3">
         <EntryButton to="/map" icon="🗺️" label="冒险地图" />
         <EntryButton to="/words" icon="📖" label="单词图鉴" />
-        <EntryButton to="/pet" icon="🦊" label="我的宠物" />
+        <EntryButton to="/pet" icon={<KikoIcon className="h-7 w-7" animate={false} />} label="我的宠物" />
         <EntryButton to="/parent" icon="👨‍👩‍👧" label="家长中心" />
       </div>
 
