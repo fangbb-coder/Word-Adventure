@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { WORDS, LEVELS } from '../data/words'
-import { xpInLevel } from '../services/reward'
+import { getDecayedFullness, petLevelFromXp, xpInLevel } from '../services/reward'
 import { useGame } from '../store/gameStore'
 import { nextLevelToPlay } from '../utils/course'
 import { EntryButton, PageShell, ProgressBar } from '../components/Common'
@@ -9,6 +9,7 @@ export default function HomePage() {
   const navigate = useNavigate()
   const game = useGame()
   const xp = xpInLevel(game.xp)
+  const petFullness = getDecayedFullness(game.pet)
   const cleared = Object.keys(game.levelClears).length
   const nextLevel = nextLevelToPlay(game)
   const dueToday = WORDS.filter((word) => {
@@ -51,9 +52,9 @@ export default function HomePage() {
         </div>
         <div className="flex-1">
           <p className="font-extrabold">{game.pet.name}</p>
-          <p className="text-xs text-[var(--color-ink-soft)]">Lv.{game.pet.level} · 饱食度 {game.pet.fullness}%</p>
+          <p className="text-xs text-[var(--color-ink-soft)]">Lv.{petLevelFromXp(game.pet.xp)} · 饱食度 {petFullness}%</p>
           <div className="mt-2">
-            <ProgressBar percent={game.pet.fullness} tone="sun" />
+            <ProgressBar percent={petFullness} tone="sun" />
           </div>
         </div>
         <EntryButton to="/pet" icon="🍎" label="喂养" />

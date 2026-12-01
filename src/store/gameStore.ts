@@ -1,7 +1,16 @@
 import { create } from 'zustand'
 import type { CustomBook, CustomWord, GameData, LevelResult, Settings } from '../types'
 import { nextAfterCorrect, nextAfterIncorrect } from '../services/learning'
-import { computeLevelReward, levelFromXp } from '../services/reward'
+import {
+  computeLevelReward,
+  levelFromXp,
+  petLevelFromXp,
+  getDecayedFullness,
+  FEED_COST,
+  FEED_FULLNESS,
+  FEED_PET_XP,
+  FULLNESS_MAX,
+} from '../services/reward'
 import { createDefaultData, loadData, normalizeData, saveData, todayString } from '../services/storage'
 import { fetchRemote, pushRemote, schedulePush, cancelPush, syncStatusFromPush, type SyncStatus } from '../services/sync'
 
@@ -23,10 +32,6 @@ interface GameActions {
 }
 
 export type GameStore = GameData & GameActions & { syncStatus: SyncStatus }
-
-const PET_XP_PER_LEVEL = 50
-const FEED_COST = 10
-const FEED_FULLNESS = 25
 
 function snapshot(state: GameStore): GameData {
   const {
@@ -116,8 +121,7 @@ export const useGame = create<GameStore>()((set, get) => ({
     const sessionId = `L${levelId}-${Date.now()}-${Math.floor(Math.random() * 1e6)}`
 
     const totalXp = state.xp + reward.xp
-    const petXp = state.pet.xp + reward.petXp
-    const petLevel = Math.floor(petXp / PET_XP_PER_LEVEL) + 1
+    // 经验解耦：通关只影响玩家线（xp / 等级 / 金币），不再改变宠物经验
 
     let streak = state.streak
     if (state.lastStudyDate === today) {
@@ -158,7 +162,6 @@ export const useGame = create<GameStore>()((set, get) => ({
       coins: state.coins + reward.coins,
       streak,
       lastStudyDate: today,
-      pet: { ...state.pet, xp: petXp, level: petLevel },
       levelClears,
       dailyTask: markCleared
         ? {
@@ -177,18 +180,21 @@ export const useGame = create<GameStore>()((set, get) => ({
 
   feedPet: () => {
     const state = get()
-    if (state.pet.fullness >= 100) return 'full'
+    const now = Date.now()
+    // 用衰减后的真实饱食度判断：旧数据卡在 100 也会随天数下降，自动解锁喂食
+    const currentFullness = getDecayedFullness(state.pet, now)
+    if (currentFullness >= FULLNESS_MAX) return 'full'
     if (state.coins < FEED_COST) return 'no-coins'
-    const petXp = state.pet.xp + 5
+    const petXp = state.pet.xp + FEED_PET_XP
     const next: GameStore = {
       ...state,
       coins: state.coins - FEED_COST,
       pet: {
         ...state.pet,
-        fullness: Math.min(100, state.pet.fullness + FEED_FULLNESS),
+        fullness: Math.min(FULLNESS_MAX, currentFullness + FEED_FULLNESS),
         xp: petXp,
-        level: Math.floor(petXp / PET_XP_PER_LEVEL) + 1,
-        lastFedAt: new Date().toISOString(),
+        level: petLevelFromXp(petXp),
+        lastFedAt: new Date(now).toISOString(),
       },
     }
     set(next)

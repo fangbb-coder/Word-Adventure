@@ -9,8 +9,15 @@ import SpellingPage from './pages/SpellingPage'
 import WordBookPage from './pages/WordBookPage'
 import { unlockAudio } from './services/speech'
 import { useGame } from './store/gameStore'
+import { useEffectiveOrientation } from './utils/orientation'
 
 export default function App() {
+  // 把当前方向写到 <html data-orientation>，CSS 据此切换横屏布局
+  const effectiveOrientation = useEffectiveOrientation()
+  useEffect(() => {
+    document.documentElement.dataset.orientation = effectiveOrientation
+  }, [effectiveOrientation])
+
   // 启动与回到前台时拉取服务器数据，实现换设备同步
   useEffect(() => {
     void useGame.getState().pullFromServer()

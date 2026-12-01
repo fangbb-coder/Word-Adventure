@@ -168,6 +168,8 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
     wrongIdsRef.current.add(word.id)
     game.recordAnswer(word.id, false)
     if (game.settings.sound) sfx.wrong()
+    // 输错即清空所有输入，孩子不用手动删除就能重新拼
+    resetInput()
 
     if (nextAttempts >= 3) {
       // 连续 3 次错误：展示正确拼写，3 秒后自动进入下一个单词（错词已记入错题本）
@@ -179,10 +181,6 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
       return
     }
 
-    if (nextAttempts === 2) {
-      // 第二次错误：清空并保留提示，帮助孩子重新观察
-      resetInput()
-    }
     if (resetTimer.current) window.clearTimeout(resetTimer.current)
     resetTimer.current = window.setTimeout(() => {
       setStatus('answering')
@@ -263,12 +261,13 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
         <span className="text-xs text-[var(--color-ink-soft)]">{subtitle ?? '连续答对会延长复习间隔'}</span>
       </div>
 
+      <div className="landscape-grid">
       <section
         className={`card mb-4 px-5 py-6 text-center ${status === 'wrong' ? 'animate-shake' : 'animate-pop'}`}
       >
         {type !== 'listen' && (
           <div className="mb-2 flex justify-center">
-            <WordArt word={word} className="h-28 w-28" emojiClass="text-7xl" />
+            <WordArt word={word} className="word-art h-28 w-28" emojiClass="text-7xl" />
           </div>
         )}
 
@@ -390,6 +389,7 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
           </button>
         </div>
       </section>
+      </div>
 
       <div className="flex gap-3">
         <button type="button" onClick={onExit} className="btn-soft h-14 flex-1">

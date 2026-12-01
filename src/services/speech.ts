@@ -224,3 +224,39 @@ export function stopSpeaking(): void {
   stopAudio?.()
   if (isSpeechSupported()) window.speechSynthesis.cancel()
 }
+
+/** 小狐狸台词预生成音频目录（女童声 zh-CN-XiaoyiNeural，统一音色） */
+const PET_AUDIO_BASE = '/assets/audio/pet'
+
+function petAudioUrl(id: string): string {
+  return `${PET_AUDIO_BASE}/${encodeURIComponent(id)}.mp3`
+}
+
+/** 进入宠物页时预加载所有台词，避免首次播放卡顿 */
+export function preloadPetAudio(ids: readonly string[]): void {
+  if (typeof window === 'undefined' || typeof window.Audio !== 'function') return
+  for (const id of ids) {
+    if (!id) continue
+    const url = petAudioUrl(id)
+    if (audioCache.has(url)) continue
+    const audio = getAudio(url)
+    try {
+      audio.load()
+    } catch {
+      // 预加载失败不影响后续播放时重试
+    }
+  }
+}
+
+/**
+ * 播放小狐狸台词：优先播放预生成的女童声 mp3（音色统一、移动端稳定），
+ * 加载失败时回退 Web Speech 中文朗读，保证不会完全无声。
+ */
+export async function playPetAudio(id: string, fallbackText?: string): Promise<boolean> {
+  stopSpeaking()
+  if (!id) return false
+  const played = await playAudio(petAudioUrl(id))
+  if (played) return true
+  if (fallbackText) return speakChinese(fallbackText)
+  return false
+}

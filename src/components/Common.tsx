@@ -2,11 +2,12 @@ import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import type { WordEntry } from '../types'
+import { cycleOrientationMode, useEffectiveOrientation, useOrientationMode } from '../utils/orientation'
 
 export function PageShell({ children, narrow = false }: { children: ReactNode; narrow?: boolean }) {
   return (
     <div
-      className="min-h-screen w-full pb-10 pt-6"
+      className="page-shell min-h-screen w-full pb-16 pt-6"
       style={{
         paddingLeft: 'max(1rem, env(safe-area-inset-left))',
         paddingRight: 'max(1rem, env(safe-area-inset-right))',
@@ -17,7 +18,41 @@ export function PageShell({ children, narrow = false }: { children: ReactNode; n
       >
         {children}
       </div>
+      <OrientationToggle />
     </div>
+  )
+}
+
+/** 横竖屏手动切换：auto（跟随旋转）→ 锁定横屏 → 锁定竖屏 循环 */
+export function OrientationToggle() {
+  const mode = useOrientationMode()
+  const effective = useEffectiveOrientation()
+  const isLandscape = effective === 'landscape'
+  const title =
+    mode === 'auto'
+      ? `跟随系统旋转（当前${isLandscape ? '横屏' : '竖屏'}），点击锁定`
+      : mode === 'landscape'
+        ? '已锁定横屏布局，点击切换'
+        : '已锁定竖屏布局，点击切换'
+  return (
+    <button
+      type="button"
+      onClick={cycleOrientationMode}
+      aria-label="切换横竖屏布局"
+      title={title}
+      className="fixed bottom-4 right-4 z-50 grid h-10 w-10 place-items-center rounded-full border border-white/70 bg-white/85 text-base shadow-lg backdrop-blur transition active:scale-95"
+    >
+      <span
+        aria-hidden="true"
+        className="inline-block transition-transform duration-300"
+        style={{ transform: isLandscape ? 'rotate(90deg)' : 'none' }}
+      >
+        📱
+      </span>
+      {mode !== 'auto' && (
+        <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-[var(--color-primary)] ring-2 ring-white" />
+      )}
+    </button>
   )
 }
 

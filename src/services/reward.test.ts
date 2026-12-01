@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { computeLevelReward, COIN_PER_CORRECT, DAILY_BONUS_COINS, levelFromXp, starsFor, xpInLevel } from './reward'
+import {
+  computeLevelReward,
+  COIN_PER_CORRECT,
+  DAILY_BONUS_COINS,
+  getDecayedFullness,
+  levelFromXp,
+  petLevelFromXp,
+  starsFor,
+  xpInLevel,
+} from './reward'
 
 describe('starsFor', () => {
   it('90% 及以上三星', () => {
@@ -47,5 +56,45 @@ describe('等级经验', () => {
 
   it('当前等级经验百分比', () => {
     expect(xpInLevel(150)).toEqual({ current: 50, required: 100, percent: 50 })
+  })
+})
+
+describe('宠物等级', () => {
+  it('每 50 宠物经验升一级', () => {
+    expect(petLevelFromXp(0)).toBe(1)
+    expect(petLevelFromXp(49)).toBe(1)
+    expect(petLevelFromXp(50)).toBe(2)
+    expect(petLevelFromXp(120)).toBe(3)
+  })
+})
+
+describe('饱食度衰减', () => {
+  // 固定一个"当前时间"：2026-12-01 09:00（本地时区）
+  const now = new Date(2026, 11, 1, 9, 0, 0).getTime()
+
+  it('同一天不衰减', () => {
+    const lastFedAt = new Date(2026, 11, 1, 8, 0, 0).toISOString()
+    expect(getDecayedFullness({ fullness: 100, lastFedAt }, now)).toBe(100)
+  })
+
+  it('过一个自然日衰减 25', () => {
+    const lastFedAt = new Date(2026, 10, 30, 23, 0, 0).toISOString()
+    expect(getDecayedFullness({ fullness: 100, lastFedAt }, now)).toBe(75)
+  })
+
+  it('连续多日衰减到 0 后不再为负', () => {
+    const lastFedAt = new Date(2026, 10, 27, 0, 0, 0).toISOString()
+    expect(getDecayedFullness({ fullness: 100, lastFedAt }, now)).toBe(0)
+  })
+
+  it('没有 lastFedAt 时返回存储值（旧数据兼容）', () => {
+    expect(getDecayedFullness({ fullness: 80, lastFedAt: null }, now)).toBe(80)
+    expect(getDecayedFullness({ fullness: 80 }, now)).toBe(80)
+  })
+
+  it('存储值被限制在 0~100', () => {
+    const lastFedAt = new Date(2026, 11, 1, 8, 0, 0).toISOString()
+    expect(getDecayedFullness({ fullness: 150, lastFedAt }, now)).toBe(100)
+    expect(getDecayedFullness({ fullness: -10, lastFedAt: null }, now)).toBe(0)
   })
 })
