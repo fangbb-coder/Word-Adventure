@@ -1,14 +1,12 @@
 import { create } from 'zustand'
 import type { CustomBook, CustomWord, GameData, LevelResult, Settings } from '../types'
+import { getFood } from '../data/foods'
 import { nextAfterCorrect, nextAfterIncorrect } from '../services/learning'
 import {
   computeLevelReward,
   levelFromXp,
-  petLevelFromXp,
+  petLevelFromFeeds,
   getDecayedFullness,
-  FEED_COST,
-  FEED_FULLNESS,
-  FEED_PET_XP,
   FULLNESS_MAX,
 } from '../services/reward'
 import { createDefaultData, loadData, normalizeData, saveData, todayString } from '../services/storage'
@@ -19,8 +17,10 @@ interface GameActions {
   recordAnswer: (wordId: string, correct: boolean) => void
   /** 关卡结束结算一次（幂等由调用方一次性触发保证） */
   completeLevel: (levelId: number, correct: number, total: number, markCleared?: boolean) => LevelResult
-  /** 喂食：花费 10 金币，恢复 25 饱食度并给宠物加经验 */
-  feedPet: () => 'ok' | 'no-coins' | 'full'
+  /** 用金币购买食物，存入库存 */
+  buyFood: (foodId: string) => 'ok' | 'no-points' | 'unknown'
+  /** 用库存里的食物喂养：恢复对应饱食度、累计喂养次数 */
+  feedPet: (foodId: string) => 'ok' | 'no-food' | 'full'
   addCustomBook: (name: string, words: CustomWord[]) => void
   updateCustomBook: (id: string, name: string, words: CustomWord[]) => void
   removeCustomBook: (id: string) => void
@@ -40,6 +40,8 @@ function snapshot(state: GameStore): GameData {
     level,
     xp,
     coins,
+    inventory,
+    totalFeeds,
     streak,
     lastStudyDate,
     pet,
@@ -59,6 +61,8 @@ function snapshot(state: GameStore): GameData {
     level,
     xp,
     coins,
+    inventory,
+    totalFeeds,
     streak,
     lastStudyDate,
     pet,
@@ -115,13 +119,15 @@ export const useGame = create<GameStore>()((set, get) => ({
   completeLevel: (levelId, correct, total, markCleared = true) => {
     const state = get()
     const today = todayString()
-    const dailyAlreadyCleared =
-      !markCleared || (state.dailyTask.date === today && state.dailyTask.clearedLevels > 0)
-    const reward = computeLevelReward(correct, total, dailyAlreadyCleared)
-    const sessionId = `L${levelId}-${Date.now()}-${Math.floor(Math.random() * 1e6)}`
-
-    const totalXp = state.xp + reward.xp
-    // 经验解耦：通关只影响玩家线（xp / 等级 / 金币），不再改变宠物经验
+    const isNewDay = state.dailyTask.date !== today
+    // 当日已得金币（跨天清零）
+    const todayEarned = isNewDay ? 0 : Math.max(0, state.dailyTask.earnedPoints ?? 0)
+    const clearedToday = isNewDay ? 0 : state.dailyTask.clearedLevels
+    // 当日首次完成练习：双倍金币。用「当日已得金币」判断，
+    // 避免未通关的练习因 clearedLevels 不增长而反复触发双倍。
+    const firstToday = todayEarned === 0
+    // 该关此前已通关：重练只给半分
+    const levelAlreadyCleared = Boolean(state.levelClears[String(levelId)])
 
     let streak = state.streak
     if (state.lastStudyDate === today) {
@@ -131,6 +137,17 @@ export const useGame = create<GameStore>()((set, get) => ({
     } else {
       streak = 1
     }
+
+    const reward = computeLevelReward(correct, total, {
+      todayEarned,
+      streak,
+      levelAlreadyCleared,
+      firstToday,
+    })
+    const sessionId = `L${levelId}-${Date.now()}-${Math.floor(Math.random() * 1e6)}`
+
+    // 金币只进玩家账户，宠物等级由累计喂养次数决定
+    const totalXp = state.xp + reward.xp
 
     const previousClear = state.levelClears[String(levelId)]
     const accuracy = total > 0 ? correct / total : 0
@@ -153,6 +170,7 @@ export const useGame = create<GameStore>()((set, get) => ({
       coins: reward.coins,
       xp: reward.xp,
       sessionId,
+      breakdown: reward.breakdown,
     }
 
     const next: GameStore = {
@@ -163,13 +181,12 @@ export const useGame = create<GameStore>()((set, get) => ({
       streak,
       lastStudyDate: today,
       levelClears,
-      dailyTask: markCleared
-        ? {
-            date: today,
-            clearedLevels: state.dailyTask.date === today ? state.dailyTask.clearedLevels + 1 : 1,
-            claimed: state.dailyTask.claimed || !dailyAlreadyCleared,
-          }
-        : { ...state.dailyTask, date: today },
+      dailyTask: {
+        date: today,
+        clearedLevels: markCleared ? clearedToday + 1 : clearedToday,
+        claimed: state.dailyTask.claimed,
+        earnedPoints: todayEarned + reward.coins,
+      },
       claimedSessions: [...state.claimedSessions, sessionId].slice(-200),
       lastResult: result,
     }
@@ -178,22 +195,45 @@ export const useGame = create<GameStore>()((set, get) => ({
     return result
   },
 
-  feedPet: () => {
+  buyFood: (foodId) => {
     const state = get()
+    const food = getFood(foodId)
+    if (!food) return 'unknown'
+    if (state.coins < food.price) return 'no-points'
+    const next: GameStore = {
+      ...state,
+      coins: state.coins - food.price,
+      inventory: { ...state.inventory, [foodId]: (state.inventory[foodId] ?? 0) + 1 },
+    }
+    set(next)
+    persist(next)
+    return 'ok'
+  },
+
+  feedPet: (foodId) => {
+    const state = get()
+    const food = getFood(foodId)
+    if (!food) return 'no-food'
+    const owned = state.inventory[foodId] ?? 0
+    if (owned <= 0) return 'no-food'
+
     const now = Date.now()
     // 用衰减后的真实饱食度判断：旧数据卡在 100 也会随天数下降，自动解锁喂食
     const currentFullness = getDecayedFullness(state.pet, now)
     if (currentFullness >= FULLNESS_MAX) return 'full'
-    if (state.coins < FEED_COST) return 'no-coins'
-    const petXp = state.pet.xp + FEED_PET_XP
+
+    const inventory = { ...state.inventory, [foodId]: owned - 1 }
+    if (inventory[foodId] <= 0) delete inventory[foodId]
+
+    const totalFeeds = state.totalFeeds + 1
     const next: GameStore = {
       ...state,
-      coins: state.coins - FEED_COST,
+      inventory,
+      totalFeeds,
       pet: {
         ...state.pet,
-        fullness: Math.min(FULLNESS_MAX, currentFullness + FEED_FULLNESS),
-        xp: petXp,
-        level: petLevelFromXp(petXp),
+        fullness: Math.min(FULLNESS_MAX, currentFullness + food.fullness),
+        level: petLevelFromFeeds(totalFeeds),
         lastFedAt: new Date(now).toISOString(),
       },
     }

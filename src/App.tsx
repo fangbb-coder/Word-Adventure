@@ -10,6 +10,7 @@ import WordBookPage from './pages/WordBookPage'
 import { unlockAudio } from './services/speech'
 import { useGame } from './store/gameStore'
 import { useEffectiveOrientation } from './utils/orientation'
+import { OrientationToggle } from './components/Common'
 
 export default function App() {
   // 把当前方向写到 <html data-orientation>，CSS 据此切换横屏布局
@@ -36,17 +37,24 @@ export default function App() {
   }, [])
 
   return (
-    <HashRouter>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/map" element={<AdventurePage />} />
-        <Route path="/play/:levelId" element={<SpellingPage />} />
-        <Route path="/result" element={<ResultPage />} />
-        <Route path="/pet" element={<PetPage />} />
-        <Route path="/words" element={<WordBookPage />} />
-        <Route path="/parent" element={<ParentPage />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </HashRouter>
+    <>
+      {/* 伪横屏时整页旋转 90°，普通模式下无副作用 */}
+      <div className="app-rotate">
+        <HashRouter>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/map" element={<AdventurePage />} />
+            <Route path="/play/:levelId" element={<SpellingPage />} />
+            <Route path="/result" element={<ResultPage />} />
+            <Route path="/pet" element={<PetPage />} />
+            <Route path="/words" element={<WordBookPage />} />
+            <Route path="/parent" element={<ParentPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </HashRouter>
+      </div>
+      {/* 全局横竖屏切换：覆盖所有页面，含未套 PageShell 的答题页 */}
+      <OrientationToggle />
+    </>
   )
 }

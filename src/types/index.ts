@@ -41,16 +41,34 @@ export interface WordProgress {
   masteryLevel: number
 }
 
+/** 单次练习的金币明细 */
+export interface RewardBreakdown {
+  /** 完成一关的基础金币 */
+  base: number
+  /** 全对额外金币 */
+  perfect: number
+  /** 连续打卡奖励 */
+  streakBonus: number
+  /** 当日首次练习双倍 */
+  doubled: boolean
+  /** 重练同一关减半 */
+  halved: boolean
+  /** 是否触达当日金币上限 */
+  capped: boolean
+}
+
 /** 单关成绩 */
 export interface LevelResult {
   levelId: number
   stars: number
   correct: number
   total: number
+  /** 本次获得的金币（沿用 coins 字段，语义为金币） */
   coins: number
   xp: number
   /** 结算幂等 ID */
   sessionId: string
+  breakdown?: RewardBreakdown
 }
 
 /** 关卡通关记录 */
@@ -73,6 +91,8 @@ export interface DailyTask {
   date: string
   clearedLevels: number
   claimed: boolean
+  /** 当日已获得的金币，用于每日上限判断 */
+  earnedPoints: number
 }
 
 export interface CustomWord {
@@ -109,7 +129,12 @@ export interface GameData {
   nickname: string
   level: number
   xp: number
+  /** 金币余额（沿用 coins 字段，界面统一称「金币」） */
   coins: number
+  /** 已购买未喂食的食物库存：{ foodId: 数量 } */
+  inventory: Record<string, number>
+  /** 累计喂养次数，宠物等级据此提升 */
+  totalFeeds: number
   streak: number
   lastStudyDate: string
   pet: PetState

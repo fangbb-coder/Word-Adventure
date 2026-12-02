@@ -1,20 +1,28 @@
-/** 玩家学习线：答题 → 金币 + 玩家经验 → 玩家等级 */
-export const COIN_PER_CORRECT = 2
+/**
+ * 金币规则：学习 → 金币 → 商店买食物 → 喂养小狐狸。
+ *
+ * 金币沿用 GameData.coins 字段（界面统一称「金币」），封闭循环不引入第二套货币。
+ */
+
+/** 完成一关的基础金币 */
+export const POINTS_PER_LEVEL = 10
+/** 全对（满分）额外金币 */
+export const PERFECT_BONUS = 5
+/** 连续打卡奖励：第 3 天起每天额外 +10 */
+export const STREAK_BONUS = 10
+export const STREAK_BONUS_FROM_DAY = 3
+/** 每日金币上限，防止刷分 */
+export const DAILY_POINTS_CAP = 100
+
+/** 玩家学习线：答题 → 经验 → 玩家等级 */
 export const XP_PER_CORRECT = 2
-export const DAILY_BONUS_COINS = 20
 export const XP_PER_LEVEL = 100
 
-/**
- * 宠物养成线：与玩家学习线解耦。
- * 宠物经验**只来自喂食**，答题不再给宠物经验。
- * 饱食度只增不减会导致喂食卡死，因此按自然日衰减，需要定期喂。
- */
-export const PET_LEVEL_XP = 50 // 宠物每升一级所需经验
-export const FEED_COST = 10 // 喂食花费金币
-export const FEED_FULLNESS = 25 // 喂食恢复饱食度
-export const FEED_PET_XP = 5 // 喂食获得宠物经验（宠物经验唯一来源）
+/** 宠物养成线：等级只由「累计喂养次数」决定，避免孩子攒分不花 */
+export const FEEDS_PER_PET_LEVEL = 5
 export const FULLNESS_MAX = 100
-export const FULLNESS_DECAY_PER_DAY = 25 // 饱食度每个自然日衰减
+/** 饱食度每个自然日衰减 */
+export const FULLNESS_DECAY_PER_DAY = 25
 
 /** 星级：正确率 ≥90% 三星，≥70% 两星，其余一星 */
 export function starsFor(correct: number, total: number): 1 | 2 | 3 {
@@ -25,33 +33,86 @@ export function starsFor(correct: number, total: number): 1 | 2 | 3 {
   return 1
 }
 
-const STAR_REWARD: Record<number, { coins: number; xp: number }> = {
-  1: { coins: 3, xp: 6 },
-  2: { coins: 6, xp: 12 },
-  3: { coins: 10, xp: 20 },
+/** 星级对应的玩家经验奖励（金币已单列，不再按星级发金币） */
+const STAR_XP: Record<number, number> = {
+  1: 6,
+  2: 12,
+  3: 20,
+}
+
+export interface RewardContext {
+  /** 当日已获得的金币 */
+  todayEarned: number
+  /** 本次打卡后的连续学习天数 */
+  streak: number
+  /** 该关此前是否已通关（重练只给半分） */
+  levelAlreadyCleared: boolean
+  /** 是否当日首次完成练习（双倍） */
+  firstToday: boolean
+}
+
+export interface RewardBreakdown {
+  /** 基础金币（未含全对额外分） */
+  base: number
+  /** 全对额外金币 */
+  perfect: number
+  /** 连续打卡奖励 */
+  streakBonus: number
+  /** 当日首次双倍 */
+  doubled: boolean
+  /** 重练减半 */
+  halved: boolean
+  /** 是否触达当日金币上限 */
+  capped: boolean
 }
 
 export interface LevelReward {
   stars: 1 | 2 | 3
+  /** 本次最终获得的金币 */
   coins: number
+  /** 玩家经验（升级用，规则不变） */
   xp: number
-  dailyBonus: number
+  breakdown: RewardBreakdown
 }
 
-/** 关卡奖励：答题奖励 + 星级奖励 + 当日首次通关奖励（只影响玩家线，不给宠物经验） */
+/**
+ * 单次练习结算：
+ * 基础 10 分 + 全对 5 分 → 重练减半 → 当日首次双倍 → 连续第 3 天起 +10 → 每日上限 100。
+ */
 export function computeLevelReward(
   correct: number,
   total: number,
-  dailyAlreadyCleared: boolean,
+  context: RewardContext,
 ): LevelReward {
   const stars = starsFor(correct, total)
-  const starBonus = STAR_REWARD[stars]
-  const dailyBonus = dailyAlreadyCleared ? 0 : DAILY_BONUS_COINS
+  const perfect = total > 0 && correct === total ? PERFECT_BONUS : 0
+  const halved = context.levelAlreadyCleared
+
+  let subtotal = POINTS_PER_LEVEL + perfect
+  if (halved) subtotal = Math.floor(subtotal / 2)
+
+  const doubled = context.firstToday
+  if (doubled) subtotal *= 2
+
+  const streakBonus = context.streak >= STREAK_BONUS_FROM_DAY ? STREAK_BONUS : 0
+
+  const remaining = Math.max(0, DAILY_POINTS_CAP - Math.max(0, context.todayEarned))
+  const requested = subtotal + streakBonus
+  const capped = requested > remaining
+  const coins = Math.min(requested, remaining)
+
   return {
     stars,
-    coins: correct * COIN_PER_CORRECT + starBonus.coins + dailyBonus,
-    xp: correct * XP_PER_CORRECT + starBonus.xp,
-    dailyBonus,
+    coins,
+    xp: correct * XP_PER_CORRECT + STAR_XP[stars],
+    breakdown: {
+      base: POINTS_PER_LEVEL,
+      perfect,
+      streakBonus,
+      doubled,
+      halved,
+      capped,
+    },
   }
 }
 
@@ -64,21 +125,24 @@ export function xpInLevel(xp: number): { current: number; required: number; perc
   return { current, required: XP_PER_LEVEL, percent: Math.round((current / XP_PER_LEVEL) * 100) }
 }
 
-/** 宠物等级：每 PET_LEVEL_XP 点经验升一级 */
-export function petLevelFromXp(petXp: number): number {
-  return Math.floor(petXp / PET_LEVEL_XP) + 1
+/** 宠物等级：每累计喂养 FEEDS_PER_PET_LEVEL 次升一级 */
+export function petLevelFromFeeds(totalFeeds: number): number {
+  return Math.floor(Math.max(0, totalFeeds) / FEEDS_PER_PET_LEVEL) + 1
 }
 
-export function petXpInLevel(petXp: number): {
+export function feedsInLevel(totalFeeds: number): {
   current: number
   required: number
   percent: number
+  total: number
 } {
-  const current = petXp % PET_LEVEL_XP
+  const safe = Math.max(0, totalFeeds)
+  const current = safe % FEEDS_PER_PET_LEVEL
   return {
     current,
-    required: PET_LEVEL_XP,
-    percent: Math.round((current / PET_LEVEL_XP) * 100),
+    required: FEEDS_PER_PET_LEVEL,
+    percent: Math.round((current / FEEDS_PER_PET_LEVEL) * 100),
+    total: safe,
   }
 }
 

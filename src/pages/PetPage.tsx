@@ -1,14 +1,23 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import type { PointerEvent as ReactPointerEvent } from 'react'
 import KikoStage, { type FoxParticle } from '../components/KikoFox'
 import { PageShell, ProgressBar, TopBar } from '../components/Common'
+import { FOODS, getFood, type FoodDef } from '../data/foods'
 import { sfx } from '../services/audio'
-import { playPetAudio, preloadPetAudio, stopSpeaking } from '../services/speech'
 import {
+  playPetAudio,
+  preloadPetAudio,
+  speakChinese,
+  speakEnglish,
+  stopSpeaking,
+} from '../services/speech'
+import {
+  FULLNESS_MAX,
+  POINTS_PER_LEVEL,
+  feedsInLevel,
   getDecayedFullness,
   levelFromXp,
-  petLevelFromXp,
-  petXpInLevel,
-  xpInLevel,
+  petLevelFromFeeds,
 } from '../services/reward'
 import { useGame } from '../store/gameStore'
 
@@ -18,32 +27,15 @@ interface PetLine {
   text: string
 }
 
-/** 喂食成功时的台词（随机一条，配合蹦跳动作） */
-const FEED_LINES: PetLine[] = [
-  { id: 'feed-ok-1', text: '谢谢你的食物，真好吃呀！' },
-  { id: 'feed-ok-2', text: 'Yummy！' },
-  { id: 'feed-ok-3', text: '太好吃了！' },
-  { id: 'feed-ok-4', text: '谢谢投喂，真香！' },
-  { id: 'feed-ok-5', text: '这是我今天最开心的事！' },
-]
 /** 已经吃饱时的台词 */
 const FULL_LINES: PetLine[] = [
   { id: 'feed-full-1', text: '我吃饱了，谢谢！' },
   { id: 'feed-full-2', text: '肚子圆滚滚的，等会儿再喂我吧！' },
 ]
-/** 金币不足时的台词 */
-const NO_COINS_LINE: PetLine = {
-  id: 'feed-no-coins',
-  text: '金币不够啦，去完成关卡赚金币吧。',
-}
-/** 所有台词 id，进入宠物页时一次性预加载，避免首次播放卡顿 */
-const ALL_PET_LINE_IDS: string[] = [...FEED_LINES, ...FULL_LINES, NO_COINS_LINE].map(
-  (line) => line.id,
-)
-/** 不同反应时飘出的粒子 */
-const FEED_PARTICLES = ['❤️', '✨', '🍎', '🍖', '💕', '🐟']
+/** 已吃饱台词的音频 id，进入宠物页时预加载 */
+const FULL_LINE_IDS: string[] = FULL_LINES.map((line) => line.id)
+/** 吃饱时的飘出粒子 */
 const FULL_PARTICLES = ['😋', '✨', '🍡', '💛']
-const DENY_PARTICLES = ['💧', '🪙', '💦']
 
 type Reaction = 'idle' | 'happy' | 'full' | 'deny'
 
@@ -51,24 +43,48 @@ function pickLine(pool: PetLine[]): PetLine {
   return pool[Math.floor(Math.random() * pool.length)]
 }
 
+function pickLineText(pool: string[]): string {
+  return pool[Math.floor(Math.random() * pool.length)]
+}
+
+/** 进度条百分比：饱食度直接取整，避免小数抖动 */
+function clampPercent(value: number): number {
+  return Math.max(0, Math.min(100, Math.round(value)))
+}
+
 export default function PetPage() {
   const game = useGame()
   const [message, setMessage] = useState('')
+  const [notice, setNotice] = useState('')
   const [reaction, setReaction] = useState<Reaction>('idle')
   const [particles, setParticles] = useState<FoxParticle[]>([])
   const [speaking, setSpeaking] = useState(false)
-  const petXpInfo = petXpInLevel(game.pet.xp)
-  const playerXp = xpInLevel(game.xp)
+  const [dragGhost, setDragGhost] = useState<{ foodId: string; x: number; y: number } | null>(null)
+
+  const stageRef = useRef<HTMLDivElement>(null)
+  const dragRef = useRef<{ foodId: string; startX: number; startY: number; moved: boolean } | null>(null)
+  const timerRef = useRef<number | null>(null)
+
   const fullness = getDecayedFullness(game.pet)
+  const feedInfo = feedsInLevel(game.totalFeeds)
+  const petLevel = petLevelFromFeeds(game.totalFeeds)
+  const playerLevel = levelFromXp(game.xp)
   const reduceMotion = game.settings.reduceMotion
 
-  // 进入宠物页预加载台词音频；离开时停止正在播放的语音
+  const ownedFoods = FOODS.map((food) => ({ food, count: game.inventory[food.id] ?? 0 })).filter(
+    (item) => item.count > 0,
+  )
+
+  // 进入宠物页预加载吃饱台词音频；离开时停止播放并清理计时器
   useEffect(() => {
-    preloadPetAudio(ALL_PET_LINE_IDS)
-    return () => stopSpeaking()
+    preloadPetAudio(FULL_LINE_IDS)
+    return () => {
+      stopSpeaking()
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current)
+    }
   }, [])
 
-  /** 在狐狸头顶飘出粒子（爱心 / 美食 / 金币），约 1.7 秒后消失 */
+  /** 在狐狸头顶飘出粒子，约 1.7 秒后消失 */
   function spawnParticles(symbols: string[], count: number) {
     if (reduceMotion) return
     const base = Date.now()
@@ -84,97 +100,250 @@ export default function PetPage() {
     window.setTimeout(() => setParticles([]), 1700)
   }
 
-  /** 显示台词并播放预生成女童声音频；音频不可用时回退 Web Speech */
-  function say(line: PetLine) {
+  /** 反应动作在若干毫秒后回到 idle */
+  function flashReaction(next: Reaction, duration: number) {
+    setReaction(next)
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current)
+    timerRef.current = window.setTimeout(() => setReaction('idle'), duration)
+  }
+
+  /** 说一句预生成音频台词（吃饱等），音频缺失回退 Web Speech */
+  function sayPreloaded(line: PetLine) {
     setMessage(line.text)
+    if (!game.settings.sound) return
+    setSpeaking(true)
+    void playPetAudio(line.id, line.text).finally(() => setSpeaking(false))
+  }
+
+  /** 说食物台词（中文）+ 英文感叹词，串行播放 */
+  function sayFoodLine(line: string, cheer: string) {
+    setMessage(line)
+    if (!game.settings.sound) return
+    setSpeaking(true)
+    void (async () => {
+      try {
+        await speakChinese(line)
+        await speakEnglish(cheer)
+      } finally {
+        setSpeaking(false)
+      }
+    })()
+  }
+
+  function buyFood(food: FoodDef) {
+    // 点击即朗读单词，买食物本身就是一次识词
     if (game.settings.sound) {
       setSpeaking(true)
-      void playPetAudio(line.id, line.text).finally(() => setSpeaking(false))
+      void speakEnglish(food.word).finally(() => setSpeaking(false))
+    }
+    const outcome = game.buyFood(food.id)
+    if (outcome === 'ok') {
+      if (game.settings.sound) sfx.tap()
+      setNotice(`买到了 ${food.emoji} ${food.name}，去喂小狐狸吧！`)
+      return
+    }
+    if (outcome === 'no-points') {
+      const shortfall = food.price - game.coins
+      const levelsNeeded = Math.max(1, Math.ceil(shortfall / POINTS_PER_LEVEL))
+      setNotice(`金币不够啦，再练 ${levelsNeeded} 关就能买到 ${food.word} 了。`)
     }
   }
 
-  function feed() {
-    const outcome = game.feedPet()
+  function feedFood(foodId: string) {
+    const food = getFood(foodId)
+    if (!food) return
+    const outcome = game.feedPet(foodId)
     if (outcome === 'ok') {
-      const line = pickLine(FEED_LINES)
       if (game.settings.sound) sfx.feed()
-      say(line)
-      setReaction('happy')
-      spawnParticles(FEED_PARTICLES, 10)
-      window.setTimeout(() => setReaction('idle'), 1500)
-    } else if (outcome === 'no-coins') {
-      say(NO_COINS_LINE)
-      setReaction('deny')
-      spawnParticles(DENY_PARTICLES, 5)
-      window.setTimeout(() => setReaction('idle'), 1000)
-    } else {
-      say(pickLine(FULL_LINES))
-      setReaction('full')
+      sayFoodLine(pickLineText(food.lines), food.cheer)
+      setNotice('')
+      flashReaction('happy', 1500)
+      spawnParticles([food.emoji, '❤️', '✨', '💕'], 10)
+      return
+    }
+    if (outcome === 'full') {
+      sayPreloaded(pickLine(FULL_LINES))
+      flashReaction('full', 1500)
       spawnParticles(FULL_PARTICLES, 7)
-      window.setTimeout(() => setReaction('idle'), 1500)
+      return
+    }
+    setNotice('这个食物吃完啦，去商店再买一个吧。')
+  }
+
+  function handlePointerDown(foodId: string, event: ReactPointerEvent<HTMLButtonElement>) {
+    if ((game.inventory[foodId] ?? 0) <= 0) return
+    dragRef.current = { foodId, startX: event.clientX, startY: event.clientY, moved: false }
+    try {
+      event.currentTarget.setPointerCapture?.(event.pointerId)
+    } catch {
+      // 合成事件或部分浏览器不支持指针捕获，不影响点击喂养
     }
   }
+
+  function handlePointerMove(event: ReactPointerEvent<HTMLButtonElement>) {
+    const drag = dragRef.current
+    if (!drag) return
+    if (!drag.moved && Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) > 8) {
+      drag.moved = true
+    }
+    if (drag.moved) setDragGhost({ foodId: drag.foodId, x: event.clientX, y: event.clientY })
+  }
+
+  function handlePointerUp(event: ReactPointerEvent<HTMLButtonElement>) {
+    const drag = dragRef.current
+    dragRef.current = null
+    setDragGhost(null)
+    if (!drag) return
+    // 未发生明显位移视为点击喂养
+    if (!drag.moved) {
+      feedFood(drag.foodId)
+      return
+    }
+    const rect = stageRef.current?.getBoundingClientRect()
+    if (
+      rect &&
+      event.clientX >= rect.left &&
+      event.clientX <= rect.right &&
+      event.clientY >= rect.top &&
+      event.clientY <= rect.bottom
+    ) {
+      feedFood(drag.foodId)
+    }
+  }
+
+  function handlePointerCancel() {
+    dragRef.current = null
+    setDragGhost(null)
+  }
+
+  const ghostFood = dragGhost ? getFood(dragGhost.foodId) : null
 
   return (
     <PageShell>
       <TopBar title="我的宠物" />
 
-      <section className="card mb-4 px-6 py-8 text-center">
-        <div className="mb-3">
-          <KikoStage
-            reaction={reaction}
-            message={message}
-            name={game.pet.name}
-            speaking={speaking}
-            reduceMotion={reduceMotion}
-            particles={particles}
-          />
-        </div>
+      <section ref={stageRef} className="card mb-4 px-6 py-6 text-center">
+        <KikoStage
+          reaction={reaction}
+          message={message}
+          name={game.pet.name}
+          speaking={speaking}
+          reduceMotion={reduceMotion}
+          particles={particles}
+        />
         <h1 className="text-2xl font-extrabold">{game.pet.name}</h1>
         <p className="text-sm text-[var(--color-ink-soft)]">
-          宠物等级 Lv.{petLevelFromXp(game.pet.xp)} · 玩家等级 Lv.{levelFromXp(game.xp)}
+          宠物等级 Lv.{petLevel} · 累计喂养 {game.totalFeeds} 次 · 玩家等级 Lv.{playerLevel}
         </p>
 
         <div className="mt-5 space-y-3 text-left">
           <div>
             <div className="mb-1 flex justify-between text-xs font-bold text-[var(--color-ink-soft)]">
               <span>饱食度</span>
-              <span>{fullness}%</span>
+              <span>
+                {clampPercent(fullness)}% / {FULLNESS_MAX}%
+              </span>
             </div>
-            <ProgressBar percent={fullness} tone="sun" />
+            <ProgressBar percent={clampPercent(fullness)} tone="sun" />
           </div>
           <div>
             <div className="mb-1 flex justify-between text-xs font-bold text-[var(--color-ink-soft)]">
-              <span>宠物经验</span>
+              <span>升到下一级还差</span>
               <span>
-                {petXpInfo.current} / {petXpInfo.required}
+                {feedInfo.required - feedInfo.current} 次喂养
               </span>
             </div>
-            <ProgressBar percent={petXpInfo.percent} tone="mint" />
-          </div>
-          <div>
-            <div className="mb-1 flex justify-between text-xs font-bold text-[var(--color-ink-soft)]">
-              <span>玩家经验</span>
-              <span>
-                {playerXp.current} / {playerXp.required}
-              </span>
-            </div>
-            <ProgressBar percent={playerXp.percent} />
+            <ProgressBar percent={feedInfo.percent} tone="mint" />
           </div>
         </div>
       </section>
 
       <section className="card mb-4 px-5 py-5">
-        <p className="text-sm font-extrabold">🍎 喂食</p>
+        <div className="flex items-center justify-between">
+          <p className="text-sm font-extrabold">🛒 食物商店</p>
+          <span className="rounded-full bg-[#fff3d6] px-3 py-1 text-xs font-bold text-[#a4711b]">
+            ⭐ {game.coins} 金币
+          </span>
+        </div>
         <p className="mt-1 text-xs text-[var(--color-ink-soft)]">
-          每次花费 10 金币，恢复 25 饱食度并获得 5 点宠物经验。饱食度每天会下降，记得常来喂；答题只升玩家等级，宠物经验只能靠喂食获得。完成关卡和复习错词都能赚金币。
+          点一下买下食物，顺便听听它的英文名字；点错也没关系，不会扣分。
         </p>
-        <button type="button" onClick={feed} className="btn-primary mt-3 h-13 w-full">
-          喂小狐狸 · 🪙 10
-        </button>
-        <p className="mt-3 text-center text-xs text-[var(--color-ink-soft)]">
-          当前金币：🪙 {game.coins}
+
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          {FOODS.map((food) => {
+            const affordable = game.coins >= food.price
+            const levelsNeeded = Math.max(
+              1,
+              Math.ceil((food.price - game.coins) / POINTS_PER_LEVEL),
+            )
+            return (
+              <button
+                key={food.id}
+                type="button"
+                onClick={() => buyFood(food)}
+                className={`flex items-center gap-2 rounded-2xl border px-3 py-2 text-left transition active:scale-[0.98] ${
+                  affordable
+                    ? 'border-[var(--color-primary)]/25 bg-white/80'
+                    : 'border-transparent bg-white/45'
+                }`}
+              >
+                <span className="text-2xl" aria-hidden="true">
+                  {food.emoji}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-sm font-extrabold">{food.word}</span>
+                  <span className="block text-[11px] text-[var(--color-ink-soft)]">{food.name}</span>
+                  <span className="block text-[11px] font-bold text-[#a4711b]">⭐ {food.price}</span>
+                </span>
+                {!affordable && (
+                  <span className="rounded-full bg-[#fff3d6] px-2 py-0.5 text-[10px] font-bold text-[#a4711b]">
+                    再练 {levelsNeeded} 关
+                  </span>
+                )}
+              </button>
+            )
+          })}
+        </div>
+
+        {notice && (
+          <p className="mt-3 rounded-xl bg-[#fff7e6] px-3 py-2 text-xs font-bold text-[#a4711b]">
+            {notice}
+          </p>
+        )}
+      </section>
+
+      <section className="card mb-4 px-5 py-5">
+        <p className="text-sm font-extrabold">🍽 我的食物</p>
+        <p className="mt-1 text-xs text-[var(--color-ink-soft)]">
+          点一下食物喂给小狐狸，或者把食物拖到它身上。
         </p>
+
+        {ownedFoods.length === 0 ? (
+          <p className="mt-3 rounded-xl bg-white/70 px-3 py-3 text-center text-xs text-[var(--color-ink-soft)]">
+            还没有食物，先去上面的商店买一个吧。
+          </p>
+        ) : (
+          <div className="mt-3 flex flex-wrap gap-2">
+            {ownedFoods.map(({ food, count }) => (
+              <button
+                key={food.id}
+                type="button"
+                onPointerDown={(event) => handlePointerDown(food.id, event)}
+                onPointerMove={handlePointerMove}
+                onPointerUp={handlePointerUp}
+                onPointerCancel={handlePointerCancel}
+                className="flex touch-none select-none items-center gap-1 rounded-2xl border border-[var(--color-primary)]/25 bg-white/85 px-3 py-2 text-sm font-bold shadow-sm transition active:scale-95"
+                aria-label={`喂 ${food.name}`}
+              >
+                <span className="text-xl" aria-hidden="true">
+                  {food.emoji}
+                </span>
+                <span>{food.name}</span>
+                <span className="text-xs text-[var(--color-ink-soft)]">×{count}</span>
+              </button>
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="card px-5 py-4">
@@ -190,6 +359,16 @@ export default function PetPage() {
           </div>
         </div>
       </section>
+
+      {dragGhost && ghostFood && (
+        <div
+          className="pointer-events-none fixed z-[60] -translate-x-1/2 -translate-y-1/2 text-3xl drop-shadow-lg"
+          style={{ left: dragGhost.x, top: dragGhost.y }}
+          aria-hidden="true"
+        >
+          {ghostFood.emoji}
+        </div>
+      )}
     </PageShell>
   )
 }

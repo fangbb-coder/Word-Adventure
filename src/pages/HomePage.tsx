@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import KikoIcon from '../components/KikoIcon'
 import { WORDS, LEVELS } from '../data/words'
-import { getDecayedFullness, petLevelFromXp, xpInLevel } from '../services/reward'
+import { getDecayedFullness, petLevelFromFeeds, xpInLevel, DAILY_POINTS_CAP } from '../services/reward'
 import { useGame } from '../store/gameStore'
 import { nextLevelToPlay } from '../utils/course'
 import { EntryButton, PageShell, ProgressBar } from '../components/Common'
@@ -22,12 +22,12 @@ export default function HomePage() {
     <PageShell>
       <header className="mb-4 flex items-center justify-between">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-ink-soft)]">Word Adventure</p>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-ink-soft)]">Fox Words</p>
           <h1 className="text-2xl font-extrabold">你好，{game.nickname}</h1>
         </div>
         <div className="flex items-center gap-2">
           <span className="card px-3 py-1.5 text-sm font-bold">Lv.{game.level}</span>
-          <span className="card px-3 py-1.5 text-sm font-bold">🪙 {game.coins}</span>
+          <span className="card px-3 py-1.5 text-sm font-bold">⭐ {game.coins}</span>
         </div>
       </header>
 
@@ -53,7 +53,7 @@ export default function HomePage() {
         </div>
         <div className="flex-1">
           <p className="font-extrabold">{game.pet.name}</p>
-          <p className="text-xs text-[var(--color-ink-soft)]">Lv.{petLevelFromXp(game.pet.xp)} · 饱食度 {petFullness}%</p>
+          <p className="text-xs text-[var(--color-ink-soft)]">Lv.{petLevelFromFeeds(game.totalFeeds)} · 饱食度 {petFullness}%</p>
           <div className="mt-2">
             <ProgressBar percent={petFullness} tone="sun" />
           </div>
@@ -70,7 +70,7 @@ export default function HomePage() {
             </p>
           </div>
           <span className="rounded-full bg-[#fff3d6] px-3 py-1 text-xs font-bold text-[#a4711b]">
-            +{game.dailyTask.claimed ? 0 : 20} 金币
+            今日金币 {game.dailyTask.earnedPoints ?? 0}/{DAILY_POINTS_CAP}
           </span>
         </div>
         <p className="mt-2 text-xs text-[var(--color-ink-soft)]">

@@ -18,6 +18,8 @@ export function createDefaultData(): GameData {
     level: 1,
     xp: 0,
     coins: 0,
+    inventory: {},
+    totalFeeds: 0,
     streak: 0,
     lastStudyDate: '',
     pet: {
@@ -34,6 +36,7 @@ export function createDefaultData(): GameData {
       date: todayString(),
       clearedLevels: 0,
       claimed: false,
+      earnedPoints: 0,
     },
     claimedSessions: [],
     customBooks: [],
@@ -64,13 +67,30 @@ export function normalizeData(raw: unknown): GameData {
     wrongBook: Array.isArray(source.wrongBook) ? source.wrongBook : [],
     claimedSessions: Array.isArray(source.claimedSessions) ? source.claimedSessions : [],
     customBooks: Array.isArray(source.customBooks) ? source.customBooks : [],
+    inventory: normalizeInventory(source.inventory),
+    totalFeeds:
+      typeof source.totalFeeds === 'number' && Number.isFinite(source.totalFeeds)
+        ? Math.max(0, Math.floor(source.totalFeeds))
+        : 0,
     schemaVersion: SCHEMA_VERSION,
   }
-  // 每日任务跨天重置
+  // 每日任务跨天重置（含当日金币）
   if (merged.dailyTask.date !== todayString()) {
-    merged.dailyTask = { date: todayString(), clearedLevels: 0, claimed: false }
+    merged.dailyTask = { date: todayString(), clearedLevels: 0, claimed: false, earnedPoints: 0 }
   }
   return merged
+}
+
+/** 库存只保留非负整数，兼容旧数据缺失或字段异常 */
+function normalizeInventory(raw: unknown): Record<string, number> {
+  if (!raw || typeof raw !== 'object') return {}
+  const result: Record<string, number> = {}
+  for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
+    if (typeof value === 'number' && Number.isFinite(value) && value > 0) {
+      result[key] = Math.floor(value)
+    }
+  }
+  return result
 }
 
 export function loadData(): GameData {

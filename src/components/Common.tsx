@@ -18,22 +18,23 @@ export function PageShell({ children, narrow = false }: { children: ReactNode; n
       >
         {children}
       </div>
-      <OrientationToggle />
     </div>
   )
 }
 
-/** 横竖屏手动切换：auto（跟随旋转）→ 锁定横屏 → 锁定竖屏 循环 */
+/** 横竖屏手动切换：跟随旋转 → 锁横屏 → 锁竖屏 → 伪横屏（整页旋转）循环 */
 export function OrientationToggle() {
   const mode = useOrientationMode()
   const effective = useEffectiveOrientation()
-  const isLandscape = effective === 'landscape'
+  const isLandscape = effective === 'landscape' || effective === 'fake-landscape'
   const title =
     mode === 'auto'
       ? `跟随系统旋转（当前${isLandscape ? '横屏' : '竖屏'}），点击锁定`
       : mode === 'landscape'
         ? '已锁定横屏布局，点击切换'
-        : '已锁定竖屏布局，点击切换'
+        : mode === 'portrait'
+          ? '已锁定竖屏布局，点击切换'
+          : '伪横屏（整页旋转，微信可用），点击切换'
   return (
     <button
       type="button"

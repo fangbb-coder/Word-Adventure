@@ -54,7 +54,7 @@ export default function ResultPage() {
 
         <div className="mt-5 grid grid-cols-3 gap-2 text-center">
           <div className="rounded-2xl bg-[#fff7e6] px-2 py-3">
-            <p className="text-xl font-extrabold text-[#a4711b]">🪙 {result.coins}</p>
+            <p className="text-xl font-extrabold text-[#a4711b]">⭐ {result.coins}</p>
             <p className="text-[11px] font-bold text-[#a4711b]">金币</p>
           </div>
           <div className="rounded-2xl bg-[#eef1ff] px-2 py-3">
@@ -67,8 +67,19 @@ export default function ResultPage() {
           </div>
         </div>
 
+        {result.breakdown && (
+          <p className="mt-2 text-[11px] text-[var(--color-ink-soft)]">
+            基础 {result.breakdown.base}
+            {result.breakdown.perfect > 0 && ` + 全对${result.breakdown.perfect}`}
+            {result.breakdown.halved && ' · 重练减半'}
+            {result.breakdown.doubled && ' · 今日首练双倍'}
+            {result.breakdown.streakBonus > 0 && ` · 连续打卡+${result.breakdown.streakBonus}`}
+            {result.breakdown.capped && ' · 已达今日上限'}
+          </p>
+        )}
+
         <p className="mt-4 text-xs text-[var(--color-ink-soft)]">
-          当前金币余额 {coins}。答错的单词已进入错词本，记得复习。
+          当前金币余额 {coins}。去宠物页买食物喂小狐狸吧，答错的单词已进入错词本，记得复习。
         </p>
       </div>
 

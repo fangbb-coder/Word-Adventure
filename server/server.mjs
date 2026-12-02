@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Word Adventure 学习数据同步服务
+ * Fox Words 学习数据同步服务
  *
  * 零依赖 Node HTTP 服务，部署在 Caddy 之后（127.0.0.1:3001）。
  * 仅面向单个家庭账号场景：服务器保存一份全量数据，前端以 updatedAt 判断新旧。

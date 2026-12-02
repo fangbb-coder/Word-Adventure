@@ -582,15 +582,17 @@ button:disabled {
   }
 }
 
-/* ===== 横屏适配：data-orientation 由 JS 写入（auto 跟随旋转 / 手动锁定） ===== */
-html[data-orientation='landscape'] .page-shell {
+/* ===== 横屏适配：data-orientation 由 JS 写入（auto 跟随旋转 / 手动锁定 / 伪横屏） ===== */
+html[data-orientation='landscape'] .page-shell,
+html[data-orientation='fake-landscape'] .page-shell {
   /* 横屏垂直空间紧张，收紧上下留白 */
   padding-top: 0.75rem;
   padding-bottom: 1rem;
 }
 
 /* 横屏：题面卡片与输入卡片并排，充分利用宽屏，减少垂直滚动 */
-html[data-orientation='landscape'] .landscape-grid {
+html[data-orientation='landscape'] .landscape-grid,
+html[data-orientation='fake-landscape'] .landscape-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 1rem;
@@ -598,12 +600,37 @@ html[data-orientation='landscape'] .landscape-grid {
 }
 
 /* 并排时去掉卡片的下外边距，避免两列底部不齐 */
-html[data-orientation='landscape'] .landscape-grid > .card {
+html[data-orientation='landscape'] .landscape-grid > .card,
+html[data-orientation='fake-landscape'] .landscape-grid > .card {
   margin-bottom: 0;
 }
 
 /* 横屏缩小题面配图，避免把输入区挤出可视区域 */
-html[data-orientation='landscape'] .landscape-grid .word-art {
+html[data-orientation='landscape'] .landscape-grid .word-art,
+html[data-orientation='fake-landscape'] .landscape-grid .word-art {
   height: 5rem;
   width: 5rem;
+}
+
+/* ===== 伪横屏：微信不跟随旋转时，整页旋转 90° ===== */
+html[data-orientation='fake-landscape'],
+html[data-orientation='fake-landscape'] body {
+  overflow: hidden;
+  height: 100%;
+}
+html[data-orientation='fake-landscape'] .app-rotate {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vh;
+  height: 100vw;
+  transform: rotate(90deg) translateY(-100%);
+  transform-origin: top left;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+/* 旋转后高度以 100vw 为准，避免 min-h-screen 撑出空白 */
+html[data-orientation='fake-landscape'] .app-rotate .page-shell {
+  min-height: 100%;
 }
