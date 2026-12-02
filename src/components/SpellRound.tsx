@@ -45,7 +45,8 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
   const fixed = useMemo(() => (word ? fixedSlots(word.word) : []), [word])
   const letterCount = word ? fillableCount(word.word) : 0
 
-  const [type, setType] = useState<QuestionType>('picture')
+  // 题型由题号直接推导：写进 state 再由 effect 同步会造成首帧题型闪烁
+  const type = questionTypeFor(index, words.length)
   const [typed, setTyped] = useState('')
   const [attempts, setAttempts] = useState(0)
   const [status, setStatus] = useState<'answering' | 'correct' | 'wrong'>('answering')
@@ -80,7 +81,6 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
   // 切题：初始化状态并聚焦输入框（PC 直接键盘输入；移动端点击方框唤起系统键盘）
   useEffect(() => {
     if (!word) return
-    setType(questionTypeFor(index, words.length))
     setTyped('')
     setAttempts(0)
     setStatus('answering')
@@ -120,11 +120,6 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [answerComplete, inputKey, status, showAnswer, checkedKey])
 
-  // 删掉某个字母后允许重新判定同一答案，避免"改回原样"时卡住
-  useEffect(() => {
-    if (typed.length < letterCount) setCheckedKey('')
-  }, [typed, letterCount])
-
   async function playWord(text: string, wordId?: string, silent = false) {
     setSpeaking(true)
     if (!silent) setTtsError(false)
@@ -140,11 +135,14 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
       .toLowerCase()
       .replace(/[^a-z]/g, '')
       .slice(0, letterCount)
+    // 删到不满长度时清空"已判定"标记：否则"改回原样"会卡住不再判定
+    if (letters.length < letterCount) setCheckedKey('')
     setTyped(letters)
   }
 
   function resetInput() {
     setTyped('')
+    setCheckedKey('')
   }
 
   function evaluate() {
@@ -265,15 +263,19 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
       <section
         className={`card mb-4 px-5 py-6 text-center ${status === 'wrong' ? 'animate-shake' : 'animate-pop'}`}
       >
-        {type !== 'listen' && (
+        {/* 三种题型给出不同的线索：看图 / 听音 / 看中文意思，互不重复 */}
+        {type === 'picture' && (
           <div className="mb-2 flex justify-center">
             <WordArt word={word} className="word-art h-28 w-28" emojiClass="text-7xl" />
           </div>
         )}
 
         <p className="text-sm font-bold text-[var(--color-ink-soft)]">{label.hint}</p>
-        <p className="mt-2 text-2xl font-extrabold">{word.meaning}</p>
+        {type === 'puzzle' && <p className="mt-2 text-2xl font-extrabold">{word.meaning}</p>}
         {type === 'listen' && <p className="mt-1 text-xs text-[var(--color-ink-soft)]">先听发音再拼写</p>}
+        {type === 'picture' && (
+          <p className="mt-1 text-xs text-[var(--color-ink-soft)]">根据图片拼出英文单词</p>
+        )}
 
         <div className="mt-3 flex items-center justify-center gap-2">
           <button
@@ -304,7 +306,7 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
 
         {showHintFirstLetter && !showAnswer && (
           <p className="mt-3 text-xs font-bold text-[var(--color-primary-deep)]">
-            提示：共 {letterCount} 个字母{word.word.includes(' ') ? '（含空格）' : ''}，以 “{word.word[0]}” 开头
+            提示：共 {letterCount} 个字母{word.word.includes(' ') ? '，空格不用输入' : ''}，以 “{word.word[0]}” 开头
           </p>
         )}
 

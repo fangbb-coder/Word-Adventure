@@ -13,7 +13,7 @@ export default function AdventurePage() {
     <PageShell>
       <TopBar title="冒险地图" />
       <p className="mb-4 text-sm text-[var(--color-ink-soft)]">
-        按 Unit {game.settings.startUnit} 开始轮换学习；每次 8 个单词（5 新 + 3 复习），本关全部学完即可通关。
+        按 Unit {game.settings.startUnit} 开始轮换学习；每次 8 个单词（4 新 + 4 复习），本关全部学完即可通关。
       </p>
 
       {units.map((unit) => {

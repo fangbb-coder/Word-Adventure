@@ -32,6 +32,12 @@ function PlaySession({ levelId }: { levelId?: string }) {
   const [wrongWords, setWrongWords] = useState<WordEntry[]>([])
   const [phase, setPhase] = useState<Phase>('study')
   const statsRef = useRef({ correct: 0, total: 0 })
+  // 意思选择阶段选错的词：也要进入错词回炉，否则一次都不会重练
+  const meaningWrongRef = useRef<string[]>([])
+  // 本场练习的结算 ID：同一场内重复结算只发一次奖
+  const [sessionId] = useState(
+    () => `L${levelId ?? 'x'}-${Date.now()}-${Math.floor(Math.random() * 1e6)}`,
+  )
 
   // 进入关卡即预热本组 8 个单词的发音，播放时不再等待网络
   useEffect(() => {
@@ -89,7 +95,13 @@ function PlaySession({ levelId }: { levelId?: string }) {
   function finishSession() {
     const state = useGame.getState()
     const cleared = isLevelCompleted(currentLevel.id, state)
-    state.completeLevel(currentLevel.id, statsRef.current.correct, statsRef.current.total, cleared)
+    state.completeLevel(
+      currentLevel.id,
+      statsRef.current.correct,
+      statsRef.current.total,
+      cleared,
+      sessionId,
+    )
     navigate('/result', { replace: true })
   }
 
@@ -97,7 +109,13 @@ function PlaySession({ levelId }: { levelId?: string }) {
     statsRef.current.correct += result.correct
     statsRef.current.total += result.total
     // 学完词 → 选意思 → 拼写；错词回炉同样先选意思再重拼
-    setPhase(phase === 'meaning' ? 'spell' : 'respell')
+    if (phase === 'meaning') {
+      // 意思选错的词同样进错词本，这里一并记下来用于回炉
+      meaningWrongRef.current = [...new Set([...meaningWrongRef.current, ...result.wrongIds])]
+      setPhase('spell')
+      return
+    }
+    setPhase('respell')
   }
 
   function handleSpellFinish(result: SpellRoundResult) {
@@ -105,7 +123,9 @@ function PlaySession({ levelId }: { levelId?: string }) {
     statsRef.current.total += result.total
 
     if (phase === 'spell') {
-      const wrong = currentPlan.words.filter((word) => result.wrongIds.includes(word.id))
+      // 拼错的词 + 意思选错的词，一起回炉重练
+      const wrongIds = new Set([...meaningWrongRef.current, ...result.wrongIds])
+      const wrong = currentPlan.words.filter((word) => wrongIds.has(word.id))
       if (wrong.length > 0) {
         // 错词回炉：先再学一遍，再重拼一次（最多两轮）
         setWrongWords(wrong)

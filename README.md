@@ -22,6 +22,17 @@ npm run preview
 npm test
 ```
 
+本地联调（静态站点 + 同步 API 跑在同一端口，便于验证完整闭环）：
+
+```bash
+# 终端 A：同步服务（需至少 16 位同步口令）
+SYNC_CODE=your-secret-code node server/server.mjs
+
+# 终端 B：构建后启动本地联调服务
+npm run build
+node scripts/serve-local.mjs        # http://127.0.0.1:5173
+```
+
 ## 功能
 
 - **14 个关卡**：按教材单元划分，共 110 词；通关解锁下一关
@@ -29,9 +40,9 @@ npm test
 - **先学后测再拼**：进入关卡先逐个认读 8 个单词（完整拼写 + 音节彩色 + 发音），接着做汉语意思选择题，最后开始拼写
 - **汉语意思选择题**：显示英文单词与发音，把正确的汉语意思拖进答题框；干扰项自动从同类别、同单元的单词中生成，选项按释义去重；答错会计入本轮成绩与错词本，并高亮正确答案
 - **音节彩色**：单词按音节拆分成不同颜色（如 bas·ket·ball），帮助建立音节意识；短语按单词分组
-- **错词回炉**：拼写中错过的词全部记入错题本；本轮结束后再学一遍、再选一次意思、再重拼一次（最多两轮）
+- **错词回炉**：意思选错或拼错的词全部记入错题本；本轮结束后再学一遍、再选一次意思、再重拼一次（最多两轮）
 - **键盘拼写**：PC 直接敲击键盘输入，手机 / 平板 / 微信唤起系统键盘；保留原槽位输入框，输入完整后自动判定，无需点选字母卡
-- **三种题型**：看图拼写、听音拼写、快速拼写（看中文意思拼写），题型轮换出现
+- **三种题型**：看图拼写（只给图片）、听音拼写（只给发音）、快速拼写（只给中文意思），题型轮换出现，每种题型只给该题型该有的线索
 - **小写字母**：输入与展示统一小写；专有名词保留原大小写（如 PE、Chinese、Ms、Sydney、T-shirt）
 - **起始单元**：家长可选择从 Unit 1–6 任一开始，学完 Unit 6 后自动轮回到 Unit 1
 - **多设备同步**：进度自动保存到服务器，换手机或平板打开同一网址即可继续（最后写入优先）
@@ -62,6 +73,7 @@ public/assets/words/        57 张具象词插画（512px WebP）
 public/assets/audio/        110 个内置词发音（en-GB mp3，按词条 id 命名）
 scripts/generate-audio.mjs  批量生成发音音频（edge-tts）
 scripts/generate-syllables.py  按音节拆分词库（pyphen，en_US）
+scripts/serve-local.mjs      本地联调：静态托管 dist/ + /api 反向代理
 src/data/words.ts           110 个词条与 14 个关卡定义
 src/data/syllables.ts       音节拆分数据（由脚本生成）
 src/components/             学习页（StudyRound）与拼写页（SpellRound）组件
@@ -70,6 +82,7 @@ src/store/gameStore.ts      全局游戏状态与持久化
 src/utils/                  拼写判定、字母池、关卡轮换、CSV 解析
 src/pages/                  首页、地图、关卡流程、结算、宠物、图鉴、家长中心
 server/server.mjs           零依赖 Node 同步 API（/api/session 授权、GET/PUT /api/data）
+server/validate.mjs          写入数据的结构校验（服务端与前端测试共用）
 ```
 
 ## 发音
@@ -128,7 +141,7 @@ python scripts/generate-syllables.py   # 重新生成 src/data/syllables.ts
 ```bash
 # 1. 同步服务
 sudo mkdir -p /opt/word-adventure /var/lib/word-adventure /etc/word-adventure
-sudo cp server/server.mjs /opt/word-adventure/server.mjs
+sudo cp server/*.mjs /opt/word-adventure/        # server.mjs 与 validate.mjs 都要复制
 sudo chown -R www-data:www-data /var/lib/word-adventure
 
 # 2. 生成同步口令（前端构建不需要任何密钥变量）
@@ -166,6 +179,8 @@ sudo systemctl reload caddy
 - MVP 未实现 PWA 离线安装与多孩子档案。
 - 同步服务为单家庭共享数据，无账号体系；同一时间只保留一份进度，多设备并发修改时按 `updatedAt` 最后写入优先。
 - 清理浏览器站点数据后，重新打开会从服务器恢复进度；服务器数据文件损坏或被删除时只能依赖本地数据回传。
+- 服务端拒绝写入「未来时间戳」的数据（防投毒）。若设备时钟比服务器快 10 分钟以上，学习记录会被服务端拒绝（界面显示「⚠️ 离线」），需要先校准设备时间。
+- 设备未在家长中心授权前，每次学习改动都会被服务端以 401 拒绝；数据仍完整保存在浏览器本地，授权成功后会一次性上传。
 
 ## 内容说明
 

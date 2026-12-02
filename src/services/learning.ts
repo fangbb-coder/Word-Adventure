@@ -26,11 +26,13 @@ function addDays(now: Date, days: number): string {
  * 连续答对 1 次 → 1 天后复习；2 次 → 3 天；3 次 → 7 天；4 次 → 14 天；5 次及以上 → 30 天。
  */
 export function nextAfterCorrect(
+  wordId: string,
   previous: WordProgress | undefined,
   now = new Date(),
 ): WordProgress {
-  const wordId = previous?.wordId ?? ''
-  const base = previous ?? emptyProgress(wordId, now)
+  // wordId 必须由调用方传入：首次学习时没有 previous，
+  // 若沿用 previous?.wordId 会退化成空串，导致"高频错词"查不到词条。
+  const base = previous ? { ...previous, wordId } : emptyProgress(wordId, now)
   const consecutive = base.consecutiveCorrect + 1
   const intervalIndex = Math.min(consecutive - 1, REVIEW_INTERVALS.length - 1)
   const interval = REVIEW_INTERVALS[intervalIndex]
@@ -48,11 +50,11 @@ export function nextAfterCorrect(
  * 答错后的进度：连续答对清零，掌握度回退一级，10 分钟后可再次复习，并进入错词本。
  */
 export function nextAfterIncorrect(
+  wordId: string,
   previous: WordProgress | undefined,
   now = new Date(),
 ): WordProgress {
-  const wordId = previous?.wordId ?? ''
-  const base = previous ?? emptyProgress(wordId, now)
+  const base = previous ? { ...previous, wordId } : emptyProgress(wordId, now)
   const retry = new Date(now.getTime() + 10 * 60 * 1000)
   return {
     ...base,

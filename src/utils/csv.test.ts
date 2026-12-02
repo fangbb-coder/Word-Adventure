@@ -38,4 +38,33 @@ describe('parseWordCsv', () => {
     expect(result.words).toHaveLength(0)
     expect(result.errors).toHaveLength(0)
   })
+
+  it('带 UTF-8 BOM 的文件（Excel 导出）能正常解析', () => {
+    const result = parseWordCsv('\uFEFFword,meaning\ndoctor,医生\nnurse,护士')
+    expect(result.words).toHaveLength(2)
+    expect(result.errors).toHaveLength(0)
+  })
+
+  it('分号分隔的词表能正常解析（表头与解析器口径一致）', () => {
+    const result = parseWordCsv('word;meaning\ndoctor;医生\nnurse;护士')
+    expect(result.words).toHaveLength(2)
+    expect(result.words[0]).toEqual({ word: 'doctor', meaning: '医生', phonetic: undefined })
+    expect(result.errors).toHaveLength(0)
+  })
+
+  it('分号只在表头声明、整份文件统一使用同一个分隔符', () => {
+    const result = parseWordCsv('word;meaning\ndoctor;医生')
+    expect(result.words.map((word) => word.word)).toEqual(['doctor'])
+  })
+
+  it('含数字的单词在导入阶段就被拦下（拼写环节只能输入字母）', () => {
+    const result = parseWordCsv('COVID-19,新冠')
+    expect(result.words).toHaveLength(0)
+    expect(result.errors[0].message).toContain('不能包含数字')
+  })
+
+  it('释义里带分号时按逗号分隔，不会被拆开', () => {
+    const result = parseWordCsv('doctor,医生; 主任')
+    expect(result.words).toEqual([{ word: 'doctor', meaning: '医生; 主任', phonetic: undefined }])
+  })
 })

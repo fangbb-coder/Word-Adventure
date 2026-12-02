@@ -1,4 +1,4 @@
-import type { GameData, WordProgress } from '../types'
+import type { CustomBook, GameData, LevelResult, PetState, Settings, WordProgress } from '../types'
 
 export const SCHEMA_VERSION = 1
 const STORAGE_KEY = 'word-adventure:data'
@@ -51,46 +51,255 @@ export function createDefaultData(): GameData {
   }
 }
 
-/** 跨版本读取：缺字段用默认值补齐，避免旧数据导致页面崩溃 */
-export function normalizeData(raw: unknown): GameData {
-  const base = createDefaultData()
-  if (!raw || typeof raw !== 'object') return base
-  const source = raw as Partial<GameData>
-  const merged: GameData = {
-    ...base,
-    ...source,
-    pet: { ...base.pet, ...(source.pet ?? {}) },
-    dailyTask: { ...base.dailyTask, ...(source.dailyTask ?? {}) },
-    settings: { ...base.settings, ...(source.settings ?? {}) },
-    levelClears: source.levelClears ?? {},
-    wordProgress: source.wordProgress ?? {},
-    wrongBook: Array.isArray(source.wrongBook) ? source.wrongBook : [],
-    claimedSessions: Array.isArray(source.claimedSessions) ? source.claimedSessions : [],
-    customBooks: Array.isArray(source.customBooks) ? source.customBooks : [],
-    inventory: normalizeInventory(source.inventory),
-    totalFeeds:
-      typeof source.totalFeeds === 'number' && Number.isFinite(source.totalFeeds)
-        ? Math.max(0, Math.floor(source.totalFeeds))
-        : 0,
-    schemaVersion: SCHEMA_VERSION,
-  }
-  // 每日任务跨天重置（含当日金币）
-  if (merged.dailyTask.date !== todayString()) {
-    merged.dailyTask = { date: todayString(), clearedLevels: 0, claimed: false, earnedPoints: 0 }
-  }
-  return merged
+/* ------------------------------------------------------------------ *
+ * 归一化工具：本地数据可能来自旧版本、手工改写的 localStorage 或损坏文件，
+ * 一律收敛成服务端能接受的形状，避免服务端 400 导致同步永久失效。
+ * ------------------------------------------------------------------ */
+
+/** 只保留有限的非负数字 */
+function safeNumber(value: unknown, fallback: number, min = 0): number {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return fallback
+  return Math.max(min, value)
+}
+
+/** 普通对象（排除 null 与数组） */
+function safeObject(value: unknown): Record<string, unknown> {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return {}
+  return value as Record<string, unknown>
+}
+
+/** 只保留长度合规的字符串数组 */
+function safeStringList(value: unknown, maxItems: number, maxLength = 64): string[] {
+  if (!Array.isArray(value)) return []
+  return value
+    .filter(
+      (item): item is string => typeof item === 'string' && item.length > 0 && item.length <= maxLength,
+    )
+    .slice(0, maxItems)
 }
 
 /** 库存只保留非负整数，兼容旧数据缺失或字段异常 */
 function normalizeInventory(raw: unknown): Record<string, number> {
-  if (!raw || typeof raw !== 'object') return {}
   const result: Record<string, number> = {}
-  for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
+  for (const [key, value] of Object.entries(safeObject(raw))) {
     if (typeof value === 'number' && Number.isFinite(value) && value > 0) {
       result[key] = Math.floor(value)
     }
   }
   return result
+}
+
+/**
+ * 学习进度：词条 id 一律以 map 的 key 为准。
+ * 历史数据里新学过的词 wordId 是空串（首次学习时无法从 progress 推导），
+ * 这里顺手补齐，"高频错词"等按 wordId 查询的功能因此可以恢复。
+ */
+function normalizeWordProgress(raw: unknown): Record<string, WordProgress> {
+  const source = safeObject(raw)
+  const result: Record<string, WordProgress> = {}
+  let count = 0
+  for (const [key, value] of Object.entries(source)) {
+    if (count >= 2000) break
+    const item = safeObject(value)
+    result[key] = {
+      wordId: key,
+      correctCount: Math.floor(safeNumber(item.correctCount, 0)),
+      incorrectCount: Math.floor(safeNumber(item.incorrectCount, 0)),
+      lastPracticedAt: typeof item.lastPracticedAt === 'string' ? item.lastPracticedAt : '',
+      nextReviewAt: typeof item.nextReviewAt === 'string' ? item.nextReviewAt : '',
+      consecutiveCorrect: Math.floor(safeNumber(item.consecutiveCorrect, 0)),
+      masteryLevel: Math.min(4, Math.max(0, Math.floor(safeNumber(item.masteryLevel, 0)))),
+    }
+    count += 1
+  }
+  return result
+}
+
+/** 通关记录 */
+function normalizeLevelClears(raw: unknown): GameData['levelClears'] {
+  const source = safeObject(raw)
+  const result: GameData['levelClears'] = {}
+  let count = 0
+  for (const [key, value] of Object.entries(source)) {
+    if (count >= 64) break
+    const item = safeObject(value)
+    result[key] = {
+      stars: Math.min(3, Math.max(0, Math.floor(safeNumber(item.stars, 0)))),
+      bestAccuracy: Math.min(1, Math.max(0, safeNumber(item.bestAccuracy, 0))),
+      clearedAt: typeof item.clearedAt === 'string' ? item.clearedAt : '',
+    }
+    count += 1
+  }
+  return result
+}
+
+/** 自定义词表 */
+function normalizeCustomBooks(raw: unknown): CustomBook[] {
+  if (!Array.isArray(raw)) return []
+  const result: CustomBook[] = []
+  for (const item of raw.slice(0, 50)) {
+    const book = safeObject(item)
+    if (typeof book.id !== 'string' || book.id.length === 0) continue
+    const words = Array.isArray(book.words) ? book.words.slice(0, 500) : []
+    result.push({
+      id: book.id.slice(0, 64),
+      name:
+        typeof book.name === 'string' && book.name.trim().length > 0
+          ? book.name.slice(0, 30)
+          : '我的词表',
+      createdAt: typeof book.createdAt === 'string' ? book.createdAt : '',
+      words: words.map((entry, index) => {
+        const word = safeObject(entry)
+        return {
+          id:
+            typeof word.id === 'string' && word.id.length > 0
+              ? word.id.slice(0, 64)
+              : `cw-normalized-${index}`,
+          word: typeof word.word === 'string' ? word.word.slice(0, 64) : '',
+          meaning: typeof word.meaning === 'string' ? word.meaning.slice(0, 120) : '',
+          phonetic:
+            typeof word.phonetic === 'string' && word.phonetic.length > 0
+              ? word.phonetic.slice(0, 120)
+              : undefined,
+          unit:
+            typeof word.unit === 'number' && Number.isFinite(word.unit)
+              ? word.unit
+              : undefined,
+        }
+      }),
+    })
+  }
+  return result
+}
+
+/** 最近一次成绩：字段不完整时直接丢弃，避免结算页读到半个对象 */
+function normalizeLastResult(raw: unknown): LevelResult | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
+  const item = raw as Partial<LevelResult>
+  const levelId = typeof item.levelId === 'number' && Number.isFinite(item.levelId) ? item.levelId : null
+  const correct = typeof item.correct === 'number' && Number.isFinite(item.correct) ? item.correct : null
+  const total = typeof item.total === 'number' && Number.isFinite(item.total) ? item.total : null
+  if (levelId === null || correct === null || total === null) return null
+  const breakdown = safeObject(item.breakdown)
+  const hasBreakdown = Object.keys(breakdown).length > 0
+  return {
+    levelId,
+    stars: Math.min(3, Math.max(0, Math.floor(safeNumber(item.stars, 1)))),
+    correct,
+    total,
+    coins: Math.floor(safeNumber(item.coins, 0)),
+    xp: Math.floor(safeNumber(item.xp, 0)),
+    sessionId: typeof item.sessionId === 'string' ? item.sessionId.slice(0, 64) : '',
+    breakdown: hasBreakdown
+      ? {
+          base: Math.floor(safeNumber(breakdown.base, 0)),
+          perfect: Math.floor(safeNumber(breakdown.perfect, 0)),
+          streakBonus: Math.floor(safeNumber(breakdown.streakBonus, 0)),
+          doubled: breakdown.doubled === true,
+          halved: breakdown.halved === true,
+          capped: breakdown.capped === true,
+        }
+      : undefined,
+  }
+}
+
+/** 家长设置：类型不合规时回落到默认值，保证服务端校验能通过 */
+function normalizeSettings(raw: unknown): Settings {
+  const base = createDefaultData().settings
+  const source = safeObject(raw)
+  const startUnit = Number.isFinite(source.startUnit)
+    ? Math.min(6, Math.max(1, Math.round(Number(source.startUnit))))
+    : base.startUnit
+  return {
+    pin:
+      typeof source.pin === 'string' && source.pin.length > 0 && source.pin.length <= 8
+        ? source.pin
+        : base.pin,
+    sound: typeof source.sound === 'boolean' ? source.sound : base.sound,
+    reduceMotion:
+      typeof source.reduceMotion === 'boolean' ? source.reduceMotion : base.reduceMotion,
+    startUnit,
+    autoSpeak: typeof source.autoSpeak === 'boolean' ? source.autoSpeak : base.autoSpeak,
+  }
+}
+
+/** 宠物状态 */
+function normalizePet(raw: unknown): PetState {
+  const base = createDefaultData().pet
+  const source = safeObject(raw)
+  return {
+    name:
+      typeof source.name === 'string' && source.name.trim().length > 0
+        ? source.name.slice(0, 20)
+        : base.name,
+    level: Math.max(1, Math.floor(safeNumber(source.level, base.level, 1))),
+    xp: Math.floor(safeNumber(source.xp, base.xp)),
+    fullness: Math.min(100, Math.floor(safeNumber(source.fullness, base.fullness))),
+    lastFedAt: typeof source.lastFedAt === 'string' ? source.lastFedAt : base.lastFedAt,
+  }
+}
+
+/** 每日任务 */
+function normalizeDailyTask(raw: unknown): GameData['dailyTask'] {
+  const base = createDefaultData().dailyTask
+  const source = safeObject(raw)
+  return {
+    date: typeof source.date === 'string' && source.date.length > 0 ? source.date : base.date,
+    clearedLevels: Math.floor(safeNumber(source.clearedLevels, 0)),
+    claimed: typeof source.claimed === 'boolean' ? source.claimed : base.claimed,
+    earnedPoints: Math.floor(safeNumber(source.earnedPoints, 0)),
+  }
+}
+
+/**
+ * 跨版本读取：缺字段用默认值补齐，类型异常就地修正，避免旧数据导致页面崩溃，
+ * 也避免产出服务端拒绝的形状（否则 PUT /api/data 一直 400，同步形同虚设）。
+ */
+export function normalizeData(raw: unknown): GameData {
+  const base = createDefaultData()
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return base
+  const source = raw as Partial<GameData>
+
+  const merged: GameData = {
+    schemaVersion: SCHEMA_VERSION,
+    updatedAt:
+      typeof source.updatedAt === 'string' && Number.isFinite(Date.parse(source.updatedAt))
+        ? source.updatedAt
+        : '',
+    nickname:
+      typeof source.nickname === 'string' &&
+      source.nickname.trim().length > 0 &&
+      source.nickname.length <= 40
+        ? source.nickname
+        : base.nickname,
+    level: Math.max(0, Math.floor(safeNumber(source.level, base.level))),
+    xp: Math.floor(safeNumber(source.xp, base.xp)),
+    coins: Math.floor(safeNumber(source.coins, base.coins)),
+    inventory: normalizeInventory(source.inventory),
+    totalFeeds: Math.floor(safeNumber(source.totalFeeds, base.totalFeeds)),
+    streak: Math.floor(safeNumber(source.streak, base.streak)),
+    lastStudyDate:
+      typeof source.lastStudyDate === 'string' ? source.lastStudyDate : base.lastStudyDate,
+    pet: normalizePet(source.pet),
+    levelClears: normalizeLevelClears(source.levelClears),
+    wordProgress: normalizeWordProgress(source.wordProgress),
+    wrongBook: safeStringList(source.wrongBook, 500),
+    dailyTask: normalizeDailyTask(source.dailyTask),
+    claimedSessions: safeStringList(source.claimedSessions, 2000),
+    customBooks: normalizeCustomBooks(source.customBooks),
+    settings: normalizeSettings(source.settings),
+    lastResult: normalizeLastResult(source.lastResult),
+  }
+  // 每日任务跨天重置（含当日金币）
+  if (merged.dailyTask.date !== todayString()) {
+    merged.dailyTask = {
+      date: todayString(),
+      clearedLevels: 0,
+      claimed: false,
+      earnedPoints: 0,
+    }
+  }
+  return merged
 }
 
 export function loadData(): GameData {

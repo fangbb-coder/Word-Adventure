@@ -15,8 +15,14 @@ import { fetchRemote, pushRemote, schedulePush, cancelPush, syncStatusFromPush, 
 interface GameActions {
   /** 记录单题结果：更新掌握度、错词本，并持久化 */
   recordAnswer: (wordId: string, correct: boolean) => void
-  /** 关卡结束结算一次（幂等由调用方一次性触发保证） */
-  completeLevel: (levelId: number, correct: number, total: number, markCleared?: boolean) => LevelResult
+  /** 关卡结束结算一次；传入 sessionId 时保证同一场练习只发一次奖 */
+  completeLevel: (
+    levelId: number,
+    correct: number,
+    total: number,
+    markCleared?: boolean,
+    sessionId?: string,
+  ) => LevelResult
   /** 用金币购买食物，存入库存 */
   buyFood: (foodId: string) => 'ok' | 'no-points' | 'unknown'
   /** 用库存里的食物喂养：恢复对应饱食度、累计喂养次数 */
@@ -100,8 +106,8 @@ export const useGame = create<GameStore>()((set, get) => ({
     const state = get()
     const progress = { ...state.wordProgress }
     const updated = correct
-      ? nextAfterCorrect(progress[wordId])
-      : nextAfterIncorrect(progress[wordId])
+      ? nextAfterCorrect(wordId, progress[wordId])
+      : nextAfterIncorrect(wordId, progress[wordId])
     progress[wordId] = updated
 
     let wrongBook = state.wrongBook
@@ -116,8 +122,25 @@ export const useGame = create<GameStore>()((set, get) => ({
     persist(next)
   },
 
-  completeLevel: (levelId, correct, total, markCleared = true) => {
+  completeLevel: (levelId, correct, total, markCleared = true, sessionId) => {
     const state = get()
+
+    // 结算幂等：同一场练习重复触发时不再重复发奖（claimedSessions 只写不读会导致双倍金币）
+    const sessionKey = sessionId ?? `L${levelId}-${Date.now()}-${Math.floor(Math.random() * 1e6)}`
+    if (state.claimedSessions.includes(sessionKey)) {
+      const prior = state.lastResult
+      if (prior && prior.sessionId === sessionKey) return prior
+      return {
+        levelId,
+        stars: prior?.stars ?? 1,
+        correct,
+        total,
+        coins: 0,
+        xp: 0,
+        sessionId: sessionKey,
+      }
+    }
+
     const today = todayString()
     const isNewDay = state.dailyTask.date !== today
     // 当日已得金币（跨天清零）
@@ -144,7 +167,6 @@ export const useGame = create<GameStore>()((set, get) => ({
       levelAlreadyCleared,
       firstToday,
     })
-    const sessionId = `L${levelId}-${Date.now()}-${Math.floor(Math.random() * 1e6)}`
 
     // 金币只进玩家账户，宠物等级由累计喂养次数决定
     const totalXp = state.xp + reward.xp
@@ -169,7 +191,7 @@ export const useGame = create<GameStore>()((set, get) => ({
       total,
       coins: reward.coins,
       xp: reward.xp,
-      sessionId,
+      sessionId: sessionKey,
       breakdown: reward.breakdown,
     }
 
@@ -187,7 +209,7 @@ export const useGame = create<GameStore>()((set, get) => ({
         claimed: state.dailyTask.claimed,
         earnedPoints: todayEarned + reward.coins,
       },
-      claimedSessions: [...state.claimedSessions, sessionId].slice(-200),
+      claimedSessions: [...state.claimedSessions, sessionKey].slice(-200),
       lastResult: result,
     }
     set(next)

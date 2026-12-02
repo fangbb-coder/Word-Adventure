@@ -20,6 +20,7 @@ import { createHash, randomBytes, timingSafeEqual } from 'node:crypto'
 import { copyFile, mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { join } from 'node:path'
+import { validateData } from './validate.mjs'
 
 const HOST = process.env.HOST ?? '127.0.0.1'
 const PORT = Number(process.env.PORT ?? 3001)
@@ -34,8 +35,6 @@ const SESSION_TTL_MS = 180 * 24 * 60 * 60 * 1000
 const COOKIE_NAME = 'wa_session'
 /** 只接受这个自定义请求头，配合 SameSite=Strict 阻断跨站写入 */
 const CLIENT_HEADER = 'word-adventure'
-/** 允许的客户端时间漂移；超过即拒绝，防止用远期 updatedAt 压制真实数据 */
-const MAX_FUTURE_SKEW_MS = 10 * 60 * 1000
 /** 登录失败限速：每个 IP 在时间窗口内最多失败次数，超出即 429 */
 const LOGIN_LIMIT = 5
 const LOGIN_WINDOW_MS = 5 * 60 * 1000
@@ -61,6 +60,12 @@ function clientIp(request) {
 
 function registerLoginFailure(ip) {
   const now = Date.now()
+  // 顺带清理过期记录：否则被扫描的 IP 会让这张表无限增长
+  if (loginFailures.size > 100) {
+    for (const [key, item] of loginFailures) {
+      if (now > item.resetAt) loginFailures.delete(key)
+    }
+  }
   const record = loginFailures.get(ip)
   if (!record || now > record.resetAt) {
     loginFailures.set(ip, { count: 1, resetAt: now + LOGIN_WINDOW_MS })
@@ -198,65 +203,6 @@ async function saveState(state) {
   const tmp = `${DATA_FILE}.${process.pid}.tmp`
   await writeFile(tmp, JSON.stringify(state), 'utf8')
   await rename(tmp, DATA_FILE)
-}
-
-/**
- * 写入前的基本结构校验：只接受本应用的数据形状，
- * 防止外部把任意 JSON 灌进存储（垃圾数据会随同步回灌到孩子的设备）。
- * 允许存在额外字段以保持向前兼容。
- */
-function validateData(data) {
-  if (!data || typeof data !== 'object' || Array.isArray(data)) return false
-  if (!Number.isFinite(data.schemaVersion)) return false
-  if (typeof data.nickname !== 'string' || data.nickname.length === 0 || data.nickname.length > 40) return false
-  // updatedAt 是同步时序判断依据，必须是能被解析的时间戳，且不允许未来时间（防投毒）
-  if (typeof data.updatedAt !== 'string') return false
-  const updatedAt = Date.parse(data.updatedAt)
-  if (Number.isNaN(updatedAt) || updatedAt > Date.now() + MAX_FUTURE_SKEW_MS) return false
-  if (!Number.isFinite(data.level) || data.level < 0) return false
-  if (!Number.isFinite(data.xp) || data.xp < 0) return false
-  if (!Number.isFinite(data.coins) || data.coins < 0) return false
-  if (!Number.isFinite(data.streak) || data.streak < 0) return false
-  if (typeof data.settings !== 'object' || data.settings === null || Array.isArray(data.settings)) return false
-  const settings = data.settings
-  if (typeof settings.pin !== 'string' || settings.pin.length > 8) return false
-  if (!Number.isFinite(settings.startUnit) || settings.startUnit < 1 || settings.startUnit > 6) return false
-  for (const key of ['sound', 'reduceMotion', 'autoSpeak']) {
-    if (key in settings && typeof settings[key] !== 'boolean') return false
-  }
-  if (!Array.isArray(data.wrongBook) || data.wrongBook.length > 500) return false
-  if (data.wrongBook.some((id) => typeof id !== 'string' || id.length > 64)) return false
-  if (!Array.isArray(data.customBooks) || data.customBooks.length > 50) return false
-  if (
-    data.customBooks.some(
-      (book) =>
-        !book ||
-        typeof book !== 'object' ||
-        typeof book.id !== 'string' ||
-        typeof book.name !== 'string' ||
-        book.name.length > 30 ||
-        !Array.isArray(book.words) ||
-        book.words.length > 500,
-    )
-  )
-    return false
-  if (!Array.isArray(data.claimedSessions) || data.claimedSessions.length > 2000) return false
-  if (data.claimedSessions.some((id) => typeof id !== 'string' || id.length > 64)) return false
-  if (
-    typeof data.wordProgress !== 'object' ||
-    data.wordProgress === null ||
-    Array.isArray(data.wordProgress) ||
-    Object.keys(data.wordProgress).length > 2000
-  )
-    return false
-  if (
-    typeof data.levelClears !== 'object' ||
-    data.levelClears === null ||
-    Array.isArray(data.levelClears) ||
-    Object.keys(data.levelClears).length > 64
-  )
-    return false
-  return true
 }
 
 const server = createServer(async (request, response) => {
