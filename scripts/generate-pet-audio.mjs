@@ -20,6 +20,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const OUT_DIR = join(ROOT, 'public/assets/audio/pet')
 const PYTHON = process.env.PYTHON ?? 'python'
 const VOICE = process.env.TTS_VOICE ?? 'zh-CN-XiaoyiNeural'
+/** 英文台词 / 单词用英式儿童声，避免中文腔 */
+const EN_VOICE = process.env.TTS_EN_VOICE ?? 'en-GB-MaisieNeural'
 const RATE = process.env.TTS_RATE ?? '+5%'
 const FORCE = process.argv.includes('--force')
 
@@ -33,15 +35,45 @@ const LINES = [
   { id: 'feed-full-1', text: '我吃饱了，谢谢！' },
   { id: 'feed-full-2', text: '肚子圆滚滚的，等会儿再喂我吧！' },
   { id: 'feed-no-coins', text: '金币不够啦，去完成关卡赚金币吧。' },
+
+  // 食物台词（与 src/data/foods.ts 的 lines 顺序一一对应）
+  { id: 'food-biscuit-1', text: '咔嚓咔嚓，饼干好脆呀！' },
+  { id: 'food-biscuit-2', text: '小口小口吃，真香！' },
+  { id: 'food-apple-1', text: '苹果甜甜的，好喜欢！' },
+  { id: 'food-apple-2', text: '咬一口苹果，脆脆的！' },
+  { id: 'food-blueberry-1', text: '蓝莓一颗一颗，酸甜酸甜的！' },
+  { id: 'food-blueberry-2', text: '小小的蓝莓，好可爱呀！' },
+  { id: 'food-carrot-1', text: '咔嚓！胡萝卜脆脆的！' },
+  { id: 'food-carrot-2', text: '吃胡萝卜，眼睛亮晶晶！' },
+  { id: 'food-cake-1', text: '哇，是蛋糕！太幸福了！' },
+  { id: 'food-cake-2', text: '蛋糕软软的，甜甜的！' },
+  { id: 'food-vole-1', text: '哇！是田鼠！我要开动啦！' },
+  { id: 'food-vole-2', text: '抓到田鼠啦，好香！' },
+
+  // 英文感叹词（与 foods.ts 的 cheer 对应）
+  { id: 'cheer-biscuit', text: 'Crunchy!', voice: EN_VOICE },
+  { id: 'cheer-apple', text: 'Yummy!', voice: EN_VOICE },
+  { id: 'cheer-blueberry', text: 'Sweet!', voice: EN_VOICE },
+  { id: 'cheer-carrot', text: 'Crunch!', voice: EN_VOICE },
+  { id: 'cheer-cake', text: 'Delicious!', voice: EN_VOICE },
+  { id: 'cheer-vole', text: 'Vole!', voice: EN_VOICE },
+
+  // 食物英文单词（购买时朗读，教孩子认词）
+  { id: 'word-biscuit', text: 'biscuit', voice: EN_VOICE },
+  { id: 'word-apple', text: 'apple', voice: EN_VOICE },
+  { id: 'word-blueberry', text: 'blueberry', voice: EN_VOICE },
+  { id: 'word-carrot', text: 'carrot', voice: EN_VOICE },
+  { id: 'word-cake', text: 'cake', voice: EN_VOICE },
+  { id: 'word-vole', text: 'vole', voice: EN_VOICE },
 ]
 
-function runTts(text, output) {
+function runTts(text, output, voice) {
   return new Promise((resolve, reject) => {
     const args = [
       '-m',
       'edge_tts',
       '--voice',
-      VOICE,
+      voice,
       `--rate=${RATE}`,
       '--text',
       text,
@@ -70,7 +102,7 @@ async function ensureAudio(line) {
   const tmp = `${target}.tmp.mp3`
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {
-      await runTts(line.text, tmp)
+      await runTts(line.text, tmp, line.voice ?? VOICE)
       await rename(tmp, target)
       return 'created'
     } catch (error) {

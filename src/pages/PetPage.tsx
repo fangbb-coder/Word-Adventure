@@ -7,8 +7,6 @@ import { sfx } from '../services/audio'
 import {
   playPetAudio,
   preloadPetAudio,
-  speakChinese,
-  speakEnglish,
   stopSpeaking,
 } from '../services/speech'
 import {
@@ -37,13 +35,16 @@ const FULL_LINE_IDS: string[] = FULL_LINES.map((line) => line.id)
 /** 吃饱时的飘出粒子 */
 const FULL_PARTICLES = ['😋', '✨', '🍡', '💛']
 
+/** 食物相关音频 id：台词 / 英文感叹词 / 英文单词，进入页面时一次性预加载 */
+const FOOD_AUDIO_IDS: string[] = FOODS.flatMap((food) => [
+  ...food.lines.map((_, index) => `food-${food.id}-${index + 1}`),
+  `cheer-${food.id}`,
+  `word-${food.id}`,
+])
+
 type Reaction = 'idle' | 'happy' | 'full' | 'deny'
 
 function pickLine(pool: PetLine[]): PetLine {
-  return pool[Math.floor(Math.random() * pool.length)]
-}
-
-function pickLineText(pool: string[]): string {
   return pool[Math.floor(Math.random() * pool.length)]
 }
 
@@ -75,9 +76,9 @@ export default function PetPage() {
     (item) => item.count > 0,
   )
 
-  // 进入宠物页预加载吃饱台词音频；离开时停止播放并清理计时器
+  // 进入宠物页预加载所有宠物音频；离开时停止播放并清理计时器
   useEffect(() => {
-    preloadPetAudio(FULL_LINE_IDS)
+    preloadPetAudio([...FULL_LINE_IDS, ...FOOD_AUDIO_IDS])
     return () => {
       stopSpeaking()
       if (timerRef.current !== null) window.clearTimeout(timerRef.current)
@@ -115,15 +116,17 @@ export default function PetPage() {
     void playPetAudio(line.id, line.text).finally(() => setSpeaking(false))
   }
 
-  /** 说食物台词（中文）+ 英文感叹词，串行播放 */
-  function sayFoodLine(line: string, cheer: string) {
+  /** 播放食物台词：中文女童声 + 英文感叹词（预生成音频，缺失才回退 Web Speech） */
+  function sayFoodLine(food: FoodDef) {
+    const index = Math.floor(Math.random() * food.lines.length)
+    const line = food.lines[index]
     setMessage(line)
     if (!game.settings.sound) return
     setSpeaking(true)
     void (async () => {
       try {
-        await speakChinese(line)
-        await speakEnglish(cheer)
+        await playPetAudio(`food-${food.id}-${index + 1}`, line)
+        await playPetAudio(`cheer-${food.id}`, food.cheer)
       } finally {
         setSpeaking(false)
       }
@@ -131,10 +134,10 @@ export default function PetPage() {
   }
 
   function buyFood(food: FoodDef) {
-    // 点击即朗读单词，买食物本身就是一次识词
+    // 点击即朗读单词，买食物本身就是一次识词（预生成儿童声）
     if (game.settings.sound) {
       setSpeaking(true)
-      void speakEnglish(food.word).finally(() => setSpeaking(false))
+      void playPetAudio(`word-${food.id}`, food.word).finally(() => setSpeaking(false))
     }
     const outcome = game.buyFood(food.id)
     if (outcome === 'ok') {
@@ -155,7 +158,7 @@ export default function PetPage() {
     const outcome = game.feedPet(foodId)
     if (outcome === 'ok') {
       if (game.settings.sound) sfx.feed()
-      sayFoodLine(pickLineText(food.lines), food.cheer)
+      sayFoodLine(food)
       setNotice('')
       flashReaction('happy', 1500)
       spawnParticles([food.emoji, '❤️', '✨', '💕'], 10)
