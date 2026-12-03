@@ -662,35 +662,59 @@ html[data-orientation='landscape'] body {
   max-width: none;
 }
 
-/* 首页横屏：左列 宠物/每日任务/经验，右列 开始学习/入口/错词本。
+/* 首页横屏：三行两列，每行左右同高、无多余空白。
+   行1 小狐狸 | 开始学习；行2 每日任务 | 四个入口；行3 经验值 | 错词本。
    仅横屏生效，竖屏 DOM 顺序与布局完全不变。 */
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .home-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  column-gap: 1rem;
-  align-items: start;
+  gap: 0.75rem;
+  align-items: stretch;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .home-grid > * {
+  margin-bottom: 0;
+  height: 100%;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .home-pet {
   grid-column: 1;
+  grid-row: 1;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .home-start {
+  grid-column: 2;
   grid-row: 1;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .home-daily {
   grid-column: 1;
   grid-row: 2;
 }
-:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .home-xp {
-  grid-column: 1;
-  grid-row: 3;
-}
-:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .home-start {
-  grid-column: 2;
-  grid-row: 1;
-}
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .home-entries {
   grid-column: 2;
   grid-row: 2;
 }
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .home-entries > * {
+  height: 100%;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .home-xp {
+  grid-column: 1;
+  grid-row: 3;
+}
+/* 没有错词本时，经验值独占整行，不留右列空白 */
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape'])
+  .home-grid:not(:has(.home-wrong))
+  .home-xp {
+  grid-column: 1 / -1;
+}
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .home-wrong {
   grid-column: 2;
   grid-row: 3;
+}
+
+/* 伪横屏滚动强化：旋转层也声明允许纵向手势，避免微信手势被吞 */
+html[data-orientation='fake-landscape'] .app-rotate {
+  touch-action: pan-y;
+}
+/* 物理横屏时滚动交给文档，确保 html/body 都可纵向滚动 */
+html[data-orientation='landscape'] {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }

@@ -60,10 +60,24 @@ export function setOrientationMode(next: OrientationMode): void {
   emit()
 }
 
-/** 按钮点击：竖屏 → 横屏 → 伪横屏 → 竖屏 循环（全部手动，无自动档） */
+/** 设备当前是否物理横屏（系统已横过来） */
+function isPhysicalLandscape(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(orientation: landscape)').matches
+  )
+}
+
+/**
+ * 按钮点击：竖屏 ⇄ 横屏 两态切换，一次到位。
+ * 从竖屏切横屏时：设备已物理横屏 → 用横屏布局（不旋转）；
+ * 设备仍竖屏（如微信里手机竖握）→ 直接伪横屏整页旋转 90°，
+ * 不再经过「横屏排版但不旋转」的中间态。
+ */
 export function cycleOrientationMode(): OrientationMode {
   const next: OrientationMode =
-    mode === 'portrait' ? 'landscape' : mode === 'landscape' ? 'fake-landscape' : 'portrait'
+    mode === 'portrait' ? (isPhysicalLandscape() ? 'landscape' : 'fake-landscape') : 'portrait'
   setOrientationMode(next)
   return next
 }

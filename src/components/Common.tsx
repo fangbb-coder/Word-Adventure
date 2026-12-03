@@ -28,11 +28,11 @@ export function OrientationToggle() {
   const effective = useEffectiveOrientation()
   const isLandscape = effective === 'landscape' || effective === 'fake-landscape'
   const title =
-    mode === 'landscape'
-      ? '横屏布局，点击切换'
-      : mode === 'portrait'
-        ? '竖屏布局，点击切换'
-        : '伪横屏（整页旋转，微信可用），点击切换'
+    mode === 'portrait'
+      ? '竖屏，点击切换横屏'
+      : mode === 'landscape'
+        ? '横屏，点击切回竖屏'
+        : '横屏（整页旋转，微信可用），点击切回竖屏'
   return (
     <button
       type="button"
