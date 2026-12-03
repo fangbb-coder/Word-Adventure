@@ -11,6 +11,7 @@ node_modules
 dist
 dist-ssr
 *.local
+*.tar.gz
 
 # 环境变量（含服务器共享密钥），禁止入库
 .env
