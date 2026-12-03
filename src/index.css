@@ -656,3 +656,41 @@ html[data-orientation='landscape'] body {
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-y: auto;
 }
+
+/* ===== 横屏专用布局：内容铺满全宽，不再沿用竖屏窄栏限宽 ===== */
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .page-shell > div {
+  max-width: none;
+}
+
+/* 首页横屏：左列 宠物/每日任务/经验，右列 开始学习/入口/错词本。
+   仅横屏生效，竖屏 DOM 顺序与布局完全不变。 */
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 1rem;
+  align-items: start;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .home-pet {
+  grid-column: 1;
+  grid-row: 1;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .home-daily {
+  grid-column: 1;
+  grid-row: 2;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .home-xp {
+  grid-column: 1;
+  grid-row: 3;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .home-start {
+  grid-column: 2;
+  grid-row: 1;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .home-entries {
+  grid-column: 2;
+  grid-row: 2;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .home-wrong {
+  grid-column: 2;
+  grid-row: 3;
+}

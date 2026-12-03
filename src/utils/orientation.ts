@@ -1,33 +1,35 @@
 import { useSyncExternalStore } from 'react'
 
 /**
- * 屏幕方向适配：
- * - auto：跟随设备旋转（matchMedia orientation），手机横过来自动切换横屏布局
- * - landscape / portrait：用户点按钮手动锁定，覆盖设备方向
- * - fake-landscape：伪横屏，整页旋转 90° 渲染。微信内置浏览器常常不跟随
- *   系统旋转，此时用伪横屏保证横屏布局可用。
+ * 屏幕方向适配（纯手动，不再自动跟随设备旋转）：
+ * - portrait：竖屏布局（默认）
+ * - landscape：横屏布局，内容铺满全宽
+ * - fake-landscape：伪横屏，整页旋转 90° 渲染。微信内置浏览器不跟随系统旋转，
+ *   用伪横屏保证横屏布局可用。
  *
- * 偏好仅存本地 localStorage（独立 key），不进同步数据，避免多设备互相覆盖、
- * 也不会污染学习进度。
+ * 用户点右下角按钮手动切换；偏好仅存本地 localStorage（独立 key），
+ * 不进同步数据，避免多设备互相覆盖、也不污染学习进度。
  */
 
-export type OrientationMode = 'auto' | 'landscape' | 'portrait' | 'fake-landscape'
-export type EffectiveOrientation = 'landscape' | 'portrait' | 'fake-landscape'
+export type OrientationMode = 'landscape' | 'portrait' | 'fake-landscape'
+export type EffectiveOrientation = OrientationMode
 
 const STORAGE_KEY = 'word-adventure:orientation'
+const DEFAULT_MODE: OrientationMode = 'portrait'
 
 function readStoredMode(): OrientationMode {
-  if (typeof window === 'undefined') return 'auto'
+  if (typeof window === 'undefined') return DEFAULT_MODE
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY)
     if (raw === 'landscape' || raw === 'portrait' || raw === 'fake-landscape') return raw
   } catch {
-    // 隐私模式或存储不可用时回退 auto
+    // 隐私模式或存储不可用时回退默认竖屏
   }
-  return 'auto'
+  // 历史 auto 值或其它异常值统一归为竖屏：方向只由用户手动决定
+  return DEFAULT_MODE
 }
 
-let mode: OrientationMode = typeof window === 'undefined' ? 'auto' : readStoredMode()
+let mode: OrientationMode = readStoredMode()
 const listeners = new Set<() => void>()
 
 function emit(): void {
@@ -50,8 +52,7 @@ export function setOrientationMode(next: OrientationMode): void {
   mode = next
   if (typeof window !== 'undefined') {
     try {
-      if (next === 'auto') window.localStorage.removeItem(STORAGE_KEY)
-      else window.localStorage.setItem(STORAGE_KEY, next)
+      window.localStorage.setItem(STORAGE_KEY, next)
     } catch {
       // 存储失败不影响本次切换
     }
@@ -59,52 +60,20 @@ export function setOrientationMode(next: OrientationMode): void {
   emit()
 }
 
-/** 按钮点击：auto → landscape → portrait → fake-landscape → auto 循环 */
+/** 按钮点击：竖屏 → 横屏 → 伪横屏 → 竖屏 循环（全部手动，无自动档） */
 export function cycleOrientationMode(): OrientationMode {
   const next: OrientationMode =
-    mode === 'auto'
-      ? 'landscape'
-      : mode === 'landscape'
-        ? 'portrait'
-        : mode === 'portrait'
-          ? 'fake-landscape'
-          : 'auto'
+    mode === 'portrait' ? 'landscape' : mode === 'landscape' ? 'fake-landscape' : 'portrait'
   setOrientationMode(next)
   return next
 }
 
-function detectOrientation(): EffectiveOrientation {
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-    return 'portrait'
-  }
-  return window.matchMedia('(orientation: landscape)').matches ? 'landscape' : 'portrait'
-}
-
 export function getEffectiveOrientation(): EffectiveOrientation {
-  if (mode === 'auto') return detectOrientation()
   return mode
 }
 
-// 设备旋转时通知 auto 模式的订阅者重新渲染
-if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
-  const mql = window.matchMedia('(orientation: landscape)')
-  const onChange = (): void => {
-    if (mode === 'auto') emit()
-  }
-  if (typeof mql.addEventListener === 'function') {
-    mql.addEventListener('change', onChange)
-  } else if (typeof mql.addListener === 'function') {
-    // Safari < 14 兼容
-    mql.addListener(onChange)
-  }
-}
-
 export function useEffectiveOrientation(): EffectiveOrientation {
-  return useSyncExternalStore(
-    subscribe,
-    getEffectiveOrientation,
-    getEffectiveOrientation,
-  )
+  return useSyncExternalStore(subscribe, getEffectiveOrientation, getEffectiveOrientation)
 }
 
 export function useOrientationMode(): OrientationMode {

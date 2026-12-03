@@ -33,7 +33,9 @@ export default function HomePage() {
         </div>
       </header>
 
-      <section className="card mb-4 px-5 py-4">
+      {/* 竖屏保持原有纵向顺序；横屏由 CSS 把各块分配到左右两列，充分利用全宽 */}
+      <div className="home-grid">
+      <section className="home-xp card mb-4 px-5 py-4">
         <div className="mb-2 flex items-center justify-between text-xs font-bold text-[var(--color-ink-soft)]">
           <span>经验值</span>
           <span>
@@ -49,7 +51,7 @@ export default function HomePage() {
         </p>
       </section>
 
-      <section className="card mb-4 flex items-center gap-4 px-5 py-4">
+      <section className="home-pet card mb-4 flex items-center gap-4 px-5 py-4">
         <div className="grid h-16 w-16 place-items-center rounded-3xl bg-gradient-to-br from-[#ffe9cf] to-[#ffd3b0]">
           <KikoIcon className="h-14 w-14" animate={!game.settings.reduceMotion} />
         </div>
@@ -63,7 +65,7 @@ export default function HomePage() {
         <EntryButton to="/pet" icon="🍎" label="喂养" />
       </section>
 
-      <section className="card mb-5 px-5 py-4">
+      <section className="home-daily card mb-5 px-5 py-4">
         <div className="flex items-center justify-between">
           <div>
             <p className="text-xs font-bold text-[var(--color-ink-soft)]">每日任务</p>
@@ -83,12 +85,12 @@ export default function HomePage() {
       <button
         type="button"
         onClick={() => navigate(`/play/${nextLevel.id}`)}
-        className="btn-primary mb-4 h-16 w-full text-lg"
+        className="home-start btn-primary mb-4 h-16 w-full text-lg"
       >
         ⚔️ 开始学习 · 第 {nextLevel.id} 关 · 8 词
       </button>
 
-      <div className="mb-4 grid grid-cols-4 gap-3">
+      <div className="home-entries mb-4 grid grid-cols-4 gap-3">
         <EntryButton to="/map" icon="🗺️" label="冒险地图" />
         <EntryButton to="/words" icon="📖" label="单词图鉴" />
         <EntryButton to="/pet" icon={<KikoIcon className="h-7 w-7" animate={false} />} label="我的宠物" />
@@ -99,12 +101,13 @@ export default function HomePage() {
         <button
           type="button"
           onClick={() => navigate('/words?filter=wrong')}
-          className="card w-full px-5 py-4 text-left"
+          className="home-wrong card w-full px-5 py-4 text-left"
         >
           <p className="text-sm font-extrabold">📕 错词本 · {game.wrongBook.length} 个</p>
           <p className="text-xs text-[var(--color-ink-soft)]">去复习这些还不熟的单词 →</p>
         </button>
       )}
+      </div>
     </PageShell>
   )
 }
