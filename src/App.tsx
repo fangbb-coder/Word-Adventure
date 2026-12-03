@@ -38,20 +38,23 @@ export default function App() {
 
   return (
     <>
-      {/* 伪横屏时整页旋转 90°，普通模式下无副作用 */}
-      <div className="app-rotate">
-        <HashRouter>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/map" element={<AdventurePage />} />
-            <Route path="/play/:levelId" element={<SpellingPage />} />
-            <Route path="/result" element={<ResultPage />} />
-            <Route path="/pet" element={<PetPage />} />
-            <Route path="/words" element={<WordBookPage />} />
-            <Route path="/parent" element={<ParentPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </HashRouter>
+      {/* 伪横屏：外层 fake-viewport 负责滚动（不带 transform），内层 app-rotate 只负责旋转。
+          微信/iOS 对 transform + fixed + overflow 的容器不响应触摸滚动，必须分层。 */}
+      <div className="fake-viewport">
+        <div className="app-rotate">
+          <HashRouter>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/map" element={<AdventurePage />} />
+              <Route path="/play/:levelId" element={<SpellingPage />} />
+              <Route path="/result" element={<ResultPage />} />
+              <Route path="/pet" element={<PetPage />} />
+              <Route path="/words" element={<WordBookPage />} />
+              <Route path="/parent" element={<ParentPage />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </HashRouter>
+        </div>
       </div>
       {/* 全局横竖屏切换：覆盖所有页面，含未套 PageShell 的答题页 */}
       <OrientationToggle />

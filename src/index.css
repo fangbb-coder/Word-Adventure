@@ -618,21 +618,27 @@ html[data-orientation='fake-landscape'] body {
   overflow: hidden;
   height: 100%;
 }
-html[data-orientation='fake-landscape'] .app-rotate {
+/* 滚动层：fixed 铺满视口、负责纵向滚动，自身不带 transform，
+   否则微信/iOS WebView 不响应触摸滚动 */
+html[data-orientation='fake-landscape'] .fake-viewport {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vh;
-  height: 100vw;
-  transform: rotate(90deg) translateY(-100%);
-  transform-origin: top left;
+  inset: 0;
   overflow-x: hidden;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+}
+/* 旋转层：只负责旋转 90°，高度由内容撑开，滚动交给外层 */
+html[data-orientation='fake-landscape'] .app-rotate {
+  width: 100vh;
+  min-height: 100vw;
+  transform: rotate(90deg) translateY(-100%);
+  transform-origin: top left;
 }
 /* 旋转后高度以 100vw 为准，避免 min-h-screen 撑出空白 */
 html[data-orientation='fake-landscape'] .app-rotate .page-shell {
-  min-height: 100%;
+  min-height: 100vw;
 }
 
 /* 拼写字母槽位：竖屏限制宽度，长单词自动换成上下两行 */
