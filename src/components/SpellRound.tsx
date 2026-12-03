@@ -259,7 +259,7 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
         <span className="text-xs text-[var(--color-ink-soft)]">{subtitle ?? '连续答对会延长复习间隔'}</span>
       </div>
 
-      <div className="landscape-grid">
+      <div>
       <section
         className={`card mb-4 px-5 py-6 text-center ${status === 'wrong' ? 'animate-shake' : 'animate-pop'}`}
       >
@@ -335,7 +335,7 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
             aria-label="输入英文单词，输入完整后自动判定"
             className="absolute inset-0 z-10 h-full w-full cursor-text rounded-xl bg-transparent text-transparent caret-transparent opacity-0"
           />
-          <div className="flex max-w-full flex-wrap items-center justify-center gap-x-4 gap-y-2">
+          <div className="spell-slots mx-auto flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-2">
             {layout.map((group) => (
               <div key={group.start} className="flex max-w-full flex-wrap justify-center gap-1 sm:gap-1.5">
                 {Array.from({ length: group.length }).map((_, offset) => {

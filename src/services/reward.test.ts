@@ -136,12 +136,12 @@ describe('饱食度衰减', () => {
     expect(getDecayedFullness({ fullness: 100, lastFedAt }, now)).toBe(100)
   })
 
-  it('过一个自然日衰减 25', () => {
+  it('跨到第二天饱食度归零', () => {
     const lastFedAt = new Date(2026, 10, 30, 23, 0, 0).toISOString()
-    expect(getDecayedFullness({ fullness: 100, lastFedAt }, now)).toBe(75)
+    expect(getDecayedFullness({ fullness: 100, lastFedAt }, now)).toBe(0)
   })
 
-  it('连续多日衰减到 0 后不再为负', () => {
+  it('连续多日仍为 0，不为负', () => {
     const lastFedAt = new Date(2026, 10, 27, 0, 0, 0).toISOString()
     expect(getDecayedFullness({ fullness: 100, lastFedAt }, now)).toBe(0)
   })

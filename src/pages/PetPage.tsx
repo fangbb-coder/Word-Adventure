@@ -225,7 +225,10 @@ export default function PetPage() {
     <PageShell>
       <TopBar title="我的宠物" />
 
+      {/* 横屏：左列小狐狸，右列商店 + 库存，尽量一屏显示 */}
+      <div className="landscape-grid">
       <section ref={stageRef} className="card mb-4 px-6 py-6 text-center">
+        <div className="flex justify-center">
         <KikoStage
           reaction={reaction}
           message={message}
@@ -234,6 +237,7 @@ export default function PetPage() {
           reduceMotion={reduceMotion}
           particles={particles}
         />
+        </div>
         <h1 className="text-2xl font-extrabold">{game.pet.name}</h1>
         <p className="text-sm text-[var(--color-ink-soft)]">
           宠物等级 Lv.{petLevel} · 累计喂养 {game.totalFeeds} 次 · 玩家等级 Lv.{playerLevel}
@@ -261,6 +265,7 @@ export default function PetPage() {
         </div>
       </section>
 
+      <div>
       <section className="card mb-4 px-5 py-5">
         <div className="flex items-center justify-between">
           <p className="text-sm font-extrabold">🛒 食物商店</p>
@@ -348,6 +353,8 @@ export default function PetPage() {
           </div>
         )}
       </section>
+      </div>
+      </div>
 
       <section className="card px-5 py-4">
         <p className="text-sm font-extrabold">成长记录</p>

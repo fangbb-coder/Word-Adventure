@@ -26,7 +26,7 @@ export function createDefaultData(): GameData {
       name: '小狐狸',
       level: 1,
       xp: 0,
-      fullness: 80,
+      fullness: 0,
       lastFedAt: '',
     },
     levelClears: {},

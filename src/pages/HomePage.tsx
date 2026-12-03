@@ -15,7 +15,9 @@ export default function HomePage() {
   const nextLevel = nextLevelToPlay(game)
   const dueToday = WORDS.filter((word) => {
     const item = game.wordProgress[word.id]
-    return !item || !item.nextReviewAt || new Date(item.nextReviewAt).getTime() <= Date.now()
+    // 只统计已学过且到期的词，未学的不算复习
+    if (!item) return false
+    return !item.nextReviewAt || new Date(item.nextReviewAt).getTime() <= Date.now()
   }).length
 
   return (

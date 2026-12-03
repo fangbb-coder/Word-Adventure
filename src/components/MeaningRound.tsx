@@ -207,7 +207,6 @@ export default function MeaningRound({
   }
 
   const progressPercent = ((index + (status === 'correct' ? 1 : 0)) / words.length) * 100
-  const dragMeaning = drag ? question.options.find((option) => option.id === drag.optionId)?.meaning : ''
   const revealed = status !== 'answering'
 
   return (
@@ -336,15 +335,6 @@ export default function MeaningRound({
           )
         })}
       </div>
-
-      {drag && dragMeaning && (
-        <div
-          className="pointer-events-none fixed z-50 -translate-x-1/2 -translate-y-1/2 rotate-[-4deg] rounded-2xl bg-white px-4 py-3 text-sm font-extrabold text-[var(--color-primary-deep)] shadow-2xl ring-2 ring-[var(--color-primary)]"
-          style={{ left: drag.x, top: drag.y }}
-        >
-          {dragMeaning}
-        </div>
-      )}
 
       <div className="mt-4 flex gap-3">
         <button type="button" onClick={onExit} className="btn-soft h-14 flex-1">

@@ -634,3 +634,19 @@ html[data-orientation='fake-landscape'] .app-rotate {
 html[data-orientation='fake-landscape'] .app-rotate .page-shell {
   min-height: 100%;
 }
+
+/* 拼写字母槽位：竖屏限制宽度，长单词自动换成上下两行 */
+.spell-slots {
+  max-width: 280px;
+}
+html[data-orientation='landscape'] .spell-slots,
+html[data-orientation='fake-landscape'] .spell-slots {
+  max-width: none;
+}
+
+/* 横屏内容可能超过一屏，允许上下拖动/滚动 */
+html[data-orientation='landscape'] body {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: auto;
+}

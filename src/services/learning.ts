@@ -93,6 +93,8 @@ export function dueCount(
 ): number {
   return levelWords.filter((word) => {
     const item = progress[word.id]
-    return !item || !item.nextReviewAt || new Date(item.nextReviewAt).getTime() <= now.getTime()
+    // 从未学过的词不算「到期复习」
+    if (!item) return false
+    return !item.nextReviewAt || new Date(item.nextReviewAt).getTime() <= now.getTime()
   }).length
 }

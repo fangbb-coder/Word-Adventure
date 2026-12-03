@@ -21,8 +21,6 @@ export const XP_PER_LEVEL = 100
 /** 宠物养成线：等级只由「累计喂养次数」决定，避免孩子攒分不花 */
 export const FEEDS_PER_PET_LEVEL = 5
 export const FULLNESS_MAX = 100
-/** 饱食度每个自然日衰减 */
-export const FULLNESS_DECAY_PER_DAY = 25
 
 /** 星级：正确率 ≥90% 三星，≥70% 两星，其余一星 */
 export function starsFor(correct: number, total: number): 1 | 2 | 3 {
@@ -173,5 +171,6 @@ export function getDecayedFullness(
   if (Number.isNaN(lastFed) || lastFed <= 0) return stored
   const days = diffNaturalDays(lastFed, now)
   if (days <= 0) return stored
-  return Math.max(0, stored - days * FULLNESS_DECAY_PER_DAY)
+  // 每天从 0 开始：饱食度不跨天累计，让孩子每天回来喂一次
+  return 0
 }

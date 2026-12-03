@@ -72,12 +72,14 @@ export default function ParentPage() {
     const attempts = correct + incorrect
     const due = WORDS.filter((word) => {
       const item = game.wordProgress[word.id]
-      return !item?.nextReviewAt || new Date(item.nextReviewAt).getTime() <= Date.now()
+      // 只统计已学过且到期的词
+      if (!item) return false
+      return !item.nextReviewAt || new Date(item.nextReviewAt).getTime() <= Date.now()
     }).length
     const topWrong = progressList
       .filter((item) => item.incorrectCount > 0)
       .sort((a, b) => b.incorrectCount - a.incorrectCount)
-      .slice(0, 5)
+      .slice(0, 10)
       .map((item) => ({ id: item.wordId, count: item.incorrectCount }))
     return { correct, incorrect, attempts, due, topWrong }
   }, [game.wordProgress])
