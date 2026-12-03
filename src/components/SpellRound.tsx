@@ -4,6 +4,7 @@ import type { QuestionType, WordEntry } from '../types'
 import { sfx } from '../services/audio'
 import { speakWord, stopSpeaking } from '../services/speech'
 import { useGame } from '../store/gameStore'
+import { useEffectiveOrientation } from '../utils/orientation'
 import { PageShell, WordArt } from './Common'
 import {
   composeAnswer,
@@ -20,6 +21,9 @@ const TYPE_LABEL: Record<QuestionType, { title: string; hint: string }> = {
   listen: { title: '听音拼单词', hint: '听发音，用键盘拼出来' },
   puzzle: { title: '快速拼写', hint: '看中文意思，用键盘拼出单词' },
 }
+
+/** 横屏内置键盘键位（系统输入法在伪横屏下无法随页面旋转，只能用应用内键盘） */
+const KEY_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((row) => row.split(''))
 
 export interface SpellRoundResult {
   correct: number
@@ -38,6 +42,9 @@ interface SpellRoundProps {
 
 export default function SpellRound({ words, title, subtitle, onFinish, onExit }: SpellRoundProps) {
   const game = useGame()
+  const orientation = useEffectiveOrientation()
+  // 横屏（含伪横屏）禁用系统输入法，改用应用内键盘：系统键盘不会跟随页面旋转
+  const virtualKeyboard = orientation !== 'portrait'
 
   const [index, setIndex] = useState(0)
   const word = words[index]
@@ -90,9 +97,9 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
     if (game.settings.autoSpeak && questionTypeFor(index, words.length) === 'listen') {
       void playWord(word.word, word.id, true)
     }
-    const focusTimer = window.setTimeout(() => inputRef.current?.focus(), 50)
+    const focusTimer = virtualKeyboard ? null : window.setTimeout(() => inputRef.current?.focus(), 50)
     return () => {
-      window.clearTimeout(focusTimer)
+      if (focusTimer) window.clearTimeout(focusTimer)
       stopSpeaking()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -142,6 +149,20 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
 
   function resetInput() {
     setTyped('')
+    setCheckedKey('')
+  }
+
+  /** 内置键盘：追加一个字母 */
+  function appendLetter(letter: string) {
+    if (status === 'correct' || showAnswer) return
+    setTyped((prev) => (prev.length >= letterCount ? prev : prev + letter))
+    setCheckedKey('')
+  }
+
+  /** 内置键盘：删除最后一个字母 */
+  function deleteLetter() {
+    if (status === 'correct' || showAnswer) return
+    setTyped((prev) => prev.slice(0, -1))
     setCheckedKey('')
   }
 
@@ -261,7 +282,7 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
 
       <div>
       <section
-        className={`card mb-4 px-5 py-6 text-center ${status === 'wrong' ? 'animate-shake' : 'animate-pop'}`}
+        className={`spell-face card mb-4 px-5 py-6 text-center ${status === 'wrong' ? 'animate-shake' : 'animate-pop'}`}
       >
         {/* 三种题型给出不同的线索：看图 / 听音 / 看中文意思，互不重复 */}
         {type === 'picture' && (
@@ -317,13 +338,14 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
         )}
       </section>
 
-      <section className="card mb-4 px-4 py-5">
+      <section className="spell-input card mb-4 px-4 py-5">
         <div className="relative">
           <input
             ref={inputRef}
             value={typed}
             onChange={handleTyping}
             disabled={inputLocked}
+            readOnly={virtualKeyboard}
             type="text"
             inputMode="text"
             lang="en"
@@ -370,17 +392,49 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
         </div>
 
         <p className="mt-3 text-center text-xs font-bold text-[var(--color-ink-soft)]">
-          点击方框，用键盘直接输入字母；输入完整会自动判定
+          {virtualKeyboard ? '点击下方字母键拼写，输满后自动判定' : '点击方框，用键盘直接输入字母；输入完整会自动判定'}
         </p>
 
+        {virtualKeyboard && (
+          <div className="spell-keyboard mt-3 select-none">
+            {KEY_ROWS.map((row) => (
+              <div key={row.join('')} className="mb-1 flex justify-center gap-1">
+                {row.map((key) => (
+                  <button
+                    key={key}
+                    type="button"
+                    disabled={inputLocked}
+                    onClick={() => appendLetter(key)}
+                    className="spell-key"
+                  >
+                    {key}
+                  </button>
+                ))}
+              </div>
+            ))}
+            <div className="mt-1 flex justify-center">
+              <button
+                type="button"
+                disabled={inputLocked}
+                onClick={deleteLetter}
+                className="spell-key spell-key-wide"
+              >
+                ⌫ 删除
+              </button>
+            </div>
+          </div>
+        )}
+
         <div className="mt-4 flex items-center justify-center gap-3">
-          <button
-            type="button"
-            onClick={() => inputRef.current?.focus()}
-            className="btn-soft h-11 px-5 text-sm"
-          >
-            ⌨️ 键盘输入
-          </button>
+          {!virtualKeyboard && (
+            <button
+              type="button"
+              onClick={() => inputRef.current?.focus()}
+              className="btn-soft h-11 px-5 text-sm"
+            >
+              ⌨️ 键盘输入
+            </button>
+          )}
           <button
             type="button"
             onClick={() => void playWord(word.word, word.id)}

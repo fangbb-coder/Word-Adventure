@@ -618,16 +618,17 @@ html[data-orientation='fake-landscape'] body {
   overflow: hidden;
   height: 100%;
 }
-/* 滚动层：fixed 铺满视口、负责纵向滚动，自身不带 transform，
-   否则微信/iOS WebView 不响应触摸滚动 */
+/* 滚动层：fixed 铺满视口、负责滚动，自身不带 transform，
+   否则微信/iOS WebView 不响应触摸滚动。
+   注意必须双轴 auto：页面旋转 90° 后，内容纵向增长对应的是物理横向，
+   只设 overflow-y 会导致横握手机上下滑动完全滚不动。 */
 html[data-orientation='fake-landscape'] .fake-viewport {
   position: fixed;
   inset: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
+  overflow: auto;
   -webkit-overflow-scrolling: touch;
-  overscroll-behavior-y: contain;
-  touch-action: pan-y;
+  overscroll-behavior: contain;
+  touch-action: pan-x pan-y;
 }
 /* 旋转层：只负责旋转 90°，高度由内容撑开，滚动交给外层 */
 html[data-orientation='fake-landscape'] .app-rotate {
@@ -709,12 +710,98 @@ html[data-orientation='landscape'] body {
   grid-row: 3;
 }
 
-/* 伪横屏滚动强化：旋转层也声明允许纵向手势，避免微信手势被吞 */
+/* 伪横屏滚动强化：旋转层也声明允许手势，避免微信手势被吞 */
 html[data-orientation='fake-landscape'] .app-rotate {
-  touch-action: pan-y;
+  touch-action: pan-x pan-y;
 }
 /* 物理横屏时滚动交给文档，确保 html/body 都可纵向滚动 */
-html[data-orientation='landscape'] {
+html[data-orientation='landscape'],
+html[data-orientation='landscape'] body {
   overflow-y: auto;
+  overflow-x: hidden;
+  height: auto;
+  min-height: 100%;
   -webkit-overflow-scrolling: touch;
+}
+
+/* ===== 宠物页横屏：左上小狐狸，右上商店 + 我的食物，下方成长记录 ===== */
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .pet-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: stretch;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .pet-stage {
+  grid-column: 1;
+  grid-row: 1;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .pet-side {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .pet-side > .card {
+  margin-bottom: 0;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .pet-growth {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+/* ===== 学习页横屏：压缩题面高度，配合内置键盘在一屏内完成 ===== */
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-face,
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-input {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-face .word-art {
+  height: 4.5rem;
+  width: 4.5rem;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-face .text-7xl {
+  font-size: 2.75rem;
+  line-height: 1;
+}
+
+/* 内置字母键盘（仅横屏渲染）：系统输入法无法跟随伪横屏旋转 */
+.spell-keyboard {
+  touch-action: manipulation;
+}
+.spell-key {
+  display: grid;
+  place-items: center;
+  min-width: 1.9rem;
+  height: 2rem;
+  padding: 0 0.15rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgb(201 195 224 / 0.7);
+  background: #fff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--color-ink);
+  transition: transform 0.1s ease, background 0.1s ease;
+}
+.spell-key:active {
+  transform: scale(0.94);
+  background: #eef1ff;
+}
+.spell-key:disabled {
+  opacity: 0.45;
+}
+.spell-key-wide {
+  min-width: 4.5rem;
+  padding: 0 0.75rem;
+}
+@media (min-width: 640px) {
+  .spell-key {
+    min-width: 2.2rem;
+    height: 2.2rem;
+    font-size: 0.95rem;
+  }
 }

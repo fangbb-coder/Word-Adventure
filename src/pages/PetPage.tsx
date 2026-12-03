@@ -225,9 +225,9 @@ export default function PetPage() {
     <PageShell>
       <TopBar title="我的宠物" />
 
-      {/* 横屏：左列小狐狸，右列商店 + 库存，尽量一屏显示 */}
-      <div className="landscape-grid">
-      <section ref={stageRef} className="card mb-4 px-6 py-6 text-center">
+      {/* 横屏：左上小狐狸，右上商店 + 我的食物，下方成长记录，整屏对齐无空白 */}
+      <div className="pet-grid">
+      <section ref={stageRef} className="pet-stage card mb-4 px-6 py-6 text-center">
         <div className="flex justify-center">
         <KikoStage
           reaction={reaction}
@@ -265,7 +265,7 @@ export default function PetPage() {
         </div>
       </section>
 
-      <div>
+      <div className="pet-side">
       <section className="card mb-4 px-5 py-5">
         <div className="flex items-center justify-between">
           <p className="text-sm font-extrabold">🛒 食物商店</p>
@@ -354,9 +354,8 @@ export default function PetPage() {
         )}
       </section>
       </div>
-      </div>
 
-      <section className="card px-5 py-4">
+      <section className="pet-growth card px-5 py-4">
         <p className="text-sm font-extrabold">成长记录</p>
         <div className="mt-2 grid grid-cols-2 gap-2 text-center text-sm">
           <div className="rounded-2xl bg-white/70 px-2 py-3">
@@ -369,6 +368,7 @@ export default function PetPage() {
           </div>
         </div>
       </section>
+      </div>
 
       {dragGhost && ghostFood && (
         <div
