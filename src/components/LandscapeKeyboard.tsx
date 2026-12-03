@@ -1,0 +1,77 @@
+/**
+ * 横屏内置键盘。
+ *
+ * 系统输入法由操作系统控制，伪横屏（整页旋转 90°）时不会跟着旋转，
+ * 会出现在屏幕侧面且保持竖屏方向。因此横屏时输入框一律设为只读，
+ * 改用这个页面内绘制的键盘，方向与布局完全可控。
+ */
+
+const LETTER_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((row) => row.split(''))
+const DIGIT_ROW = '1234567890'.split('')
+const NUMERIC_ROWS = [
+  ['1', '2', '3'],
+  ['4', '5', '6'],
+  ['7', '8', '9'],
+  ['0'],
+]
+
+interface LandscapeKeyboardProps {
+  /** letters：字母 + 数字行；numeric：纯数字（密码等） */
+  layout?: 'letters' | 'numeric'
+  onKey: (key: string) => void
+  onDelete: () => void
+  disabled?: boolean
+}
+
+export default function LandscapeKeyboard({
+  layout = 'letters',
+  onKey,
+  onDelete,
+  disabled = false,
+}: LandscapeKeyboardProps) {
+  const numeric = layout === 'numeric'
+  return (
+    <div className="spell-keyboard mt-2 select-none">
+      {(numeric ? NUMERIC_ROWS : LETTER_ROWS).map((row) => (
+        <div key={row.join('')} className="mb-1 flex justify-center gap-1">
+          {row.map((key) => (
+            <button
+              key={key}
+              type="button"
+              disabled={disabled}
+              onClick={() => onKey(key)}
+              className="spell-key"
+            >
+              {key}
+            </button>
+          ))}
+        </div>
+      ))}
+      {!numeric && (
+        <div className="mb-1 flex justify-center gap-1">
+          {DIGIT_ROW.map((key) => (
+            <button
+              key={key}
+              type="button"
+              disabled={disabled}
+              onClick={() => onKey(key)}
+              className="spell-key"
+            >
+              {key}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="mt-1 flex justify-center">
+        <button
+          type="button"
+          disabled={disabled}
+          onClick={onDelete}
+          className="spell-key spell-key-wide"
+        >
+          ⌫ 删除
+        </button>
+      </div>
+    </div>
+  )
+}

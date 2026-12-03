@@ -586,8 +586,8 @@ button:disabled {
 html[data-orientation='landscape'] .page-shell,
 html[data-orientation='fake-landscape'] .page-shell {
   /* 横屏垂直空间紧张，收紧上下留白 */
-  padding-top: 0.75rem;
-  padding-bottom: 1rem;
+  padding-top: 0.35rem;
+  padding-bottom: 0.5rem;
 }
 
 /* 横屏：题面卡片与输入卡片并排，充分利用宽屏，减少垂直滚动 */
@@ -629,6 +629,11 @@ html[data-orientation='fake-landscape'] .fake-viewport {
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
   touch-action: pan-x pan-y;
+  /* 隐藏滚动条：否则 100vw 会比可视宽度多出滚动条宽度，导致误判为超出一屏 */
+  scrollbar-width: none;
+}
+html[data-orientation='fake-landscape'] .fake-viewport::-webkit-scrollbar {
+  display: none;
 }
 /* 旋转层：只负责旋转 90°，高度由内容撑开，滚动交给外层 */
 html[data-orientation='fake-landscape'] .app-rotate {
@@ -754,19 +759,56 @@ html[data-orientation='landscape'] body {
   grid-row: 2;
 }
 
-/* ===== 学习页横屏：压缩题面高度，配合内置键盘在一屏内完成 ===== */
+/* ===== 学习页横屏：题面与输入左右两列 + 整体缩小，保证默认一屏显示完整流程 ===== */
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-body > .card {
+  margin-bottom: 0;
+  height: 100%;
+}
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-face,
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-input {
-  padding-top: 0.75rem;
-  padding-bottom: 0.75rem;
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-face .word-art {
-  height: 4.5rem;
-  width: 4.5rem;
+  height: 3.25rem;
+  width: 3.25rem;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-face .text-7xl {
-  font-size: 2.75rem;
+  font-size: 2.25rem;
   line-height: 1;
+}
+/* 横屏空间紧张：提示文字与重复的试听按钮隐藏，题面里已有「听发音」 */
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-tip,
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-actions {
+  display: none;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-footer button {
+  height: 2.5rem;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-header,
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-type-row {
+  margin-bottom: 0.45rem;
+}
+/* 槽位是内联尺寸，横屏需要强制缩小才能整屏放下 */
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-slots span {
+  height: 2rem !important;
+  width: 2rem !important;
+  font-size: 0.9rem !important;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-keyboard .spell-key {
+  height: 1.6rem;
+  min-width: 1.7rem;
+  font-size: 0.75rem;
+  border-radius: 0.4rem;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-keyboard .spell-key-wide {
+  min-width: 4rem;
 }
 
 /* 内置字母键盘（仅横屏渲染）：系统输入法无法跟随伪横屏旋转 */

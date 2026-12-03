@@ -6,6 +6,7 @@ import { speakWord, stopSpeaking } from '../services/speech'
 import { useGame } from '../store/gameStore'
 import { useEffectiveOrientation } from '../utils/orientation'
 import { PageShell, WordArt } from './Common'
+import LandscapeKeyboard from './LandscapeKeyboard'
 import {
   composeAnswer,
   fillableCount,
@@ -21,9 +22,6 @@ const TYPE_LABEL: Record<QuestionType, { title: string; hint: string }> = {
   listen: { title: '听音拼单词', hint: '听发音，用键盘拼出来' },
   puzzle: { title: '快速拼写', hint: '看中文意思，用键盘拼出单词' },
 }
-
-/** 横屏内置键盘键位（系统输入法在伪横屏下无法随页面旋转，只能用应用内键盘） */
-const KEY_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((row) => row.split(''))
 
 export interface SpellRoundResult {
   correct: number
@@ -248,7 +246,7 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
 
   return (
     <PageShell narrow>
-      <div className="mb-3 flex items-center gap-3">
+      <div className="spell-header mb-3 flex items-center gap-3">
         <button
           type="button"
           aria-label="退出关卡"
@@ -273,14 +271,14 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
         </div>
       </div>
 
-      <div className="mb-3 flex items-center justify-between">
+      <div className="spell-type-row mb-3 flex items-center justify-between">
         <span className="rounded-full bg-[#eef1ff] px-3 py-1 text-xs font-extrabold text-[var(--color-primary-deep)]">
           {label.title}
         </span>
         <span className="text-xs text-[var(--color-ink-soft)]">{subtitle ?? '连续答对会延长复习间隔'}</span>
       </div>
 
-      <div>
+      <div className="spell-body">
       <section
         className={`spell-face card mb-4 px-5 py-6 text-center ${status === 'wrong' ? 'animate-shake' : 'animate-pop'}`}
       >
@@ -391,41 +389,19 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
           </div>
         </div>
 
-        <p className="mt-3 text-center text-xs font-bold text-[var(--color-ink-soft)]">
+        <p className="spell-tip mt-3 text-center text-xs font-bold text-[var(--color-ink-soft)]">
           {virtualKeyboard ? '点击下方字母键拼写，输满后自动判定' : '点击方框，用键盘直接输入字母；输入完整会自动判定'}
         </p>
 
         {virtualKeyboard && (
-          <div className="spell-keyboard mt-3 select-none">
-            {KEY_ROWS.map((row) => (
-              <div key={row.join('')} className="mb-1 flex justify-center gap-1">
-                {row.map((key) => (
-                  <button
-                    key={key}
-                    type="button"
-                    disabled={inputLocked}
-                    onClick={() => appendLetter(key)}
-                    className="spell-key"
-                  >
-                    {key}
-                  </button>
-                ))}
-              </div>
-            ))}
-            <div className="mt-1 flex justify-center">
-              <button
-                type="button"
-                disabled={inputLocked}
-                onClick={deleteLetter}
-                className="spell-key spell-key-wide"
-              >
-                ⌫ 删除
-              </button>
-            </div>
-          </div>
+          <LandscapeKeyboard
+            onKey={appendLetter}
+            onDelete={deleteLetter}
+            disabled={inputLocked}
+          />
         )}
 
-        <div className="mt-4 flex items-center justify-center gap-3">
+        <div className="spell-actions mt-4 flex items-center justify-center gap-3">
           {!virtualKeyboard && (
             <button
               type="button"
@@ -447,7 +423,7 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
       </section>
       </div>
 
-      <div className="flex gap-3">
+      <div className="spell-footer flex gap-3">
         <button type="button" onClick={onExit} className="btn-soft h-14 flex-1">
           退出
         </button>

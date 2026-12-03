@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { EmptyState, PageShell, TopBar, WordArt } from '../components/Common'
+import LandscapeKeyboard from '../components/LandscapeKeyboard'
 import { LEVELS, UNIT_TITLES, WORDS } from '../data/words'
 import { speakWord } from '../services/speech'
 import { useGame } from '../store/gameStore'
+import { useEffectiveOrientation } from '../utils/orientation'
 import type { WordEntry } from '../types'
 
 type Filter = 'all' | 'wrong' | 'mastered' | 'due'
@@ -17,6 +19,8 @@ const FILTERS: { key: Filter; label: string }[] = [
 
 export default function WordBookPage() {
   const game = useGame()
+  // 横屏禁用系统输入法，改用应用内键盘（伪横屏下系统键盘不会旋转）
+  const virtualKeyboard = useEffectiveOrientation() !== 'portrait'
   const [params, setParams] = useSearchParams()
   const initial = (params.get('filter') as Filter | null) ?? 'all'
   const [filter, setFilter] = useState<Filter>(initial)
@@ -70,9 +74,18 @@ export default function WordBookPage() {
       <input
         value={query}
         onChange={(event) => setQuery(event.target.value)}
+        readOnly={virtualKeyboard}
         placeholder="搜索英文或中文"
         className="mb-3 h-11 w-full rounded-2xl border border-white bg-white/85 px-4 text-sm font-bold outline-none focus:border-[var(--color-primary)]"
       />
+      {virtualKeyboard && (
+        <div className="mb-3 max-w-lg">
+          <LandscapeKeyboard
+            onKey={(key) => setQuery((prev) => prev + key)}
+            onDelete={() => setQuery((prev) => prev.slice(0, -1))}
+          />
+        </div>
+      )}
 
       <div className="mb-3 flex gap-2 overflow-x-auto pb-1">
         {FILTERS.map((item) => (

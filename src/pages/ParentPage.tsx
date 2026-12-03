@@ -1,16 +1,20 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { PageShell, TopBar } from '../components/Common'
+import LandscapeKeyboard from '../components/LandscapeKeyboard'
 import { WORDS } from '../data/words'
 import { speakWord } from '../services/speech'
 import { authorizeSync, checkSyncAuthorized, clearSyncSession } from '../services/sync'
 import { useGame } from '../store/gameStore'
 import { orderedUnits } from '../utils/course'
+import { useEffectiveOrientation } from '../utils/orientation'
 import { parseWordCsv, type CsvParseResult } from '../utils/csv'
 
 export default function ParentPage() {
   const game = useGame()
   const navigate = useNavigate()
+  // 横屏禁用系统输入法，改用应用内键盘（伪横屏下系统键盘不会旋转）
+  const virtualKeyboard = useEffectiveOrientation() !== 'portrait'
   const [unlocked, setUnlocked] = useState(false)
   const [pin, setPin] = useState('')
   const [pinError, setPinError] = useState('')
@@ -152,11 +156,27 @@ export default function ParentPage() {
               setPin(event.target.value.replace(/\D/g, '').slice(0, 6))
               setPinError('')
             }}
+            readOnly={virtualKeyboard}
             inputMode="numeric"
             type="password"
             placeholder="····"
             className="mt-4 h-12 w-40 rounded-2xl border-2 border-white bg-white/90 text-center text-xl font-extrabold tracking-[0.4em] outline-none focus:border-[var(--color-primary)]"
           />
+          {virtualKeyboard && (
+            <div className="mx-auto mt-2 max-w-sm">
+              <LandscapeKeyboard
+                layout="numeric"
+                onKey={(key) => {
+                  setPin((prev) => (prev.length >= 6 ? prev : prev + key))
+                  setPinError('')
+                }}
+                onDelete={() => {
+                  setPin((prev) => prev.slice(0, -1))
+                  setPinError('')
+                }}
+              />
+            </div>
+          )}
           {pinError && <p className="mt-2 text-xs font-bold text-[#c0392b]">{pinError}</p>}
           <button type="button" onClick={tryUnlock} className="btn-primary mt-4 h-12 w-full">
             进入家长中心
@@ -374,6 +394,7 @@ export default function ParentPage() {
                   setSyncCode(event.target.value.slice(0, 64))
                   setSyncMessage('')
                 }}
+                readOnly={virtualKeyboard}
                 type="password"
                 autoComplete="new-password"
                 placeholder="同步口令"
@@ -388,6 +409,17 @@ export default function ParentPage() {
                 {syncBusy ? '校验中…' : '授权'}
               </button>
             </div>
+            {virtualKeyboard && (
+              <div className="mt-2 max-w-md">
+                <LandscapeKeyboard
+                  onKey={(key) => {
+                    setSyncCode((prev) => (prev.length >= 64 ? prev : prev + key))
+                    setSyncMessage('')
+                  }}
+                  onDelete={() => setSyncCode((prev) => prev.slice(0, -1))}
+                />
+              </div>
+            )}
           </div>
         )}
 
@@ -434,6 +466,7 @@ export default function ParentPage() {
           <input
             value={newPin}
             onChange={(event) => setNewPin(event.target.value.replace(/\D/g, '').slice(0, 6))}
+            readOnly={virtualKeyboard}
             inputMode="numeric"
             placeholder="新密码（4-6 位数字）"
             className="h-10 flex-1 rounded-xl border border-white bg-white/85 px-3 text-sm outline-none focus:border-[var(--color-primary)]"
@@ -454,6 +487,15 @@ export default function ParentPage() {
             修改密码
           </button>
         </div>
+        {virtualKeyboard && (
+          <div className="mt-2 max-w-sm">
+            <LandscapeKeyboard
+              layout="numeric"
+              onKey={(key) => setNewPin((prev) => (prev.length >= 6 ? prev : prev + key))}
+              onDelete={() => setNewPin((prev) => prev.slice(0, -1))}
+            />
+          </div>
+        )}
         <div className="mt-4 rounded-xl border border-[#f3c6c6] px-3 py-3">
           {!confirmReset ? (
             <button
