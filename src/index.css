@@ -811,6 +811,36 @@ html[data-orientation='landscape'] body {
   min-width: 4rem;
 }
 
+/* ===== 单词学习页横屏：整体缩小，一屏显示完整内容 ===== */
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .study-header,
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .study-type-row {
+  margin-bottom: 0.45rem;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .study-card {
+  padding-top: 0.5rem;
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.5rem;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .study-card .word-art {
+  height: 3.75rem;
+  width: 3.75rem;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .study-card .text-7xl {
+  font-size: 2.25rem;
+  line-height: 1;
+}
+/* 音节字号是内联样式，横屏需强制缩小 */
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .study-syllable {
+  font-size: 1.9rem !important;
+  line-height: 1.1 !important;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .study-tip {
+  display: none;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .study-footer button {
+  height: 2.5rem;
+}
+
 /* 内置字母键盘（仅横屏渲染）：系统输入法无法跟随伪横屏旋转 */
 .spell-keyboard {
   touch-action: manipulation;

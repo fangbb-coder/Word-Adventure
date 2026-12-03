@@ -82,7 +82,7 @@ export default function StudyRound({
 
   return (
     <PageShell narrow>
-      <div className="mb-3 flex items-center gap-3">
+      <div className="study-header mb-3 flex items-center gap-3">
         <button
           type="button"
           aria-label="退出学习"
@@ -107,14 +107,14 @@ export default function StudyRound({
         </div>
       </div>
 
-      <div className="mb-3 flex items-center justify-between">
+      <div className="study-type-row mb-3 flex items-center justify-between">
         <span className="rounded-full bg-[#eef1ff] px-3 py-1 text-xs font-extrabold text-[var(--color-primary-deep)]">
           先认一认
         </span>
         {subtitle && <span className="text-xs text-[var(--color-ink-soft)]">{subtitle}</span>}
       </div>
 
-      <section className="card mb-4 px-5 py-6 text-center">
+      <section className="study-card card mb-4 px-5 py-6 text-center">
         <div className="mb-2 flex justify-center">
           <WordArt word={word} className="h-28 w-28" emojiClass="text-7xl" />
         </div>
@@ -131,7 +131,7 @@ export default function StudyRound({
                   <span
                     key={`${groupIndex}-${syllableCursor}`}
                     style={{ color, fontSize: 'clamp(30px, 9vw, 48px)', lineHeight: 1.15 }}
-                    className="font-extrabold tracking-wide"
+                    className="study-syllable font-extrabold tracking-wide"
                   >
                     {syllable}
                   </span>
@@ -155,10 +155,10 @@ export default function StudyRound({
             {speaking ? '🔊 播放中…' : '🔊 听发音'}
           </button>
         </div>
-        <p className="mt-2 text-[11px] text-[var(--color-ink-soft)]">不同颜色代表不同的音节</p>
+        <p className="study-tip mt-2 text-[11px] text-[var(--color-ink-soft)]">不同颜色代表不同的音节</p>
       </section>
 
-      <div className="flex gap-3">
+      <div className="study-footer flex gap-3">
         <button
           type="button"
           onClick={prev}
