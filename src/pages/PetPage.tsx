@@ -225,7 +225,7 @@ export default function PetPage() {
     <PageShell>
       <TopBar title="我的宠物" />
 
-      {/* 横屏：左上小狐狸，右上商店 + 我的食物，下方成长记录，整屏对齐无空白 */}
+      {/* 横屏：左上小狐狸，右上我的食物 + 商店，下方成长记录，整屏对齐无空白 */}
       <div className="pet-grid">
       <section ref={stageRef} className="pet-stage card mb-4 px-6 py-6 text-center">
         <div className="flex justify-center">
@@ -266,6 +266,40 @@ export default function PetPage() {
       </section>
 
       <div className="pet-side">
+      <section className="card mb-4 px-5 py-5">
+        <p className="text-sm font-extrabold">🍽 我的食物</p>
+        <p className="mt-1 text-xs text-[var(--color-ink-soft)]">
+          点一下食物喂给小狐狸，或者把食物拖到它身上。
+        </p>
+
+        {ownedFoods.length === 0 ? (
+          <p className="mt-3 rounded-xl bg-white/70 px-3 py-3 text-center text-xs text-[var(--color-ink-soft)]">
+            还没有食物，先去下面的商店买一个吧。
+          </p>
+        ) : (
+          <div className="mt-3 flex flex-wrap gap-2">
+            {ownedFoods.map(({ food, count }) => (
+              <button
+                key={food.id}
+                type="button"
+                onPointerDown={(event) => handlePointerDown(food.id, event)}
+                onPointerMove={handlePointerMove}
+                onPointerUp={handlePointerUp}
+                onPointerCancel={handlePointerCancel}
+                className="flex touch-none select-none items-center gap-1 rounded-2xl border border-[var(--color-primary)]/25 bg-white/85 px-3 py-2 text-sm font-bold shadow-sm transition active:scale-95"
+                aria-label={`喂 ${food.name}`}
+              >
+                <span className="text-xl" aria-hidden="true">
+                  {food.emoji}
+                </span>
+                <span>{food.name}</span>
+                <span className="text-xs text-[var(--color-ink-soft)]">×{count}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </section>
+
       <section className="card mb-4 px-5 py-5">
         <div className="flex items-center justify-between">
           <p className="text-sm font-extrabold">🛒 食物商店</p>
@@ -317,40 +351,6 @@ export default function PetPage() {
           <p className="mt-3 rounded-xl bg-[#fff7e6] px-3 py-2 text-xs font-bold text-[#a4711b]">
             {notice}
           </p>
-        )}
-      </section>
-
-      <section className="card mb-4 px-5 py-5">
-        <p className="text-sm font-extrabold">🍽 我的食物</p>
-        <p className="mt-1 text-xs text-[var(--color-ink-soft)]">
-          点一下食物喂给小狐狸，或者把食物拖到它身上。
-        </p>
-
-        {ownedFoods.length === 0 ? (
-          <p className="mt-3 rounded-xl bg-white/70 px-3 py-3 text-center text-xs text-[var(--color-ink-soft)]">
-            还没有食物，先去上面的商店买一个吧。
-          </p>
-        ) : (
-          <div className="mt-3 flex flex-wrap gap-2">
-            {ownedFoods.map(({ food, count }) => (
-              <button
-                key={food.id}
-                type="button"
-                onPointerDown={(event) => handlePointerDown(food.id, event)}
-                onPointerMove={handlePointerMove}
-                onPointerUp={handlePointerUp}
-                onPointerCancel={handlePointerCancel}
-                className="flex touch-none select-none items-center gap-1 rounded-2xl border border-[var(--color-primary)]/25 bg-white/85 px-3 py-2 text-sm font-bold shadow-sm transition active:scale-95"
-                aria-label={`喂 ${food.name}`}
-              >
-                <span className="text-xl" aria-hidden="true">
-                  {food.emoji}
-                </span>
-                <span>{food.name}</span>
-                <span className="text-xs text-[var(--color-ink-soft)]">×{count}</span>
-              </button>
-            ))}
-          </div>
         )}
       </section>
       </div>
