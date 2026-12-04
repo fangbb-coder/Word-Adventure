@@ -18,6 +18,8 @@ const NUMERIC_ROWS = [
 interface LandscapeKeyboardProps {
   /** letters：字母 + 数字行；numeric：纯数字（密码等） */
   layout?: 'letters' | 'numeric'
+  /** 字母布局下是否显示数字行；拼写只需字母时可关掉，节省高度 */
+  digits?: boolean
   onKey: (key: string) => void
   onDelete: () => void
   disabled?: boolean
@@ -25,11 +27,13 @@ interface LandscapeKeyboardProps {
 
 export default function LandscapeKeyboard({
   layout = 'letters',
+  digits = true,
   onKey,
   onDelete,
   disabled = false,
 }: LandscapeKeyboardProps) {
   const numeric = layout === 'numeric'
+  const showDigits = !numeric && digits
   return (
     <div className="spell-keyboard mt-2 select-none">
       {(numeric ? NUMERIC_ROWS : LETTER_ROWS).map((row) => (
@@ -47,7 +51,7 @@ export default function LandscapeKeyboard({
           ))}
         </div>
       ))}
-      {!numeric && (
+      {showDigits && (
         <div className="mb-1 flex justify-center gap-1">
           {DIGIT_ROW.map((key) => (
             <button

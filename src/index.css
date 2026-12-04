@@ -759,53 +759,49 @@ html[data-orientation='landscape'] body {
   grid-row: 2;
 }
 
-/* ===== 学习页横屏：题面与输入左右两列 + 整体缩小，保证默认一屏显示完整流程 ===== */
+/* ===== 学习页横屏：题面在上、输入 + 键盘在下（键盘区更宽好按），整体压到一屏 ===== */
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 0.75rem;
-  align-items: start;
+  display: block;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-body > .card {
-  margin-bottom: 0;
-  height: 100%;
+  margin-bottom: 0.5rem;
+  height: auto;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-face,
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-input {
-  padding-top: 0.6rem;
-  padding-bottom: 0.6rem;
+  padding: 0.4rem 1rem;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-face .word-art {
-  height: 3.25rem;
-  width: 3.25rem;
+  height: 2.75rem;
+  width: 2.75rem;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-face .text-7xl {
-  font-size: 2.25rem;
+  font-size: 2rem;
   line-height: 1;
 }
-/* 横屏空间紧张：提示文字与重复的试听按钮隐藏，题面里已有「听发音」 */
+/* 横屏空间紧张：题型行、提示文字与重复的试听按钮隐藏，题面里已有「听发音」 */
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-type-row,
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-tip,
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-actions {
   display: none;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-footer button {
-  height: 2.5rem;
+  height: 2.4rem;
 }
-:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-header,
-:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-type-row {
-  margin-bottom: 0.45rem;
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-header {
+  margin-bottom: 0.4rem;
 }
 /* 槽位是内联尺寸，横屏需要强制缩小才能整屏放下 */
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-slots span {
-  height: 2rem !important;
-  width: 2rem !important;
-  font-size: 0.9rem !important;
+  height: 1.9rem !important;
+  width: 1.9rem !important;
+  font-size: 0.85rem !important;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-keyboard .spell-key {
-  height: 1.6rem;
-  min-width: 1.7rem;
-  font-size: 0.75rem;
-  border-radius: 0.4rem;
+  height: 1.45rem;
+  min-width: 2.4rem;
+  font-size: 0.78rem;
+  border-radius: 0.35rem;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-keyboard .spell-key-wide {
   min-width: 4rem;

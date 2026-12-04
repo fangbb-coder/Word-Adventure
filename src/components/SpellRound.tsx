@@ -395,6 +395,7 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
 
         {virtualKeyboard && (
           <LandscapeKeyboard
+            digits={false}
             onKey={appendLetter}
             onDelete={deleteLetter}
             disabled={inputLocked}
