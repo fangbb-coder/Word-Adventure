@@ -1024,3 +1024,58 @@ html[data-orientation='fake-landscape'] .page-shell:has(.study-card) {
   min-width: 5rem;
   padding: 0 0.9rem;
 }
+
+/* ===== 横屏登录页：左表单 + 右内置键盘两栏，键盘紧凑、整页垂直居中 ===== */
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .page-shell:has(.login-layout) {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+html[data-orientation='landscape'] .page-shell:has(.login-layout) {
+  min-height: 100dvh;
+}
+html[data-orientation='fake-landscape'] .page-shell:has(.login-layout) {
+  min-height: 100vw;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .page-shell:has(.login-layout) > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .login-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 1.25rem;
+  align-items: center;
+  max-width: 52rem;
+  margin-top: 0;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .login-panel header {
+  margin-bottom: 0.75rem;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .login-panel form {
+  padding: 1rem 1.25rem;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .login-keyboard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* 键盘整体限宽并压缩行高，不再占据大半屏 */
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .login-keyboard .spell-keyboard {
+  width: 100%;
+  max-width: 24rem;
+  margin-top: 0;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .login-keyboard .spell-keyboard > div {
+  gap: 0.3rem;
+  margin-bottom: 0.3rem;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .login-keyboard .spell-keyboard .spell-key {
+  height: 1.9rem;
+  min-width: 2rem;
+  font-size: 0.9rem;
+  border-radius: 0.5rem;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .login-keyboard .spell-keyboard .spell-key-wide {
+  min-width: 4.5rem;
+}

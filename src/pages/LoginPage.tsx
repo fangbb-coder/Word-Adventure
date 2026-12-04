@@ -55,7 +55,9 @@ export default function LoginPage({
 
   return (
     <PageShell narrow>
-      <div className="mx-auto mt-6 w-full max-w-sm">
+      {/* 竖屏：单栏居中（键盘不渲染）；横屏：左表单 + 右内置键盘两栏 */}
+      <div className="login-layout mx-auto mt-6 w-full max-w-sm">
+        <div className="login-panel">
         <header className="mb-5 text-center">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-ink-soft)]">Fox Words</p>
           <h1 className="text-2xl font-extrabold">小狐狸背单词</h1>
@@ -119,14 +121,6 @@ export default function LoginPage({
             }`}
           />
 
-          {virtualKeyboard && (
-            <LandscapeKeyboard
-              allowCase
-              onKey={(key) => applyInput(input + key)}
-              onDelete={() => applyInput(input.slice(0, -1))}
-            />
-          )}
-
           {(message || failed) && (
             <p className="mt-2 text-xs font-bold text-[#c0392b]">
               {message || '服务器暂时无法连接，请稍后重试'}
@@ -141,6 +135,17 @@ export default function LoginPage({
             还没有账号？请让家长用超级管理员账号登录后创建。
           </p>
         </form>
+        </div>
+
+        {virtualKeyboard && (
+          <div className="login-keyboard">
+            <LandscapeKeyboard
+              allowCase
+              onKey={(key) => applyInput(input + key)}
+              onDelete={() => applyInput(input.slice(0, -1))}
+            />
+          </div>
+        )}
       </div>
     </PageShell>
   )
