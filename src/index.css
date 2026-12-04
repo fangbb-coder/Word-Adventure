@@ -807,7 +807,7 @@ html[data-orientation='landscape'] body {
   min-width: 4rem;
 }
 
-/* ===== 选意思页横屏：整体上下结构；题面卡内 图+提示 在左、单词+音标 在右、发音在下 ===== */
+/* ===== 选意思页横屏：整体上下结构；题面卡内 左图+汉语、中间发音、右单词+音标 ===== */
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-body {
   display: block;
 }
@@ -815,15 +815,14 @@ html[data-orientation='landscape'] body {
   padding: 0.45rem 0.9rem;
   margin-bottom: 0.5rem;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: auto auto auto;
   grid-template-areas:
-    'art word'
-    'hint phonetic'
-    'sound sound';
+    'art sound word'
+    'hint sound phonetic';
   align-items: center;
-  justify-items: start;
-  column-gap: 0.75rem;
-  row-gap: 0.1rem;
+  justify-content: center;
+  column-gap: 0.7rem;
+  row-gap: 0.05rem;
   text-align: left;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-card > * {
@@ -834,30 +833,30 @@ html[data-orientation='landscape'] body {
   justify-self: center;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-art .word-art {
-  height: 2.75rem;
-  width: 2.75rem;
+  height: 2.4rem;
+  width: 2.4rem;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-art .text-6xl {
-  font-size: 1.8rem;
+  font-size: 1.6rem;
   line-height: 1;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-hint {
   grid-area: hint;
-  font-size: 0.75rem;
+  font-size: 0.7rem;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-word {
   grid-area: word;
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   line-height: 1.1;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-phonetic {
   grid-area: phonetic;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-sound {
   grid-area: sound;
+  align-self: center;
   justify-self: center;
-  margin-top: 0.35rem;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-sound button {
   height: 2rem;
