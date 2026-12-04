@@ -5,8 +5,9 @@ import { getDecayedFullness, petLevelFromFeeds, xpInLevel, DAILY_POINTS_CAP } fr
 import { useGame } from '../store/gameStore'
 import { nextLevelToPlay } from '../utils/course'
 import { EntryButton, PageShell, ProgressBar } from '../components/Common'
+import type { SessionUser } from '../types'
 
-export default function HomePage() {
+export default function HomePage({ user, offline }: { user: SessionUser; offline: boolean }) {
   const navigate = useNavigate()
   const game = useGame()
   const xp = xpInLevel(game.xp)
@@ -45,9 +46,10 @@ export default function HomePage() {
         <ProgressBar percent={xp.percent} />
         <p className="mt-2 text-xs text-[var(--color-ink-soft)]">
           已通关 {cleared} / {LEVELS.length} 关 · 连续学习 {game.streak} 天 · 起始 Unit {game.settings.startUnit}
-          {game.syncStatus === 'synced' && ' · ☁️ 已同步'}
-          {game.syncStatus === 'syncing' && ' · ⟳ 同步中'}
-          {game.syncStatus === 'offline' && ' · ⚠️ 离线'}
+          {offline && ' · ⚠️ 离线模式'}
+          {!offline && game.syncStatus === 'synced' && ' · ☁️ 已同步'}
+          {!offline && game.syncStatus === 'syncing' && ' · ⟳ 同步中'}
+          {!offline && game.syncStatus === 'offline' && ' · ⚠️ 离线'}
         </p>
       </section>
 
@@ -96,6 +98,17 @@ export default function HomePage() {
         <EntryButton to="/pet" icon={<KikoIcon className="h-7 w-7" animate={false} />} label="我的宠物" />
         <EntryButton to="/parent" icon="👨‍👩‍👧" label="家长中心" />
       </div>
+
+      {user.role === 'admin' && (
+        <button
+          type="button"
+          onClick={() => navigate('/admin')}
+          className="card mb-4 w-full px-5 py-3 text-left"
+        >
+          <p className="text-sm font-extrabold">👑 用户管理</p>
+          <p className="text-xs text-[var(--color-ink-soft)]">当前账号 {user.username}，可创建新的学习账号 →</p>
+        </button>
+      )}
 
       {game.wrongBook.length > 0 && (
         <button

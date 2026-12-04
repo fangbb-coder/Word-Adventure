@@ -6,6 +6,8 @@
  * 改用这个页面内绘制的键盘，方向与布局完全可控。
  */
 
+import { useState } from 'react'
+
 const LETTER_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((row) => row.split(''))
 const DIGIT_ROW = '1234567890'.split('')
 const NUMERIC_ROWS = [
@@ -20,6 +22,8 @@ interface LandscapeKeyboardProps {
   layout?: 'letters' | 'numeric'
   /** 字母布局下是否显示数字行；拼写只需字母时可关掉，节省高度 */
   digits?: boolean
+  /** 是否提供大小写切换键（登录、创建账号需要输入大写字母时开启） */
+  allowCase?: boolean
   onKey: (key: string) => void
   onDelete: () => void
   disabled?: boolean
@@ -28,12 +32,15 @@ interface LandscapeKeyboardProps {
 export default function LandscapeKeyboard({
   layout = 'letters',
   digits = true,
+  allowCase = false,
   onKey,
   onDelete,
   disabled = false,
 }: LandscapeKeyboardProps) {
   const numeric = layout === 'numeric'
   const showDigits = !numeric && digits
+  const [uppercase, setUppercase] = useState(false)
+  const output = (key: string) => (uppercase ? key.toUpperCase() : key)
   return (
     <div className="spell-keyboard mt-2 select-none">
       {(numeric ? NUMERIC_ROWS : LETTER_ROWS).map((row) => (
@@ -43,10 +50,10 @@ export default function LandscapeKeyboard({
               key={key}
               type="button"
               disabled={disabled}
-              onClick={() => onKey(key)}
+              onClick={() => onKey(output(key))}
               className="spell-key"
             >
-              {key}
+              {output(key)}
             </button>
           ))}
         </div>
@@ -66,7 +73,18 @@ export default function LandscapeKeyboard({
           ))}
         </div>
       )}
-      <div className="mt-1 flex justify-center">
+      <div className="mt-1 flex justify-center gap-1">
+        {allowCase && !numeric && (
+          <button
+            type="button"
+            disabled={disabled}
+            aria-pressed={uppercase}
+            onClick={() => setUppercase((value) => !value)}
+            className={`spell-key ${uppercase ? 'bg-[var(--color-primary)] text-white' : ''}`}
+          >
+            ⇧ 大写
+          </button>
+        )}
         <button
           type="button"
           disabled={disabled}

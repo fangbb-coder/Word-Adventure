@@ -3,7 +3,6 @@ import type { GameData } from '../types'
 export type SyncStatus = 'idle' | 'syncing' | 'synced' | 'offline' | 'unauthorized'
 
 const ENDPOINT = '/api/data'
-const SESSION_ENDPOINT = '/api/session'
 /** 服务端要求的自定义请求头，用于阻断跨站写入；这里不含任何密钥 */
 const CLIENT_HEADERS: Record<string, string> = { 'x-requested-with': 'word-adventure' }
 
@@ -12,7 +11,7 @@ export interface RemoteData {
   revision: number
 }
 
-/** 统一带上同源 Cookie（服务端下发的 HttpOnly 会话），任何情况下都不在 JS 里保存密钥 */
+/** 统一带上同源 Cookie（服务端下发的 HttpOnly 会话），任何情况下都不在 JS 里保存凭据 */
 async function request(input: string, init?: RequestInit): Promise<Response | null> {
   try {
     return await fetch(input, { credentials: 'same-origin', cache: 'no-store', ...init })
@@ -21,34 +20,7 @@ async function request(input: string, init?: RequestInit): Promise<Response | nu
   }
 }
 
-/** 用同步口令向服务端换取会话 Cookie；口令只在本次请求中短暂出现，不写入存储 */
-export async function authorizeSync(code: string): Promise<boolean> {
-  const response = await request(SESSION_ENDPOINT, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ code }),
-  })
-  return Boolean(response?.ok)
-}
-
-/** 当前设备是否已授权 */
-export async function checkSyncAuthorized(): Promise<boolean> {
-  const response = await request(SESSION_ENDPOINT, { method: 'GET' })
-  if (!response?.ok) return false
-  try {
-    const payload = (await response.json()) as { authorized?: boolean }
-    return payload.authorized === true
-  } catch {
-    return false
-  }
-}
-
-/** 解除本设备授权（服务端注销会话并清除 Cookie） */
-export async function clearSyncSession(): Promise<void> {
-  await request(SESSION_ENDPOINT, { method: 'DELETE' })
-}
-
-/** 拉取服务器上的学习数据；无数据、未授权或网络失败返回 null */
+/** 拉取服务器上的学习数据；无数据、未登录或网络失败返回 null */
 export async function fetchRemote(): Promise<RemoteData | null> {
   const response = await request(ENDPOINT)
   if (!response || response.status === 204 || !response.ok) return null

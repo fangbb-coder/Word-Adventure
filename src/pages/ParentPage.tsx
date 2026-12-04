@@ -1,16 +1,18 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { PageShell, TopBar } from '../components/Common'
 import LandscapeKeyboard from '../components/LandscapeKeyboard'
 import { WORDS } from '../data/words'
+import { logout } from '../services/auth'
 import { speakWord } from '../services/speech'
-import { authorizeSync, checkSyncAuthorized, clearSyncSession } from '../services/sync'
+import { clearStorageUser } from '../services/storage'
 import { useGame } from '../store/gameStore'
 import { orderedUnits } from '../utils/course'
 import { useEffectiveOrientation } from '../utils/orientation'
 import { parseWordCsv, type CsvParseResult } from '../utils/csv'
+import type { SessionUser } from '../types'
 
-export default function ParentPage() {
+export default function ParentPage({ user }: { user: SessionUser }) {
   const game = useGame()
   const navigate = useNavigate()
   // 横屏禁用系统输入法，改用应用内键盘（伪横屏下系统键盘不会旋转）
@@ -25,48 +27,15 @@ export default function ParentPage() {
   const [importMessage, setImportMessage] = useState('')
   const [newPin, setNewPin] = useState('')
   const [confirmReset, setConfirmReset] = useState(false)
-  const [syncCode, setSyncCode] = useState('')
-  const [syncAuthorized, setSyncAuthorized] = useState<boolean | null>(null)
-  const [syncBusy, setSyncBusy] = useState(false)
-  const [syncMessage, setSyncMessage] = useState('')
-
-  useEffect(() => {
-    if (!unlocked) return
-    let active = true
-    void checkSyncAuthorized().then((authorized) => {
-      if (active) setSyncAuthorized(authorized)
-    })
-    return () => {
-      active = false
-    }
-  }, [unlocked])
-
-  async function handleAuthorize() {
-    const code = syncCode.trim()
-    if (code.length < 16) {
-      setSyncMessage('请输入完整的同步口令')
-      return
-    }
-    setSyncBusy(true)
-    const ok = await authorizeSync(code)
-    setSyncBusy(false)
-    if (!ok) {
-      setSyncMessage('口令不正确或尝试次数过多，请稍后再试')
-      return
-    }
-    setSyncCode('')
-    setSyncAuthorized(true)
-    setSyncMessage('已授权，正在同步…')
-    await game.pullFromServer()
-    setSyncMessage('已授权，本设备可以同步数据了')
-  }
+  const [loggingOut, setLoggingOut] = useState(false)
 
   async function handleLogout() {
-    setSyncBusy(true)
-    await clearSyncSession()
-    setSyncBusy(false)
-    setSyncAuthorized(false)
-    setSyncMessage('已解除本设备授权')
+    setLoggingOut(true)
+    await logout()
+    clearStorageUser()
+    useGame.getState().deactivateUser()
+    window.location.hash = '#/'
+    window.location.reload()
   }
 
   const stats = useMemo(() => {
@@ -365,78 +334,48 @@ export default function ParentPage() {
       </section>
 
       <section className="card mb-4 px-5 py-4">
-        <h2 className="text-sm font-extrabold">数据同步</h2>
+        <h2 className="text-sm font-extrabold">账号</h2>
         <p className="mt-1 text-xs text-[var(--color-ink-soft)]">
-          学习记录自动保存在服务器，换手机或平板打开同一网址即可继续。
+          学习记录按账号保存在服务器，换手机或平板登录同一个账号即可继续。
         </p>
-        <p className="mt-2 text-xs font-bold">
-          状态：
+        <p className="mt-2 text-sm font-bold">
+          当前账号：{user.username}
+          <span className="ml-2 rounded-full bg-[#fff3d6] px-2 py-0.5 text-[11px] font-bold text-[#a4711b]">
+            {user.role === 'admin' ? '超级管理员' : '普通用户'}
+          </span>
+        </p>
+        <p className="mt-1 text-xs font-bold">
+          同步状态：
           {game.syncStatus === 'synced'
             ? '☁️ 已同步'
             : game.syncStatus === 'syncing'
               ? '⟳ 同步中…'
               : game.syncStatus === 'unauthorized'
-                ? '🔒 本设备未授权'
+                ? '🔒 登录已过期'
                 : game.syncStatus === 'offline'
                   ? '⚠️ 离线（将重试）'
                   : '等待同步'}
         </p>
 
-        {syncAuthorized === false && (
-          <div className="mt-3 rounded-2xl bg-white/70 px-3 py-3">
-            <p className="text-xs font-bold text-[var(--color-ink-soft)]">
-              新设备首次使用，请让家长输入同步口令完成授权；口令只保存在服务器，不会出现在网页代码里。
-            </p>
-            <div className="mt-2 flex gap-2">
-              <input
-                value={syncCode}
-                onChange={(event) => {
-                  setSyncCode(event.target.value.slice(0, 64))
-                  setSyncMessage('')
-                }}
-                readOnly={virtualKeyboard}
-                type="password"
-                autoComplete="new-password"
-                placeholder="同步口令"
-                className="h-10 min-w-0 flex-1 rounded-xl border border-white bg-white px-3 text-sm outline-none focus:border-[var(--color-primary)]"
-              />
-              <button
-                type="button"
-                onClick={() => void handleAuthorize()}
-                disabled={syncBusy}
-                className="btn-primary h-10 shrink-0 px-4 text-sm"
-              >
-                {syncBusy ? '校验中…' : '授权'}
-              </button>
-            </div>
-            {virtualKeyboard && (
-              <div className="mt-2 max-w-md">
-                <LandscapeKeyboard
-                  onKey={(key) => {
-                    setSyncCode((prev) => (prev.length >= 64 ? prev : prev + key))
-                    setSyncMessage('')
-                  }}
-                  onDelete={() => setSyncCode((prev) => prev.slice(0, -1))}
-                />
-              </div>
-            )}
-          </div>
-        )}
-
-        {syncAuthorized === true && (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {user.role === 'admin' && (
+            <button
+              type="button"
+              onClick={() => navigate('/admin')}
+              className="btn-primary h-10 px-4 text-sm"
+            >
+              用户管理
+            </button>
+          )}
           <button
             type="button"
             onClick={() => void handleLogout()}
-            disabled={syncBusy}
-            className="btn-soft mt-3 h-10 px-4 text-sm"
+            disabled={loggingOut}
+            className="btn-soft h-10 px-4 text-sm"
           >
-            解除本设备授权
+            {loggingOut ? '正在退出…' : '退出登录'}
           </button>
-        )}
-
-        {syncMessage && (
-          <p className="mt-2 text-xs font-bold text-[var(--color-primary-deep)]">{syncMessage}</p>
-        )}
+        </div>
       </section>
 
       <section className="card mb-4 px-5 py-4">

@@ -1,7 +1,12 @@
-import type { CustomBook, GameData, LevelResult, PetState, Settings, WordProgress } from '../types'
+import type { CustomBook, GameData, LevelResult, PetState, SessionUser, Settings, WordProgress } from '../types'
 
 export const SCHEMA_VERSION = 1
-const STORAGE_KEY = 'word-adventure:data'
+/** 多用户改造前的单用户存储键，只迁移给原来的账号，避免被其他账号误继承 */
+const LEGACY_STORAGE_KEY = 'word-adventure:data'
+const LEGACY_OWNER_USERNAME = 'lebao'
+const USER_STORAGE_PREFIX = 'word-adventure:data:'
+/** 当前登录用户；未登录时不读写任何学习数据，避免串号 */
+let activeUser = ''
 
 export function todayString(date = new Date()): string {
   const year = date.getFullYear()
@@ -303,9 +308,9 @@ export function normalizeData(raw: unknown): GameData {
 }
 
 export function loadData(): GameData {
-  if (typeof window === 'undefined') return createDefaultData()
+  if (typeof window === 'undefined' || !activeUser) return createDefaultData()
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY)
+    const raw = window.localStorage.getItem(userStorageKey(activeUser))
     if (!raw) return createDefaultData()
     return normalizeData(JSON.parse(raw))
   } catch {
@@ -314,9 +319,9 @@ export function loadData(): GameData {
 }
 
 export function saveData(data: GameData): void {
-  if (typeof window === 'undefined') return
+  if (typeof window === 'undefined' || !activeUser) return
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data))
+    window.localStorage.setItem(userStorageKey(activeUser), JSON.stringify(data))
   } catch (error) {
     // 存储空间已满或被禁用时不影响本次学习
     console.warn('保存学习数据失败', error)
@@ -324,8 +329,73 @@ export function saveData(data: GameData): void {
 }
 
 export function clearData(): void {
+  if (typeof window === 'undefined' || !activeUser) return
+  window.localStorage.removeItem(userStorageKey(activeUser))
+}
+
+function userStorageKey(username: string): string {
+  return `${USER_STORAGE_PREFIX}${username}`
+}
+
+/**
+ * 切换当前用户：之后的读写都落到该用户自己的 localStorage 键上。
+ * 首次切换到某个用户时，如果该用户名下还没有数据，把旧版单用户数据复制过来，
+ * 保证升级后原有学习记录不丢失。
+ */
+export function setStorageUser(username: string): void {
+  activeUser = username.trim()
+  if (typeof window === 'undefined' || !activeUser) return
+  if (activeUser !== LEGACY_OWNER_USERNAME) return
+  try {
+    const key = userStorageKey(activeUser)
+    if (window.localStorage.getItem(key) !== null) return
+    const legacy = window.localStorage.getItem(LEGACY_STORAGE_KEY)
+    if (legacy !== null) window.localStorage.setItem(key, legacy)
+  } catch (error) {
+    console.warn('迁移本地学习数据失败', error)
+  }
+}
+
+export function clearStorageUser(): void {
+  activeUser = ''
+}
+
+export function getStorageUser(): string {
+  return activeUser
+}
+
+/** 记住最后一次登录成功的账号，服务器不可达时允许离线进入 */
+const LAST_USER_KEY = 'word-adventure:last-user'
+
+export function rememberLastUser(user: SessionUser): void {
   if (typeof window === 'undefined') return
-  window.localStorage.removeItem(STORAGE_KEY)
+  try {
+    window.localStorage.setItem(LAST_USER_KEY, JSON.stringify(user))
+  } catch {
+    // 忽略存储异常，离线入口只是便利功能
+  }
+}
+
+export function recallLastUser(): SessionUser | null {
+  if (typeof window === 'undefined') return null
+  try {
+    const raw = window.localStorage.getItem(LAST_USER_KEY)
+    if (!raw) return null
+    const parsed = JSON.parse(raw) as { username?: unknown; role?: unknown }
+    if (typeof parsed.username !== 'string' || parsed.username.length === 0) return null
+    return { username: parsed.username, role: parsed.role === 'admin' ? 'admin' : 'user' }
+  } catch {
+    return null
+  }
+}
+
+export function forgetLastUser(): void {
+  if (typeof window === 'undefined') return
+  try {
+    window.localStorage.removeItem(LAST_USER_KEY)
+  } catch {
+    // 忽略存储异常
+  }
 }
 
 /** 学习进度里 nextReviewAt 已到期（或从未设置） */

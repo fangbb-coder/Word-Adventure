@@ -1,0 +1,150 @@
+import type { Role, SessionUser } from '../types'
+import { forgetLastUser, rememberLastUser } from './storage'
+
+const SESSION_ENDPOINT = '/api/session'
+const LOGIN_ENDPOINT = '/api/login'
+
+export type SessionResult =
+  | { status: 'online'; user: SessionUser }
+  | { status: 'anonymous' }
+  | { status: 'offline' }
+
+export type LoginResult =
+  | { ok: true; user: SessionUser }
+  | { ok: false; reason: 'invalid' | 'rate-limited' | 'offline' }
+
+/** 统一带上同源 Cookie；网络异常统一返回 null，由调用方判定离线 */
+async function request(input: string, init?: RequestInit): Promise<Response | null> {
+  try {
+    return await fetch(input, { credentials: 'same-origin', cache: 'no-store', ...init })
+  } catch {
+    return null
+  }
+}
+
+function normalizeUser(raw: unknown): SessionUser | null {
+  if (!raw || typeof raw !== 'object') return null
+  const item = raw as { username?: unknown; role?: unknown }
+  if (typeof item.username !== 'string' || item.username.length === 0) return null
+  const role: Role = item.role === 'admin' ? 'admin' : 'user'
+  return { username: item.username, role }
+}
+
+/** 查询当前会话；服务器不可达时返回 offline，前端可用本地缓存离线进入 */
+export async function fetchSession(): Promise<SessionResult> {
+  const response = await request(SESSION_ENDPOINT)
+  if (!response) return { status: 'offline' }
+  if (!response.ok) return { status: 'offline' }
+  try {
+    const payload = (await response.json()) as { authorized?: boolean; user?: unknown }
+    if (payload.authorized === true) {
+      const user = normalizeUser(payload.user)
+      if (user) return { status: 'online', user }
+    }
+    return { status: 'anonymous' }
+  } catch {
+    return { status: 'offline' }
+  }
+}
+
+/** 用户名 + 密码登录 */
+export async function login(username: string, password: string): Promise<LoginResult> {
+  const response = await request(LOGIN_ENDPOINT, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ username, password }),
+  })
+  if (!response) return { ok: false, reason: 'offline' }
+  if (response.status === 429) return { ok: false, reason: 'rate-limited' }
+  if (!response.ok) return { ok: false, reason: 'invalid' }
+  try {
+    const payload = (await response.json()) as { user?: unknown }
+    const user = normalizeUser(payload.user)
+    if (!user) return { ok: false, reason: 'invalid' }
+    rememberLastUser(user)
+    return { ok: true, user }
+  } catch {
+    return { ok: false, reason: 'invalid' }
+  }
+}
+
+/** 退出登录：作废服务端会话并清除本地记住的用户 */
+export async function logout(): Promise<void> {
+  await request(SESSION_ENDPOINT, { method: 'DELETE' })
+  forgetLastUser()
+}
+
+/* ------------------------------ 用户管理（仅超级管理员） ------------------------------ */
+
+export interface AccountUser extends SessionUser {
+  createdAt: string
+}
+
+export type UsersResult =
+  | { ok: true; users: AccountUser[] }
+  | { ok: false; reason: 'unauthorized' | 'forbidden' | 'offline' }
+
+function normalizeAccountUser(raw: unknown): AccountUser | null {
+  const user = normalizeUser(raw)
+  if (!user) return null
+  const createdAt = (raw as { createdAt?: unknown }).createdAt
+  return { ...user, createdAt: typeof createdAt === 'string' ? createdAt : '' }
+}
+
+/** 读取账号列表 */
+export async function fetchUsers(): Promise<UsersResult> {
+  const response = await request('/api/users')
+  if (!response) return { ok: false, reason: 'offline' }
+  if (response.status === 401) return { ok: false, reason: 'unauthorized' }
+  if (response.status === 403) return { ok: false, reason: 'forbidden' }
+  if (!response.ok) return { ok: false, reason: 'offline' }
+  try {
+    const payload = (await response.json()) as { users?: unknown }
+    if (!Array.isArray(payload.users)) return { ok: false, reason: 'offline' }
+    const users = payload.users
+      .map(normalizeAccountUser)
+      .filter((user): user is AccountUser => user !== null)
+    return { ok: true, users }
+  } catch {
+    return { ok: false, reason: 'offline' }
+  }
+}
+
+export type CreateUserResult =
+  | { ok: true; user: AccountUser }
+  | {
+      ok: false
+      reason: 'invalid-username' | 'invalid-password' | 'exists' | 'unauthorized' | 'forbidden' | 'offline'
+    }
+
+/** 创建普通用户 */
+export async function createUser(username: string, password: string): Promise<CreateUserResult> {
+  const response = await request('/api/users', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ username, password }),
+  })
+  if (!response) return { ok: false, reason: 'offline' }
+  if (response.status === 401) return { ok: false, reason: 'unauthorized' }
+  if (response.status === 403) return { ok: false, reason: 'forbidden' }
+  if (response.status === 409) return { ok: false, reason: 'exists' }
+  if (response.status === 400) {
+    // 服务端只返回 invalid username / invalid password 两种，按文本区分
+    let text = ''
+    try {
+      text = JSON.stringify(await response.json())
+    } catch {
+      text = ''
+    }
+    return { ok: false, reason: text.includes('username') ? 'invalid-username' : 'invalid-password' }
+  }
+  if (!response.ok) return { ok: false, reason: 'offline' }
+  try {
+    const payload = (await response.json()) as { user?: unknown }
+    const user = normalizeAccountUser(payload.user)
+    if (!user) return { ok: false, reason: 'offline' }
+    return { ok: true, user }
+  } catch {
+    return { ok: false, reason: 'offline' }
+  }
+}

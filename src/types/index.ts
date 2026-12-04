@@ -158,3 +158,12 @@ export interface AnswerRecord {
   attempts: number
   usedHint: boolean
 }
+
+/** 账号角色：admin 可进入用户管理页创建账号 */
+export type Role = 'admin' | 'user'
+
+/** 当前登录用户（不含任何凭据） */
+export interface SessionUser {
+  username: string
+  role: Role
+}

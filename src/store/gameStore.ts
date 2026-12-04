@@ -34,6 +34,10 @@ interface GameActions {
   renamePlayer: (name: string) => void
   /** 从服务器拉取最新数据；本地更新时改为上传 */
   pullFromServer: () => Promise<void>
+  /** 登录后切换到该用户：把本地缓存的数据装入内存（storage 层需先 setStorageUser） */
+  activateUser: () => void
+  /** 退出登录：清空内存中的学习数据，避免下一个账号看到上一个账号的内容 */
+  deactivateUser: () => void
   reset: () => void
 }
 
@@ -333,6 +337,17 @@ export const useGame = create<GameStore>()((set, get) => ({
       const result = await pushRemote(localData)
       set({ syncStatus: syncStatusFromPush(result) })
     }
+  },
+
+  activateUser: () => {
+    cancelPush()
+    const data = loadData()
+    set({ ...data, syncStatus: 'idle' })
+  },
+
+  deactivateUser: () => {
+    cancelPush()
+    set({ ...createDefaultData(), syncStatus: 'idle' })
   },
 
   reset: () => {
