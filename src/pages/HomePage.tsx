@@ -1,7 +1,10 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import KikoIcon from '../components/KikoIcon'
 import { WORDS, LEVELS } from '../data/words'
 import { getDecayedFullness, petLevelFromFeeds, xpInLevel, DAILY_POINTS_CAP } from '../services/reward'
+import { logout } from '../services/auth'
+import { clearStorageUser } from '../services/storage'
 import { useGame } from '../store/gameStore'
 import { nextLevelToPlay } from '../utils/course'
 import { EntryButton, PageShell, ProgressBar } from '../components/Common'
@@ -10,6 +13,7 @@ import type { SessionUser } from '../types'
 export default function HomePage({ user, offline }: { user: SessionUser; offline: boolean }) {
   const navigate = useNavigate()
   const game = useGame()
+  const [loggingOut, setLoggingOut] = useState(false)
   const xp = xpInLevel(game.xp)
   const petFullness = getDecayedFullness(game.pet)
   const cleared = Object.keys(game.levelClears).length
@@ -20,6 +24,16 @@ export default function HomePage({ user, offline }: { user: SessionUser; offline
     if (!item) return false
     return !item.nextReviewAt || new Date(item.nextReviewAt).getTime() <= Date.now()
   }).length
+
+  /** 退出当前账号：作废会话、清空内存数据后回到登录页 */
+  async function handleLogout() {
+    setLoggingOut(true)
+    await logout()
+    clearStorageUser()
+    useGame.getState().deactivateUser()
+    window.location.hash = '#/'
+    window.location.reload()
+  }
 
   return (
     <PageShell>
@@ -100,14 +114,26 @@ export default function HomePage({ user, offline }: { user: SessionUser; offline
       </div>
 
       {user.role === 'admin' && (
-        <button
-          type="button"
-          onClick={() => navigate('/admin')}
-          className="card mb-4 w-full px-5 py-3 text-left"
-        >
-          <p className="text-sm font-extrabold">👑 用户管理</p>
-          <p className="text-xs text-[var(--color-ink-soft)]">当前账号 {user.username}，可创建新的学习账号 →</p>
-        </button>
+        <div className="card mb-4 flex items-center gap-2 px-4 py-2">
+          <button
+            type="button"
+            onClick={() => navigate('/admin')}
+            className="min-w-0 flex-1 py-1 text-left"
+          >
+            <p className="text-sm font-extrabold">👑 用户管理</p>
+            <p className="text-xs text-[var(--color-ink-soft)]">
+              当前账号 {user.username}，可创建新的学习账号 →
+            </p>
+          </button>
+          <button
+            type="button"
+            onClick={() => void handleLogout()}
+            disabled={loggingOut}
+            className="btn-soft h-9 shrink-0 px-3 text-xs"
+          >
+            {loggingOut ? '退出中…' : '退出登录'}
+          </button>
+        </div>
       )}
 
       {game.wrongBook.length > 0 && (
