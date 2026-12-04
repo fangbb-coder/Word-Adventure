@@ -12,8 +12,16 @@ const audioCache = new Map<string, HTMLAudioElement>()
 const MAX_CACHED_AUDIO = 40
 let audioUnlocked = false
 
+/**
+ * 音频重新生成后的版本号：/assets/* 被 CDN/浏览器按 immutable 长缓存，
+ * 同名替换文件客户端不会重新下载，因此换音频必须同时让 URL 变化。
+ */
+const AUDIO_VERSION: Record<string, string> = { their: '2' }
+
 function audioUrlFor(wordId: string): string {
-  return `${AUDIO_BASE}/${encodeURIComponent(wordId)}.mp3`
+  const version = AUDIO_VERSION[wordId]
+  const suffix = version ? `?v=${version}` : ''
+  return `${AUDIO_BASE}/${encodeURIComponent(wordId)}.mp3${suffix}`
 }
 
 function getAudio(url: string): HTMLAudioElement {

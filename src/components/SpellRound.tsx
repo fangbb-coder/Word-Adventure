@@ -241,7 +241,9 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
 
   const label = TYPE_LABEL[type]
   const progressPercent = ((index + (status === 'correct' ? 1 : 0)) / words.length) * 100
-  const showHintFirstLetter = attempts >= 2 && status !== 'correct'
+  const showLetterHint = attempts >= 2 && status !== 'correct'
+  // 提示第二个字母而不是首字母：首字母太容易被直接猜到
+  const secondLetter = word.word.length > 1 ? word.word[1].toLowerCase() : ''
   const inputLocked = status === 'correct' || showAnswer
 
   return (
@@ -323,9 +325,10 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
           </p>
         )}
 
-        {showHintFirstLetter && !showAnswer && (
+        {showLetterHint && !showAnswer && (
           <p className="mt-3 text-xs font-bold text-[var(--color-primary-deep)]">
-            提示：共 {letterCount} 个字母{word.word.includes(' ') ? '，空格不用输入' : ''}，以 “{word.word[0]}” 开头
+            提示：共 {letterCount} 个字母{word.word.includes(' ') ? '，空格不用输入' : ''}
+            {secondLetter ? `，第二个字母是 “${secondLetter}”` : ''}
           </p>
         )}
 
@@ -432,9 +435,7 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
           type="button"
           onClick={goNext}
           disabled={status !== 'correct'}
-          className={`h-14 flex-[2] rounded-[18px] font-extrabold ${
-            status === 'correct' ? 'btn-primary' : 'bg-white/60 text-[var(--color-ink-soft)]'
-          }`}
+          className="btn-soft h-14 flex-1 disabled:opacity-50"
         >
           {index >= words.length - 1 ? '完成本轮' : '下一个单词 →'}
         </button>

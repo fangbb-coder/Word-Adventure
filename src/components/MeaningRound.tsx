@@ -6,7 +6,7 @@ import { speakWord, stopSpeaking } from '../services/speech'
 import { useGame } from '../store/gameStore'
 import type { WordEntry } from '../types'
 import { buildMeaningOptions, type MeaningOption } from '../utils/meaning'
-import { PageShell, WordArt } from './Common'
+import { PageShell } from './Common'
 
 export interface MeaningRoundResult {
   correct: number
@@ -248,14 +248,13 @@ export default function MeaningRound({
       <section
         className={`meaning-card card mb-4 px-5 py-6 text-center ${status === 'wrong' ? 'animate-shake' : 'animate-pop'}`}
       >
-        <div className="meaning-art mb-2 flex justify-center">
-          <WordArt word={word} className="h-24 w-24" emojiClass="text-6xl" />
+        {/* 不给图片和"它的汉语意思是"提示，避免直接看图猜答案 */}
+        <div className="meaning-wordbox">
+          <p className="meaning-word mt-2 text-3xl font-extrabold tracking-wide">{word.word}</p>
+          {word.phonetic && (
+            <p className="meaning-phonetic mt-1 text-sm font-bold text-[var(--color-ink-soft)]">{word.phonetic}</p>
+          )}
         </div>
-        <p className="meaning-hint text-sm font-bold text-[var(--color-ink-soft)]">它的汉语意思是？</p>
-        <p className="meaning-word mt-2 text-3xl font-extrabold tracking-wide">{word.word}</p>
-        {word.phonetic && (
-          <p className="meaning-phonetic mt-1 text-sm font-bold text-[var(--color-ink-soft)]">{word.phonetic}</p>
-        )}
         <div className="meaning-sound mt-3 flex justify-center">
           <button
             type="button"
@@ -348,9 +347,7 @@ export default function MeaningRound({
           type="button"
           onClick={goNext}
           disabled={!revealed}
-          className={`h-14 flex-[2] rounded-[18px] font-extrabold ${
-            revealed ? 'btn-primary' : 'bg-white/60 text-[var(--color-ink-soft)]'
-          }`}
+          className="btn-soft h-14 flex-1 disabled:opacity-50"
         >
           {index >= words.length - 1 ? '完成这一轮' : '下一个单词 →'}
         </button>

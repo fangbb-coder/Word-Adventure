@@ -39,9 +39,16 @@ function PlaySession({ levelId }: { levelId?: string }) {
     () => `L${levelId ?? 'x'}-${Date.now()}-${Math.floor(Math.random() * 1e6)}`,
   )
 
-  // 进入关卡即预热本组 8 个单词的发音，播放时不再等待网络
+  // 进入关卡即预热本组 8 个单词的发音 + 图片，播放与显示都不再等待网络
   useEffect(() => {
-    if (plan) preloadWords(plan.words.map((word) => word.id))
+    if (!plan) return
+    preloadWords(plan.words.map((word) => word.id))
+    for (const word of plan.words) {
+      if (!word.image) continue
+      // 图片只声明、不插入 DOM：浏览器下载后进入 HTTP 缓存，后续 <img> 直接命中
+      const image = new Image()
+      image.src = word.image
+    }
   }, [plan])
 
   function exit() {

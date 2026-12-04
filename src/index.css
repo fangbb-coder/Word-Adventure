@@ -759,24 +759,27 @@ html[data-orientation='landscape'] body {
   grid-row: 2;
 }
 
-/* ===== 学习页横屏：题面在上、输入 + 键盘在下（键盘区更宽好按），整体压到一屏 ===== */
+/* ===== 学习页横屏：左 1/3 题面（图片/释义/发音），右 2/3 输入槽位 + 大键盘 ===== */
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-body {
-  display: block;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 0.75rem;
+  align-items: stretch;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-body > .card {
-  margin-bottom: 0.5rem;
-  height: auto;
+  margin-bottom: 0;
+  height: 100%;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-face,
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-input {
-  padding: 0.4rem 1rem;
+  padding: 0.5rem 0.9rem;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-face .word-art {
-  height: 2.75rem;
-  width: 2.75rem;
+  height: 3.5rem;
+  width: 3.5rem;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-face .text-7xl {
-  font-size: 2rem;
+  font-size: 2.2rem;
   line-height: 1;
 }
 /* 横屏空间紧张：题型行、提示文字与重复的试听按钮隐藏，题面里已有「听发音」 */
@@ -786,83 +789,66 @@ html[data-orientation='landscape'] body {
   display: none;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-footer button {
-  height: 2.4rem;
+  height: 2.6rem;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-header {
   margin-bottom: 0.4rem;
 }
-/* 槽位是内联尺寸，横屏需要强制缩小才能整屏放下 */
+/* 槽位是内联尺寸，横屏强制放大，配合大键盘一起撑满右列 */
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-slots span {
-  height: 1.9rem !important;
-  width: 1.9rem !important;
-  font-size: 0.85rem !important;
+  height: 2.4rem !important;
+  width: 2.2rem !important;
+  font-size: 1.15rem !important;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-keyboard > div {
+  margin-bottom: 0.35rem;
+  gap: 0.35rem;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-keyboard .spell-key {
-  height: 1.45rem;
-  min-width: 2.4rem;
-  font-size: 0.78rem;
-  border-radius: 0.35rem;
+  height: clamp(2.1rem, 10.5vh, 3.2rem);
+  min-width: 2.7rem;
+  font-size: 1.15rem;
+  border-radius: 0.6rem;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-keyboard .spell-key-wide {
-  min-width: 4rem;
+  min-width: 5rem;
 }
 
-/* ===== 选意思页横屏：整体上下结构；题面卡内 左图+汉语、中间发音、右单词+音标 ===== */
+/* ===== 选意思页横屏：题面卡只留 单词+音标（上下紧贴居中）与发音按钮，不再显示图片 ===== */
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-body {
   display: block;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-card {
-  padding: 0.45rem 0.9rem;
+  padding: 0.5rem 0.9rem;
   margin-bottom: 0.5rem;
-  display: grid;
-  grid-template-columns: auto auto auto;
-  grid-template-areas:
-    'art sound word'
-    'hint sound phonetic';
+  display: flex;
   align-items: center;
   justify-content: center;
-  column-gap: 0.7rem;
-  row-gap: 0.05rem;
-  text-align: left;
+  gap: 1.2rem;
+  text-align: center;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-card > * {
   margin: 0;
 }
-:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-art {
-  grid-area: art;
-  justify-self: center;
-}
-:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-art .word-art {
-  height: 2.4rem;
-  width: 2.4rem;
-}
-:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-art .text-6xl {
-  font-size: 1.6rem;
-  line-height: 1;
-}
-:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-hint {
-  grid-area: hint;
-  font-size: 0.7rem;
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-wordbox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.05rem;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-word {
-  grid-area: word;
-  font-size: 1.4rem;
-  line-height: 1.1;
+  font-size: 1.6rem;
+  line-height: 1.15;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-phonetic {
-  grid-area: phonetic;
-  font-size: 0.72rem;
-}
-:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-sound {
-  grid-area: sound;
-  align-self: center;
-  justify-self: center;
+  font-size: 0.85rem;
+  line-height: 1.1;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-sound button {
-  height: 2rem;
-  padding-left: 0.85rem;
-  padding-right: 0.85rem;
-  font-size: 0.75rem;
+  height: 2.2rem;
+  padding-left: 0.9rem;
+  padding-right: 0.9rem;
+  font-size: 0.8rem;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-drop {
   min-height: 2.8rem;
