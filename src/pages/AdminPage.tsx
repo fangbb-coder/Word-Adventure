@@ -167,7 +167,8 @@ export default function AdminPage({ user }: { user: SessionUser }) {
 
   return (
     <PageShell narrow>
-      <TopBar title="用户管理" />
+      {/* 超管登录后的起始页，没有上一页可返回；退出入口在全局账号条上 */}
+      <TopBar title="用户管理" back={false} />
 
       <section className="card mb-4 px-5 py-4">
         <h2 className="text-sm font-extrabold">新建账号</h2>

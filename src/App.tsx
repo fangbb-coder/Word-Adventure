@@ -15,6 +15,7 @@ import { unlockAudio } from './services/speech'
 import { clearStorageUser, recallLastUser, rememberLastUser, setStorageUser } from './services/storage'
 import { useGame } from './store/gameStore'
 import { useEffectiveOrientation } from './utils/orientation'
+import { AccountBar } from './components/AccountBar'
 import { OrientationToggle } from './components/Common'
 import type { SessionUser } from './types'
 
@@ -133,8 +134,8 @@ export default function App() {
               <LoginPage
                 offline={auth.offline}
                 onLoggedIn={(user) => {
-                  // 登录后统一回到学习首页，避免停留在上一个账号的页面
-                  window.location.hash = '#/'
+                  // 登录后统一回到学习首页，避免停留在上一个账号的页面；超管直接进入账号管理
+                  window.location.hash = user.role === 'admin' ? '#/admin' : '#/'
                   activate(user, false)
                 }}
               />
@@ -153,18 +154,28 @@ export default function App() {
       <div className="fake-viewport">
         <div className="app-rotate">
           <HashRouter>
+            {/* 非首页的全局账号条：显示当前账号并提供退出入口 */}
+            <AccountBar user={auth.user} />
             <Suspense fallback={<PageLoader />}>
-              <Routes>
-                <Route path="/" element={<HomePage user={auth.user} offline={auth.offline} />} />
-                <Route path="/map" element={<AdventurePage />} />
-                <Route path="/play/:levelId" element={<SpellingPage />} />
-                <Route path="/result" element={<ResultPage />} />
-                <Route path="/pet" element={<PetPage />} />
-                <Route path="/words" element={<WordBookPage />} />
-                <Route path="/parent" element={<ParentPage user={auth.user} />} />
-                <Route path="/admin" element={<AdminPage user={auth.user} />} />
-                <Route path="*" element={<Navigate to="/" replace />} />
-              </Routes>
+              {auth.user.role === 'admin' ? (
+                // 超管不参与学习，只保留账号管理页
+                <Routes>
+                  <Route path="/admin" element={<AdminPage user={auth.user} />} />
+                  <Route path="*" element={<Navigate to="/admin" replace />} />
+                </Routes>
+              ) : (
+                <Routes>
+                  <Route path="/" element={<HomePage user={auth.user} offline={auth.offline} />} />
+                  <Route path="/map" element={<AdventurePage />} />
+                  <Route path="/play/:levelId" element={<SpellingPage />} />
+                  <Route path="/result" element={<ResultPage />} />
+                  <Route path="/pet" element={<PetPage />} />
+                  <Route path="/words" element={<WordBookPage />} />
+                  <Route path="/parent" element={<ParentPage user={auth.user} />} />
+                  <Route path="/admin" element={<AdminPage user={auth.user} />} />
+                  <Route path="*" element={<Navigate to="/" replace />} />
+                </Routes>
+              )}
             </Suspense>
           </HashRouter>
         </div>

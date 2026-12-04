@@ -1,10 +1,9 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import KikoIcon from '../components/KikoIcon'
+import { exitToLogin } from '../components/AccountBar'
 import { WORDS, LEVELS } from '../data/words'
 import { getDecayedFullness, petLevelFromFeeds, xpInLevel, DAILY_POINTS_CAP } from '../services/reward'
-import { logout } from '../services/auth'
-import { clearStorageUser } from '../services/storage'
 import { useGame } from '../store/gameStore'
 import { nextLevelToPlay } from '../utils/course'
 import { EntryButton, PageShell, ProgressBar } from '../components/Common'
@@ -28,11 +27,7 @@ export default function HomePage({ user, offline }: { user: SessionUser; offline
   /** 退出当前账号：作废会话、清空内存数据后回到登录页 */
   async function handleLogout() {
     setLoggingOut(true)
-    await logout()
-    clearStorageUser()
-    useGame.getState().deactivateUser()
-    window.location.hash = '#/'
-    window.location.reload()
+    await exitToLogin()
   }
 
   return (
@@ -123,17 +118,6 @@ export default function HomePage({ user, offline }: { user: SessionUser; offline
         <EntryButton to="/pet" icon={<KikoIcon className="h-7 w-7" animate={false} />} label="我的宠物" />
         <EntryButton to="/parent" icon="👨‍👩‍👧" label="家长中心" />
       </div>
-
-      {user.role === 'admin' && (
-        <button
-          type="button"
-          onClick={() => navigate('/admin')}
-          className="card mb-4 w-full px-5 py-3 text-left"
-        >
-          <p className="text-sm font-extrabold">👑 用户管理</p>
-          <p className="text-xs text-[var(--color-ink-soft)]">可创建新的学习账号 →</p>
-        </button>
-      )}
 
       {game.wrongBook.length > 0 && (
         <button
