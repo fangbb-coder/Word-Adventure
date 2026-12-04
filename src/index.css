@@ -807,6 +807,61 @@ html[data-orientation='landscape'] body {
   min-width: 4rem;
 }
 
+/* ===== 选意思页横屏：题面与选项左右两列，压缩到一屏 ===== */
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-card {
+  padding: 0.4rem 0.9rem;
+  margin-bottom: 0.5rem;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-card .word-art {
+  height: 2.75rem;
+  width: 2.75rem;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-card .text-6xl {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-card .text-3xl {
+  font-size: 1.4rem;
+  line-height: 1.1;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-card button {
+  height: 2rem;
+  padding-left: 0.85rem;
+  padding-right: 0.85rem;
+  font-size: 0.75rem;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-card .mb-2 {
+  margin-bottom: 0.25rem;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-card .mt-3 {
+  margin-top: 0.4rem;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-drop {
+  min-height: 2.8rem;
+  padding: 0.4rem 0.6rem;
+  margin-bottom: 0;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-options {
+  gap: 0.5rem;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-options button {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  font-size: 0.8rem;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-footer {
+  margin-top: 0.6rem;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-footer button {
+  height: 2.4rem;
+}
+
 /* ===== 单词学习页横屏：整体缩小，一屏显示完整内容 ===== */
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .study-header,
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .study-type-row {

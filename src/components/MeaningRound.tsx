@@ -243,8 +243,10 @@ export default function MeaningRound({
         <span className="text-xs text-[var(--color-ink-soft)]">{subtitle ?? '把正确的汉语意思拖进框里'}</span>
       </div>
 
+      <div className="meaning-body">
+      <div className="meaning-left">
       <section
-        className={`card mb-4 px-5 py-6 text-center ${status === 'wrong' ? 'animate-shake' : 'animate-pop'}`}
+        className={`meaning-card card mb-4 px-5 py-6 text-center ${status === 'wrong' ? 'animate-shake' : 'animate-pop'}`}
       >
         <div className="mb-2 flex justify-center">
           <WordArt word={word} className="h-24 w-24" emojiClass="text-6xl" />
@@ -268,7 +270,7 @@ export default function MeaningRound({
 
       <div
         ref={dropRef}
-        className={`mb-3 grid min-h-[76px] place-items-center rounded-[18px] border-[3px] px-4 py-3 text-center transition ${
+        className={`meaning-drop mb-3 grid min-h-[76px] place-items-center rounded-[18px] border-[3px] px-4 py-3 text-center transition ${
           overDrop
             ? 'scale-[1.02] border-[var(--color-primary)] bg-[#eef1ff]'
             : status === 'correct'
@@ -292,7 +294,9 @@ export default function MeaningRound({
           </span>
         )}
       </div>
+      </div>
 
+      <div className="meaning-right">
       {status === 'correct' && (
         <p className="mb-3 text-center text-sm font-extrabold text-[#1d9c6d]">
           ✅ 答对啦！{word.word} 就是「{word.meaning}」
@@ -304,7 +308,7 @@ export default function MeaningRound({
         </p>
       )}
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="meaning-options grid grid-cols-2 gap-3">
         {question.options.map((option) => {
           const isAnswer = option.meaning === word.meaning
           const isSelected = selected?.id === option.id
@@ -336,7 +340,7 @@ export default function MeaningRound({
         })}
       </div>
 
-      <div className="mt-4 flex gap-3">
+      <div className="meaning-footer mt-4 flex gap-3">
         <button type="button" onClick={onExit} className="btn-soft h-14 flex-1">
           退出
         </button>
@@ -350,6 +354,8 @@ export default function MeaningRound({
         >
           {index >= words.length - 1 ? '完成这一轮' : '下一个单词 →'}
         </button>
+      </div>
+      </div>
       </div>
     </PageShell>
   )
