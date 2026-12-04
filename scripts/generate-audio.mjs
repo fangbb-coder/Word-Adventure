@@ -26,6 +26,11 @@ const SPOKEN = {
   pe: 'P E',
 }
 
+/** 个别词单独指定音色：their 用默认音色发音不清，换 Libby 重录；批量重建时保持不回落 */
+const VOICE_OVERRIDE = {
+  their: 'en-GB-LibbyNeural',
+}
+
 const ENTRY_RE = /\{\s*id: '([^']+)',\s*word: '([^']+)'/g
 
 async function loadWords() {
@@ -38,13 +43,13 @@ async function loadWords() {
   return entries
 }
 
-function runTts(text, output) {
+function runTts(text, output, voice = VOICE) {
   return new Promise((resolve, reject) => {
     const args = [
       '-m',
       'edge_tts',
       '--voice',
-      VOICE,
+      voice,
       `--rate=${RATE}`,
       '--text',
       text,
@@ -74,7 +79,7 @@ async function ensureAudio(entry) {
   const text = SPOKEN[entry.id] ?? entry.word
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {
-      await runTts(text, tmp)
+      await runTts(text, tmp, VOICE_OVERRIDE[entry.id] ?? VOICE)
       await rename(tmp, target)
       return 'created'
     } catch (error) {

@@ -16,7 +16,7 @@ let audioUnlocked = false
  * 音频重新生成后的版本号：/assets/* 被 CDN/浏览器按 immutable 长缓存，
  * 同名替换文件客户端不会重新下载，因此换音频必须同时让 URL 变化。
  */
-const AUDIO_VERSION: Record<string, string> = { their: '2' }
+const AUDIO_VERSION: Record<string, string> = { their: '3' }
 
 function audioUrlFor(wordId: string): string {
   const version = AUDIO_VERSION[wordId]
