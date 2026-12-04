@@ -248,15 +248,15 @@ export default function MeaningRound({
       <section
         className={`meaning-card card mb-4 px-5 py-6 text-center ${status === 'wrong' ? 'animate-shake' : 'animate-pop'}`}
       >
-        <div className="mb-2 flex justify-center">
+        <div className="meaning-art mb-2 flex justify-center">
           <WordArt word={word} className="h-24 w-24" emojiClass="text-6xl" />
         </div>
-        <p className="text-sm font-bold text-[var(--color-ink-soft)]">它的汉语意思是？</p>
-        <p className="mt-2 text-3xl font-extrabold tracking-wide">{word.word}</p>
+        <p className="meaning-hint text-sm font-bold text-[var(--color-ink-soft)]">它的汉语意思是？</p>
+        <p className="meaning-word mt-2 text-3xl font-extrabold tracking-wide">{word.word}</p>
         {word.phonetic && (
-          <p className="mt-1 text-sm font-bold text-[var(--color-ink-soft)]">{word.phonetic}</p>
+          <p className="meaning-phonetic mt-1 text-sm font-bold text-[var(--color-ink-soft)]">{word.phonetic}</p>
         )}
-        <div className="mt-3 flex justify-center">
+        <div className="meaning-sound mt-3 flex justify-center">
           <button
             type="button"
             onClick={() => void playWord(word)}
