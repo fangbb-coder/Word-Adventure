@@ -37,14 +37,25 @@ export default function HomePage({ user, offline }: { user: SessionUser; offline
 
   return (
     <PageShell>
-      <header className="mb-4 flex items-center justify-between">
-        <div>
+      <header className="mb-4 flex items-center justify-between gap-2">
+        <div className="shrink-0">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-ink-soft)]">Fox Words</p>
           <h1 className="text-2xl font-extrabold">你好，{game.nickname}</h1>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-end gap-2">
           <span className="card px-3 py-1.5 text-sm font-bold">Lv.{game.level}</span>
           <span className="card px-3 py-1.5 text-sm font-bold">⭐ {game.coins}</span>
+          <p className="whitespace-nowrap text-xs text-[var(--color-ink-soft)]">
+            当前账号 <span className="font-extrabold text-[var(--color-ink)]">{user.username}</span>
+          </p>
+          <button
+            type="button"
+            onClick={() => void handleLogout()}
+            disabled={loggingOut}
+            className="btn-soft h-8 shrink-0 px-3 text-xs"
+          >
+            {loggingOut ? '退出中…' : '退出登录'}
+          </button>
         </div>
       </header>
 
@@ -111,21 +122,6 @@ export default function HomePage({ user, offline }: { user: SessionUser; offline
         <EntryButton to="/words" icon="📖" label="单词图鉴" />
         <EntryButton to="/pet" icon={<KikoIcon className="h-7 w-7" animate={false} />} label="我的宠物" />
         <EntryButton to="/parent" icon="👨‍👩‍👧" label="家长中心" />
-      </div>
-
-      {/* 所有用户都能看到的退出入口，避免只能藏在家长中心里 */}
-      <div className="card mb-4 flex items-center justify-between gap-2 px-4 py-2">
-        <p className="truncate text-xs text-[var(--color-ink-soft)]">
-          当前账号 <span className="font-extrabold text-[var(--color-ink)]">{user.username}</span>
-        </p>
-        <button
-          type="button"
-          onClick={() => void handleLogout()}
-          disabled={loggingOut}
-          className="btn-soft h-9 shrink-0 px-3 text-xs"
-        >
-          {loggingOut ? '退出中…' : '退出登录'}
-        </button>
       </div>
 
       {user.role === 'admin' && (
