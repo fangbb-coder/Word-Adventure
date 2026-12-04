@@ -51,7 +51,6 @@ export function createDefaultData(): GameData {
       reduceMotion: false,
       startUnit: 1,
       autoSpeak: true,
-      onboarded: false,
     },
     lastResult: null,
   }
@@ -226,7 +225,6 @@ function normalizeSettings(raw: unknown): Settings {
       typeof source.reduceMotion === 'boolean' ? source.reduceMotion : base.reduceMotion,
     startUnit,
     autoSpeak: typeof source.autoSpeak === 'boolean' ? source.autoSpeak : base.autoSpeak,
-    onboarded: source.onboarded === true,
   }
 }
 
