@@ -2,11 +2,11 @@ import { useCallback, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import LandscapeKeyboard from '../components/LandscapeKeyboard'
 import { PageShell, TopBar } from '../components/Common'
-import { createUser, fetchUsers, type AccountUser } from '../services/auth'
+import { createUser, deleteUser, fetchUsers, resetUserPassword, type AccountUser } from '../services/auth'
 import type { SessionUser } from '../types'
 import { useEffectiveOrientation } from '../utils/orientation'
 
-type Field = 'username' | 'password'
+type Field = 'username' | 'password' | 'reset'
 
 export default function AdminPage({ user }: { user: SessionUser }) {
   const navigate = useNavigate()
@@ -19,6 +19,13 @@ export default function AdminPage({ user }: { user: SessionUser }) {
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState(false)
+  // 行内操作：重置密码 / 删除账号
+  const [resetting, setResetting] = useState<string | null>(null)
+  const [resetPassword, setResetPassword] = useState('')
+  const [rowBusy, setRowBusy] = useState(false)
+  const [rowMessage, setRowMessage] = useState<{ user: string; text: string; error: boolean } | null>(null)
+
+  const adminCount = users.filter((item) => item.role === 'admin').length
 
   const loadUsers = useCallback(async () => {
     const result = await fetchUsers()
@@ -40,13 +47,74 @@ export default function AdminPage({ user }: { user: SessionUser }) {
     void loadUsers()
   }, [loadUsers])
 
-  const input = activeField === 'username' ? username : password
+  const input = activeField === 'username' ? username : activeField === 'password' ? password : resetPassword
 
   function applyInput(next: string) {
     if (activeField === 'username') setUsername(next.slice(0, 20))
-    else setPassword(next.slice(0, 64))
+    else if (activeField === 'password') setPassword(next.slice(0, 64))
+    else setResetPassword(next.slice(0, 64))
     setMessage('')
     setError(false)
+  }
+
+  function startReset(username: string) {
+    setResetting(resetting === username ? null : username)
+    setResetPassword('')
+    setActiveField('reset')
+    setRowMessage(null)
+  }
+
+  async function handleResetPassword(username: string) {
+    if (!resetPassword || rowBusy) return
+    setRowBusy(true)
+    setRowMessage(null)
+    const result = await resetUserPassword(username, resetPassword)
+    setRowBusy(false)
+    if (result.ok) {
+      setRowMessage({ user: username, text: `已重置 ${username} 的密码`, error: false })
+      setResetting(null)
+      setResetPassword('')
+      setActiveField('username')
+    } else {
+      const text =
+        result.reason === 'invalid-password'
+          ? '密码需为 6-64 位'
+          : result.reason === 'not-found'
+            ? '用户不存在'
+            : result.reason === 'unauthorized'
+              ? '登录已过期，请重新登录'
+              : result.reason === 'forbidden'
+                ? '只有超级管理员可以重置密码'
+                : '操作失败，请稍后重试'
+      setRowMessage({ user: username, text, error: true })
+    }
+  }
+
+  async function handleDelete(username: string) {
+    if (rowBusy) return
+    if (!window.confirm(`确定删除账号「${username}」？该账号的学习数据将一并删除，无法恢复。`)) return
+    setRowBusy(true)
+    setRowMessage(null)
+    const result = await deleteUser(username)
+    setRowBusy(false)
+    if (result.ok) {
+      setRowMessage({ user: username, text: `已删除账号 ${username}`, error: false })
+      void loadUsers()
+    } else {
+      const text =
+        result.reason === 'self'
+          ? '不能删除自己'
+          : result.reason === 'last-admin'
+            ? '不能删除最后一个管理员'
+            : result.reason === 'not-found'
+              ? '用户不存在'
+              : result.reason === 'unauthorized'
+                ? '登录已过期，请重新登录'
+                : result.reason === 'forbidden'
+                  ? '只有超级管理员可以删除账号'
+                  : '操作失败，请稍后重试'
+      setRowMessage({ user: username, text, error: true })
+    }
   }
 
   async function submit() {
@@ -146,13 +214,16 @@ export default function AdminPage({ user }: { user: SessionUser }) {
           readOnly={virtualKeyboard}
           type="text"
           autoComplete="new-password"
-          placeholder="6-64 位"
+          placeholder="6-64 位，建议含字母和数字"
           className={`mt-1 h-11 w-full rounded-xl border-2 bg-white px-3 text-sm outline-none ${
             virtualKeyboard && activeField === 'password'
               ? 'border-[var(--color-primary)]'
               : 'border-white focus:border-[var(--color-primary)]'
           }`}
         />
+        <p className="mt-1 text-[11px] text-[var(--color-ink-soft)]">
+          建议包含字母和数字，6-64 位（仅提示，不强制）。
+        </p>
 
         {virtualKeyboard && (
           <LandscapeKeyboard
@@ -187,20 +258,86 @@ export default function AdminPage({ user }: { user: SessionUser }) {
         </div>
         {listMessage && <p className="mt-2 text-xs font-bold text-[#c0392b]">{listMessage}</p>}
         <div className="mt-2 space-y-2">
-          {users.map((item) => (
-            <div key={item.username} className="flex items-center justify-between rounded-2xl bg-white/70 px-3 py-2">
-              <span className="text-sm font-extrabold">{item.username}</span>
-              <span
-                className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
-                  item.role === 'admin'
-                    ? 'bg-[#fff3d6] text-[#a4711b]'
-                    : 'bg-white text-[var(--color-ink-soft)]'
-                }`}
-              >
-                {item.role === 'admin' ? '超级管理员' : '普通用户'}
-              </span>
-            </div>
-          ))}
+          {users.map((item) => {
+            const isSelf = item.username === user.username
+            const isLastAdmin = item.role === 'admin' && adminCount <= 1
+            const cannotDelete = isSelf || isLastAdmin
+            const deleteTitle = isSelf ? '不能删除自己' : isLastAdmin ? '不能删除最后一个管理员' : ''
+            return (
+              <div key={item.username} className="rounded-2xl bg-white/70 px-3 py-2">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <span className="truncate text-sm font-extrabold">{item.username}</span>
+                    <span
+                      className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                        item.role === 'admin'
+                          ? 'bg-[#fff3d6] text-[#a4711b]'
+                          : 'bg-white text-[var(--color-ink-soft)]'
+                      }`}
+                    >
+                      {item.role === 'admin' ? '超级管理员' : '普通用户'}
+                    </span>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => startReset(item.username)}
+                      className="btn-soft h-8 px-2 text-xs"
+                    >
+                      重置密码
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleDelete(item.username)}
+                      disabled={cannotDelete || rowBusy}
+                      title={deleteTitle}
+                      className="h-8 rounded-xl px-2 text-xs font-bold text-[#c0392b] disabled:opacity-40"
+                    >
+                      删除
+                    </button>
+                  </div>
+                </div>
+                {resetting === item.username && (
+                  <div className="mt-2 flex items-center gap-2">
+                    <input
+                      value={resetPassword}
+                      onChange={(event) => {
+                        setResetPassword(event.target.value.slice(0, 64))
+                        setRowMessage(null)
+                      }}
+                      onFocus={() => setActiveField('reset')}
+                      readOnly={virtualKeyboard}
+                      type="text"
+                      autoComplete="new-password"
+                      placeholder="新密码 6-64 位，建议含字母和数字"
+                      className={`h-9 flex-1 rounded-xl border-2 bg-white px-3 text-sm outline-none ${
+                        virtualKeyboard && activeField === 'reset'
+                          ? 'border-[var(--color-primary)]'
+                          : 'border-white focus:border-[var(--color-primary)]'
+                      }`}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => void handleResetPassword(item.username)}
+                      disabled={rowBusy}
+                      className="btn-primary h-9 px-3 text-xs"
+                    >
+                      {rowBusy ? '…' : '确认'}
+                    </button>
+                  </div>
+                )}
+                {rowMessage && rowMessage.user === item.username && (
+                  <p
+                    className={`mt-1 text-xs font-bold ${
+                      rowMessage.error ? 'text-[#c0392b]' : 'text-[var(--color-primary-deep)]'
+                    }`}
+                  >
+                    {rowMessage.text}
+                  </p>
+                )}
+              </div>
+            )
+          })}
           {users.length === 0 && !listMessage && (
             <p className="text-xs text-[var(--color-ink-soft)]">暂无账号</p>
           )}

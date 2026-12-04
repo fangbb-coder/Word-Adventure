@@ -148,3 +148,58 @@ export async function createUser(username: string, password: string): Promise<Cr
     return { ok: false, reason: 'offline' }
   }
 }
+
+export type ModifyUserResult =
+  | { ok: true }
+  | {
+      ok: false
+      reason:
+        | 'invalid-password'
+        | 'not-found'
+        | 'self'
+        | 'last-admin'
+        | 'unauthorized'
+        | 'forbidden'
+        | 'offline'
+    }
+
+/** 读取响应体里的 error 文本，用于区分 400 的具体原因 */
+async function readErrorText(response: Response): Promise<string> {
+  try {
+    return JSON.stringify(await response.json())
+  } catch {
+    return ''
+  }
+}
+
+/** 重置指定账号的密码（仅超级管理员） */
+export async function resetUserPassword(username: string, password: string): Promise<ModifyUserResult> {
+  const response = await request(`/api/users/${encodeURIComponent(username)}/password`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ password }),
+  })
+  if (!response) return { ok: false, reason: 'offline' }
+  if (response.status === 401) return { ok: false, reason: 'unauthorized' }
+  if (response.status === 403) return { ok: false, reason: 'forbidden' }
+  if (response.status === 404) return { ok: false, reason: 'not-found' }
+  if (response.status === 400) return { ok: false, reason: 'invalid-password' }
+  if (!response.ok) return { ok: false, reason: 'offline' }
+  return { ok: true }
+}
+
+/** 删除指定账号及其学习数据（仅超级管理员） */
+export async function deleteUser(username: string): Promise<ModifyUserResult> {
+  const response = await request(`/api/users/${encodeURIComponent(username)}`, { method: 'DELETE' })
+  if (!response) return { ok: false, reason: 'offline' }
+  if (response.status === 401) return { ok: false, reason: 'unauthorized' }
+  if (response.status === 403) return { ok: false, reason: 'forbidden' }
+  if (response.status === 404) return { ok: false, reason: 'not-found' }
+  if (response.status === 400) {
+    const text = await readErrorText(response)
+    if (text.includes('last admin')) return { ok: false, reason: 'last-admin' }
+    return { ok: false, reason: 'self' }
+  }
+  if (!response.ok) return { ok: false, reason: 'offline' }
+  return { ok: true }
+}

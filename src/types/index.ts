@@ -119,6 +119,8 @@ export interface Settings {
   startUnit: number
   /** 进入听音题、答对后是否自动播报单词发音 */
   autoSpeak: boolean
+  /** 是否已完成首次登录引导（选起始单元）；旧数据无此字段，缺失视为 false */
+  onboarded?: boolean
 }
 
 /** 本地持久化的全部游戏数据 */

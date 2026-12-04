@@ -91,7 +91,12 @@ function snapshot(state: GameStore): GameData {
 function persist(next: GameStore): void {
   const data = { ...snapshot(next), updatedAt: new Date().toISOString() }
   saveData(data)
-  schedulePush(data, (status) => useGame.setState({ syncStatus: status }))
+  schedulePush(
+    data,
+    (status) => useGame.setState({ syncStatus: status }),
+    // 乐观锁冲突：服务器已有更新版本，重新拉取按 updatedAt 合并，避免旧数据覆盖新数据
+    () => void useGame.getState().pullFromServer(),
+  )
 }
 
 function yesterdayOf(today: string): string {
@@ -333,10 +338,21 @@ export const useGame = create<GameStore>()((set, get) => ({
       cancelPush()
       set({ ...remoteData, syncStatus: 'synced' })
       saveData(remoteData)
-    } else {
-      const result = await pushRemote(localData)
-      set({ syncStatus: syncStatusFromPush(result) })
+      return
     }
+    // 本地更新：推送到服务器；若乐观锁冲突说明服务器在读取后又被改写，重新拉取一次按时间戳合并
+    const result = await pushRemote(localData)
+    if (result === 'conflict') {
+      const retryRemote = await fetchRemote()
+      if (retryRemote) {
+        const retryData = normalizeData(retryRemote.data)
+        cancelPush()
+        set({ ...retryData, syncStatus: 'synced' })
+        saveData(retryData)
+        return
+      }
+    }
+    set({ syncStatus: syncStatusFromPush(result) })
   },
 
   activateUser: () => {

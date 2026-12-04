@@ -20,6 +20,9 @@ async function request(input: string, init?: RequestInit): Promise<Response | nu
   }
 }
 
+/** 最近一次从服务器拿到的 revision，作为下次写入的乐观锁基线 */
+let serverRevision = 0
+
 /** 拉取服务器上的学习数据；无数据、未登录或网络失败返回 null */
 export async function fetchRemote(): Promise<RemoteData | null> {
   const response = await request(ENDPOINT)
@@ -27,29 +30,59 @@ export async function fetchRemote(): Promise<RemoteData | null> {
   try {
     const payload = (await response.json()) as { data?: GameData; revision?: number }
     if (!payload.data) return null
-    return { data: payload.data, revision: payload.revision ?? 0 }
+    serverRevision = payload.revision ?? 0
+    return { data: payload.data, revision: serverRevision }
   } catch {
     return null
   }
 }
 
-export type PushResult = 'ok' | 'unauthorized' | 'offline'
+export type PushResult = 'ok' | 'unauthorized' | 'offline' | 'conflict'
 
-/** 全量上传本地学习数据 */
+/** 全量上传本地学习数据，带上一次拉取的 revision 做乐观锁；冲突时返回 conflict 由调用方重新拉取 */
 export async function pushRemote(data: GameData): Promise<PushResult> {
   const response = await request(ENDPOINT, {
     method: 'PUT',
+    headers: { 'content-type': 'application/json', ...CLIENT_HEADERS },
+    body: JSON.stringify({ data, baseRevision: serverRevision }),
+  })
+  if (!response) return 'offline'
+  if (response.status === 401) return 'unauthorized'
+  if (response.status === 409) return 'conflict'
+  if (!response.ok) return 'offline'
+  try {
+    const payload = (await response.json()) as { revision?: number }
+    if (Number.isFinite(payload.revision)) serverRevision = payload.revision as number
+  } catch {
+    // 响应体解析失败不影响写入结果，revision 下次拉取时会自动纠正
+  }
+  return 'ok'
+}
+
+/** 用一份备份数据覆盖当前用户的服务器数据（导入恢复） */
+export async function importRemote(data: GameData): Promise<PushResult> {
+  const response = await request(`${ENDPOINT}/import`, {
+    method: 'POST',
     headers: { 'content-type': 'application/json', ...CLIENT_HEADERS },
     body: JSON.stringify({ data }),
   })
   if (!response) return 'offline'
   if (response.status === 401) return 'unauthorized'
-  return response.ok ? 'ok' : 'offline'
+  if (!response.ok) return 'offline'
+  try {
+    const payload = (await response.json()) as { revision?: number }
+    if (Number.isFinite(payload.revision)) serverRevision = payload.revision as number
+  } catch {
+    // 忽略
+  }
+  return 'ok'
 }
 
 export function syncStatusFromPush(result: PushResult): SyncStatus {
   if (result === 'ok') return 'synced'
-  return result === 'unauthorized' ? 'unauthorized' : 'offline'
+  if (result === 'unauthorized') return 'unauthorized'
+  if (result === 'conflict') return 'syncing'
+  return 'offline'
 }
 
 let timer: number | null = null
@@ -65,15 +98,22 @@ export function cancelPush(): void {
   }
 }
 
-/** 合并短时间内的多次修改后上传，避免频繁请求 */
-export function schedulePush(data: GameData, onStatus: (status: SyncStatus) => void): void {
+/** 合并短时间内的多次修改后上传，避免频繁请求；冲突时交给 onConflict 重新拉取合并 */
+export function schedulePush(
+  data: GameData,
+  onStatus: (status: SyncStatus) => void,
+  onConflict?: () => void,
+): void {
   pending = data
   if (typeof window === 'undefined') return
   if (timer) window.clearTimeout(timer)
-  timer = window.setTimeout(() => void flush(onStatus), 700)
+  timer = window.setTimeout(() => void flush(onStatus, onConflict), 700)
 }
 
-async function flush(onStatus: (status: SyncStatus) => void): Promise<void> {
+async function flush(
+  onStatus: (status: SyncStatus) => void,
+  onConflict?: () => void,
+): Promise<void> {
   if (inFlight || !pending) return
   inFlight = true
   const payload = pending
@@ -81,6 +121,12 @@ async function flush(onStatus: (status: SyncStatus) => void): Promise<void> {
   onStatus('syncing')
   const result = await pushRemote(payload)
   inFlight = false
+  // 乐观锁冲突：说明服务器已有更新版本，停止上传，交由 pullFromServer 按 updatedAt 合并
+  if (result === 'conflict') {
+    onStatus('syncing')
+    onConflict?.()
+    return
+  }
   onStatus(syncStatusFromPush(result))
-  if (pending) void flush(onStatus)
+  if (pending) void flush(onStatus, onConflict)
 }

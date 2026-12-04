@@ -5,7 +5,8 @@ import LandscapeKeyboard from '../components/LandscapeKeyboard'
 import { WORDS } from '../data/words'
 import { logout } from '../services/auth'
 import { speakWord } from '../services/speech'
-import { clearStorageUser } from '../services/storage'
+import { clearStorageUser, loadData, todayString } from '../services/storage'
+import { fetchRemote, importRemote } from '../services/sync'
 import { useGame } from '../store/gameStore'
 import { orderedUnits } from '../utils/course'
 import { useEffectiveOrientation } from '../utils/orientation'
@@ -28,6 +29,13 @@ export default function ParentPage({ user }: { user: SessionUser }) {
   const [newPin, setNewPin] = useState('')
   const [confirmReset, setConfirmReset] = useState(false)
   const [loggingOut, setLoggingOut] = useState(false)
+  // 默认 PIN 不安全：解锁后强制先改 PIN 才能看到内容
+  const [forcePinChange, setForcePinChange] = useState(false)
+  const [forcePin, setForcePin] = useState('')
+  const [forcePin2, setForcePin2] = useState('')
+  const [forceActive, setForceActive] = useState<'pin' | 'pin2'>('pin')
+  const [backupMessage, setBackupMessage] = useState('')
+  const [backupBusy, setBackupBusy] = useState(false)
 
   async function handleLogout() {
     setLoggingOut(true)
@@ -57,12 +65,108 @@ export default function ParentPage({ user }: { user: SessionUser }) {
     return { correct, incorrect, attempts, due, topWrong }
   }, [game.wordProgress])
 
+  /** 近 7 天每天练习过的单词数，用于学习曲线柱状图 */
+  const weekly = useMemo(() => {
+    const days: { date: string; label: string; count: number }[] = []
+    const today = new Date()
+    for (let i = 6; i >= 0; i--) {
+      const date = new Date(today)
+      date.setDate(today.getDate() - i)
+      const dateStr = todayString(date)
+      const count = Object.values(game.wordProgress).filter(
+        (item) => item.lastPracticedAt && item.lastPracticedAt.slice(0, 10) === dateStr,
+      ).length
+      days.push({ date: dateStr, label: `${date.getMonth() + 1}/${date.getDate()}`, count })
+    }
+    return days
+  }, [game.wordProgress])
+
   function tryUnlock() {
     if (pin === game.settings.pin) {
       setUnlocked(true)
       setPinError('')
+      // 仍是默认 PIN：必须先修改，防止任何人用 1234 进入家长中心
+      if (game.settings.pin === '1234') {
+        setForcePin('')
+        setForcePin2('')
+        setForceActive('pin')
+        setForcePinChange(true)
+      }
     } else {
       setPinError('密码不正确，请重试')
+    }
+  }
+
+  function confirmForcePin() {
+    if (forcePin.length < 4) {
+      setPinError('新密码至少 4 位数字')
+      return
+    }
+    if (forcePin !== forcePin2) {
+      setPinError('两次输入的密码不一致')
+      return
+    }
+    if (forcePin === '1234') {
+      setPinError('不能继续使用默认密码 1234')
+      return
+    }
+    game.updateSettings({ pin: forcePin })
+    setForcePin('')
+    setForcePin2('')
+    setPinError('')
+    setForcePinChange(false)
+  }
+
+  function download(filename: string, text: string) {
+    const blob = new Blob([text], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const anchor = document.createElement('a')
+    anchor.href = url
+    anchor.download = filename
+    document.body.appendChild(anchor)
+    anchor.click()
+    document.body.removeChild(anchor)
+    URL.revokeObjectURL(url)
+  }
+
+  /** 导出当前账号的学习数据为 JSON 备份文件 */
+  async function handleExport() {
+    setBackupMessage('')
+    // 优先导出服务器上的最新数据；离线时回退到本地缓存
+    const remote = await fetchRemote()
+    const data = remote?.data ?? loadData()
+    const stamp = todayString()
+    download(
+      `foxwords-backup-${user.username}-${stamp}.json`,
+      JSON.stringify({ exportedAt: new Date().toISOString(), data }, null, 2),
+    )
+    setBackupMessage('备份已导出，请妥善保存该文件')
+  }
+
+  /** 选择备份文件并恢复到当前账号（会覆盖现有学习数据） */
+  async function handleImportBackup(file: File | undefined) {
+    if (!file || backupBusy) return
+    setBackupBusy(true)
+    setBackupMessage('')
+    try {
+      const text = await file.text()
+      const parsed = JSON.parse(text)
+      // 兼容两种格式：{ data } 包装 或 裸 GameData
+      const data = parsed?.data ?? parsed
+      const result = await importRemote(data)
+      if (result === 'ok') {
+        // 导入覆盖了服务器，拉取一次让本地与服务器一致
+        await useGame.getState().pullFromServer()
+        setBackupMessage('备份已导入，学习数据已恢复')
+      } else if (result === 'unauthorized') {
+        setBackupMessage('登录已过期，请重新登录后再试')
+      } else {
+        setBackupMessage('导入失败，请确认是本应用导出的备份文件，且网络正常')
+      }
+    } catch {
+      setBackupMessage('文件解析失败，请确认是有效的 JSON 备份')
+    } finally {
+      setBackupBusy(false)
     }
   }
 
@@ -155,6 +259,72 @@ export default function ParentPage({ user }: { user: SessionUser }) {
     )
   }
 
+  if (forcePinChange) {
+    return (
+      <PageShell>
+        <TopBar title="家长中心" />
+        <section className="card px-6 py-8 text-center">
+          <div className="text-4xl">⚠️</div>
+          <h2 className="mt-2 text-lg font-extrabold">请先修改家长密码</h2>
+          <p className="mt-1 text-xs text-[var(--color-ink-soft)]">
+            默认密码 1234 不安全，设置 4-6 位新密码后才能进入家长中心。
+          </p>
+          <input
+            value={forcePin}
+            onChange={(event) => {
+              setForcePin(event.target.value.replace(/\D/g, '').slice(0, 6))
+              setPinError('')
+            }}
+            onFocus={() => setForceActive('pin')}
+            readOnly={virtualKeyboard}
+            inputMode="numeric"
+            type="password"
+            placeholder="新密码（4-6 位数字）"
+            className={`mt-4 h-12 w-full rounded-2xl border-2 bg-white/90 text-center text-xl font-extrabold tracking-[0.3em] outline-none ${
+              virtualKeyboard && forceActive === 'pin' ? 'border-[var(--color-primary)]' : 'border-white'
+            }`}
+          />
+          <input
+            value={forcePin2}
+            onChange={(event) => {
+              setForcePin2(event.target.value.replace(/\D/g, '').slice(0, 6))
+              setPinError('')
+            }}
+            onFocus={() => setForceActive('pin2')}
+            readOnly={virtualKeyboard}
+            inputMode="numeric"
+            type="password"
+            placeholder="再次输入"
+            className={`mt-2 h-12 w-full rounded-2xl border-2 bg-white/90 text-center text-xl font-extrabold tracking-[0.3em] outline-none ${
+              virtualKeyboard && forceActive === 'pin2' ? 'border-[var(--color-primary)]' : 'border-white'
+            }`}
+          />
+          {virtualKeyboard && (
+            <div className="mx-auto mt-2 max-w-sm">
+              <LandscapeKeyboard
+                layout="numeric"
+                onKey={(key) => {
+                  const setter = forceActive === 'pin' ? setForcePin : setForcePin2
+                  setter((prev) => (prev.length >= 6 ? prev : prev + key))
+                  setPinError('')
+                }}
+                onDelete={() => {
+                  const setter = forceActive === 'pin' ? setForcePin : setForcePin2
+                  setter((prev) => prev.slice(0, -1))
+                  setPinError('')
+                }}
+              />
+            </div>
+          )}
+          {pinError && <p className="mt-2 text-xs font-bold text-[#c0392b]">{pinError}</p>}
+          <button type="button" onClick={confirmForcePin} className="btn-primary mt-4 h-12 w-full">
+            确认修改并进入
+          </button>
+        </section>
+      </PageShell>
+    )
+  }
+
   return (
     <PageShell>
       <TopBar title="家长中心" />
@@ -173,6 +343,11 @@ export default function ParentPage({ user }: { user: SessionUser }) {
         <p className="mt-2 text-[11px] text-[var(--color-ink-soft)]">
           累计作答 {stats.attempts} 次，答对 {stats.correct} 次，答错 {stats.incorrect} 次。
         </p>
+      </section>
+
+      <section className="card mb-4 px-5 py-4">
+        <h2 className="text-sm font-extrabold">近 7 天学习曲线</h2>
+        <WeeklyChart days={weekly} />
       </section>
 
       {stats.topWrong.length > 0 && (
@@ -379,6 +554,35 @@ export default function ParentPage({ user }: { user: SessionUser }) {
       </section>
 
       <section className="card mb-4 px-5 py-4">
+        <h2 className="text-sm font-extrabold">数据备份</h2>
+        <p className="mt-1 text-[11px] text-[var(--color-ink-soft)]">
+          导出学习数据到本地文件保存；换机或误删时可导入恢复（导入会覆盖当前账号的现有数据，请先导出再导入）。
+        </p>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => void handleExport()}
+            disabled={backupBusy}
+            className="btn-soft h-10 px-4 text-sm"
+          >
+            导出备份
+          </button>
+          <label className={`btn-primary h-10 cursor-pointer px-4 text-sm ${backupBusy ? 'opacity-60' : ''}`}>
+            {backupBusy ? '导入中…' : '导入备份'}
+            <input
+              type="file"
+              accept=".json,application/json"
+              className="hidden"
+              onChange={(event) => void handleImportBackup(event.target.files?.[0])}
+            />
+          </label>
+        </div>
+        {backupMessage && (
+          <p className="mt-2 text-xs font-bold text-[var(--color-primary-deep)]">{backupMessage}</p>
+        )}
+      </section>
+
+      <section className="card mb-4 px-5 py-4">
         <h2 className="text-sm font-extrabold">设置</h2>
         <label className="mt-3 flex items-center justify-between text-sm">
           <span>游戏音效</span>
@@ -471,6 +675,61 @@ export default function ParentPage({ user }: { user: SessionUser }) {
         </div>
       </section>
     </PageShell>
+  )
+}
+
+function WeeklyChart({ days }: { days: { label: string; count: number }[] }) {
+  const max = Math.max(1, ...days.map((day) => day.count))
+  const width = 300
+  const height = 120
+  const pad = 24
+  const barAreaW = width - pad * 2
+  const barW = barAreaW / days.length
+  return (
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      className="mt-2 w-full"
+      role="img"
+      aria-label="近 7 天学习曲线"
+    >
+      {days.map((day, index) => {
+        const barH = (day.count / max) * (height - pad - 8)
+        const x = pad + index * barW + barW * 0.2
+        const y = height - pad - barH
+        return (
+          <g key={day.label}>
+            <rect
+              x={x}
+              y={y}
+              width={barW * 0.6}
+              height={barH}
+              rx={4}
+              fill={day.count > 0 ? 'var(--color-primary)' : '#e5e7eb'}
+            />
+            <text
+              x={x + barW * 0.3}
+              y={height - pad + 14}
+              textAnchor="middle"
+              className="fill-[var(--color-ink-soft)]"
+              fontSize="9"
+            >
+              {day.label}
+            </text>
+            {day.count > 0 && (
+              <text
+                x={x + barW * 0.3}
+                y={y - 3}
+                textAnchor="middle"
+                className="fill-[var(--color-ink-soft)]"
+                fontSize="9"
+              >
+                {day.count}
+              </text>
+            )}
+          </g>
+        )
+      })}
+    </svg>
   )
 }
 

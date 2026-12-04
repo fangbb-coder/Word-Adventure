@@ -13,7 +13,7 @@
  * 首次启动（users.json 不存在时）自动创建：
  *   - 超级管理员 admin / FoxAdmin2026（可用 ADMIN_USERNAME / ADMIN_PASSWORD 覆盖）
  *   - 学习账号 lebao / 1234lebao
- *   并把旧的单用户 data.json 复制为 lebao 的数据（原文件保留，不删除）
+ *   并把旧的单用户 data.json 复制为 lebao 的数据（迁移确认后归档为 data.json.archived）
  *
  * 接口：
  *   GET    /api/health        → { ok: true }
@@ -22,12 +22,15 @@
  *   DELETE /api/session       → 退出登录
  *   GET    /api/users         → 用户列表（仅超级管理员）
  *   POST   /api/users         → 创建普通用户（仅超级管理员）
+ *   POST   /api/users/:username/password → 重置指定账号密码（仅超级管理员）
+ *   DELETE /api/users/:username → 删除账号及其学习数据（仅超级管理员，不可删自己/最后一个管理员）
  *   GET    /api/data          → 当前用户的数据；无数据 204
- *   PUT    /api/data          → 保存当前用户的数据
+ *   PUT    /api/data          → 保存当前用户的数据，可选 baseRevision 做乐观锁（冲突 409）
+ *   POST   /api/data/import   → 用备份覆盖当前用户的数据（仅登录用户本人）
  */
 import { randomBytes, scrypt, timingSafeEqual } from 'node:crypto'
 import { promisify } from 'node:util'
-import { access, copyFile, mkdir, readFile, rename, writeFile } from 'node:fs/promises'
+import { access, copyFile, mkdir, readFile, rename, unlink, writeFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { join } from 'node:path'
 import { validateData } from './validate.mjs'
@@ -49,8 +52,10 @@ const SESSION_TTL_MS = 180 * 24 * 60 * 60 * 1000
 const COOKIE_NAME = 'wa_session'
 /** 只接受这个自定义请求头，配合 SameSite=Strict 阻断跨站写入 */
 const CLIENT_HEADER = 'word-adventure'
-/** 登录失败限速：每个 IP 在时间窗口内最多失败次数，超出即 429 */
+/** 登录失败限速：同一 IP + 用户名组合在时间窗口内最多失败次数，超出即 429 */
 const LOGIN_LIMIT = 5
+/** 同一 IP 在时间窗口内尝试不同用户名的粗粒度上限，防止遍历用户名扫描 */
+const IP_BRUTE_LIMIT = 20
 const LOGIN_WINDOW_MS = 5 * 60 * 1000
 const MAX_SESSIONS = 200
 /** 用户名：2-20 位字母、数字或下划线 */
@@ -121,25 +126,38 @@ function readBody(request) {
   })
 }
 
-function registerLoginFailure(ip) {
+function failureKey(ip, username) {
+  return `${ip}:${String(username ?? '').trim().toLowerCase()}`
+}
+
+function registerLoginFailure(ip, username) {
   const now = Date.now()
   // 顺带清理过期记录：否则被扫描的 IP 会让这张表无限增长
-  if (loginFailures.size > 200) {
+  if (loginFailures.size > 500) {
     for (const [key, item] of loginFailures) {
       if (now > item.resetAt) loginFailures.delete(key)
     }
   }
-  const record = loginFailures.get(ip)
-  if (!record || now > record.resetAt) {
-    loginFailures.set(ip, { count: 1, resetAt: now + LOGIN_WINDOW_MS })
-    return
+  // 同时记录「IP + 用户名」细粒度和「IP」粗粒度两个计数
+  const keys = [failureKey(ip, username)]
+  if (username) keys.push(ip)
+  for (const key of keys) {
+    const record = loginFailures.get(key)
+    if (!record || now > record.resetAt) {
+      loginFailures.set(key, { count: 1, resetAt: now + LOGIN_WINDOW_MS })
+    } else {
+      record.count += 1
+    }
   }
-  record.count += 1
 }
 
-function isLoginRateLimited(ip) {
-  const record = loginFailures.get(ip)
-  return Boolean(record && record.count > LOGIN_LIMIT && Date.now() <= record.resetAt)
+function isLoginRateLimited(ip, username) {
+  const now = Date.now()
+  const fine = loginFailures.get(failureKey(ip, username))
+  if (fine && fine.count > LOGIN_LIMIT && now <= fine.resetAt) return true
+  const coarse = loginFailures.get(ip)
+  if (coarse && coarse.count > IP_BRUTE_LIMIT && now <= coarse.resetAt) return true
+  return false
 }
 
 /* ------------------------------ 密码处理 ------------------------------ */
@@ -257,6 +275,25 @@ async function migrateLegacyData(userId) {
     console.log(`[api] 已把旧数据迁移给用户 ${userId}，原文件保留为 data.json`)
   } catch (error) {
     if (error?.code !== 'ENOENT') console.error('[api] 迁移旧数据失败', error)
+  }
+}
+
+/** 迁移确认后把旧的单文件 data.json 归档为 data.json.archived；.pre-multiuser.bak 保留作人工回滚 */
+async function archiveLegacyData() {
+  try {
+    await access(LEGACY_DATA_FILE)
+  } catch {
+    // 原文件不存在（首次全新部署或已归档过），无需处理
+    return
+  }
+  try {
+    // 仅在迁移目标确实存在时才归档，避免迁移失败时把唯一数据源也挪走
+    const child = findUserByName(CHILD_USERNAME)
+    if (child) await access(dataFileFor(child.id))
+    await rename(LEGACY_DATA_FILE, `${LEGACY_DATA_FILE}.archived`)
+    console.log('[api] 已归档旧数据文件 data.json → data.json.archived')
+  } catch (error) {
+    if (error?.code !== 'ENOENT') console.error('[api] 归档旧数据失败', error)
   }
 }
 
@@ -381,7 +418,8 @@ const server = createServer(async (request, response) => {
       json(response, 405, { error: 'method not allowed' })
       return
     }
-    if (isLoginRateLimited(ip)) {
+    // 读 body 前先按 IP 粗粒度拦截，避免被扫描时白白解析大量请求
+    if (isLoginRateLimited(ip, '')) {
       json(response, 429, { error: 'too many attempts' })
       return
     }
@@ -395,10 +433,15 @@ const server = createServer(async (request, response) => {
       json(response, 400, { error: 'invalid json' })
       return
     }
+    // 读完用户名后再按「IP + 用户名」细粒度判断，避免连累同 IP 下的其他正常账号
+    if (isLoginRateLimited(ip, username)) {
+      json(response, 429, { error: 'too many attempts' })
+      return
+    }
     const user = findUserByName(username)
     const ok = user ? await verifyPassword(password, user.salt, user.passwordHash) : false
     if (!user || !ok) {
-      registerLoginFailure(ip)
+      registerLoginFailure(ip, username)
       console.warn(`[api] 登录失败 username=${username || '(空)'} ip=${ip}`)
       json(response, 401, { error: 'unauthorized' })
       return
@@ -407,7 +450,7 @@ const server = createServer(async (request, response) => {
     sessions.set(token, { userId: user.id, expiresAt: Date.now() + SESSION_TTL_MS })
     pruneSessions()
     persistSessions()
-    loginFailures.delete(ip)
+    loginFailures.delete(failureKey(ip, username))
     console.log(`[api] 登录成功 username=${user.username} ip=${ip}`)
     json(
       response,
@@ -512,6 +555,139 @@ const server = createServer(async (request, response) => {
     return
   }
 
+  // /api/users/:username 及子路径：重置密码、删除用户（仅超级管理员）
+  if (path.startsWith('/api/users/')) {
+    const session = currentSession(request)
+    if (!session) {
+      json(response, 401, { error: 'unauthorized' })
+      return
+    }
+    if (session.user.role !== 'admin') {
+      json(response, 403, { error: 'forbidden' })
+      return
+    }
+    const segments = path.slice('/api/users/'.length).split('/').filter(Boolean)
+    let targetName = ''
+    try {
+      targetName = decodeURIComponent(segments[0] ?? '')
+    } catch {
+      targetName = segments[0] ?? ''
+    }
+    const target = findUserByName(targetName)
+    if (!target) {
+      json(response, 404, { error: 'user not found' })
+      return
+    }
+
+    // 重置密码：POST /api/users/:username/password
+    if (segments.length === 2 && segments[1] === 'password' && request.method === 'POST') {
+      let newPassword = ''
+      try {
+        const payload = JSON.parse(await readBody(request))
+        newPassword = typeof payload?.password === 'string' ? payload.password : ''
+      } catch {
+        json(response, 400, { error: 'invalid json' })
+        return
+      }
+      if (newPassword.length < PASSWORD_MIN || newPassword.length > PASSWORD_MAX) {
+        json(response, 400, { error: 'invalid password' })
+        return
+      }
+      const hashed = await hashPassword(newPassword)
+      target.salt = hashed.salt
+      target.passwordHash = hashed.passwordHash
+      await persistUsers()
+      console.log(`[api] 管理员 ${session.user.username} 重置了 ${target.username} 的密码`)
+      json(response, 200, { ok: true })
+      return
+    }
+
+    // 删除用户：DELETE /api/users/:username
+    if (segments.length === 1 && request.method === 'DELETE') {
+      if (target.id === session.user.id) {
+        json(response, 400, { error: 'cannot delete yourself' })
+        return
+      }
+      const adminCount = users.filter((user) => user.role === 'admin').length
+      if (target.role === 'admin' && adminCount <= 1) {
+        json(response, 400, { error: 'cannot delete last admin' })
+        return
+      }
+      // 删除该用户的学习数据文件（含上一版备份），避免磁盘残留
+      const file = dataFileFor(target.id)
+      for (const fileToUnlink of [file, `${file}.bak`]) {
+        try {
+          await unlink(fileToUnlink)
+        } catch (error) {
+          if (error?.code !== 'ENOENT') console.error('[api] 删除用户数据文件失败', error)
+        }
+      }
+      // 作废该用户的全部会话，阻止被删账号继续凭旧 Cookie 访问
+      for (const [token, record] of sessions) {
+        if (record.userId === target.id) sessions.delete(token)
+      }
+      persistSessions()
+      users = users.filter((user) => user.id !== target.id)
+      await persistUsers()
+      console.log(`[api] 管理员 ${session.user.username} 删除了用户 ${target.username}`)
+      json(response, 200, { ok: true })
+      return
+    }
+
+    json(response, 405, { error: 'method not allowed' })
+    return
+  }
+
+  // 导入备份：用一份合法数据覆盖当前用户本人的数据
+  if (path === '/api/data/import') {
+    const session = currentSession(request)
+    if (!session) {
+      json(response, 401, { error: 'unauthorized' })
+      return
+    }
+    if (request.method !== 'POST') {
+      json(response, 405, { error: 'method not allowed' })
+      return
+    }
+    // 与 PUT 一致：自定义请求头 + SameSite=Strict 阻断跨站写入
+    if (request.headers['x-requested-with'] !== CLIENT_HEADER) {
+      json(response, 403, { error: 'forbidden' })
+      return
+    }
+    let payload
+    try {
+      const raw = await readBody(request)
+      payload = JSON.parse(raw)
+    } catch (error) {
+      const status = error?.status ?? 400
+      json(response, status, { error: status === 413 ? 'payload too large' : 'invalid json' })
+      return
+    }
+    const data = payload?.data
+    if (!validateData(data)) {
+      json(response, 400, { error: 'invalid data' })
+      return
+    }
+    const userId = session.user.id
+    try {
+      let revision = 0
+      const task = (writeChain = writeChain
+        .catch(() => {})
+        .then(async () => {
+          const current = await readState(userId).catch(() => null)
+          revision = (current?.revision ?? 0) + 1
+          await saveState(userId, { revision, savedAt: new Date().toISOString(), data })
+        }))
+      await task
+      console.log(`[api] 导入备份 user=${session.user.username} revision=${revision}`)
+      json(response, 200, { ok: true, revision })
+    } catch (error) {
+      console.error('[api] 导入备份失败', error)
+      json(response, 500, { error: 'import failed' })
+    }
+    return
+  }
+
   if (path !== '/api/data') {
     json(response, 404, { error: 'not found' })
     return
@@ -563,23 +739,42 @@ const server = createServer(async (request, response) => {
       json(response, 400, { error: 'invalid data' })
       return
     }
+    // 乐观锁：客户端带 baseRevision 时，若与服务端当前版本不一致则拒绝覆盖，
+    // 避免多设备/离线→联网时旧数据冲掉新数据；不带时保持向后兼容直接写入
+    const baseRevision =
+      payload && Number.isFinite(payload.baseRevision) ? Number(payload.baseRevision) : null
 
+    let outcome
     try {
-      let revision = 0
       const task = (writeChain = writeChain
         .catch(() => {})
         .then(async () => {
           const current = await readState(userId).catch(() => null)
-          revision = (current?.revision ?? 0) + 1
+          const currentRevision = current?.revision ?? 0
+          if (baseRevision !== null && currentRevision !== baseRevision) {
+            return { conflict: true, revision: currentRevision, data: current?.data ?? null }
+          }
+          const revision = currentRevision + 1
           await saveState(userId, { revision, savedAt: new Date().toISOString(), data })
+          return { conflict: false, revision }
         }))
-      await task
-      console.log(`[api] 保存数据 user=${session.user.username} revision=${revision}`)
-      json(response, 200, { ok: true, revision })
+      outcome = await task
     } catch (error) {
       console.error('[api] 保存数据失败', error)
       json(response, 500, { error: 'save failed' })
+      return
     }
+
+    if (outcome.conflict) {
+      json(response, 409, {
+        error: 'revision conflict',
+        revision: outcome.revision,
+        data: outcome.data,
+      })
+      return
+    }
+    console.log(`[api] 保存数据 user=${session.user.username} revision=${outcome.revision}`)
+    json(response, 200, { ok: true, revision: outcome.revision })
     return
   }
 
@@ -594,6 +789,11 @@ await loadUsers()
 const childUser = findUserByName(CHILD_USERNAME)
 if (childUser) await migrateLegacyData(childUser.id)
 await loadSessions()
+// 清理无效/过期会话并重写文件，防止 sessions.json 随时间无限膨胀
+pruneSessions()
+persistSessions()
+// 迁移确认后归档旧的单文件数据，释放根目录 clutter（.pre-multiuser.bak 仍保留）
+await archiveLegacyData()
 
 server.listen(PORT, HOST, () => {
   console.log(`[api] fox words listening on http://${HOST}:${PORT}, data dir: ${DATA_DIR}`)

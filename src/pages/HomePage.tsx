@@ -25,6 +25,12 @@ export default function HomePage({ user, offline }: { user: SessionUser; offline
     return !item.nextReviewAt || new Date(item.nextReviewAt).getTime() <= Date.now()
   }).length
 
+  // 全新账号（无任何学习记录且未完成引导）：弹出起始单元选择
+  const needsOnboarding =
+    !game.settings.onboarded &&
+    Object.keys(game.wordProgress).length === 0 &&
+    Object.keys(game.levelClears).length === 0
+
   /** 退出当前账号：作废会话、清空内存数据后回到登录页 */
   async function handleLogout() {
     setLoggingOut(true)
@@ -150,6 +156,37 @@ export default function HomePage({ user, offline }: { user: SessionUser; offline
         </button>
       )}
       </div>
+
+      {needsOnboarding && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-6">
+          <div className="w-full max-w-sm rounded-3xl bg-[var(--color-bg)] p-6 text-center shadow-2xl">
+            <div className="text-4xl">🎉</div>
+            <h2 className="mt-2 text-lg font-extrabold">欢迎来到单词王国！</h2>
+            <p className="mt-1 text-xs text-[var(--color-ink-soft)]">
+              选一个起始单元开始冒险，之后可在家长中心随时调整。
+            </p>
+            <div className="mt-4 grid grid-cols-3 gap-2">
+              {[1, 2, 3, 4, 5, 6].map((unit) => (
+                <button
+                  key={unit}
+                  type="button"
+                  onClick={() => game.updateSettings({ startUnit: unit, onboarded: true })}
+                  className="h-14 rounded-2xl bg-white text-lg font-extrabold shadow-sm hover:bg-[#fff3d6]"
+                >
+                  U{unit}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => game.updateSettings({ onboarded: true })}
+              className="mt-4 text-xs font-bold text-[var(--color-ink-soft)] underline"
+            >
+              跳过，从第 1 单元开始
+            </button>
+          </div>
+        </div>
+      )}
     </PageShell>
   )
 }

@@ -1,14 +1,15 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
-import AdventurePage from './pages/AdventurePage'
-import AdminPage from './pages/AdminPage'
-import HomePage from './pages/HomePage'
-import LoginPage from './pages/LoginPage'
-import ParentPage from './pages/ParentPage'
-import PetPage from './pages/PetPage'
-import ResultPage from './pages/ResultPage'
-import SpellingPage from './pages/SpellingPage'
-import WordBookPage from './pages/WordBookPage'
+// 路由级懒加载：首屏只加载登录/首页，其余页面按需分包，减小初始 JS 体积
+const AdventurePage = lazy(() => import('./pages/AdventurePage'))
+const AdminPage = lazy(() => import('./pages/AdminPage'))
+const HomePage = lazy(() => import('./pages/HomePage'))
+const LoginPage = lazy(() => import('./pages/LoginPage'))
+const ParentPage = lazy(() => import('./pages/ParentPage'))
+const PetPage = lazy(() => import('./pages/PetPage'))
+const ResultPage = lazy(() => import('./pages/ResultPage'))
+const SpellingPage = lazy(() => import('./pages/SpellingPage'))
+const WordBookPage = lazy(() => import('./pages/WordBookPage'))
 import { fetchSession } from './services/auth'
 import { unlockAudio } from './services/speech'
 import { clearStorageUser, recallLastUser, rememberLastUser, setStorageUser } from './services/storage'
@@ -21,6 +22,15 @@ type AuthState =
   | { status: 'checking' }
   | { status: 'anonymous'; offline: boolean }
   | { status: 'ready'; user: SessionUser; offline: boolean }
+
+/** 懒加载页面时的占位，与启动页风格一致 */
+function PageLoader() {
+  return (
+    <div className="grid min-h-screen place-items-center">
+      <p className="text-sm font-bold text-[var(--color-ink-soft)]">加载中…</p>
+    </div>
+  )
+}
 
 export default function App() {
   // 把当前方向写到 <html data-orientation>，CSS 据此切换横屏布局
@@ -119,14 +129,16 @@ export default function App() {
       <>
         <div className="fake-viewport">
           <div className="app-rotate">
-            <LoginPage
-              offline={auth.offline}
-              onLoggedIn={(user) => {
-                // 登录后统一回到学习首页，避免停留在上一个账号的页面
-                window.location.hash = '#/'
-                activate(user, false)
-              }}
-            />
+            <Suspense fallback={<PageLoader />}>
+              <LoginPage
+                offline={auth.offline}
+                onLoggedIn={(user) => {
+                  // 登录后统一回到学习首页，避免停留在上一个账号的页面
+                  window.location.hash = '#/'
+                  activate(user, false)
+                }}
+              />
+            </Suspense>
           </div>
         </div>
         <OrientationToggle />
@@ -141,17 +153,19 @@ export default function App() {
       <div className="fake-viewport">
         <div className="app-rotate">
           <HashRouter>
-            <Routes>
-              <Route path="/" element={<HomePage user={auth.user} offline={auth.offline} />} />
-              <Route path="/map" element={<AdventurePage />} />
-              <Route path="/play/:levelId" element={<SpellingPage />} />
-              <Route path="/result" element={<ResultPage />} />
-              <Route path="/pet" element={<PetPage />} />
-              <Route path="/words" element={<WordBookPage />} />
-              <Route path="/parent" element={<ParentPage user={auth.user} />} />
-              <Route path="/admin" element={<AdminPage user={auth.user} />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
+            <Suspense fallback={<PageLoader />}>
+              <Routes>
+                <Route path="/" element={<HomePage user={auth.user} offline={auth.offline} />} />
+                <Route path="/map" element={<AdventurePage />} />
+                <Route path="/play/:levelId" element={<SpellingPage />} />
+                <Route path="/result" element={<ResultPage />} />
+                <Route path="/pet" element={<PetPage />} />
+                <Route path="/words" element={<WordBookPage />} />
+                <Route path="/parent" element={<ParentPage user={auth.user} />} />
+                <Route path="/admin" element={<AdminPage user={auth.user} />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </Suspense>
           </HashRouter>
         </div>
       </div>
