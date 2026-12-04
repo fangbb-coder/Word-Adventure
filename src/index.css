@@ -936,3 +936,91 @@ html[data-orientation='landscape'] body {
     font-size: 0.95rem;
   }
 }
+
+/* ===== 横屏学习页自适应一屏：先锁定可视高度，再用 flex 分配，任何屏幕尺寸/比例都不超出 ===== */
+/* 物理横屏可视高度 = 视口高；伪横屏整页旋转 90°，可视高度 = 屏幕宽度 */
+html[data-orientation='landscape'] .page-shell:has(.spell-body),
+html[data-orientation='landscape'] .page-shell:has(.meaning-body),
+html[data-orientation='landscape'] .page-shell:has(.study-card) {
+  height: 100dvh;
+  min-height: 100dvh;
+}
+html[data-orientation='fake-landscape'] .page-shell:has(.spell-body),
+html[data-orientation='fake-landscape'] .page-shell:has(.meaning-body),
+html[data-orientation='fake-landscape'] .page-shell:has(.study-card) {
+  height: 100vw;
+  min-height: 100vw;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .page-shell:has(.spell-body),
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .page-shell:has(.meaning-body),
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .page-shell:has(.study-card) {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  /* 页面本身绝不超出屏幕；个别长内容改为在主体区内部滚动 */
+  overflow: hidden;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .page-shell:has(.spell-body) > div,
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .page-shell:has(.meaning-body) > div,
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .page-shell:has(.study-card) > div {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+/* 头部与底部按钮保持原始高度，不参与压缩 */
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-header,
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .study-header,
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-footer,
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-footer,
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .study-footer {
+  flex-shrink: 0;
+}
+/* 主体区吃掉剩余高度 */
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-body {
+  flex: 1;
+  min-height: 0;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .meaning-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .study-card {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-face {
+  overflow: auto;
+}
+/* 右列 = 槽位 + 键盘，键盘按剩余高度均分各行，键宽按行宽均分，横向也不会溢出 */
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-input {
+  display: flex;
+  flex-direction: column;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-input .spell-keyboard {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.4rem;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-input .spell-keyboard > div {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  gap: 0.35rem;
+  margin-bottom: 0.35rem;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-input .spell-keyboard .spell-key {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  min-height: 1.75rem;
+  font-size: clamp(0.95rem, 3.4vh, 1.3rem);
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-input .spell-keyboard .spell-key-wide {
+  flex: 0 0 auto;
+  min-width: 5rem;
+  padding: 0 0.9rem;
+}
