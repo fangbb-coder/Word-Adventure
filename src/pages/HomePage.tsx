@@ -113,27 +113,30 @@ export default function HomePage({ user, offline }: { user: SessionUser; offline
         <EntryButton to="/parent" icon="👨‍👩‍👧" label="家长中心" />
       </div>
 
+      {/* 所有用户都能看到的退出入口，避免只能藏在家长中心里 */}
+      <div className="card mb-4 flex items-center justify-between gap-2 px-4 py-2">
+        <p className="truncate text-xs text-[var(--color-ink-soft)]">
+          当前账号 <span className="font-extrabold text-[var(--color-ink)]">{user.username}</span>
+        </p>
+        <button
+          type="button"
+          onClick={() => void handleLogout()}
+          disabled={loggingOut}
+          className="btn-soft h-9 shrink-0 px-3 text-xs"
+        >
+          {loggingOut ? '退出中…' : '退出登录'}
+        </button>
+      </div>
+
       {user.role === 'admin' && (
-        <div className="card mb-4 flex items-center gap-2 px-4 py-2">
-          <button
-            type="button"
-            onClick={() => navigate('/admin')}
-            className="min-w-0 flex-1 py-1 text-left"
-          >
-            <p className="text-sm font-extrabold">👑 用户管理</p>
-            <p className="text-xs text-[var(--color-ink-soft)]">
-              当前账号 {user.username}，可创建新的学习账号 →
-            </p>
-          </button>
-          <button
-            type="button"
-            onClick={() => void handleLogout()}
-            disabled={loggingOut}
-            className="btn-soft h-9 shrink-0 px-3 text-xs"
-          >
-            {loggingOut ? '退出中…' : '退出登录'}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => navigate('/admin')}
+          className="card mb-4 w-full px-5 py-3 text-left"
+        >
+          <p className="text-sm font-extrabold">👑 用户管理</p>
+          <p className="text-xs text-[var(--color-ink-soft)]">可创建新的学习账号 →</p>
+        </button>
       )}
 
       {game.wrongBook.length > 0 && (
