@@ -10,7 +10,15 @@ import {
   FULLNESS_MAX,
 } from '../services/reward'
 import { createDefaultData, loadData, normalizeData, saveData, todayString } from '../services/storage'
-import { fetchRemote, pushRemote, schedulePush, cancelPush, syncStatusFromPush, type SyncStatus } from '../services/sync'
+import {
+  fetchRemote,
+  pushRemote,
+  schedulePush,
+  cancelPush,
+  resetSyncRevision,
+  syncStatusFromPush,
+  type SyncStatus,
+} from '../services/sync'
 
 interface GameActions {
   /** 记录单题结果：更新掌握度、错词本，并持久化 */
@@ -357,12 +365,16 @@ export const useGame = create<GameStore>()((set, get) => ({
 
   activateUser: () => {
     cancelPush()
+    // 换账号：乐观锁基线属于上一个账号，必须归零，
+    // 否则新账号会带着别人的 revision 去写入，服务端持续 409，数据永远同步不上去
+    resetSyncRevision()
     const data = loadData()
     set({ ...data, syncStatus: 'idle' })
   },
 
   deactivateUser: () => {
     cancelPush()
+    resetSyncRevision()
     set({ ...createDefaultData(), syncStatus: 'idle' })
   },
 

@@ -6,16 +6,31 @@ vi.mock('../services/sync', () => ({
   pushRemote: vi.fn(async () => 'ok'),
   schedulePush: vi.fn(),
   cancelPush: vi.fn(),
+  resetSyncRevision: vi.fn(),
   syncStatusFromPush: vi.fn(() => 'synced'),
 }))
 
 import { WORDS } from '../data/words'
+import { resetSyncRevision } from '../services/sync'
 import { createDefaultData } from '../services/storage'
 import { useGame } from '../store/gameStore'
 
 beforeEach(() => {
   localStorage.clear()
+  vi.mocked(resetSyncRevision).mockClear()
   useGame.setState({ ...createDefaultData(), syncStatus: 'idle' })
+})
+
+describe('切换账号', () => {
+  it('activateUser 会把同步的乐观锁基线归零', () => {
+    useGame.getState().activateUser()
+    expect(resetSyncRevision).toHaveBeenCalled()
+  })
+
+  it('deactivateUser 也会把基线归零', () => {
+    useGame.getState().deactivateUser()
+    expect(resetSyncRevision).toHaveBeenCalled()
+  })
 })
 
 describe('recordAnswer', () => {

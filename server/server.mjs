@@ -22,7 +22,7 @@
  *   DELETE /api/session       → 退出登录
  *   GET    /api/users         → 用户列表（仅超级管理员）
  *   POST   /api/users         → 创建普通用户（仅超级管理员）
- *   POST   /api/users/:username/password → 重置指定账号密码（仅超级管理员）
+ *   POST   /api/users/:username/password → 重置指定账号密码（仅超级管理员，同时吊销该账号旧会话）
  *   DELETE /api/users/:username → 删除账号及其学习数据（仅超级管理员，不可删自己/最后一个管理员）
  *   GET    /api/data          → 当前用户的数据；无数据 204
  *   PUT    /api/data          → 保存当前用户的数据，可选 baseRevision 做乐观锁（冲突 409）
@@ -54,9 +54,12 @@ const COOKIE_NAME = 'wa_session'
 const CLIENT_HEADER = 'word-adventure'
 /** 登录失败限速：同一 IP + 用户名组合在时间窗口内最多失败次数，超出即 429 */
 const LOGIN_LIMIT = 5
-/** 同一 IP 在时间窗口内尝试不同用户名的粗粒度上限，防止遍历用户名扫描 */
-const IP_BRUTE_LIMIT = 20
+/** 同一 IP 在时间窗口内尝试过的不同用户名上限，超过即视为遍历账号列表的扫描 */
+const IP_SCAN_LIMIT = 20
 const LOGIN_WINDOW_MS = 5 * 60 * 1000
+/** 用户名不存在时用于等时占位的假盐与假哈希，保证「用户不存在」也付出同样的 scrypt 开销 */
+const DUMMY_SALT = '00000000000000000000000000000000'
+const DUMMY_HASH = '00'.repeat(64)
 const MAX_SESSIONS = 200
 /** 用户名：2-20 位字母、数字或下划线 */
 const USERNAME_PATTERN = /^[A-Za-z0-9_]{2,20}$/
@@ -130,6 +133,13 @@ function failureKey(ip, username) {
   return `${ip}:${String(username ?? '').trim().toLowerCase()}`
 }
 
+/**
+ * 记录一次登录失败。
+ * - 细粒度（IP + 用户名）：同一个账号被反复猜时用来触发硬锁。
+ * - 粗粒度（IP）：只统计「换过用户名」的失败，用来识别遍历账号列表的扫描行为。
+ *   同一用户名的连续失败不推高它，否则家长或孩子输错几次就会把整个出口 IP 锁死，
+ *   连正确密码也进不去。
+ */
 function registerLoginFailure(ip, username) {
   const now = Date.now()
   // 顺带清理过期记录：否则被扫描的 IP 会让这张表无限增长
@@ -138,26 +148,43 @@ function registerLoginFailure(ip, username) {
       if (now > item.resetAt) loginFailures.delete(key)
     }
   }
-  // 同时记录「IP + 用户名」细粒度和「IP」粗粒度两个计数
-  const keys = [failureKey(ip, username)]
-  if (username) keys.push(ip)
-  for (const key of keys) {
-    const record = loginFailures.get(key)
-    if (!record || now > record.resetAt) {
-      loginFailures.set(key, { count: 1, resetAt: now + LOGIN_WINDOW_MS })
-    } else {
-      record.count += 1
-    }
+  const name = String(username ?? '').trim().toLowerCase()
+
+  const fineKey = failureKey(ip, username)
+  const fine = loginFailures.get(fineKey)
+  if (!fine || now > fine.resetAt) {
+    loginFailures.set(fineKey, { count: 1, resetAt: now + LOGIN_WINDOW_MS })
+  } else {
+    fine.count += 1
+  }
+
+  if (!name) return
+  const coarse = loginFailures.get(ip)
+  if (!coarse || now > coarse.resetAt) {
+    loginFailures.set(ip, { names: new Set([name]), resetAt: now + LOGIN_WINDOW_MS })
+  } else {
+    coarse.names.add(name)
   }
 }
 
-function isLoginRateLimited(ip, username) {
+/** 细粒度锁：该 IP + 该用户名已被反复猜，直接拒绝，不再消耗 scrypt */
+function isAccountRateLimited(ip, username) {
   const now = Date.now()
   const fine = loginFailures.get(failureKey(ip, username))
-  if (fine && fine.count > LOGIN_LIMIT && now <= fine.resetAt) return true
+  return Boolean(fine && fine.count > LOGIN_LIMIT && now <= fine.resetAt)
+}
+
+/** 粗粒度扫描判定：该 IP 试过的不同用户名是否已超上限（只用于把错误响应统一成 429，不阻断正确凭据） */
+function isIpScanLimited(ip) {
+  const now = Date.now()
   const coarse = loginFailures.get(ip)
-  if (coarse && coarse.count > IP_BRUTE_LIMIT && now <= coarse.resetAt) return true
-  return false
+  return Boolean(coarse && coarse.names.size > IP_SCAN_LIMIT && now <= coarse.resetAt)
+}
+
+/** 登录成功：清掉该用户名的细粒度计数与该 IP 的扫描计数，避免限速误伤后续正常登录 */
+function clearLoginFailures(ip, username) {
+  loginFailures.delete(failureKey(ip, username))
+  loginFailures.delete(ip)
 }
 
 /* ------------------------------ 密码处理 ------------------------------ */
@@ -169,8 +196,10 @@ async function hashPassword(password, salt = randomBytes(16).toString('hex')) {
 
 async function verifyPassword(password, salt, passwordHash) {
   try {
-    const derived = await scryptAsync(password, salt, 64)
-    const expected = Buffer.from(passwordHash, 'hex')
+    // 盐/哈希缺失（用户名不存在）时用固定占位值，仍完整跑一次 scrypt，
+    // 使「用户名不存在」与「密码错误」的响应时间无法区分
+    const derived = await scryptAsync(password, salt ?? DUMMY_SALT, 64)
+    const expected = Buffer.from(passwordHash ?? DUMMY_HASH, 'hex')
     if (expected.length !== derived.length) return false
     return timingSafeEqual(derived, expected)
   } catch {
@@ -418,11 +447,6 @@ const server = createServer(async (request, response) => {
       json(response, 405, { error: 'method not allowed' })
       return
     }
-    // 读 body 前先按 IP 粗粒度拦截，避免被扫描时白白解析大量请求
-    if (isLoginRateLimited(ip, '')) {
-      json(response, 429, { error: 'too many attempts' })
-      return
-    }
     let username = ''
     let password = ''
     try {
@@ -433,24 +457,28 @@ const server = createServer(async (request, response) => {
       json(response, 400, { error: 'invalid json' })
       return
     }
-    // 读完用户名后再按「IP + 用户名」细粒度判断，避免连累同 IP 下的其他正常账号
-    if (isLoginRateLimited(ip, username)) {
+    // 细粒度锁：该 IP + 该用户名已被反复猜，直接拒绝（不再消耗 scrypt）
+    if (isAccountRateLimited(ip, username)) {
       json(response, 429, { error: 'too many attempts' })
       return
     }
     const user = findUserByName(username)
-    const ok = user ? await verifyPassword(password, user.salt, user.passwordHash) : false
+    // 用户不存在时同样走一次 scrypt（占位），消除用响应时间枚举用户名的可能
+    const ok = await verifyPassword(password, user?.salt, user?.passwordHash)
     if (!user || !ok) {
       registerLoginFailure(ip, username)
       console.warn(`[api] 登录失败 username=${username || '(空)'} ip=${ip}`)
-      json(response, 401, { error: 'unauthorized' })
+      // 该 IP 试过太多不同用户名时统一回 429，攻击者无法再用状态码区分用户名是否存在。
+      // 这里刻意不阻断正确凭据：限速一旦误伤正确密码，家长和孩子就进不去了。
+      const limited = isIpScanLimited(ip)
+      json(response, limited ? 429 : 401, { error: limited ? 'too many attempts' : 'unauthorized' })
       return
     }
     const token = randomBytes(32).toString('hex')
     sessions.set(token, { userId: user.id, expiresAt: Date.now() + SESSION_TTL_MS })
     pruneSessions()
     persistSessions()
-    loginFailures.delete(failureKey(ip, username))
+    clearLoginFailures(ip, username)
     console.log(`[api] 登录成功 username=${user.username} ip=${ip}`)
     json(
       response,
@@ -597,7 +625,19 @@ const server = createServer(async (request, response) => {
       target.salt = hashed.salt
       target.passwordHash = hashed.passwordHash
       await persistUsers()
-      console.log(`[api] 管理员 ${session.user.username} 重置了 ${target.username} 的密码`)
+      // 改密码即视为凭据轮换：作废该账号的全部旧会话，
+      // 否则旧 Cookie 在 180 天有效期内仍能继续读写学习数据
+      let revoked = 0
+      for (const [token, record] of sessions) {
+        if (record.userId === target.id) {
+          sessions.delete(token)
+          revoked += 1
+        }
+      }
+      if (revoked > 0) persistSessions()
+      console.log(
+        `[api] 管理员 ${session.user.username} 重置了 ${target.username} 的密码，作废 ${revoked} 个旧会话`,
+      )
       json(response, 200, { ok: true })
       return
     }

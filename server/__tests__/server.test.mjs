@@ -1,0 +1,285 @@
+// @vitest-environment node
+/**
+ * 服务端认证与同步接口的回归测试：启动真实 server.mjs 子进程，走真实 HTTP。
+ * 覆盖本轮修复的四个缺陷：
+ *   1. 登录用户名枚举的时序侧信道
+ *   2. 限速误伤：细粒度只锁该账号；粗粒度不阻断正确凭据
+ *   3. 重置密码必须吊销该账号的旧会话
+ *   4. 乐观锁 baseRevision 与 409 冲突
+ * 各用例用不同的 x-forwarded-for 隔离限速计数（直连时服务端会采信该头）。
+ */
+import { spawn } from 'node:child_process'
+import { rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+
+const SERVER_DIR = dirname(dirname(fileURLToPath(import.meta.url)))
+const PORT = 34567
+const BASE = 'http://127.0.0.1:' + PORT
+const DATA_DIR = join(tmpdir(), 'wa-server-test-' + process.pid)
+const ADMIN_PASSWORD = 'AdminTest2026'
+
+let child = null
+
+beforeAll(async () => {
+  child = spawn(process.execPath, [join(SERVER_DIR, 'server.mjs')], {
+    cwd: SERVER_DIR,
+    env: {
+      ...process.env,
+      DATA_DIR,
+      PORT: String(PORT),
+      HOST: '127.0.0.1',
+      ADMIN_PASSWORD,
+      CHILD_PASSWORD: '1234lebao',
+    },
+    stdio: 'ignore',
+  })
+  for (let i = 0; i < 100; i++) {
+    try {
+      const response = await fetch(BASE + '/api/health')
+      if (response.ok) return
+    } catch {
+      // 服务还没起来，继续等
+    }
+    await new Promise((resolve) => setTimeout(resolve, 100))
+  }
+  throw new Error('测试服务未能启动')
+}, 30000)
+
+afterAll(() => {
+  if (child) child.kill('SIGKILL')
+  rmSync(DATA_DIR, { recursive: true, force: true })
+})
+
+function fakeIp(n) {
+  return '10.0.0.' + n
+}
+
+async function login(username, password, ip) {
+  const response = await fetch(BASE + '/api/login', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-forwarded-for': ip },
+    body: JSON.stringify({ username, password }),
+  })
+  const raw = typeof response.headers.getSetCookie === 'function' ? response.headers.getSetCookie() : []
+  return {
+    status: response.status,
+    cookie: raw.map((item) => item.split(';')[0]).join('; '),
+  }
+}
+
+async function createUser(adminCookie, username, password, ip) {
+  const response = await fetch(BASE + '/api/users', {
+    method: 'POST',
+    headers: { cookie: adminCookie, 'content-type': 'application/json', 'x-forwarded-for': ip },
+    body: JSON.stringify({ username, password }),
+  })
+  return response.status
+}
+
+function makeData(marker) {
+  return {
+    schemaVersion: 1,
+    updatedAt: new Date().toISOString(),
+    nickname: 'test',
+    level: 1,
+    xp: 0,
+    coins: 0,
+    inventory: {},
+    totalFeeds: 0,
+    streak: 0,
+    lastStudyDate: '',
+    pet: { name: 'fox', level: 1, xp: 0, fullness: 0, lastFedAt: '' },
+    levelClears: {},
+    wordProgress: {},
+    wrongBook: [],
+    dailyTask: { date: '2026-12-05', clearedLevels: 0, claimed: false, earnedPoints: 0 },
+    claimedSessions: [],
+    customBooks: [],
+    settings: { pin: '1234', sound: true, reduceMotion: false, startUnit: 1, autoSpeak: true },
+    lastResult: null,
+    marker,
+  }
+}
+
+describe('登录时序', () => {
+  it('用户不存在时同样要跑 scrypt，耗时不能明显短于密码错误', async () => {
+    const samples = []
+    for (let i = 0; i < 3; i++) {
+      const started = performance.now()
+      await login('ghost-' + i, 'wrongpass', fakeIp(1))
+      samples.push(performance.now() - started)
+    }
+    const median = samples.sort((a, b) => a - b)[1]
+    expect(median).toBeGreaterThan(5)
+  })
+})
+
+describe('登录限速', () => {
+  it('同一 IP + 同一用户名连续失败会锁住该组合，同 IP 下其他账号不受影响', async () => {
+    const ip = fakeIp(2)
+    for (let i = 0; i < 6; i++) {
+      const response = await login('victim', 'wrongpass', ip)
+      expect(response.status).toBe(401)
+    }
+    const locked = await login('victim', 'wrongpass', ip)
+    expect(locked.status).toBe(429)
+
+    const other = await login('bystander', 'wrongpass', ip)
+    expect(other.status).toBe(401)
+  })
+
+  it('扫描超限后正确密码仍能登录，错误密码统一回 429', async () => {
+    const ip = fakeIp(3)
+    const admin = await login('admin', ADMIN_PASSWORD, ip)
+    expect(admin.status).toBe(200)
+    expect(await createUser(admin.cookie, 'realuser', 'realpass123', ip)).toBe(201)
+
+    for (let i = 0; i < 21; i++) {
+      const response = await login('probe-' + i, 'wrongpass', ip)
+      expect([401, 429]).toContain(response.status)
+    }
+    const fresh = await login('fresh-name', 'wrongpass', ip)
+    expect(fresh.status).toBe(429)
+
+    const ok = await login('realuser', 'realpass123', ip)
+    expect(ok.status).toBe(200)
+  })
+
+  it('同一用户名反复输错不会把整个 IP 拖进扫描限速', async () => {
+    const ip = fakeIp(8)
+    const admin = await login('admin', ADMIN_PASSWORD, ip)
+    expect(admin.status).toBe(200)
+    expect(await createUser(admin.cookie, 'familyuser', 'familypass', ip)).toBe(201)
+
+    // 5 个不同用户名各输错 5 次，共 25 次失败
+    for (let name = 0; name < 5; name++) {
+      for (let i = 0; i < 5; i++) {
+        const response = await login('typo' + name, 'wrongpass', ip)
+        expect(response.status).toBe(401)
+      }
+    }
+
+    // 真实账号的正确密码仍然可以登录
+    const ok = await login('familyuser', 'familypass', ip)
+    expect(ok.status).toBe(200)
+  })
+
+  it('登录成功会清除该 IP 的扫描计数', async () => {
+    const ip = fakeIp(4)
+    const admin = await login('admin', ADMIN_PASSWORD, ip)
+    expect(admin.status).toBe(200)
+    expect(await createUser(admin.cookie, 'realuser2', 'realpass123', ip)).toBe(201)
+
+    for (let i = 0; i < 21; i++) {
+      await login('probe-' + i, 'wrongpass', ip)
+    }
+    const fresh = await login('another-new', 'wrongpass', ip)
+    expect(fresh.status).toBe(429)
+
+    const ok = await login('realuser2', 'realpass123', ip)
+    expect(ok.status).toBe(200)
+
+    const after = await login('yet-another', 'wrongpass', ip)
+    expect(after.status).toBe(401)
+  })
+})
+
+describe('改密与账号删除', () => {
+  it('超管重置密码后目标账号的旧会话立即失效，其他账号不受影响', async () => {
+    const ip = fakeIp(5)
+    const admin = await login('admin', ADMIN_PASSWORD, ip)
+    expect(admin.status).toBe(200)
+    expect(await createUser(admin.cookie, 'targetuser', 'targetpass', ip)).toBe(201)
+
+    const target = await login('targetuser', 'targetpass', ip)
+    expect(target.status).toBe(200)
+    const before = await fetch(BASE + '/api/session', { headers: { cookie: target.cookie } })
+    expect((await before.json()).authorized).toBe(true)
+
+    const reset = await fetch(BASE + '/api/users/targetuser/password', {
+      method: 'POST',
+      headers: { cookie: admin.cookie, 'content-type': 'application/json', 'x-forwarded-for': ip },
+      body: JSON.stringify({ password: 'newpass123' }),
+    })
+    expect(reset.status).toBe(200)
+
+    const after = await fetch(BASE + '/api/session', { headers: { cookie: target.cookie } })
+    expect((await after.json()).authorized).toBe(false)
+
+    const adminAfter = await fetch(BASE + '/api/session', { headers: { cookie: admin.cookie } })
+    expect((await adminAfter.json()).authorized).toBe(true)
+
+    const oldLogin = await login('targetuser', 'targetpass', ip)
+    expect(oldLogin.status).toBe(401)
+    const newLogin = await login('targetuser', 'newpass123', ip)
+    expect(newLogin.status).toBe(200)
+  })
+
+  it('删除账号会作废其会话', async () => {
+    const ip = fakeIp(6)
+    const admin = await login('admin', ADMIN_PASSWORD, ip)
+    expect(await createUser(admin.cookie, 'todelete', 'deletepass', ip)).toBe(201)
+    const victim = await login('todelete', 'deletepass', ip)
+    expect(victim.status).toBe(200)
+
+    const deleted = await fetch(BASE + '/api/users/todelete', {
+      method: 'DELETE',
+      headers: { cookie: admin.cookie, 'x-forwarded-for': ip },
+    })
+    expect(deleted.status).toBe(200)
+
+    const after = await fetch(BASE + '/api/session', { headers: { cookie: victim.cookie } })
+    expect((await after.json()).authorized).toBe(false)
+  })
+})
+
+describe('学习数据读写与乐观锁', () => {
+  it('baseRevision 不匹配时返回 409，匹配时写入并递增 revision', async () => {
+    const ip = fakeIp(7)
+    const session = await login('lebao', '1234lebao', ip)
+    expect(session.status).toBe(200)
+    const headers = {
+      cookie: session.cookie,
+      'content-type': 'application/json',
+      'x-requested-with': 'word-adventure',
+      'x-forwarded-for': ip,
+    }
+
+    const first = await fetch(BASE + '/api/data', {
+      method: 'PUT',
+      headers,
+      body: JSON.stringify({ data: makeData('a'), baseRevision: 0 }),
+    })
+    expect(first.status).toBe(200)
+    expect((await first.json()).revision).toBe(1)
+
+    const stale = await fetch(BASE + '/api/data', {
+      method: 'PUT',
+      headers,
+      body: JSON.stringify({ data: makeData('b'), baseRevision: 0 }),
+    })
+    expect(stale.status).toBe(409)
+    expect((await stale.json()).revision).toBe(1)
+
+    const fresh = await fetch(BASE + '/api/data', {
+      method: 'PUT',
+      headers,
+      body: JSON.stringify({ data: makeData('c'), baseRevision: 1 }),
+    })
+    expect(fresh.status).toBe(200)
+    expect((await fresh.json()).revision).toBe(2)
+
+    const read = await fetch(BASE + '/api/data', { headers: { cookie: session.cookie } })
+    const payload = await read.json()
+    expect(payload.revision).toBe(2)
+    expect(payload.data.marker).toBe('c')
+  })
+
+  it('未登录读写学习数据一律 401', async () => {
+    const response = await fetch(BASE + '/api/data')
+    expect(response.status).toBe(401)
+  })
+})

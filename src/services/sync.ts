@@ -23,13 +23,31 @@ async function request(input: string, init?: RequestInit): Promise<Response | nu
 /** 最近一次从服务器拿到的 revision，作为下次写入的乐观锁基线 */
 let serverRevision = 0
 
+/**
+ * 切换账号时必须重置基线。
+ * 乐观锁基线属于「某个账号的服务器状态」，跨账号复用会让新账号带着别人的
+ * revision 去写入，服务端因此持续返回 409，学习数据永远落不了盘。
+ */
+export function resetSyncRevision(): void {
+  serverRevision = 0
+}
+
 /** 拉取服务器上的学习数据；无数据、未登录或网络失败返回 null */
 export async function fetchRemote(): Promise<RemoteData | null> {
   const response = await request(ENDPOINT)
-  if (!response || response.status === 204 || !response.ok) return null
+  if (!response) return null
+  // 204：服务器明确表示该账号还没有任何数据，乐观锁基线归零
+  if (response.status === 204) {
+    serverRevision = 0
+    return null
+  }
+  if (!response.ok) return null
   try {
     const payload = (await response.json()) as { data?: GameData; revision?: number }
-    if (!payload.data) return null
+    if (!payload.data) {
+      serverRevision = 0
+      return null
+    }
     serverRevision = payload.revision ?? 0
     return { data: payload.data, revision: serverRevision }
   } catch {
@@ -48,7 +66,17 @@ export async function pushRemote(data: GameData): Promise<PushResult> {
   })
   if (!response) return 'offline'
   if (response.status === 401) return 'unauthorized'
-  if (response.status === 409) return 'conflict'
+  if (response.status === 409) {
+    // 乐观锁冲突：服务端在 409 响应体里带回它当前的 revision，
+    // 必须采用它作为新基线，否则会一直拿旧基线去撞 409，数据永远同步不上去
+    try {
+      const payload = (await response.json()) as { revision?: number }
+      if (Number.isFinite(payload.revision)) serverRevision = payload.revision as number
+    } catch {
+      // 响应体解析失败不影响判定，revision 下次拉取时会自动纠正
+    }
+    return 'conflict'
+  }
   if (!response.ok) return 'offline'
   try {
     const payload = (await response.json()) as { revision?: number }
