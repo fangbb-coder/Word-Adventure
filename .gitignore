@@ -17,6 +17,9 @@ dist-ssr
 .env
 .env.*
 
+# 交接文档含服务器与账号信息，仅本地保留
+HANDOFF.local.md
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
