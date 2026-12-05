@@ -212,9 +212,15 @@ function normalizeLastResult(raw: unknown): LevelResult | null {
 function normalizeSettings(raw: unknown): Settings {
   const base = createDefaultData().settings
   const source = safeObject(raw)
+  // 起始单元上限随教材而定：不同教材单元数从 3 到 20 不等，这里放宽到 20，
+  // 具体是否越界由教材面板在实际选择时约束
   const startUnit = Number.isFinite(source.startUnit)
-    ? Math.min(6, Math.max(1, Math.round(Number(source.startUnit))))
+    ? Math.min(20, Math.max(1, Math.round(Number(source.startUnit))))
     : base.startUnit
+  const textbookId =
+    typeof source.textbookId === 'string' && source.textbookId.length > 0 && source.textbookId.length <= 64
+      ? source.textbookId
+      : undefined
   return {
     pin:
       typeof source.pin === 'string' && source.pin.length > 0 && source.pin.length <= 8
@@ -225,6 +231,7 @@ function normalizeSettings(raw: unknown): Settings {
       typeof source.reduceMotion === 'boolean' ? source.reduceMotion : base.reduceMotion,
     startUnit,
     autoSpeak: typeof source.autoSpeak === 'boolean' ? source.autoSpeak : base.autoSpeak,
+    ...(textbookId ? { textbookId } : {}),
   }
 }
 

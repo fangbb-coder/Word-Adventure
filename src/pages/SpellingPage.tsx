@@ -3,10 +3,10 @@ import { useNavigate, useParams } from 'react-router-dom'
 import MeaningRound, { type MeaningRoundResult } from '../components/MeaningRound'
 import SpellRound, { type SpellRoundResult } from '../components/SpellRound'
 import StudyRound from '../components/StudyRound'
-import { LEVELS } from '../data/words'
 import { buildSessionPlan, isLevelCompleted } from '../services/session'
 import { preloadWords } from '../services/speech'
 import { useGame } from '../store/gameStore'
+import { useTextbook } from '../store/textbookStore'
 import type { LevelDef, WordEntry } from '../types'
 
 type Phase = 'study' | 'meaning' | 'spell' | 'restudy' | 'remeaning' | 'respell'
@@ -20,15 +20,16 @@ export default function SpellingPage() {
 function PlaySession({ levelId }: { levelId?: string }) {
   const navigate = useNavigate()
   const game = useGame()
+  const textbook = useTextbook((state) => state.textbook)
 
   const isCustom = Boolean(levelId?.startsWith('book-'))
   const level: LevelDef | undefined = isCustom
     ? undefined
-    : LEVELS.find((item) => item.id === Number(levelId))
+    : textbook.levels.find((item) => item.id === Number(levelId))
   const customBook = isCustom ? game.customBooks.find((book) => book.id === levelId) : undefined
 
   // 进入关卡时生成一次：4 个新词 + 4 个前面关卡的复习词
-  const [plan] = useState(() => (level ? buildSessionPlan(level.id, game) : null))
+  const [plan] = useState(() => (level ? buildSessionPlan(level.id, game, textbook.words) : null))
   const [wrongWords, setWrongWords] = useState<WordEntry[]>([])
   const [phase, setPhase] = useState<Phase>('study')
   const statsRef = useRef({ correct: 0, total: 0 })
@@ -42,7 +43,14 @@ function PlaySession({ levelId }: { levelId?: string }) {
   // 进入关卡即预热本组 8 个单词的发音 + 图片，播放与显示都不再等待网络
   useEffect(() => {
     if (!plan) return
-    preloadWords(plan.words.map((word) => word.id))
+    preloadWords(
+      plan.words.map((word) => word.id),
+      new Map(
+        plan.words
+          .filter((word) => Boolean(word.audio))
+          .map((word) => [word.id, word.audio as string]),
+      ),
+    )
     for (const word of plan.words) {
       if (!word.image) continue
       // 图片只声明、不插入 DOM：浏览器下载后进入 HTTP 缓存，后续 <img> 直接命中
@@ -101,7 +109,7 @@ function PlaySession({ levelId }: { levelId?: string }) {
 
   function finishSession() {
     const state = useGame.getState()
-    const cleared = isLevelCompleted(currentLevel.id, state)
+    const cleared = isLevelCompleted(currentLevel.id, state, textbook.words)
     state.completeLevel(
       currentLevel.id,
       statsRef.current.correct,

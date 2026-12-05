@@ -2,9 +2,9 @@ import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { EmptyState, PageShell, TopBar, WordArt } from '../components/Common'
 import LandscapeKeyboard from '../components/LandscapeKeyboard'
-import { LEVELS, UNIT_TITLES, WORDS } from '../data/words'
 import { speakWord } from '../services/speech'
 import { useGame } from '../store/gameStore'
+import { useTextbook } from '../store/textbookStore'
 import { useEffectiveOrientation } from '../utils/orientation'
 import type { WordEntry } from '../types'
 
@@ -19,6 +19,7 @@ const FILTERS: { key: Filter; label: string }[] = [
 
 export default function WordBookPage() {
   const game = useGame()
+  const textbook = useTextbook((state) => state.textbook)
   // 横屏禁用系统输入法，改用应用内键盘（伪横屏下系统键盘不会旋转）
   const virtualKeyboard = useEffectiveOrientation() !== 'portrait'
   const [params, setParams] = useSearchParams()
@@ -29,7 +30,7 @@ export default function WordBookPage() {
 
   const allWords: WordEntry[] = useMemo(
     () => [
-      ...WORDS,
+      ...textbook.words,
       ...game.customBooks.flatMap((book) =>
         book.words.map((item) => ({
           id: item.id,
@@ -44,7 +45,7 @@ export default function WordBookPage() {
         })),
       ),
     ],
-    [game.customBooks],
+    [textbook.words, game.customBooks],
   )
 
   const filtered = allWords.filter((word) => {
@@ -110,23 +111,25 @@ export default function WordBookPage() {
           type="button"
           onClick={() => setUnit(0)}
           className={`h-8 shrink-0 rounded-full px-3 text-[11px] font-bold ${
-            unit === 0 ? 'bg-[var(--color-primary-deep)] text-white' : 'bg-white/80 text-[var(--color-ink-soft)]'
+            unit === 0
+              ? 'bg-[var(--color-primary-deep)] text-white'
+              : 'bg-white/80 text-[var(--color-ink-soft)]'
           }`}
         >
           全部册内
         </button>
-        {[1, 2, 3, 4, 5, 6].map((item) => (
+        {textbook.units.map((item) => (
           <button
-            key={item}
+            key={item.unit}
             type="button"
-            onClick={() => setUnit(item)}
+            onClick={() => setUnit(item.unit)}
             className={`h-8 shrink-0 rounded-full px-3 text-[11px] font-bold ${
-              unit === item
+              unit === item.unit
                 ? 'bg-[var(--color-primary-deep)] text-white'
                 : 'bg-white/80 text-[var(--color-ink-soft)]'
             }`}
           >
-            {UNIT_TITLES[item].split(' · ')[1]}
+            {item.name}
           </button>
         ))}
       </div>
@@ -140,7 +143,7 @@ export default function WordBookPage() {
           {filtered.map((word) => {
             const progress = game.wordProgress[word.id]
             const mastery = progress?.masteryLevel ?? 0
-            const level = LEVELS.find((item) => item.id === word.levelId)
+            const level = textbook.levels.find((item) => item.id === word.levelId)
             return (
               <div key={word.id} className="card flex items-center gap-3 px-4 py-3">
                 <div className="grid h-12 w-12 shrink-0 place-items-center">
@@ -159,7 +162,7 @@ export default function WordBookPage() {
                   <button
                     type="button"
                     aria-label={`播放 ${word.word}`}
-                    onClick={() => void speakWord(word.word, word.id)}
+                    onClick={() => void speakWord(word.word, word.id, 0.85, word.audio)}
                     className="btn-soft h-9 w-9 rounded-full"
                   >
                     🔊

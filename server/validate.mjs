@@ -40,9 +40,15 @@ export function validateData(data) {
   if (typeof data.settings !== 'object' || data.settings === null || Array.isArray(data.settings)) return false
   const settings = data.settings
   if (typeof settings.pin !== 'string' || settings.pin.length > 8) return false
-  if (!Number.isFinite(settings.startUnit) || settings.startUnit < 1 || settings.startUnit > 6) return false
+  // 起始单元上限随教材而定：不同教材单元数 3-20 不等
+  if (!Number.isFinite(settings.startUnit) || settings.startUnit < 1 || settings.startUnit > 20) return false
   for (const key of ['sound', 'reduceMotion', 'autoSpeak']) {
     if (key in settings && typeof settings[key] !== 'boolean') return false
+  }
+  // 选用的教材 ID：缺省表示默认教材，因此只有存在时才校验
+  if ('textbookId' in settings && settings.textbookId !== undefined) {
+    if (typeof settings.textbookId !== 'string' || settings.textbookId.length === 0) return false
+    if (settings.textbookId.length > 64) return false
   }
   if (!Array.isArray(data.wrongBook) || data.wrongBook.length > MAX_WRONG_BOOK) return false
   if (data.wrongBook.some((id) => typeof id !== 'string' || id.length > 64)) return false

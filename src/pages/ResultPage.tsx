@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { PageShell, StarRow } from '../components/Common'
 import { useGame } from '../store/gameStore'
+import { useTextbook } from '../store/textbookStore'
 import { nextLevelAfter } from '../utils/course'
 
 export default function ResultPage() {
@@ -9,6 +10,7 @@ export default function ResultPage() {
   const coins = useGame((state) => state.coins)
   const streak = useGame((state) => state.streak)
   const startUnit = useGame((state) => state.settings.startUnit)
+  const textbook = useTextbook((state) => state.textbook)
   const cleared = useGame((state) => Boolean(state.levelClears[String(result?.levelId ?? 0)]))
 
   if (!result) {
@@ -24,7 +26,7 @@ export default function ResultPage() {
     )
   }
 
-  const nextLevel = nextLevelAfter(result.levelId, startUnit)
+  const nextLevel = nextLevelAfter(result.levelId, startUnit, textbook.levels, textbook.units.length)
   const accuracy = result.total > 0 ? Math.round((result.correct / result.total) * 100) : 0
 
   return (

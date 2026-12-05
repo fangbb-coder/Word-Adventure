@@ -1,36 +1,59 @@
-import { LEVELS, WORDS, wordsOfLevel } from '../data/words'
 import type { GameData, LevelDef, WordEntry } from '../types'
 
-/** 单元学习顺序：从 startUnit 开始，6 之后轮回到 1 */
-export function orderedUnits(startUnit: number): number[] {
-  const start = Math.min(6, Math.max(1, Math.round(startUnit || 1)))
-  return Array.from({ length: 6 }, (_, index) => ((start - 1 + index) % 6) + 1)
+/**
+ * 单元学习顺序：从 startUnit 开始，到最后一单元后轮回到第一单元。
+ * unitCount 由教材决定（不同教材单元数不同，3-20 不等）。
+ */
+export function orderedUnits(startUnit: number, unitCount: number): number[] {
+  const total = Math.max(1, Math.floor(unitCount) || 1)
+  const start = Math.min(total, Math.max(1, Math.round(startUnit || 1)))
+  return Array.from({ length: total }, (_, index) => ((start - 1 + index) % total) + 1)
 }
 
 /** 按起始单元轮换后的关卡顺序 */
-export function orderedLevels(startUnit: number): LevelDef[] {
-  return orderedUnits(startUnit).flatMap((unit) => LEVELS.filter((level) => level.unit === unit))
+export function orderedLevels(
+  startUnit: number,
+  levels: LevelDef[],
+  unitCount: number,
+): LevelDef[] {
+  return orderedUnits(startUnit, unitCount).flatMap((unit) =>
+    levels.filter((level) => level.unit === unit),
+  )
 }
 
 type UnlockData = Pick<GameData, 'levelClears' | 'settings'>
 
 /** 按轮换顺序解锁：起始单元第一关默认开放，其余需通过顺序中的前一关 */
-export function isLevelUnlocked(levelId: number, data: UnlockData): boolean {
-  const ordered = orderedLevels(data.settings.startUnit)
+export function isLevelUnlocked(
+  levelId: number,
+  data: UnlockData,
+  levels: LevelDef[],
+  unitCount: number,
+): boolean {
+  const ordered = orderedLevels(data.settings.startUnit, levels, unitCount)
   const index = ordered.findIndex((level) => level.id === levelId)
   if (index <= 0) return true
   return Boolean(data.levelClears[String(ordered[index - 1].id)])
 }
 
-/** 首页"开始冒险"目标：轮换顺序中第一个未通关的关卡；全部通关则回到起点 */
-export function nextLevelToPlay(data: UnlockData): LevelDef {
-  const ordered = orderedLevels(data.settings.startUnit)
+/**
+ * 首页"开始冒险"目标：轮换顺序中第一个未通关的关卡；全部通关则回到起点。
+ * 全部关卡通关时回到顺序里的第一关（通常是起始单元第一关）。
+ */
+export function nextLevelToPlay(data: UnlockData, levels: LevelDef[], unitCount: number): LevelDef {
+  const ordered = orderedLevels(data.settings.startUnit, levels, unitCount)
+  if (ordered.length === 0) throw new Error('当前教材没有可用关卡')
   return ordered.find((level) => !data.levelClears[String(level.id)]) ?? ordered[0]
 }
 
 /** 结算页"下一关"：轮换顺序中的下一关，最后一关返回 null */
-export function nextLevelAfter(levelId: number, startUnit: number): LevelDef | null {
-  const ordered = orderedLevels(startUnit)
+export function nextLevelAfter(
+  levelId: number,
+  startUnit: number,
+  levels: LevelDef[],
+  unitCount: number,
+): LevelDef | null {
+  const ordered = orderedLevels(startUnit, levels, unitCount)
   const index = ordered.findIndex((level) => level.id === levelId)
   if (index < 0 || index >= ordered.length - 1) return null
   return ordered[index + 1]
@@ -40,13 +63,17 @@ export function nextLevelAfter(levelId: number, startUnit: number): LevelDef | n
  * 一次闯关的单词：本关全部单词 + 错词本中不属于本关的词。
  * 错词在下一次闯关时自动追加，练熟后由掌握度提升移出错词本。
  */
-export function wordsForLevelWithWrong(levelId: number, wrongBook: readonly string[]): WordEntry[] {
-  const base = wordsOfLevel(levelId)
+export function wordsForLevelWithWrong(
+  levelId: number,
+  wrongBook: readonly string[],
+  words: readonly WordEntry[],
+): WordEntry[] {
+  const base = words.filter((word) => word.levelId === levelId)
   const covered = new Set(base.map((word) => word.id))
   const extra: WordEntry[] = []
   for (const id of wrongBook) {
     if (covered.has(id)) continue
-    const word = WORDS.find((entry) => entry.id === id)
+    const word = words.find((entry) => entry.id === id)
     if (!word) continue
     covered.add(id)
     extra.push(word)

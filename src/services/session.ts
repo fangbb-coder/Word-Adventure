@@ -1,4 +1,3 @@
-import { WORDS, wordsOfLevel } from '../data/words'
 import type { GameData, WordEntry } from '../types'
 import { orderForPractice } from './learning'
 
@@ -30,15 +29,16 @@ function timeOf(iso: string | undefined): number {
 export function buildSessionPlan(
   levelId: number,
   data: Pick<GameData, 'wordProgress' | 'wrongBook'>,
+  words: readonly WordEntry[],
 ): SessionPlan {
-  const levelWords = wordsOfLevel(levelId)
+  const levelWords = words.filter((word) => word.levelId === levelId)
   const learned = (id: string) => Boolean(data.wordProgress[id])
 
   const newPool = levelWords.filter((word) => !learned(word.id))
   const newWords = newPool.slice(0, NEW_PER_SESSION)
 
   // 复习池：本关之前学过的词
-  const previousLearned = WORDS.filter((word) => word.levelId < levelId && learned(word.id))
+  const previousLearned = words.filter((word) => word.levelId < levelId && learned(word.id))
   const wrongSet = new Set(data.wrongBook)
 
   // 错词优先：复习时间越早到、错得越多的先复习
@@ -93,6 +93,9 @@ export function buildSessionPlan(
 export function isLevelCompleted(
   levelId: number,
   data: Pick<GameData, 'wordProgress'>,
+  words: readonly WordEntry[],
 ): boolean {
-  return wordsOfLevel(levelId).every((word) => Boolean(data.wordProgress[word.id]))
+  return words
+    .filter((word) => word.levelId === levelId)
+    .every((word) => Boolean(data.wordProgress[word.id]))
 }

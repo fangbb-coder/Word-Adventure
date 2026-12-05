@@ -1,6 +1,6 @@
 # 小狐狸背单词 · Fox Words
 
-小学生英语单词拼写冒险游戏。基于人教版四年级上册 Unit 1–6 的 110 个词条（含短语），通过看图拼写、听音拼写、字母拼图三种玩法练习拼写，配合错词本、间隔复习、金币与宠物养成。
+小学生英语单词拼写冒险游戏。默认词库为人教版四年级上册 Unit 1–6 的 110 个词条（含短语），另接入「小学英语单词素材包」的 **180 本教材 / 22,881 条词条 / 4,437 个词头**，家长可在家长中心按年级 → 上下册 → 教材逐级挑选并指定起始单元。通过看图拼写、听音拼写、字母拼图三种玩法练习拼写，配合错词本、间隔复习、金币与宠物养成。
 
 多账号体系：每个学习账号有独立的账号、独立的本地缓存与独立的学习数据；超级管理员可在后台创建、重置口令或删除账号。
 
@@ -18,10 +18,16 @@ npm run build
 npm run preview
 ```
 
-运行单元测试（129 项，含服务端集成测试）：
+运行单元测试（149 项，含服务端集成测试）：
 
 ```bash
 npm test
+```
+
+校验教材构建产物（索引、词表、关卡、发音文件、插画文件必须自洽，任一不符即以非 0 退出码结束）：
+
+```bash
+npm run verify:textbooks
 ```
 
 本地联调（静态站点 + 后端 API 跑在同一端口，便于验证完整闭环）：
@@ -49,6 +55,10 @@ node scripts/serve-local.mjs        # http://127.0.0.1:5173
 - **三种题型**：看图拼写（只给图片）、听音拼写（只给发音）、快速拼写（只给中文意思），题型轮换出现，每种题型只给该题型该有的线索
 - **小写字母**：输入与展示统一小写；专有名词保留原大小写（如 PE、Chinese、Ms、Sydney、T-shirt）
 - **起始单元**：家长可选择从 Unit 1–6 任一开始，学完 Unit 6 后自动轮回到 Unit 1
+- **180 本教材**：家长中心按「年级 → 上下册 → 教材」三级选择，选定后展示教材封面与版本 / 出版社 / 编辑主编 / 教材年度 / 年级册次 / 词数单元数，再选起始单元（U1…Un），确定后弹窗二次确认
+- **新账号引导**：刚创建、还没有任何学习数据的账号登录后直接进入家长中心选教材；已有学习数据的老账号不受影响
+- **教材切换清进度**：同一词头在不同教材里释义可能不同（例如 one = 一 / 1 /（用于代替…）），切换教材会重置学习进度，避免旧进度张冠李戴
+- **lebao 教材固定**：该账号的教材固定为「人教版（主编：吴欣）四年级上册」，界面锁定、服务端二次强制，学习数据一个字节都不动
 - **账号体系**：登录后才能学习，每个账号的数据彼此隔离；超级管理员后台可创建账号、重置口令、删除账号（删除会一并清除该账号的学习数据）
 - **多设备同步**：进度自动保存到服务器，换手机或平板登录同一账号即可继续
 - **横竖屏适配**：竖屏 / 横屏 / 伪横屏（整页旋转）三态手动切换；横屏下学习、拼写、选意思、登录各页均做一屏适配
@@ -68,7 +78,7 @@ node scripts/serve-local.mjs        # http://127.0.0.1:5173
 - React 19 + TypeScript + Vite（9 个页面全部 React.lazy 路由级懒加载）
 - Tailwind CSS 4
 - Zustand
-- Vitest（129 项：`src/**` 单测 + `server/__tests__` 起真实服务子进程的集成测试）
+- Vitest（149 项：`src/**` 单测 + `server/__tests__` 起真实服务子进程的集成测试）
 - 后端：零依赖 Node HTTP 服务，scrypt 口令哈希 + HttpOnly 会话 Cookie
 - 发音：预生成 mp3（`public/assets/audio`）优先，Web Speech API 兜底
 - 音效：Web Audio 合成，无外部音频文件
@@ -77,12 +87,23 @@ node scripts/serve-local.mjs        # http://127.0.0.1:5173
 
 ```
 public/assets/words/        57 张具象词插画（512px WebP）
-public/assets/audio/        110 个内置词发音（en-GB mp3，按词条 id 命名）
+public/assets/words-gen/    批量生成的插画（512px WebP，按规范化词头键命名）
+public/assets/audio/        4,439 个发音（en-GB mp3，按词头 slug 命名）
+public/assets/textbooks/    180 张教材封面（480px JPEG）
+public/data/textbooks/      教材索引 index.json + 180 册词表（<id>.json）
+scripts/build-textbooks.mjs  从素材包生成教材索引 / 词表 / 封面
+scripts/verify-textbooks.mjs 校验教材构建产物自洽（可当回归门禁）
+scripts/generate-word-audio.mjs  批量生成全部词头发音（edge-tts）
+scripts/generate-word-images.mjs 批量生成全部词头插画（连接器生图）
 scripts/generate-audio.mjs  批量生成发音音频（edge-tts）
 scripts/generate-syllables.py  按音节拆分词库（pyphen，en_US）
 scripts/serve-local.mjs      本地联调：静态托管 dist/ + /api 反向代理
-src/data/words.ts           110 个词条与 14 个关卡定义
+src/data/words.ts           默认册 110 个词条与 14 个关卡定义
+src/data/textbooks.ts       默认教材 id 与年级 / 册次常量
 src/data/syllables.ts       音节拆分数据（由脚本生成）
+src/services/textbook.ts    教材加载与过滤（默认册走静态词库，其余按需 fetch）
+src/store/textbookStore.ts  当前教材状态（zustand）
+src/components/TextbookPicker.tsx  家长中心三级选择面板
 src/components/             学习页（StudyRound）与拼写页（SpellRound）组件、内置键盘、账号条
 src/services/               登录会话、存储、复习算法、奖励、发音、音效、服务器同步、8 词计划
 src/store/gameStore.ts      全局游戏状态与持久化
@@ -198,9 +219,22 @@ sudo caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
 sudo systemctl reload caddy
 ```
 
-## 词库
+## 教材体系
 
-词条来自人教版四年级上册附录二单元词汇表：
+### 规模
+
+| 指标 | 数量 |
+| --- | --- |
+| 教材 | 180 本（3–6 年级，上 / 下册，21 家出版社，24 个版本） |
+| 词条 | 22,881 条 |
+| 去重词头 | 4,437 个（按「小写 + 去掉所有非字母字符」归并） |
+| 单元 | 1,445 个（每册 3–20 个） |
+| 教材封面 | 180 张（480px JPEG） |
+| 发音 | 4,439 个 mp3（4,437 词头 + 2 个 cook 名词/动词拆分的历史文件） |
+
+### 默认册
+
+默认册是**人教版（主编：吴欣）四年级上册**（教材 id `be6e00c8-0068-8453-927f-646f6f753a5a`），词条来自其附录二单元词汇表：
 
 | 单元 | 主题 | 词数 |
 | --- | --- | --- |
@@ -213,8 +247,32 @@ sudo systemctl reload caddy
 
 `cook` 在 Unit 1 为动词、Unit 4 为名词，按两个词条处理；`favourite` 接受美式拼写 `favorite`。
 
+默认册走**静态词库**（`src/data/words.ts`），首屏无需网络请求；其余 179 册在家长中心被选中时才按需拉取 `/data/textbooks/<id>.json`。
+
+### 三条命名约定（构建端与运行端必须一致）
+
+1. **词条 id**：默认册沿用历史 id（学习进度按 id 存，不能变）；其余教材用词头 slug，小写、空白转连字符、去掉其它符号，同册撞名追加 `-2`
+2. **发音文件**：按「规范化词头键」在 `words.jsonl` 里首次出现的写法生成 slug，运行端用同一套规则推导文件名
+3. **插画文件**：优先 `public/assets/words/<词条 id>.webp`（历史资源），其次 `public/assets/words-gen/<规范化键>.webp`（批量生成）
+
+默认册的构建产物与静态词库**逐条对齐**（顺序、单元、关卡归属、关卡标题全同），`npm run verify:textbooks` 会断言这一点——一旦漂移，旧的通关记录就会落到别的词上。
+
+### 数据管线
+
+素材包是只读输入，路径 `D:/程序/07-ai-poc/Textbooks_download/教学资料/英语单词素材包`：
+
+```bash
+node scripts/build-textbooks.mjs     # 重建索引 / 180 册词表 / 180 张封面
+npm run verify:textbooks             # 校验产物自洽（任何一项不符即非 0 退出）
+node scripts/generate-word-audio.mjs  # 补发音（可续跑，已存在则跳过）
+node scripts/generate-word-images.mjs # 补插画（可续跑，额度不足会停下）
+```
+
+生图脚本调用连接器 `connector__matrix__generate_image`，每张图消耗一次生图额度；额度不足时接口返回 `err_code: 402`，脚本会停下来并提示，不会空转。
+
 ## 已知限制
 
+- **插画只覆盖一部分词**：目前 22,881 条词条里只有 1,172 条有插画（默认册的历史插画），其余教材的词条暂时没有配图。缺图的词条会自动降级——不出「看图拼写」题（否则题面空白），改用听音拼写与快速拼写；图鉴页没有图也没有 emoji 时回退成首字母色块。补图见 `scripts/generate-word-images.mjs`，受生图接口额度限制。
 - 发音依赖设备系统语音；没有 `en-GB` 语音时会回退到任意英语语音，仍不可用时界面会提示但拼写练习可继续。
 - 未实现 PWA 离线安装。
 - 站点为纯 HTTP，账号口令与会话 Cookie 明文传输（同上，需域名才能上 HTTPS）。
@@ -225,4 +283,4 @@ sudo systemctl reload caddy
 
 ## 内容说明
 
-本项目为家庭学习用途。教材单词表仅包含单词与释义，未打包教材插图、课文或配套音频；插画为 AI 生成的原创示意图。
+本项目为家庭学习用途。教材词表来自国家中小学智慧教育平台的公开教学资料，仅包含单词与释义，未打包教材插图、课文或配套音频；教材封面为素材包原图，插画为 AI 生成的原创示意图。

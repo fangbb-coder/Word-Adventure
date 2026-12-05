@@ -18,10 +18,19 @@ let audioUnlocked = false
  */
 const AUDIO_VERSION: Record<string, string> = { their: '3' }
 
-function audioUrlFor(wordId: string): string {
-  const version = AUDIO_VERSION[wordId]
+/**
+ * 发音文件名：优先用词条自带的 audio 字段（动态教材按词头命名），
+ * 缺省回退到词条 id（内置词库按 id 命名）。
+ */
+function audioNameFor(wordId: string, audio?: string): string {
+  return audio || wordId
+}
+
+function audioUrlFor(wordId: string, audio?: string): string {
+  const name = audioNameFor(wordId, audio)
+  const version = AUDIO_VERSION[name]
   const suffix = version ? `?v=${version}` : ''
-  return `${AUDIO_BASE}/${encodeURIComponent(wordId)}.mp3${suffix}`
+  return `${AUDIO_BASE}/${encodeURIComponent(name)}.mp3${suffix}`
 }
 
 function getAudio(url: string): HTMLAudioElement {
@@ -49,11 +58,14 @@ function getAudio(url: string): HTMLAudioElement {
  * 预热本关单词音频：进入关卡时调用，把 mp3 提前下载并解码，
  * 播放时不再等待网络，避免手机弱网下发音延迟。
  */
-export function preloadWords(wordIds: readonly string[]): void {
+export function preloadWords(
+  wordIds: readonly string[],
+  audioNames?: ReadonlyMap<string, string>,
+): void {
   if (typeof window === 'undefined' || typeof window.Audio !== 'function') return
   for (const id of wordIds) {
     if (!id || id.startsWith('cw-')) continue
-    const url = audioUrlFor(id)
+    const url = audioUrlFor(id, audioNames?.get(id))
     if (audioCache.has(url)) continue
     const audio = getAudio(url)
     try {
@@ -158,11 +170,16 @@ function playAudio(url: string): Promise<boolean> {
  * 自定义词表或音频不可用时回退 Web Speech API。
  * @param wordId 内置词条 id；以 cw- 开头的自定义词没有音频
  */
-export async function speakWord(text: string, wordId?: string, rate = 0.85): Promise<boolean> {
+export async function speakWord(
+  text: string,
+  wordId?: string,
+  rate = 0.85,
+  audio?: string,
+): Promise<boolean> {
   stopSpeaking()
   if (!text.trim()) return false
   if (wordId && !wordId.startsWith('cw-')) {
-    const played = await playAudio(audioUrlFor(wordId))
+    const played = await playAudio(audioUrlFor(wordId, audio))
     if (played) return true
   }
   return speakEnglish(text, rate)

@@ -2,9 +2,9 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import KikoIcon from '../components/KikoIcon'
 import { exitToLogin } from '../components/AccountBar'
-import { WORDS, LEVELS } from '../data/words'
 import { getDecayedFullness, petLevelFromFeeds, xpInLevel, DAILY_POINTS_CAP } from '../services/reward'
 import { useGame } from '../store/gameStore'
+import { useTextbook } from '../store/textbookStore'
 import { nextLevelToPlay } from '../utils/course'
 import { EntryButton, PageShell, ProgressBar } from '../components/Common'
 import type { SessionUser } from '../types'
@@ -13,11 +13,12 @@ export default function HomePage({ user, offline }: { user: SessionUser; offline
   const navigate = useNavigate()
   const game = useGame()
   const [loggingOut, setLoggingOut] = useState(false)
+  const textbook = useTextbook((state) => state.textbook)
   const xp = xpInLevel(game.xp)
   const petFullness = getDecayedFullness(game.pet)
   const cleared = Object.keys(game.levelClears).length
-  const nextLevel = nextLevelToPlay(game)
-  const dueToday = WORDS.filter((word) => {
+  const nextLevel = nextLevelToPlay(game, textbook.levels, textbook.units.length)
+  const dueToday = textbook.words.filter((word) => {
     const item = game.wordProgress[word.id]
     // 只统计已学过且到期的词，未学的不算复习
     if (!item) return false
@@ -65,7 +66,7 @@ export default function HomePage({ user, offline }: { user: SessionUser; offline
         </div>
         <ProgressBar percent={xp.percent} />
         <p className="mt-2 text-xs text-[var(--color-ink-soft)]">
-          已通关 {cleared} / {LEVELS.length} 关 · 连续学习 {game.streak} 天 · 起始 Unit {game.settings.startUnit}
+          已通关 {cleared} / {textbook.levels.length} 关 · 连续学习 {game.streak} 天 · 起始 Unit {game.settings.startUnit}
           {offline && ' · ⚠️ 离线模式'}
           {!offline && game.syncStatus === 'synced' && ' · ☁️ 已同步'}
           {!offline && game.syncStatus === 'syncing' && ' · ⟳ 同步中'}

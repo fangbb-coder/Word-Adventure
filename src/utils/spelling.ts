@@ -105,8 +105,18 @@ export function composeAnswer(layout: SlotWord[], filled: (string | null)[]): st
     .join(' ')
 }
 
-/** 关卡题型轮换：确保三种题型都在关卡中出现 */
-export function questionTypeFor(index: number, total: number): 'picture' | 'listen' | 'puzzle' {
-  const cycle = ['picture', 'listen', 'puzzle'] as const
-  return cycle[index % Math.min(3, total)] ?? cycle[index % 3]
+/**
+ * 关卡题型轮换：确保三种题型都在关卡中出现。
+ * 没有图片的词条不能出「看图拼写」题——否则题面是空白，孩子无从作答，
+ * 这类词改用听音与快速拼写两种题型。
+ */
+export function questionTypeFor(
+  index: number,
+  total: number,
+  hasPicture = true,
+): 'picture' | 'listen' | 'puzzle' {
+  const cycle = hasPicture
+    ? (['picture', 'listen', 'puzzle'] as const)
+    : (['listen', 'puzzle'] as const)
+  return cycle[index % Math.min(cycle.length, total)] ?? cycle[index % cycle.length]
 }

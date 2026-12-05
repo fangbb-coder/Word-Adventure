@@ -124,4 +124,10 @@ describe('questionTypeFor', () => {
     expect(questionTypeFor(2, 3)).toBe('puzzle')
     expect(questionTypeFor(3, 3)).toBe('picture')
   })
+
+  it('没有插画的词条不出看图题（题面会空白）', () => {
+    expect(questionTypeFor(0, 3, false)).toBe('listen')
+    expect(questionTypeFor(1, 3, false)).toBe('puzzle')
+    expect(questionTypeFor(2, 3, false)).toBe('listen')
+  })
 })

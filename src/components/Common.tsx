@@ -124,9 +124,21 @@ export function WordArt({
       />
     )
   }
+  if (word.emoji) {
+    return (
+      <span className={emojiClass} aria-hidden="true">
+        {word.emoji}
+      </span>
+    )
+  }
+  // 既无插画也无 emoji：退回首字母色块，至少有个视觉锚点
+  const initial = word.word.trim().charAt(0).toUpperCase() || '?'
   return (
-    <span className={emojiClass} aria-hidden="true">
-      {word.emoji}
+    <span
+      aria-hidden="true"
+      className={`${className} grid place-items-center rounded-2xl bg-[#eef1ff] text-3xl font-extrabold text-[var(--color-primary-deep)]`}
+    >
+      {initial}
     </span>
   )
 }

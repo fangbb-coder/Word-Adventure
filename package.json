@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "test": "vitest run",
+    "verify:textbooks": "node scripts/verify-textbooks.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

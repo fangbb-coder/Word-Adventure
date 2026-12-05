@@ -13,7 +13,9 @@ const WordBookPage = lazy(() => import('./pages/WordBookPage'))
 import { fetchSession } from './services/auth'
 import { unlockAudio } from './services/speech'
 import { clearStorageUser, recallLastUser, rememberLastUser, setStorageUser } from './services/storage'
+import { DEFAULT_TEXTBOOK_ID } from './data/textbooks'
 import { useGame } from './store/gameStore'
+import { useTextbook } from './store/textbookStore'
 import { useEffectiveOrientation } from './utils/orientation'
 import { AccountBar } from './components/AccountBar'
 import { OrientationToggle } from './components/Common'
@@ -51,9 +53,40 @@ export default function App() {
     setAuth({ status: 'ready', user, offline })
     if (offline) {
       useGame.setState({ syncStatus: 'offline' })
+      void restoreTextbook()
+      guideNewUserToParent(user)
       return
     }
-    void useGame.getState().pullFromServer()
+    void useGame.getState()
+      .pullFromServer()
+      .then(() => {
+        void restoreTextbook()
+        guideNewUserToParent(user)
+      })
+  }
+
+  /**
+   * 按账号已保存的教材设置加载词库。
+   * 缺省教材就是内置词库，无需请求；换过教材的账号才会去取对应词表。
+   */
+  async function restoreTextbook() {
+    const id = useGame.getState().settings.textbookId ?? DEFAULT_TEXTBOOK_ID
+    await useTextbook.getState().selectTextbook(id)
+  }
+
+  /**
+   * 新账号引导：刚创建、还没有任何学习数据的账号，直接带去家长中心选教材。
+   * 已有学习数据的老账号（含 lebao）不受影响，继续按原进度学习。
+   */
+  function guideNewUserToParent(user: SessionUser) {
+    if (user.role === 'admin') return
+    const state = useGame.getState()
+    const hasProgress =
+      Object.keys(state.wordProgress).length > 0 || Object.keys(state.levelClears).length > 0
+    if (hasProgress) return
+    if (window.location.hash !== '#/parent') {
+      window.location.hash = '#/parent'
+    }
   }
 
   // 启动时先确认登录状态：已登录直接进入学习页，未登录显示登录页

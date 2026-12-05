@@ -49,6 +49,7 @@ describe('normalizeData', () => {
     })
     expect(data.wordProgress.doctor.wordId).toBe('doctor')
     expect(data.wordProgress.doctor.incorrectCount).toBe(2)
+    expect(data.wordProgress.doctor.masteryLevel).toBe(0)
   })
 
   it('数值字段被夹到合法范围', () => {
@@ -65,8 +66,8 @@ describe('normalizeData', () => {
   it('设置字段类型异常时回落到默认值', () => {
     const data = normalizeData(dirtyData())
     expect(data.settings.pin).toBe('1234')
-    // 越界的起始单元夹到 1-6（服务端只接受这个范围）
-    expect(data.settings.startUnit).toBe(6)
+    // 越界的起始单元夹到 1-20（不同教材单元数 3-20 不等，服务端接受这个范围）
+    expect(data.settings.startUnit).toBe(20)
     expect(typeof data.settings.sound).toBe('boolean')
     expect(typeof data.settings.reduceMotion).toBe('boolean')
     expect(data.settings.autoSpeak).toBe(false)
@@ -87,5 +88,41 @@ describe('normalizeData', () => {
   it('默认数据补上时间戳后也能通过服务端校验', () => {
     const data = { ...createDefaultData(), updatedAt: new Date().toISOString() }
     expect(validateData(data)).toBe(true)
+  })
+})
+
+describe('教材设置', () => {
+  it('缺省教材不写入 textbookId 字段（老数据保持原样）', () => {
+    const data = normalizeData({ settings: { startUnit: 1 } })
+    expect('textbookId' in data.settings).toBe(false)
+  })
+
+  it('合法教材 ID 会被保留', () => {
+    const id = 'be6e00c8-0068-8453-927f-646f6f753a5a'
+    const data = normalizeData({ settings: { textbookId: id } })
+    expect(data.settings.textbookId).toBe(id)
+  })
+
+  it('非法的教材 ID 被丢弃', () => {
+    expect(
+      normalizeData({ settings: { textbookId: 123 } }).settings.textbookId,
+    ).toBeUndefined()
+    expect(
+      normalizeData({ settings: { textbookId: 'x'.repeat(100) } }).settings.textbookId,
+    ).toBeUndefined()
+  })
+
+  it('选了教材的数据能通过服务端校验', () => {
+    const data = normalizeData({
+      settings: { textbookId: 'be6e00c8-0068-8453-927f-646f6f753a5a', startUnit: 3 },
+      updatedAt: new Date().toISOString(),
+    })
+    expect(validateData(data)).toBe(true)
+  })
+
+  it('起始单元支持多单元教材（默认册只有 6 个单元，其它教材最多 20 个）', () => {
+    const data = normalizeData({ settings: { startUnit: 12 } })
+    expect(data.settings.startUnit).toBe(12)
+    expect(validateData({ ...data, updatedAt: new Date().toISOString() })).toBe(true)
   })
 })

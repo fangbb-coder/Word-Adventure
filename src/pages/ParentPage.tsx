@@ -2,20 +2,28 @@ import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { PageShell, TopBar } from '../components/Common'
 import LandscapeKeyboard from '../components/LandscapeKeyboard'
-import { WORDS } from '../data/words'
+import TextbookPicker from '../components/TextbookPicker'
+import { DEFAULT_TEXTBOOK_ID } from '../data/textbooks'
 import { logout } from '../services/auth'
 import { speakWord } from '../services/speech'
 import { clearStorageUser, loadData, todayString } from '../services/storage'
 import { fetchRemote, importRemote } from '../services/sync'
 import { useGame } from '../store/gameStore'
+import { useTextbook } from '../store/textbookStore'
 import { orderedUnits } from '../utils/course'
 import { useEffectiveOrientation } from '../utils/orientation'
 import { parseWordCsv, type CsvParseResult } from '../utils/csv'
-import type { SessionUser } from '../types'
+import type { SessionUser, TextbookMeta } from '../types'
 
 export default function ParentPage({ user }: { user: SessionUser }) {
   const game = useGame()
   const navigate = useNavigate()
+  const textbook = useTextbook((state) => state.textbook)
+  const textbookLoading = useTextbook((state) => state.loading)
+  const selectTextbook = useTextbook((state) => state.selectTextbook)
+  const [switching, setSwitching] = useState(false)
+  // lebao 账号的教材固定为默认册（服务端也会强制纠正），界面同步锁定避免误操作
+  const isTextbookLocked = user.username === 'lebao'
   // 横屏禁用系统输入法，改用应用内键盘（伪横屏下系统键盘不会旋转）
   const virtualKeyboard = useEffectiveOrientation() !== 'portrait'
   const [unlocked, setUnlocked] = useState(false)
@@ -51,7 +59,7 @@ export default function ParentPage({ user }: { user: SessionUser }) {
     const correct = progressList.reduce((sum, item) => sum + item.correctCount, 0)
     const incorrect = progressList.reduce((sum, item) => sum + item.incorrectCount, 0)
     const attempts = correct + incorrect
-    const due = WORDS.filter((word) => {
+    const due = textbook.words.filter((word) => {
       const item = game.wordProgress[word.id]
       // 只统计已学过且到期的词
       if (!item) return false
@@ -63,7 +71,7 @@ export default function ParentPage({ user }: { user: SessionUser }) {
       .slice(0, 10)
       .map((item) => ({ id: item.wordId, count: item.incorrectCount }))
     return { correct, incorrect, attempts, due, topWrong }
-  }, [game.wordProgress])
+  }, [game.wordProgress, textbook.words])
 
   /** 近 7 天每天练习过的单词数，用于学习曲线柱状图 */
   const weekly = useMemo(() => {
@@ -177,6 +185,31 @@ export default function ParentPage({ user }: { user: SessionUser }) {
     navigate('/', { replace: true })
   }
 
+  /**
+   * 确认切换教材：先加载词库，再把教材与起始单元写入设置。
+   * 学习进度按词条 id 记录，不同教材的 id 体系不同，
+   * 因此切换时清空进度，避免旧教材的进度错误地套用到新教材上。
+   */
+  async function handleSelectTextbook(book: TextbookMeta, startUnit: number) {
+    if (switching) return
+    setSwitching(true)
+    // 先记下切换前的教材：进度按词条 id 记录，换教材后旧 id 的进度不再适用
+    const previousId = useTextbook.getState().textbook.id
+    await selectTextbook(book.id)
+    const current = useTextbook.getState()
+    if (current.error || current.textbook.id !== book.id) {
+      setSwitching(false)
+      window.alert('教材加载失败，请检查网络后重试')
+      return
+    }
+    game.updateSettings({ textbookId: book.id, startUnit })
+    if (previousId !== book.id) {
+      game.resetProgress()
+    }
+    setSwitching(false)
+    window.alert('已切换到：' + book.version + '\n从 Unit ' + startUnit + ' 开始学习')
+  }
+
   function parseInput() {
     const result = parseWordCsv(csvText)
     setParsed(result)
@@ -220,6 +253,16 @@ export default function ParentPage({ user }: { user: SessionUser }) {
     return (
       <PageShell>
         <TopBar title="家长中心" />
+        {/* 教材选择不敏感，放在 PIN 门之外：新账号还没设密码时也能选教材 */}
+        <div className="mb-4">
+          <TextbookPicker
+            currentId={game.settings.textbookId ?? DEFAULT_TEXTBOOK_ID}
+            currentStartUnit={game.settings.startUnit}
+            onConfirm={(book, startUnit) => void handleSelectTextbook(book, startUnit)}
+            busy={switching || textbookLoading}
+            locked={isTextbookLocked}
+          />
+        </div>
         <section className="card px-6 py-8 text-center">
           <div className="text-4xl">🔒</div>
           <h2 className="mt-2 text-lg font-extrabold">请输入家长密码</h2>
@@ -329,10 +372,20 @@ export default function ParentPage({ user }: { user: SessionUser }) {
     <PageShell>
       <TopBar title="家长中心" />
 
+      <div className="mb-4">
+        <TextbookPicker
+          currentId={game.settings.textbookId ?? DEFAULT_TEXTBOOK_ID}
+          currentStartUnit={game.settings.startUnit}
+          onConfirm={(book, startUnit) => void handleSelectTextbook(book, startUnit)}
+          busy={switching || textbookLoading}
+          locked={isTextbookLocked}
+        />
+      </div>
+
       <section className="card mb-4 px-5 py-4">
         <h2 className="text-sm font-extrabold">学习概况</h2>
         <div className="mt-3 grid grid-cols-2 gap-2 text-center">
-          <Stat label="学过的单词" value={`${Object.keys(game.wordProgress).length} / ${WORDS.length}`} />
+          <Stat label="学过的单词" value={`${Object.keys(game.wordProgress).length} / ${textbook.words.length}`} />
           <Stat label="今日待复习" value={`${stats.due}`} />
           <Stat
             label="累计正确率"
@@ -355,7 +408,7 @@ export default function ParentPage({ user }: { user: SessionUser }) {
           <h2 className="text-sm font-extrabold">高频错词</h2>
           <div className="mt-2 space-y-1.5">
             {stats.topWrong.map((item) => {
-              const word = WORDS.find((entry) => entry.id === item.id)
+              const word = textbook.words.find((entry) => entry.id === item.id)
               if (!word) return null
               return (
                 <div key={item.id} className="flex items-center justify-between text-sm">
@@ -368,7 +421,7 @@ export default function ParentPage({ user }: { user: SessionUser }) {
                     <button
                       type="button"
                       aria-label={`播放 ${word.word}`}
-                      onClick={() => void speakWord(word.word, word.id)}
+                      onClick={() => void speakWord(word.word, word.id, 0.85, word.audio)}
                       className="btn-soft h-7 w-7 rounded-full text-xs"
                     >
                       🔊
@@ -485,26 +538,29 @@ export default function ParentPage({ user }: { user: SessionUser }) {
       <section className="card mb-4 px-5 py-4">
         <h2 className="text-sm font-extrabold">学习顺序</h2>
         <p className="mt-1 text-[11px] text-[var(--color-ink-soft)]">
-          选择起始单元，学完后面的单元会自动轮回到第一单元。
+          选择起始单元，学完后面的单元会自动轮回到第一单元。切换起始单元可在上面的教材面板里调整。
         </p>
-        <div className="mt-3 grid grid-cols-6 gap-2">
-          {[1, 2, 3, 4, 5, 6].map((unit) => (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {textbook.units.map((item) => (
             <button
-              key={unit}
+              key={item.unit}
               type="button"
-              onClick={() => game.updateSettings({ startUnit: unit })}
-              className={`h-10 rounded-xl text-sm font-extrabold ${
-                game.settings.startUnit === unit
+              onClick={() => game.updateSettings({ startUnit: item.unit })}
+              className={`h-10 min-w-10 rounded-xl px-2 text-sm font-extrabold ${
+                game.settings.startUnit === item.unit
                   ? 'bg-[var(--color-primary)] text-white'
                   : 'bg-white/80 text-[var(--color-ink-soft)]'
               }`}
             >
-              U{unit}
+              U{item.unit}
             </button>
           ))}
         </div>
         <p className="mt-2 text-xs font-bold text-[var(--color-primary-deep)]">
-          当前顺序：{orderedUnits(game.settings.startUnit).map((unit) => `Unit ${unit}`).join(' → ')}
+          当前顺序：
+          {orderedUnits(game.settings.startUnit, textbook.units.length)
+            .map((unit) => `Unit ${unit}`)
+            .join(' → ')}
         </p>
       </section>
 

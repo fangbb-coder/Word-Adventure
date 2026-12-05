@@ -53,7 +53,9 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
   const letterCount = word ? fillableCount(word.word) : 0
 
   // 题型由题号直接推导：写进 state 再由 effect 同步会造成首帧题型闪烁
-  const type = questionTypeFor(index, words.length)
+  // 没有插画的词条不出「看图拼写」题（题面会是空白），改用听音与快速拼写
+  const hasPicture = Boolean(word?.image)
+  const type = questionTypeFor(index, words.length, hasPicture)
   const [typed, setTyped] = useState('')
   const [attempts, setAttempts] = useState(0)
   const [status, setStatus] = useState<'answering' | 'correct' | 'wrong'>('answering')
@@ -94,8 +96,8 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
     setCheckedKey('')
     setShowAnswer(false)
     advancingRef.current = false
-    if (game.settings.autoSpeak && questionTypeFor(index, words.length) === 'listen') {
-      void playWord(word.word, word.id, true)
+    if (game.settings.autoSpeak && questionTypeFor(index, words.length, hasPicture) === 'listen') {
+      void playWord(word.word, word.id, true, word.audio)
     }
     const focusTimer = virtualKeyboard ? null : window.setTimeout(() => inputRef.current?.focus(), 50)
     return () => {
@@ -127,10 +129,10 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [answerComplete, inputKey, status, showAnswer, checkedKey])
 
-  async function playWord(text: string, wordId?: string, silent = false) {
+  async function playWord(text: string, wordId?: string, silent = false, audio?: string) {
     setSpeaking(true)
     if (!silent) setTtsError(false)
-    const ok = await speakWord(text, wordId)
+    const ok = await speakWord(text, wordId, 0.85, audio)
     setSpeaking(false)
     // 自动播放被系统拦截时静默降级，等孩子主动点"听发音"
     if (!ok && !silent) setTtsError(true)
@@ -177,7 +179,7 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
       correctRef.current += 1
       game.recordAnswer(word.id, true)
       if (game.settings.sound) sfx.correct()
-      if (game.settings.autoSpeak) void playWord(word.word, word.id, true)
+      if (game.settings.autoSpeak) void playWord(word.word, word.id, true, word.audio)
       return
     }
 
@@ -305,7 +307,7 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
         <div className="mt-3 flex items-center justify-center gap-2">
           <button
             type="button"
-            onClick={() => void playWord(word.word, word.id)}
+            onClick={() => void playWord(word.word, word.id, false, word.audio)}
             disabled={speaking}
             className="btn-soft h-11 rounded-full px-4 text-sm"
           >
@@ -421,7 +423,7 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
           )}
           <button
             type="button"
-            onClick={() => void playWord(word.word, word.id)}
+            onClick={() => void playWord(word.word, word.id, false, word.audio)}
             disabled={speaking}
             className="btn-soft h-11 px-5 text-sm"
           >

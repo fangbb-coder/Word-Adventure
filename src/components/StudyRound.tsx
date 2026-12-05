@@ -43,7 +43,7 @@ export default function StudyRound({
 
   async function play(target: WordEntry) {
     setSpeaking(true)
-    await speakWord(target.word, target.id)
+    await speakWord(target.word, target.id, 0.85, target.audio)
     setSpeaking(false)
   }
 

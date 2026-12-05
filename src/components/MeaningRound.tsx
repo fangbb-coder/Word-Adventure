@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent } from 'react'
-import { WORDS } from '../data/words'
 import { sfx } from '../services/audio'
 import { speakWord, stopSpeaking } from '../services/speech'
 import { useGame } from '../store/gameStore'
+import { useTextbook } from '../store/textbookStore'
 import type { WordEntry } from '../types'
 import { buildMeaningOptions, type MeaningOption } from '../utils/meaning'
 import { PageShell } from './Common'
@@ -54,9 +54,13 @@ export default function MeaningRound({
 }: MeaningRoundProps) {
   const game = useGame()
 
+  const textbook = useTextbook((state) => state.textbook)
   const [index, setIndex] = useState(0)
   const word = words[index]
-  const question = useMemo(() => (word ? buildMeaningOptions(word, WORDS) : null), [word])
+  const question = useMemo(
+    () => (word ? buildMeaningOptions(word, textbook.words) : null),
+    [word, textbook.words],
+  )
 
   const [status, setStatus] = useState<'answering' | 'correct' | 'wrong'>('answering')
   const [selected, setSelected] = useState<MeaningOption | null>(null)
@@ -95,7 +99,7 @@ export default function MeaningRound({
 
   async function playWord(target: WordEntry) {
     setSpeaking(true)
-    await speakWord(target.word, target.id)
+    await speakWord(target.word, target.id, 0.85, target.audio)
     setSpeaking(false)
   }
 

@@ -39,6 +39,8 @@ interface GameActions {
   updateCustomBook: (id: string, name: string, words: CustomWord[]) => void
   removeCustomBook: (id: string) => void
   updateSettings: (patch: Partial<Settings>) => void
+  /** 清空与教材绑定的学习进度（词条进度、通关记录、错词本）：换教材时调用 */
+  resetProgress: () => void
   renamePlayer: (name: string) => void
   /** 从服务器拉取最新数据；本地更新时改为上传 */
   pullFromServer: () => Promise<void>
@@ -316,6 +318,20 @@ export const useGame = create<GameStore>()((set, get) => ({
   updateSettings: (patch) => {
     const state = get()
     const next = { ...state, settings: { ...state.settings, ...patch } }
+    set(next)
+    persist(next)
+  },
+
+  resetProgress: () => {
+    const state = get()
+    const next = {
+      ...state,
+      levelClears: {},
+      wordProgress: {},
+      wrongBook: [],
+      claimedSessions: [],
+      lastResult: null,
+    }
     set(next)
     persist(next)
   },

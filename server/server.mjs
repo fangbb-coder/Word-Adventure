@@ -72,6 +72,12 @@ const ADMIN_PASSWORD_ENV = process.env.ADMIN_PASSWORD || ''
 const CHILD_USERNAME = process.env.CHILD_USERNAME || 'lebao'
 const CHILD_PASSWORD = process.env.CHILD_PASSWORD || '1234lebao'
 
+/**
+ * 默认教材：人教版（主编：吴欣）四年级上册。
+ * 与前端 src/data/textbooks.ts 的 DEFAULT_TEXTBOOK_ID 一致。
+ * lebao 账号固定用这一册：它的词条 id 与内置词库一致，学习进度可以原样沿用。
+ */
+
 /** 用户记录：{ id, username, role, salt, passwordHash, createdAt } */
 let users = []
 /** token → { userId, expiresAt } */
@@ -219,6 +225,26 @@ function findUserById(id) {
 
 function publicUser(user) {
   return { username: user.username, role: user.role, createdAt: user.createdAt }
+}
+
+/**
+ * 写入前按账号纠正教材设置。
+ * lebao 账号固定使用默认教材：它的学习进度按内置词库的词条 id 记录，
+ * 换成别的教材会让进度对不上，因此服务端强制纠正，避免误操作清空孩子的进度。
+ */
+function enforceTextbook(username, data) {
+  if (username !== CHILD_USERNAME) return data
+  const settings = data?.settings
+  if (!settings || typeof settings !== 'object') return data
+  if (settings.textbookId === undefined) return data
+  const next = { ...settings }
+  delete next.textbookId
+  // 起始单元夹回 1-6：默认教材只有 6 个单元
+  const startUnit = Number(next.startUnit)
+  if (Number.isFinite(startUnit)) {
+    next.startUnit = Math.min(6, Math.max(1, Math.round(startUnit)))
+  }
+  return { ...data, settings: next }
 }
 
 /* ------------------------------ 用户存储 ------------------------------ */
@@ -774,11 +800,13 @@ const server = createServer(async (request, response) => {
       return
     }
 
-    const data = payload?.data
+    let data = payload?.data
     if (!validateData(data)) {
       json(response, 400, { error: 'invalid data' })
       return
     }
+    // lebao 账号的教材固定为默认册，防止误切换清空已有学习进度
+    data = enforceTextbook(session.user.username, data)
     // 乐观锁：客户端带 baseRevision 时，若与服务端当前版本不一致则拒绝覆盖，
     // 避免多设备/离线→联网时旧数据冲掉新数据；不带时保持向后兼容直接写入
     const baseRevision =

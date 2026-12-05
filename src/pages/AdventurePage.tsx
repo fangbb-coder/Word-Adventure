@@ -1,13 +1,14 @@
 import { useNavigate } from 'react-router-dom'
 import { EmptyState, PageShell, StarRow, TopBar } from '../components/Common'
-import { LEVELS, UNIT_TITLES, wordsOfLevel } from '../data/words'
 import { isLevelUnlocked, orderedUnits } from '../utils/course'
 import { useGame } from '../store/gameStore'
+import { useTextbook } from '../store/textbookStore'
 
 export default function AdventurePage() {
   const navigate = useNavigate()
   const game = useGame()
-  const units = orderedUnits(game.settings.startUnit)
+  const textbook = useTextbook((state) => state.textbook)
+  const units = orderedUnits(game.settings.startUnit, textbook.units.length)
 
   return (
     <PageShell>
@@ -17,17 +18,18 @@ export default function AdventurePage() {
       </p>
 
       {units.map((unit) => {
-        const levels = LEVELS.filter((level) => level.unit === unit)
+        const levels = textbook.levels.filter((level) => level.unit === unit)
+        const unitInfo = textbook.units.find((item) => item.unit === unit)
         return (
           <section key={unit} className="mb-5">
             <h2 className="mb-2 px-1 text-sm font-extrabold text-[var(--color-primary-deep)]">
-              {UNIT_TITLES[unit]}
+              {unitInfo?.name ?? `Unit ${unit}`}
             </h2>
             <div className="grid gap-3 sm:grid-cols-2">
               {levels.map((level) => {
-                const unlocked = isLevelUnlocked(level.id, game)
+                const unlocked = isLevelUnlocked(level.id, game, textbook.levels, textbook.units.length)
                 const clear = game.levelClears[String(level.id)]
-                const words = wordsOfLevel(level.id)
+                const count = textbook.words.filter((word) => word.levelId === level.id).length
                 return (
                   <button
                     key={level.id}
@@ -52,7 +54,7 @@ export default function AdventurePage() {
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-extrabold">{level.title}</span>
                       <span className="block truncate text-xs text-[var(--color-ink-soft)]">
-                        {level.subtitle} · {words.length} 个词
+                        {level.subtitle} · {count} 个词
                       </span>
                     </span>
                     <span className="shrink-0 text-right">
@@ -69,7 +71,7 @@ export default function AdventurePage() {
         )
       })}
 
-      {LEVELS.length === 0 && <EmptyState icon="🗺️" title="地图还在准备中" />}
+      {textbook.levels.length === 0 && <EmptyState icon="🗺️" title="地图还在准备中" />}
     </PageShell>
   )
 }

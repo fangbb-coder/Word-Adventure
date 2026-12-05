@@ -148,7 +148,9 @@ describe('登录限速', () => {
     expect(ok.status).toBe(200)
   })
 
-  it('同一用户名反复输错不会把整个 IP 拖进扫描限速', async () => {
+  // 这个用例要跑 25 次真实 scrypt 登录，耗时天然偏长：单独跑约 2 秒，
+  // 与其它测试并行时机器负载高会顶到默认 5 秒上限，因此显式放宽
+  it('同一用户名反复输错不会把整个 IP 拖进扫描限速', { timeout: 30000 }, async () => {
     const ip = fakeIp(8)
     const admin = await login('admin', ADMIN_PASSWORD, ip)
     expect(admin.status).toBe(200)
@@ -281,5 +283,69 @@ describe('学习数据读写与乐观锁', () => {
   it('未登录读写学习数据一律 401', async () => {
     const response = await fetch(BASE + '/api/data')
     expect(response.status).toBe(401)
+  })
+})
+
+describe('教材设置', () => {
+  it('lebao 账号的教材被强制固定为默认册，换其它教材的写入不生效', async () => {
+    const ip = fakeIp(9)
+    const session = await login('lebao', '1234lebao', ip)
+    expect(session.status).toBe(200)
+    const headers = {
+      cookie: session.cookie,
+      'content-type': 'application/json',
+      'x-requested-with': 'word-adventure',
+      'x-forwarded-for': ip,
+    }
+
+    const data = makeData('locked')
+    data.settings.textbookId = 'some-other-book-id'
+    data.settings.startUnit = 12
+
+    const write = await fetch(BASE + '/api/data', {
+      method: 'PUT',
+      headers,
+      body: JSON.stringify({ data }),
+    })
+    expect(write.status).toBe(200)
+
+    const read = await fetch(BASE + '/api/data', { headers: { cookie: session.cookie } })
+    const payload = await read.json()
+    // 教材字段被抹掉：lebao 始终用默认册，学习进度不会因误切换而失效
+    expect(payload.data.settings.textbookId).toBeUndefined()
+    // 起始单元夹回 1-6（默认册只有 6 个单元）
+    expect(payload.data.settings.startUnit).toBe(6)
+  })
+
+  it('普通账号可以自由选择教材', async () => {
+    const ip = fakeIp(10)
+    const admin = await login('admin', ADMIN_PASSWORD, ip)
+    expect(admin.status).toBe(200)
+    expect(await createUser(admin.cookie, 'textbookuser', 'textbookpass', ip)).toBe(201)
+
+    const session = await login('textbookuser', 'textbookpass', ip)
+    expect(session.status).toBe(200)
+    const headers = {
+      cookie: session.cookie,
+      'content-type': 'application/json',
+      'x-requested-with': 'word-adventure',
+      'x-forwarded-for': ip,
+    }
+
+    const data = makeData('free')
+    data.settings.textbookId = 'be6e00c8-0068-8453-927f-646f6f753a5a'
+    data.settings.startUnit = 3
+
+    const write = await fetch(BASE + '/api/data', {
+      method: 'PUT',
+      headers,
+      body: JSON.stringify({ data }),
+    })
+    expect(write.status).toBe(200)
+
+    const read = await fetch(BASE + '/api/data', { headers: { cookie: session.cookie } })
+    const payload = await read.json()
+    expect(payload.data.settings.textbookId).toBe('be6e00c8-0068-8453-927f-646f6f753a5a')
+    expect(payload.data.settings.startUnit).toBe(3)
   })
 })

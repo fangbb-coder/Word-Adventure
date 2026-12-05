@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { wordsOfLevel } from '../data/words'
+import { WORDS } from '../data/words'
 import type { GameData, WordProgress } from '../types'
 import { buildSessionPlan, isLevelCompleted, SESSION_SIZE } from './session'
 
@@ -30,9 +30,14 @@ function make({ ids, wrongBook = [], lastPracticedAt = {}, nextReviewAt = {}, in
   return { wordProgress, wrongBook }
 }
 
+/** 某关的词条 id 列表 */
+function levelIds(levelId: number): string[] {
+  return WORDS.filter((word) => word.levelId === levelId).map((word) => word.id)
+}
+
 describe('buildSessionPlan', () => {
   it('首关没有旧词时给 8 个新词', () => {
-    const plan = buildSessionPlan(1, make({ ids: [] }))
+    const plan = buildSessionPlan(1, make({ ids: [] }), WORDS)
     expect(plan.words).toHaveLength(SESSION_SIZE)
     expect(new Set(plan.words.map((word) => word.id)).size).toBe(SESSION_SIZE)
     expect(plan.newWords).toHaveLength(4)
@@ -40,8 +45,8 @@ describe('buildSessionPlan', () => {
   })
 
   it('优先 4 个新词 + 4 个前面关卡的复习词', () => {
-    const level1 = wordsOfLevel(1).map((word) => word.id)
-    const plan = buildSessionPlan(2, make({ ids: level1 }))
+    const level1 = levelIds(1)
+    const plan = buildSessionPlan(2, make({ ids: level1 }), WORDS)
     expect(plan.newWords).toHaveLength(4)
     expect(plan.reviewWords).toHaveLength(4)
     expect(plan.words).toHaveLength(SESSION_SIZE)
@@ -50,11 +55,12 @@ describe('buildSessionPlan', () => {
   })
 
   it('复习词中错词优先于做对的词', () => {
-    const level1 = wordsOfLevel(1).map((word) => word.id)
+    const level1 = levelIds(1)
     const wrongIds = [level1[0], level1[1]]
     const plan = buildSessionPlan(
       2,
       make({ ids: level1, wrongBook: wrongIds, incorrectCount: { [wrongIds[0]]: 3 } }),
+      WORDS,
     )
     expect(plan.reviewWords).toHaveLength(4)
     // 前两个复习词是错词本中的词，错误次数多的排最前
@@ -65,7 +71,7 @@ describe('buildSessionPlan', () => {
   })
 
   it('错词超过 4 个时取复习时间最早、错得最多的 4 个', () => {
-    const level1 = wordsOfLevel(1).map((word) => word.id)
+    const level1 = levelIds(1)
     const wrongIds = level1.slice(0, 6)
     const plan = buildSessionPlan(
       2,
@@ -74,6 +80,7 @@ describe('buildSessionPlan', () => {
         wrongBook: wrongIds,
         incorrectCount: { [wrongIds[5]]: 5 },
       }),
+      WORDS,
     )
     const reviewIds = plan.reviewWords.map((word) => word.id)
     expect(reviewIds).toHaveLength(4)
@@ -82,30 +89,34 @@ describe('buildSessionPlan', () => {
   })
 
   it('做对的补足按"最久没复习"排序，多轮覆盖前面所有单词', () => {
-    const level1 = wordsOfLevel(1).map((word) => word.id)
+    const level1 = levelIds(1)
     const oldest = level1[0]
     const plan = buildSessionPlan(
       2,
       make({
         ids: level1,
         lastPracticedAt: Object.fromEntries(
-          level1.map((id) => [id, id === oldest ? '2025-01-01T00:00:00.000Z' : '2026-06-01T00:00:00.000Z']),
+          level1.map((id) => [
+            id,
+            id === oldest ? '2025-01-01T00:00:00.000Z' : '2026-06-01T00:00:00.000Z',
+          ]),
         ),
       }),
+      WORDS,
     )
     expect(plan.reviewWords[0]?.id).toBe(oldest)
   })
 
   it('不重复使用同一单词', () => {
-    const level1 = wordsOfLevel(1).map((word) => word.id)
-    const plan = buildSessionPlan(2, make({ ids: level1, wrongBook: [level1[0]] }))
+    const level1 = levelIds(1)
+    const plan = buildSessionPlan(2, make({ ids: level1, wrongBook: [level1[0]] }), WORDS)
     expect(new Set(plan.words.map((word) => word.id)).size).toBe(plan.words.length)
   })
 
   it('本关已学完时给出复习词', () => {
-    const level1 = wordsOfLevel(1).map((word) => word.id)
-    const level2 = wordsOfLevel(2).map((word) => word.id)
-    const plan = buildSessionPlan(2, make({ ids: [...level1, ...level2] }))
+    const level1 = levelIds(1)
+    const level2 = levelIds(2)
+    const plan = buildSessionPlan(2, make({ ids: [...level1, ...level2] }), WORDS)
     expect(plan.newWords).toHaveLength(0)
     expect(plan.words.length).toBeGreaterThan(0)
     expect(plan.words.length).toBeLessThanOrEqual(SESSION_SIZE)
@@ -114,8 +125,8 @@ describe('buildSessionPlan', () => {
 
 describe('isLevelCompleted', () => {
   it('本关所有词都有学习记录才算完成', () => {
-    const level1 = wordsOfLevel(1)
-    expect(isLevelCompleted(1, make({ ids: level1.slice(0, -1).map((word) => word.id) }))).toBe(false)
-    expect(isLevelCompleted(1, make({ ids: level1.map((word) => word.id) }))).toBe(true)
+    const level1 = levelIds(1)
+    expect(isLevelCompleted(1, make({ ids: level1.slice(0, -1) }), WORDS)).toBe(false)
+    expect(isLevelCompleted(1, make({ ids: level1 }), WORDS)).toBe(true)
   })
 })

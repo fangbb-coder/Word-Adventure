@@ -1,6 +1,46 @@
 /** 题型：看图拼写 / 听音拼写 / 字母拼图 */
 export type QuestionType = 'picture' | 'listen' | 'puzzle'
 
+/** 教材元数据（家长中心展示与选择用） */
+export interface TextbookMeta {
+  /** 教材 ID */
+  id: string
+  /** 版本名，如「人教版（主编：吴欣）」 */
+  version: string
+  /** 出版社 */
+  publisher: string
+  /** 编辑主编信息 */
+  editor: string
+  /** 编者信息来源 */
+  editorSource: string
+  /** 教材年度 */
+  year: string
+  /** 年级，如「四年级」 */
+  grade: string
+  /** 册次，如「上册」 */
+  volume: string
+  /** 封面图地址，空表示没有封面 */
+  cover: string
+  /** 官方平台详情页 */
+  platform: string
+  /** 词条总数 */
+  wordCount: number
+  /** 单元总数 */
+  unitCount: number
+}
+
+/** 教材里的一个单元 */
+export interface TextbookUnit {
+  /** 单元序号，从 1 开始 */
+  unit: number
+  /** 单元名，如「Unit 1」 */
+  name: string
+  /** 单元标准名（素材包里的原始键） */
+  key: string
+  /** 该单元词条数 */
+  count: number
+}
+
 /** 内置词库中的一条单词 */
 export interface WordEntry {
   id: string
@@ -18,6 +58,14 @@ export interface WordEntry {
   /** 有 AI 插画时使用，缺省回退 emoji */
   image?: string
   difficulty: number
+  /** 发音文件名（不含扩展名），缺省回退 Web Speech */
+  audio?: string
+  /** 所属单元名，如「Unit 1」 */
+  unitName?: string
+  /** 是否二级词 */
+  star?: boolean
+  /** 教材页码 */
+  page?: string
 }
 
 /** 关卡定义 */
@@ -119,9 +167,13 @@ export interface Settings {
   startUnit: number
   /** 进入听音题、答对后是否自动播报单词发音 */
   autoSpeak: boolean
+  /**
+   * 选用的教材 ID。
+   * 缺省表示默认教材（人教版吴欣四年级上册），因此老数据不写这个字段也能正常加载。
+   */
+  textbookId?: string
 }
 
-/** 本地持久化的全部游戏数据 */
 export interface GameData {
   schemaVersion: number
   /** 最后一次修改时间，用于多设备同步时判断新旧 */
