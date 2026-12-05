@@ -996,6 +996,8 @@ html[data-orientation='fake-landscape'] .page-shell:has(.study-card) {
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-input {
   display: flex;
   flex-direction: column;
+  /* 短横屏视口下允许右列内部滚动，键盘不会被 page-shell 的 overflow:hidden 裁掉 */
+  overflow: auto;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-input .spell-keyboard {
   flex: 1;

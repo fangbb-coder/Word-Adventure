@@ -13,6 +13,8 @@ import {
   fixedSlots,
   initialFilled,
   isAnswerCorrect,
+  isLetterChar,
+  lettersOf,
   questionTypeFor,
   slotLayout,
 } from '../utils/spelling'
@@ -243,7 +245,9 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
   const progressPercent = ((index + (status === 'correct' ? 1 : 0)) / words.length) * 100
   const showLetterHint = attempts >= 2 && status !== 'correct'
   // 提示第二个字母而不是首字母：首字母太容易被直接猜到
-  const secondLetter = word.word.length > 1 ? word.word[1].toLowerCase() : ''
+  // 与槽位规则一致，跳过连字符、空格等固定符号，避免提示出 “-” 或空白
+  const spellLetters = lettersOf(word.word).filter(isLetterChar)
+  const secondLetter = spellLetters.length > 1 ? spellLetters[1].toLowerCase() : ''
   const inputLocked = status === 'correct' || showAnswer
 
   return (
