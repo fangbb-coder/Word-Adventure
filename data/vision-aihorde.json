@@ -1,0 +1,19 @@
+{
+  "dir": "data/aihorde-text",
+  "checked": 9,
+  "failed": 0,
+  "hits": [
+    {
+      "file": "data\\aihorde-text\\_bar-t0.png",
+      "text": "media depositphotos"
+    },
+    {
+      "file": "data\\aihorde-text\\_crop-t0.png",
+      "text": "vector"
+    },
+    {
+      "file": "data\\aihorde-text\\_sheet.png",
+      "text": "10 20 30 40 50 60"
+    }
+  ]
+}

@@ -1,0 +1,794 @@
+[
+  {
+    "name": "526Mix-Animated",
+    "count": 1,
+    "jobs": 4,
+    "queued": 23592960
+  },
+  {
+    "name": "AbsoluteReality",
+    "count": 3,
+    "jobs": 3,
+    "queued": 19660800
+  },
+  {
+    "name": "Abyss OrangeMix",
+    "count": 1,
+    "jobs": 6,
+    "queued": 47185920
+  },
+  {
+    "name": "AbyssOrangeMix-AfterDark",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "ACertainThing",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "AIO Pixel Art",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "AlbedoBase XL 3.1",
+    "count": 5,
+    "jobs": 23,
+    "queued": 527556608
+  },
+  {
+    "name": "AlbedoBase XL (SDXL)",
+    "count": 6,
+    "jobs": 73,
+    "queued": 1419042816
+  },
+  {
+    "name": "AMPonyXL",
+    "count": 3,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Analog Diffusion",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Analog Madness",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Animagine XL",
+    "count": 2,
+    "jobs": 11,
+    "queued": 124223488
+  },
+  {
+    "name": "Anima-Turbo-v1.1",
+    "count": 5,
+    "jobs": 52,
+    "queued": 22282240
+  },
+  {
+    "name": "Anime Pencil Diffusion",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "AnyLoRA",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Anything Diffusion",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Anything Diffusion Inpainting",
+    "count": 1,
+    "jobs": 1,
+    "queued": 12615680
+  },
+  {
+    "name": "Anything v3",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Anything v5",
+    "count": 1,
+    "jobs": 2,
+    "queued": 13271040
+  },
+  {
+    "name": "App Icon Diffusion",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Art Of Mtg",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Aurora",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "A-Zovya RPG Inpainting",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Babes",
+    "count": 1,
+    "jobs": 1,
+    "queued": 3317760
+  },
+  {
+    "name": "BB95 Furry Mix",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "BB95 Furry Mix v14",
+    "count": 1,
+    "jobs": 16,
+    "queued": 144179200
+  },
+  {
+    "name": "BweshMix",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "CamelliaMix 2.5D",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Cetus-Mix",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Cheese Daddys Landscape Mix",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Comic-Diffusion",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Counterfeit",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "CyberRealistic Pony",
+    "count": 4,
+    "jobs": 14,
+    "queued": 422666240
+  },
+  {
+    "name": "CyriousMix",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Dan Mumford Style",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Deliberate",
+    "count": 7,
+    "jobs": 5,
+    "queued": 30937088
+  },
+  {
+    "name": "Deliberate 3.0",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Deliberate Inpainting",
+    "count": 3,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Double Exposure Diffusion",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Dreamlike Diffusion",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "DreamLikeSamKuvshinov",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Dreamshaper",
+    "count": 3,
+    "jobs": 2,
+    "queued": 11571200
+  },
+  {
+    "name": "DreamShaper Inpainting",
+    "count": 1,
+    "jobs": 3,
+    "queued": 35389440
+  },
+  {
+    "name": "DucHaiten",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "DucHaiten Classic Anime",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Dungeons and Diffusion",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Dungeons n Waifus",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Edge Of Realism",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Eimis Anime Diffusion",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Elysium Anime",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Epic Diffusion",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Epic Diffusion Inpainting",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Ether Real Mix",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Experience",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "ExpMix Line",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "FaeTastic",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Fantasy Card Diffusion",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Flat-2D Animerge",
+    "count": 3,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Flux.1-Schnell fp8 (Compact)",
+    "count": 2,
+    "jobs": 132,
+    "queued": 497270784
+  },
+  {
+    "name": "Fustercluck",
+    "count": 2,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Galena Redux",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Ghibli Diffusion",
+    "count": 1,
+    "jobs": 1,
+    "queued": 5242880
+  },
+  {
+    "name": "GhostMix",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Grapefruit Hentai",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "GTA5 Artwork Diffusion",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Hassaku XL",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Healy's Anime Blend",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Hentai Diffusion",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "HRL",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "ICBINP - I Can't Believe It's Not Photography",
+    "count": 4,
+    "jobs": 6,
+    "queued": 24035328
+  },
+  {
+    "name": "iCoMix",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "iCoMix Inpainting",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Inkpunk Diffusion",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Jim Eidomode",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Juggernaut XL",
+    "count": 4,
+    "jobs": 76,
+    "queued": 1794785280
+  },
+  {
+    "name": "Krea2-Turbo_fp8",
+    "count": 4,
+    "jobs": 78,
+    "queued": 421953536
+  },
+  {
+    "name": "Lawlas's yiff mix",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Liberty",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Lyriel",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "majicMIX realistic",
+    "count": 1,
+    "jobs": 1,
+    "queued": 3317760
+  },
+  {
+    "name": "MeinaMix",
+    "count": 2,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Midjourney PaintArt",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "ModernArt Diffusion",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "MoonMix Fantasy",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Movie Diffusion",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Neurogen",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "NeverEnding Dream",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Nova Anime XL",
+    "count": 4,
+    "jobs": 12,
+    "queued": 318038016
+  },
+  {
+    "name": "Nova Flat XL",
+    "count": 1,
+    "jobs": 3,
+    "queued": 86507520
+  },
+  {
+    "name": "Nova Furry Pony",
+    "count": 2,
+    "jobs": 2,
+    "queued": 50585600
+  },
+  {
+    "name": "Nova Furry XL",
+    "count": 1,
+    "jobs": 46,
+    "queued": 1277280256
+  },
+  {
+    "name": "NTR MIX IL-Noob XL",
+    "count": 3,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Pastel Mix",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Perfect World",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Photon",
+    "count": 1,
+    "jobs": 1,
+    "queued": 3317760
+  },
+  {
+    "name": "Pony Diffusion XL",
+    "count": 2,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Pony Realism",
+    "count": 2,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "PPP",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Prefect Pony",
+    "count": 2,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Pretty 2.5D",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Project Unreal Engine 5",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Quiet Goodnight XL",
+    "count": 2,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "RealBiter",
+    "count": 1,
+    "jobs": 1,
+    "queued": 3317760
+  },
+  {
+    "name": "Real Dos Mix",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Realistic Vision",
+    "count": 1,
+    "jobs": 1,
+    "queued": 6553600
+  },
+  {
+    "name": "Realistic Vision Inpainting",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Reliberate",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Rev Animated",
+    "count": 3,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "RPG",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Sci-Fi Diffusion",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "SD-Silicon",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "SDXL 1.0",
+    "count": 3,
+    "jobs": 15,
+    "queued": 154660864
+  },
+  {
+    "name": "Something",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "stable_diffusion",
+    "count": 6,
+    "jobs": 7,
+    "queued": 45023232
+  },
+  {
+    "name": "stable_diffusion_inpainting",
+    "count": 2,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "SwamPonyXL",
+    "count": 2,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "ToonYou",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "TUNIX Pony",
+    "count": 2,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Uhmami",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Unstable Ink Dream",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "URPM",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "WAI-ANI-NSFW-PONYXL",
+    "count": 3,
+    "jobs": 11,
+    "queued": 52101120
+  },
+  {
+    "name": "WAI-CUTE Pony",
+    "count": 2,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "waifu_diffusion",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "WAI-NSFW-illustrious-SDXL",
+    "count": 6,
+    "jobs": 146,
+    "queued": 2460123136
+  },
+  {
+    "name": "Western Animation Diffusion",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Woop-Woop Photo",
+    "count": 1,
+    "jobs": 1,
+    "queued": 3317760
+  },
+  {
+    "name": "Yiffy",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Zeipher Female Model",
+    "count": 1,
+    "jobs": 0,
+    "queued": 0
+  },
+  {
+    "name": "Z-Image-Turbo",
+    "count": 4,
+    "jobs": 158,
+    "queued": 845135872
+  },
+  {
+    "name": "ICBINP XL",
+    "count": 0,
+    "jobs": 13,
+    "queued": 176111616
+  },
+  {
+    "name": "Qwen-Image_fp8",
+    "count": 0,
+    "jobs": 1,
+    "queued": 5242880
+  }
+]

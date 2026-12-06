@@ -1,0 +1,8 @@
+[
+  {
+    "chunk": [
+      "https://a223539ccf6caa2d76459c9727d276e6.r2.cloudflarestorage.com/stable-horde/340c8d6a-443d-4162-89e3-ce4e2c098d29.webp?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=246782cc9101762ba914350d8058cd83%2F20261206%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261206T020455Z&X-Amz-Expires=1800&X-Amz-SignedHeaders=host&X-Amz-Signature=c2f67938a0a15c124684f4c0a2186b1802d103a8c833e986babf5dba30a0a49b"
+    ],
+    "out": "{\"code\":0,\"message\":\"ok\",\"results\":[{\"success\":false,\"description\":\"\",\"error\":\"image_info.url could not be used as a media source; download the resource in your local or sandbox workspace first, then call upload_temp_url and upload that local file with the returned form fields (on desktop, run `mcode-tools upload-temp-url \\u003cfile_path\\u003e`); after upload succeeds, set this tool's `url` to the returned `temp_url`; if the file is unavailable, ask the user to provide it\"}]}\n"
+  }
+]

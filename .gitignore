@@ -31,3 +31,25 @@ HANDOFF.local.md
 *.njsproj
 *.sln
 *.sw?
+
+# 插画质检运行时状态（认领文件/分片判读记录/隔离备份）
+data/.claims/
+data/qc-shard-*.jsonl
+data/quarantine-text/
+
+# 本地探测产物与临时文件
+data/_*
+data/wb-asar/
+data/qc-pol/
+data/qc-sample/
+data/aihorde-text/
+data/aihorde-models/
+data/aihorde-out/
+data/agnes-rate/
+data/agnes-out/
+val-doubao/
+val-images/
+*.bin
+
+# pollinations 下载临时文件
+public/assets/words-gen/.dl-*

@@ -1,0 +1,27 @@
+{
+  "dir": "data/qc-pol",
+  "checked": 41,
+  "failed": 0,
+  "hits": [
+    {
+      "file": "data\\qc-pol\\allyearround.webp",
+      "text": "Kilodbhon"
+    },
+    {
+      "file": "data\\qc-pol\\hourhand.webp",
+      "text": "MEADO"
+    },
+    {
+      "file": "data\\qc-pol\\imanenglandteamsfan.webp",
+      "text": "I2VT"
+    },
+    {
+      "file": "data\\qc-pol\\kilogram.webp",
+      "text": "A 00:00"
+    },
+    {
+      "file": "data\\qc-pol\\_hits.png",
+      "text": "Nuodation"
+    }
+  ]
+}
