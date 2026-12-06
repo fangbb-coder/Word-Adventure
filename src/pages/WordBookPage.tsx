@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { EmptyState, PageShell, TopBar, WordArt } from '../components/Common'
 import LandscapeKeyboard from '../components/LandscapeKeyboard'
+import { isReviewTarget } from '../services/review'
 import { speakWord } from '../services/speech'
 import { useGame } from '../store/gameStore'
 import { useTextbook } from '../store/textbookStore'
@@ -50,7 +51,8 @@ export default function WordBookPage() {
 
   const filtered = allWords.filter((word) => {
     const progress = game.wordProgress[word.id]
-    const due = !progress?.nextReviewAt || new Date(progress.nextReviewAt).getTime() <= Date.now()
+    // 与首页同一口径：艾宾浩斯到期 + 曾经答错过
+    const due = isReviewTarget(progress)
     if (filter === 'wrong' && !game.wrongBook.includes(word.id)) return false
     if (filter === 'due' && !due) return false
     if (filter === 'mastered' && (progress?.masteryLevel ?? 0) < 3) return false

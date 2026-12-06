@@ -55,10 +55,39 @@ function lastBaseRevision(): number {
   return body.baseRevision
 }
 
+describe('拉取结果的五种状态', () => {
+  it('拿到数据时返回 ok', async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse({ data: makeData(), revision: 3 }))
+    const result = await fetchRemote()
+    expect(result.status).toBe('ok')
+    expect(result.revision).toBe(3)
+  })
+
+  it('服务器返回 204 表示该账号还没有数据', async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse(null, 204))
+    expect((await fetchRemote()).status).toBe('empty')
+  })
+
+  it('401 返回 unauthorized，不当成离线', async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse({ error: 'unauthorized' }, 401))
+    expect((await fetchRemote()).status).toBe('unauthorized')
+  })
+
+  it('网络不通返回 offline', async () => {
+    fetchMock.mockRejectedValueOnce(new Error('network down'))
+    expect((await fetchRemote()).status).toBe('offline')
+  })
+
+  it('服务端返回无法理解的响应时返回 invalid', async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse({ error: 'boom' }, 500))
+    expect((await fetchRemote()).status).toBe('invalid')
+  })
+})
+
 describe('同步乐观锁基线', () => {
   it('服务器返回 204（该账号还没有数据）时把基线归零', async () => {
     fetchMock.mockResolvedValueOnce(jsonResponse(null, 204))
-    expect(await fetchRemote()).toBeNull()
+    expect((await fetchRemote()).status).toBe('empty')
 
     fetchMock.mockResolvedValueOnce(jsonResponse({ ok: true, revision: 1 }))
     expect(await pushRemote(makeData())).toBe('ok')
@@ -68,7 +97,7 @@ describe('同步乐观锁基线', () => {
   it('拉取成功后基线更新为服务端 revision', async () => {
     fetchMock.mockResolvedValueOnce(jsonResponse({ data: makeData(), revision: 5 }))
     const remote = await fetchRemote()
-    expect(remote?.revision).toBe(5)
+    expect(remote.revision).toBe(5)
 
     fetchMock.mockResolvedValueOnce(jsonResponse({ ok: true, revision: 6 }))
     await pushRemote(makeData())

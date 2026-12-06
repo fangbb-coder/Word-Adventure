@@ -1,18 +1,7 @@
 import { useState } from 'react'
 import { useLocation } from 'react-router-dom'
-import { logout } from '../services/auth'
-import { clearStorageUser } from '../services/storage'
-import { useGame } from '../store/gameStore'
+import { exitToLogin } from '../services/exit'
 import type { SessionUser } from '../types'
-
-/** 退出当前账号：作废会话、清空内存数据后回到登录页（登录页会重新加载应用） */
-export async function exitToLogin(): Promise<void> {
-  await logout()
-  clearStorageUser()
-  useGame.getState().deactivateUser()
-  window.location.hash = '#/'
-  window.location.reload()
-}
 
 /**
  * 全局账号条：固定在右上角，显示当前账号并提供退出入口。

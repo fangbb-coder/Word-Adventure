@@ -69,13 +69,17 @@ describe('isLevelUnlocked', () => {
 
 describe('nextLevelToPlay', () => {
   it('指向轮换顺序中第一个未通关的关卡', () => {
-    expect(nextLevelToPlay(makeData(5), LEVELS, UNIT_COUNT).id).toBe(9)
-    expect(nextLevelToPlay(makeData(5, [9, 10]), LEVELS, UNIT_COUNT).id).toBe(11)
+    expect(nextLevelToPlay(makeData(5), LEVELS, UNIT_COUNT)?.id).toBe(9)
+    expect(nextLevelToPlay(makeData(5, [9, 10]), LEVELS, UNIT_COUNT)?.id).toBe(11)
   })
 
   it('全部通关后回到起始单元第一关', () => {
     const all = orderedLevels(5, LEVELS, UNIT_COUNT).map((level) => level.id)
-    expect(nextLevelToPlay(makeData(5, all), LEVELS, UNIT_COUNT).id).toBe(9)
+    expect(nextLevelToPlay(makeData(5, all), LEVELS, UNIT_COUNT)?.id).toBe(9)
+  })
+
+  it('教材没有可用关卡时返回 null，由页面降级为空状态', () => {
+    expect(nextLevelToPlay(makeData(1), [], UNIT_COUNT)).toBeNull()
   })
 })
 

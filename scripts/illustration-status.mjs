@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 插画流水线状态汇总（一条命令看清全局）
-import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs'
+import { readFileSync, readdirSync, statSync } from 'node:fs'
 
 const OUT = 'public/assets/words-gen'
 const files = readdirSync(OUT).filter(f => f.endsWith('.webp'))

@@ -2,7 +2,7 @@
 // 分片并行质检启动器：spawn N 个 vision-qc 分片，输出合并到 qc-run.log
 // 用法: node scripts/run-qc-shards.mjs [--shards 6] [--batch 8] [--dir public/assets/words-gen]
 import { spawn } from 'node:child_process'
-import { openSync, readdirSync, unlinkSync, existsSync } from 'node:fs'
+import { openSync, readdirSync, unlinkSync } from 'node:fs'
 
 const args = process.argv.slice(2)
 const opt = (n, d) => { const i = args.indexOf('--' + n); return i >= 0 && args[i + 1] ? args[i + 1] : d }

@@ -1,5 +1,5 @@
 import { spawn, execFile } from 'node:child_process'
-import { openSync, statSync, existsSync, readFileSync } from 'node:fs'
+import { openSync, statSync, readFileSync } from 'node:fs'
 import net from 'node:net'
 
 // 插画流水线守护：4 个 pollinations 出口池 + 2 条 SSH 隧道 + 本地收集服务 + Cloudflare 额度守护

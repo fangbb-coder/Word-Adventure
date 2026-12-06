@@ -1,3 +1,5 @@
+import { useId } from 'react'
+
 interface KikoIconProps {
   /** 控制图标尺寸的类名（如 h-14 w-14） */
   className?: string
@@ -12,6 +14,11 @@ interface KikoIconProps {
  * 与宠物页 KikoStage 共用同一套造型，保持视觉一致。
  */
 export default function KikoIcon({ className, animate = true, title = '小狐狸' }: KikoIconProps) {
+  // 渐变 id 必须每个实例唯一：同一页面出现多个狐狸时，同名 id 会互相串色
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
+  const furId = `foxFur-${uid}`
+  const creamId = `cream-${uid}`
+  const scarfId = `scarf-${uid}`
   return (
     <svg
       viewBox="0 0 300 270"
@@ -21,16 +28,16 @@ export default function KikoIcon({ className, animate = true, title = '小狐狸
     >
       <title>{title}</title>
       <defs>
-        <linearGradient id="foxFurGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <linearGradient id={furId} x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" stopColor="#fb923c" />
           <stop offset="55%" stopColor="#f97316" />
           <stop offset="100%" stopColor="#ea580c" />
         </linearGradient>
-        <linearGradient id="creamGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id={creamId} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#fffdf9" />
           <stop offset="100%" stopColor="#ffedd5" />
         </linearGradient>
-        <linearGradient id="scarfGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id={scarfId} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#38bdf8" />
           <stop offset="100%" stopColor="#0284c7" />
         </linearGradient>
@@ -40,12 +47,12 @@ export default function KikoIcon({ className, animate = true, title = '小狐狸
       <g className="kiko-tail">
         <path
           d="M202 186 C248 164, 276 196, 256 228 C240 250, 204 238, 194 212 Z"
-          fill="url(#foxFurGrad)"
+          fill={`url(#${furId})`}
           stroke="#9a3412"
           strokeWidth={3.5}
           strokeLinejoin="round"
         />
-        <path d="M236 178 C258 184, 268 206, 254 226 C243 236, 227 228, 224 210 C222 196, 228 184, 236 178 Z" fill="url(#creamGrad)" />
+        <path d="M236 178 C258 184, 268 206, 254 226 C243 236, 227 228, 224 210 C222 196, 228 184, 236 178 Z" fill={`url(#${creamId})`} />
       </g>
 
       {/* 身体组（待机时整体呼吸） */}
@@ -56,15 +63,15 @@ export default function KikoIcon({ className, animate = true, title = '小狐狸
 
         {/* 躯干 */}
         <g className="kiko-belly">
-          <ellipse cx={150} cy={186} rx={44} ry={48} fill="url(#foxFurGrad)" stroke="#9a3412" strokeWidth={3.5} />
-          <ellipse cx={150} cy={192} rx={26} ry={33} fill="url(#creamGrad)" />
+          <ellipse cx={150} cy={186} rx={44} ry={48} fill={`url(#${furId})`} stroke="#9a3412" strokeWidth={3.5} />
+          <ellipse cx={150} cy={192} rx={26} ry={33} fill={`url(#${creamId})`} />
         </g>
 
         {/* 左手臂 */}
         <g className="arm-left">
           <path
             d="M112 162 C90 168, 84 188, 98 196 C108 201, 118 190, 120 176 Z"
-            fill="url(#foxFurGrad)"
+            fill={`url(#${furId})`}
             stroke="#9a3412"
             strokeWidth={3.5}
             strokeLinejoin="round"
@@ -76,7 +83,7 @@ export default function KikoIcon({ className, animate = true, title = '小狐狸
         <g className="arm-right">
           <path
             d="M188 162 C210 168, 216 188, 202 196 C192 201, 182 190, 180 176 Z"
-            fill="url(#foxFurGrad)"
+            fill={`url(#${furId})`}
             stroke="#9a3412"
             strokeWidth={3.5}
             strokeLinejoin="round"
@@ -88,32 +95,32 @@ export default function KikoIcon({ className, animate = true, title = '小狐狸
         <g>
           <path
             d="M122 146 Q150 162 178 146 L172 160 Q150 170 128 160 Z"
-            fill="url(#scarfGrad)"
+            fill={`url(#${scarfId})`}
             stroke="#075985"
             strokeWidth={3}
             strokeLinejoin="round"
           />
-          <path d="M158 158 L170 178 L156 175 L150 160 Z" fill="url(#scarfGrad)" stroke="#075985" strokeWidth={3} strokeLinejoin="round" />
+          <path d="M158 158 L170 178 L156 175 L150 160 Z" fill={`url(#${scarfId})`} stroke="#075985" strokeWidth={3} strokeLinejoin="round" />
         </g>
 
         {/* 头部 */}
         <g>
           <g className="ear-left">
-            <path d="M114 96 L96 42 L136 74 Z" fill="url(#foxFurGrad)" stroke="#9a3412" strokeWidth={3.5} strokeLinejoin="round" />
+            <path d="M114 96 L96 42 L136 74 Z" fill={`url(#${furId})`} stroke="#9a3412" strokeWidth={3.5} strokeLinejoin="round" />
             <path d="M115 88 L103 55 L128 75 Z" fill="#fbcfe8" />
           </g>
           <g className="ear-right">
-            <path d="M186 96 L204 42 L164 74 Z" fill="url(#foxFurGrad)" stroke="#9a3412" strokeWidth={3.5} strokeLinejoin="round" />
+            <path d="M186 96 L204 42 L164 74 Z" fill={`url(#${furId})`} stroke="#9a3412" strokeWidth={3.5} strokeLinejoin="round" />
             <path d="M185 88 L197 55 L172 75 Z" fill="#fbcfe8" />
           </g>
 
           <path
             d="M150 68 C192 68, 214 96, 212 124 C210 148, 184 158, 150 158 C116 158, 90 148, 88 124 C86 96, 108 68, 150 68 Z"
-            fill="url(#foxFurGrad)"
+            fill={`url(#${furId})`}
             stroke="#9a3412"
             strokeWidth={3.5}
           />
-          <path d="M90 124 C106 120, 126 124, 150 116 C174 124, 194 120, 210 124 C206 146, 182 158, 150 158 C118 158, 94 146, 90 124 Z" fill="url(#creamGrad)" />
+          <path d="M90 124 C106 120, 126 124, 150 116 C174 124, 194 120, 210 124 C206 146, 182 158, 150 158 C118 158, 94 146, 90 124 Z" fill={`url(#${creamId})`} />
 
           {/* 腮红 */}
           <ellipse cx={107} cy={126} rx={9} ry={5.5} fill="#fda4af" opacity={0.65} />

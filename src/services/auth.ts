@@ -129,14 +129,17 @@ export async function createUser(username: string, password: string): Promise<Cr
   if (response.status === 403) return { ok: false, reason: 'forbidden' }
   if (response.status === 409) return { ok: false, reason: 'exists' }
   if (response.status === 400) {
-    // 服务端只返回 invalid username / invalid password 两种，按文本区分
-    let text = ''
+    // 服务端返回结构化错误码，按码分支，不再靠响应文本猜
+    let code = ''
     try {
-      text = JSON.stringify(await response.json())
+      const payload = (await response.json()) as { code?: unknown }
+      code = typeof payload.code === 'string' ? payload.code : ''
     } catch {
-      text = ''
+      code = ''
     }
-    return { ok: false, reason: text.includes('username') ? 'invalid-username' : 'invalid-password' }
+    if (code === 'invalid-username') return { ok: false, reason: 'invalid-username' }
+    if (code === 'invalid-password') return { ok: false, reason: 'invalid-password' }
+    return { ok: false, reason: 'invalid-password' }
   }
   if (!response.ok) return { ok: false, reason: 'offline' }
   try {

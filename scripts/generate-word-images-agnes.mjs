@@ -29,7 +29,7 @@ const scenes = JSON.parse(readFileSync('data/word-scenes.json', 'utf8'))
 const order = readFileSync('data/doubao-queue.txt', 'utf8').split(/\r?\n/).map(s => s.trim()).filter(Boolean)
 const all = order.filter(k => scenes[k] && !existsSync(OUT + '/' + k + '.webp'))
 const missing = () => order.filter(k => scenes[k] && !existsSync(OUT + '/' + k + '.webp'))
-const hash = (s) => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h) }
+
 let todo = all.slice()
 if (REVERSE) todo.reverse()
 initClaims()

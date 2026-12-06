@@ -25,7 +25,7 @@ vi.mock('../services/audio', () => ({
 }))
 
 vi.mock('../services/sync', () => ({
-  fetchRemote: vi.fn(async () => null),
+  fetchRemote: vi.fn(async () => ({ status: 'empty' as const })),
   pushRemote: vi.fn(async () => 'ok'),
   schedulePush: vi.fn(),
   cancelPush: vi.fn(),

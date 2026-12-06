@@ -40,9 +40,14 @@ export function isLevelUnlocked(
  * 首页"开始冒险"目标：轮换顺序中第一个未通关的关卡；全部通关则回到起点。
  * 全部关卡通关时回到顺序里的第一关（通常是起始单元第一关）。
  */
-export function nextLevelToPlay(data: UnlockData, levels: LevelDef[], unitCount: number): LevelDef {
+export function nextLevelToPlay(
+  data: UnlockData,
+  levels: LevelDef[],
+  unitCount: number,
+): LevelDef | null {
   const ordered = orderedLevels(data.settings.startUnit, levels, unitCount)
-  if (ordered.length === 0) throw new Error('当前教材没有可用关卡')
+  // 教材数据异常（无 levels）时返回 null，由页面降级为空状态，不在渲染期抛异常
+  if (ordered.length === 0) return null
   return ordered.find((level) => !data.levelClears[String(level.id)]) ?? ordered[0]
 }
 

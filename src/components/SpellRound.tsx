@@ -30,17 +30,32 @@ export interface SpellRoundResult {
   total: number
   /** 本轮答错过的单词（答错一次即计入，用于错词回炉与错题本） */
   wrongIds: string[]
+  /** 本轮最终没拼出来的单词（重试后改对的不算失败，用于结算统计） */
+  failedIds: string[]
 }
 
 interface SpellRoundProps {
   words: WordEntry[]
   title: string
   subtitle?: string
+  /**
+   * 是否在这里写学习进度。
+   * 关卡流程传 false：由 SpellingPage 按「每个词一次最终结果」统一记录；
+   * 无论开关如何，本组件都只在最终判定时记一次（错误重试不重复计）。
+   */
+  recordProgress?: boolean
   onFinish: (result: SpellRoundResult) => void
   onExit: () => void
 }
 
-export default function SpellRound({ words, title, subtitle, onFinish, onExit }: SpellRoundProps) {
+export default function SpellRound({
+  words,
+  title,
+  subtitle,
+  recordProgress = true,
+  onFinish,
+  onExit,
+}: SpellRoundProps) {
   const game = useGame()
   const orientation = useEffectiveOrientation()
   // 横屏（含伪横屏）禁用系统输入法，改用应用内键盘：系统键盘不会跟随页面旋转
@@ -67,6 +82,8 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
   const inputRef = useRef<HTMLInputElement>(null)
   const correctRef = useRef(0)
   const wrongIdsRef = useRef<Set<string>>(new Set())
+  // 最终没拼出来的词：重试后改对的不算失败
+  const failedIdsRef = useRef<Set<string>>(new Set())
   const advancingRef = useRef(false)
   const finishedRef = useRef(false)
   const resetTimer = useRef<number | null>(null)
@@ -177,7 +194,7 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
     if (correct) {
       setStatus('correct')
       correctRef.current += 1
-      game.recordAnswer(word.id, true)
+      if (recordProgress) game.recordAnswer(word.id, true)
       if (game.settings.sound) sfx.correct()
       if (game.settings.autoSpeak) void playWord(word.word, word.id, true, word.audio)
       return
@@ -187,13 +204,15 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
     setAttempts(nextAttempts)
     setStatus('wrong')
     wrongIdsRef.current.add(word.id)
-    game.recordAnswer(word.id, false)
     if (game.settings.sound) sfx.wrong()
     // 输错即清空所有输入，孩子不用手动删除就能重新拼
     resetInput()
 
     if (nextAttempts >= 3) {
-      // 连续 3 次错误：展示正确拼写，3 秒后自动进入下一个单词（错词已记入错题本）
+      // 连续 3 次错误：判定这个词没拼出来，这时才记一次失败（错误重试不重复计）
+      failedIdsRef.current.add(word.id)
+      if (recordProgress) game.recordAnswer(word.id, false)
+      // 展示正确拼写，3 秒后自动进入下一个单词（错词已记入错题本）
       setShowAnswer(true)
       if (resetTimer.current) window.clearTimeout(resetTimer.current)
       resetTimer.current = window.setTimeout(() => {
@@ -227,6 +246,7 @@ export default function SpellRound({ words, title, subtitle, onFinish, onExit }:
       correct: correctRef.current,
       total: words.length,
       wrongIds: [...wrongIdsRef.current],
+      failedIds: [...failedIdsRef.current],
     })
   }
 

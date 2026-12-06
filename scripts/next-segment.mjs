@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 词段分配器：按 data/doubao-queue.txt 顺序发号，避免多通道重复抢同一个词
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
-import sharp from 'sharp'
+
 
 const queue = readFileSync('data/doubao-queue.txt', 'utf8').split(/\r?\n/).map(s => s.trim()).filter(Boolean)
 const scenes = JSON.parse(readFileSync('data/word-scenes.json', 'utf8'))

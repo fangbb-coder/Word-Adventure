@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 // 隔离网络：同步服务在测试里不需要真的发请求
 vi.mock('../services/sync', () => ({
-  fetchRemote: vi.fn(async () => null),
+  fetchRemote: vi.fn(async () => ({ status: 'empty' as const })),
   pushRemote: vi.fn(async () => 'ok'),
   schedulePush: vi.fn(),
   cancelPush: vi.fn(),

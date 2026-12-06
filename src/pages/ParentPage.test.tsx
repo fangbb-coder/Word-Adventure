@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 
 // 同步与语音在测试里不需要真的请求/播放
 vi.mock('../services/sync', () => ({
-  fetchRemote: vi.fn(async () => null),
+  fetchRemote: vi.fn(async () => ({ status: 'empty' as const })),
   pushRemote: vi.fn(async () => 'ok'),
   schedulePush: vi.fn(),
   cancelPush: vi.fn(),
@@ -81,6 +81,8 @@ async function click(element: HTMLElement) {
 beforeEach(() => {
   localStorage.clear()
   vi.mocked(loadTextbook).mockClear()
+  // 导入备份前有二次确认，测试里默认同意
+  vi.spyOn(window, 'confirm').mockReturnValue(true)
 })
 
 describe('家长中心密码门', () => {
@@ -201,9 +203,92 @@ describe('备份导入', () => {
     // 教材与起始单元跟着备份恢复
     expect(useGame.getState().settings.textbookId).toBe('book-x')
     expect(useGame.getState().settings.startUnit).toBe(4)
-    expect(useGame.getState().settings.pin).toBe('8888')
+    // 备份里带的密码不采纳：导入后强制重置
+    expect(useGame.getState().settings.pin).toBe('')
+    expect(useGame.getState().settings.parentPinSet).toBe(false)
     // 对应词库被重新加载，进度才对得上
     expect(vi.mocked(loadTextbook)).toHaveBeenCalledWith('book-x')
-    expect(screen.getByText('备份已导入，学习数据与教材设置已恢复')).toBeTruthy()
+    // 家长中心重新上锁，并提示密码已重置
+    expect(screen.getByText('请设置家长中心密码')).toBeTruthy()
+    expect(
+      screen.getByText('备份已导入，学习数据与教材设置已恢复；家长中心密码已重置，请重新设置'),
+    ).toBeTruthy()
+  })
+
+  it('导入前会二次确认，取消则不改动任何数据', async () => {
+    setupStore({ pin: '2345', parentPinSet: true })
+    const { container } = await renderParent()
+    fireEvent.change(screen.getByPlaceholderText('····'), { target: { value: '2345' } })
+    await click(screen.getByRole('button', { name: '进入家长中心' }))
+
+    // 家长点「取消」
+    vi.spyOn(window, 'confirm').mockReturnValue(false)
+    const base = createDefaultData()
+    const backup = { ...base, settings: { ...base.settings, textbookId: 'book-y' } }
+    const file = new File([JSON.stringify({ exportedAt: '2026-01-01T00:00:00.000Z', data: backup })], 'backup.json', {
+      type: 'application/json',
+    })
+    const fileInput = container.querySelector('input[type="file"][accept*="json"]') as HTMLInputElement
+    await act(async () => {
+      fireEvent.change(fileInput, { target: { files: [file] } })
+    })
+
+    expect(screen.getByText('已取消导入')).toBeTruthy()
+    expect(useGame.getState().settings.textbookId).not.toBe('book-y')
+    expect(vi.mocked(loadTextbook)).not.toHaveBeenCalledWith('book-y')
+  })
+})
+
+describe('备份导出', () => {
+  it('导出文件里不含家长中心密码，并带上来源与导出时间', async () => {
+    setupStore({ pin: '2345', parentPinSet: true })
+    let captured: Blob | null = null
+    const originalCreate = URL.createObjectURL
+    const originalRevoke = URL.revokeObjectURL
+    Object.defineProperty(URL, 'createObjectURL', {
+      configurable: true,
+      writable: true,
+      value: (blob: Blob) => {
+        captured = blob
+        return 'blob:mock'
+      },
+    })
+    Object.defineProperty(URL, 'revokeObjectURL', {
+      configurable: true,
+      writable: true,
+      value: () => {},
+    })
+    const clickSpy = vi
+      .spyOn(HTMLAnchorElement.prototype, 'click')
+      .mockImplementation(() => {})
+    try {
+      await renderParent()
+      fireEvent.change(screen.getByPlaceholderText('····'), { target: { value: '2345' } })
+      await click(screen.getByRole('button', { name: '进入家长中心' }))
+      await click(screen.getByRole('button', { name: '导出备份' }))
+
+      expect(captured).toBeTruthy()
+      const payload = JSON.parse(await (captured as unknown as Blob).text())
+      // 密码不随备份导出
+      expect(payload.data.settings.pin).toBe('')
+      expect(payload.data.settings.parentPinSet).toBe(false)
+      // 备份带上来源、账号与导出时间
+      expect(payload.username).toBe('kid')
+      expect(payload.source).toBeTruthy()
+      expect(payload.exportedAt).toBeTruthy()
+      expect(screen.getByText(/备份已导出/)).toBeTruthy()
+    } finally {
+      Object.defineProperty(URL, 'createObjectURL', {
+        configurable: true,
+        writable: true,
+        value: originalCreate,
+      })
+      Object.defineProperty(URL, 'revokeObjectURL', {
+        configurable: true,
+        writable: true,
+        value: originalRevoke,
+      })
+      clickSpy.mockRestore()
+    }
   })
 })

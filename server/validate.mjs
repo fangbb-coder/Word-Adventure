@@ -52,6 +52,41 @@ export function validateData(data) {
     if (typeof settings.textbookId !== 'string' || settings.textbookId.length === 0) return false
     if (settings.textbookId.length > 64) return false
   }
+  // 宠物状态：字段、类型与范围
+  if (typeof data.pet !== 'object' || data.pet === null || Array.isArray(data.pet)) return false
+  const pet = data.pet
+  if (typeof pet.name !== 'string' || pet.name.length > 20) return false
+  if (!Number.isFinite(pet.level) || pet.level < 0 || pet.level > 999) return false
+  if (!Number.isFinite(pet.xp) || pet.xp < 0) return false
+  if (!Number.isFinite(pet.fullness) || pet.fullness < 0 || pet.fullness > 100) return false
+  if (typeof pet.lastFedAt !== 'string' || pet.lastFedAt.length > 40) return false
+  // 库存：物品数量为非负整数
+  if (typeof data.inventory !== 'object' || data.inventory === null || Array.isArray(data.inventory)) return false
+  const inventoryKeys = Object.keys(data.inventory)
+  if (inventoryKeys.length > 200) return false
+  for (const key of inventoryKeys) {
+    const count = data.inventory[key]
+    if (typeof count !== 'number' || !Number.isFinite(count) || count < 0 || count > 9999) return false
+  }
+  // 每日任务：日期格式与计数范围
+  if (typeof data.dailyTask !== 'object' || data.dailyTask === null || Array.isArray(data.dailyTask)) return false
+  const daily = data.dailyTask
+  if (typeof daily.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(daily.date)) return false
+  if (!Number.isFinite(daily.clearedLevels) || daily.clearedLevels < 0 || daily.clearedLevels > 9999) return false
+  if (typeof daily.claimed !== 'boolean') return false
+  if (!Number.isFinite(daily.earnedPoints) || daily.earnedPoints < 0) return false
+  // 最近一次结算
+  if (data.lastResult !== null && data.lastResult !== undefined) {
+    const result = data.lastResult
+    if (typeof result !== 'object' || Array.isArray(result)) return false
+    if (!Number.isFinite(result.levelId) || result.levelId < 0) return false
+    if (!Number.isFinite(result.stars) || result.stars < 0 || result.stars > 3) return false
+    if (!Number.isFinite(result.correct) || result.correct < 0) return false
+    if (!Number.isFinite(result.total) || result.total < 0) return false
+    if (!Number.isFinite(result.coins) || result.coins < 0) return false
+    if (!Number.isFinite(result.xp) || result.xp < 0) return false
+    if (typeof result.sessionId !== 'string' || result.sessionId.length > 64) return false
+  }
   if (!Array.isArray(data.wrongBook) || data.wrongBook.length > MAX_WRONG_BOOK) return false
   if (data.wrongBook.some((id) => typeof id !== 'string' || id.length > 64)) return false
   if (!Array.isArray(data.customBooks) || data.customBooks.length > MAX_CUSTOM_BOOKS) return false
@@ -84,5 +119,34 @@ export function validateData(data) {
     Object.keys(data.levelClears).length > MAX_LEVEL_CLEARS
   )
     return false
+  // 每个单词的学习进度
+  for (const item of Object.values(data.wordProgress)) {
+    if (typeof item !== 'object' || item === null || Array.isArray(item)) return false
+    if (typeof item.wordId !== 'string' || item.wordId.length > 64) return false
+    if (!Number.isFinite(item.correctCount) || item.correctCount < 0) return false
+    if (!Number.isFinite(item.incorrectCount) || item.incorrectCount < 0) return false
+    if (!Number.isFinite(item.consecutiveCorrect) || item.consecutiveCorrect < 0) return false
+    if (!Number.isFinite(item.masteryLevel) || item.masteryLevel < 0 || item.masteryLevel > 4) return false
+    if (typeof item.lastPracticedAt !== 'string' || item.lastPracticedAt.length > 40) return false
+    if (typeof item.nextReviewAt !== 'string' || item.nextReviewAt.length > 40) return false
+  }
+  // 关卡通关记录
+  for (const item of Object.values(data.levelClears)) {
+    if (typeof item !== 'object' || item === null || Array.isArray(item)) return false
+    if (!Number.isFinite(item.stars) || item.stars < 0 || item.stars > 3) return false
+    if (!Number.isFinite(item.bestAccuracy) || item.bestAccuracy < 0 || item.bestAccuracy > 1) return false
+    if (typeof item.clearedAt !== 'string' || item.clearedAt.length > 40) return false
+  }
+  // 自定义词表里的每个词
+  for (const book of data.customBooks) {
+    for (const word of book.words) {
+      if (typeof word !== 'object' || word === null || Array.isArray(word)) return false
+      if (typeof word.id !== 'string' || word.id.length > 64) return false
+      if (typeof word.word !== 'string' || word.word.length === 0 || word.word.length > 64) return false
+      if (typeof word.meaning !== 'string' || word.meaning.length === 0 || word.meaning.length > 128) return false
+      if (word.phonetic !== undefined && typeof word.phonetic !== 'string') return false
+      if (word.unit !== undefined && !Number.isFinite(word.unit)) return false
+    }
+  }
   return true
 }

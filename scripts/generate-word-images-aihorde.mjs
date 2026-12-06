@@ -62,7 +62,7 @@ async function submit(payload) {
     lastSubmit = Date.now()
     let r
     try { r = await api('/generate/async', { method: 'POST', body: JSON.stringify(payload) }) }
-    catch (e) { await sleep(2000 * attempt); continue }
+    catch { await sleep(2000 * attempt); continue }
     if (r.status === 202 && r.body && r.body.id) return r.body.id
     if (r.status === 429) { await sleep(700 * attempt); continue }
     if (r.status === 400) { return null } // 参数问题，重试无意义
@@ -116,7 +116,7 @@ async function handle(key, model) {
     // R2 签名链接偶尔 fetch 失败，重试两次再放弃
     let ir = null
     for (let t = 1; t <= 3; t++) {
-      try { ir = await fetch(gen.img); if (ir.ok) break } catch (e) { ir = null }
+      try { ir = await fetch(gen.img); if (ir.ok) break } catch { ir = null }
       await sleep(2000 * t)
     }
     if (!ir || !ir.ok) throw new Error('img HTTP ' + (ir ? ir.status : 'net'))
@@ -136,7 +136,7 @@ async function handle(key, model) {
 let n = 0
 let idx = 0
 let failed = 0
-async function worker(wid) {
+async function worker(_wid) {
   while (true) {
     if (n + failed >= LIMIT) return
     if (idx >= todo.length) {

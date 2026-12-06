@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'
-import { join, dirname } from 'node:path'
+import { join } from 'node:path'
 
 const ROOT = process.cwd()
 const SRC = 'D:/程序/07-ai-poc/Textbooks_download/教学资料/英语单词素材包/words.jsonl'

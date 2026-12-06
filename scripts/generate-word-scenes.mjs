@@ -122,7 +122,7 @@ function parseScenes(content, batch) {
   for (const raw of content.split(/\r?\n/)) {
     const line = raw.trim()
     if (!line) continue
-    const m = line.match(/^(\d{1,3})\s*[\|\.\):-]\s*(.+)$/)
+    const m = line.match(/^(\d{1,3})\s*[|.):-]\s*(.+)$/)
     if (!m) continue
     const index = Number(m[1]) - 1
     if (index < 0 || index >= batch.length) continue

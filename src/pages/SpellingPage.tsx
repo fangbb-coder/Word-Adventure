@@ -3,6 +3,13 @@ import { useNavigate, useParams } from 'react-router-dom'
 import MeaningRound, { type MeaningRoundResult } from '../components/MeaningRound'
 import SpellRound, { type SpellRoundResult } from '../components/SpellRound'
 import StudyRound from '../components/StudyRound'
+import {
+  applyMeaning,
+  applySpell,
+  createOutcomes,
+  isWordMastered,
+  summarize,
+} from '../services/levelStats'
 import { buildSessionPlan, isLevelCompleted } from '../services/session'
 import { preloadWords } from '../services/speech'
 import { useGame } from '../store/gameStore'
@@ -32,7 +39,8 @@ function PlaySession({ levelId }: { levelId?: string }) {
   const [plan] = useState(() => (level ? buildSessionPlan(level.id, game, textbook.words) : null))
   const [wrongWords, setWrongWords] = useState<WordEntry[]>([])
   const [phase, setPhase] = useState<Phase>('study')
-  const statsRef = useRef({ correct: 0, total: 0 })
+  // 本场练习每个词的结果（意思题/拼写题各一项，最终只算一次）
+  const outcomesRef = useRef(createOutcomes())
   // 意思选择阶段选错的词：也要进入错词回炉，否则一次都不会重练
   const meaningWrongRef = useRef<string[]>([])
   // 本场练习的结算 ID：同一场内重复结算只发一次奖
@@ -99,21 +107,35 @@ function PlaySession({ levelId }: { levelId?: string }) {
     )
   }
 
-  const subtitle =
-    plan.newWords.length > 0
-      ? `${plan.newWords.length} 个新词 · ${plan.reviewWords.length} 个复习`
-      : '复习本关与前面关卡的单词'
+  // 题量构成：到期复习词 + 新词 + 巩固词（巩固词只是补足题量，不计入复习）
+  const subtitle = [
+    `${plan.newWords.length} 个新词`,
+    `${plan.reviewWords.length} 个到期复习`,
+    ...(plan.extraWords.length > 0 ? [`${plan.extraWords.length} 个巩固`] : []),
+  ].join(' · ')
 
   const currentLevel: LevelDef = level
   const currentPlan = plan
 
+  /**
+   * 记录学习进度：一个词只记一次，意思题与拼写题都答对过才算掌握。
+   * 错误重试、错词回炉都不会让同一个词被记两遍。
+   */
+  function recordProgress(words: WordEntry[]) {
+    for (const word of words) {
+      game.recordAnswer(word.id, isWordMastered(outcomesRef.current, word.id))
+    }
+  }
+
   function finishSession() {
     const state = useGame.getState()
     const cleared = isLevelCompleted(currentLevel.id, state, textbook.words)
+    // 结算口径：每个词只算一次，意思题和拼写题都答对才算这个词对
+    const stats = summarize(outcomesRef.current, currentPlan.words.map((word) => word.id))
     state.completeLevel(
       currentLevel.id,
-      statsRef.current.correct,
-      statsRef.current.total,
+      stats.correct,
+      stats.total,
       cleared,
       sessionId,
     )
@@ -121,9 +143,9 @@ function PlaySession({ levelId }: { levelId?: string }) {
   }
 
   function handleMeaningFinish(result: MeaningRoundResult) {
-    statsRef.current.correct += result.correct
-    statsRef.current.total += result.total
     // 学完词 → 选意思 → 拼写；错词回炉同样先选意思再重拼
+    const ids = phase === 'meaning' ? currentPlan.words.map((word) => word.id) : wrongWords.map((word) => word.id)
+    applyMeaning(outcomesRef.current, ids, result.wrongIds)
     if (phase === 'meaning') {
       // 意思选错的词同样进错词本，这里一并记下来用于回炉
       meaningWrongRef.current = [...new Set([...meaningWrongRef.current, ...result.wrongIds])]
@@ -134,8 +156,8 @@ function PlaySession({ levelId }: { levelId?: string }) {
   }
 
   function handleSpellFinish(result: SpellRoundResult) {
-    statsRef.current.correct += result.correct
-    statsRef.current.total += result.total
+    const ids = phase === 'spell' ? currentPlan.words.map((word) => word.id) : wrongWords.map((word) => word.id)
+    applySpell(outcomesRef.current, ids, result.failedIds)
 
     if (phase === 'spell') {
       // 拼错的词 + 意思选错的词，一起回炉重练
@@ -145,12 +167,17 @@ function PlaySession({ levelId }: { levelId?: string }) {
         // 错词回炉：先再学一遍，再重拼一次（最多两轮）
         setWrongWords(wrong)
         setPhase('restudy')
-      } else {
-        finishSession()
+        // 首轮就过关的词现在就能记进度；回炉的词等回炉结束再记
+        recordProgress(currentPlan.words.filter((word) => !wrongIds.has(word.id)))
+        return
       }
+      recordProgress(currentPlan.words)
+      finishSession()
       return
     }
 
+    // 回炉结束：按回炉后的最终结果记进度
+    recordProgress(wrongWords)
     finishSession()
   }
 
@@ -173,6 +200,7 @@ function PlaySession({ levelId }: { levelId?: string }) {
         words={plan.words}
         title={level.title}
         subtitle={`${plan.words.length} 个单词 · 选出正确的汉语意思`}
+        recordProgress={false}
         onFinish={handleMeaningFinish}
         onExit={exit}
       />
@@ -185,6 +213,7 @@ function PlaySession({ levelId }: { levelId?: string }) {
         words={plan.words}
         title={level.title}
         subtitle={subtitle}
+        recordProgress={false}
         onFinish={handleSpellFinish}
         onExit={exit}
       />
@@ -210,6 +239,7 @@ function PlaySession({ levelId }: { levelId?: string }) {
         words={wrongWords}
         title={`${level.title} · 错词选意思`}
         subtitle={`${wrongWords.length} 个错过的单词`}
+        recordProgress={false}
         onFinish={handleMeaningFinish}
         onExit={exit}
       />
@@ -221,6 +251,7 @@ function PlaySession({ levelId }: { levelId?: string }) {
       words={wrongWords}
       title={`${level.title} · 错词重拼`}
       subtitle={`${wrongWords.length} 个错过的单词`}
+      recordProgress={false}
       onFinish={handleSpellFinish}
       onExit={exit}
     />

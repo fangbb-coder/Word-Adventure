@@ -24,7 +24,7 @@
  *   node scripts/generate-word-images.mjs --dry-run                        # 只列清单，不调接口
  */
 import { spawn } from 'node:child_process'
-import { appendFile, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
+import { appendFile, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { tmpdir } from 'node:os'

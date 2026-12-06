@@ -74,6 +74,11 @@ export default function App() {
   async function restoreTextbook() {
     const id = useGame.getState().settings.textbookId ?? DEFAULT_TEXTBOOK_ID
     await useTextbook.getState().selectTextbook(id)
+    // 教材加载失败：回退到默认教材，保证孩子还能继续学习；
+    // 设置里的教材选择保持原样，网络恢复后首页可以一键重试
+    if (useTextbook.getState().error) {
+      await useTextbook.getState().selectTextbook(DEFAULT_TEXTBOOK_ID)
+    }
   }
 
   /**

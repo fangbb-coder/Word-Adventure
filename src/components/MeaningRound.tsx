@@ -19,6 +19,12 @@ interface MeaningRoundProps {
   words: WordEntry[]
   title: string
   subtitle?: string
+  /**
+   * 是否在这里写学习进度。
+   * 关卡流程传 false：由 SpellingPage 按「每个词一次最终结果」统一记录，
+   * 避免意思题和拼写题把同一个词记两遍。
+   */
+  recordProgress?: boolean
   onFinish: (result: MeaningRoundResult) => void
   onExit: () => void
 }
@@ -49,6 +55,7 @@ export default function MeaningRound({
   words,
   title,
   subtitle,
+  recordProgress = true,
   onFinish,
   onExit,
 }: MeaningRoundProps) {
@@ -133,7 +140,7 @@ export default function MeaningRound({
     if (right) {
       correctRef.current += 1
       setStatus('correct')
-      game.recordAnswer(word.id, true)
+      if (recordProgress) game.recordAnswer(word.id, true)
       if (game.settings.sound) sfx.correct()
       if (game.settings.autoSpeak) void playWord(word)
       if (timerRef.current) window.clearTimeout(timerRef.current)
@@ -143,7 +150,7 @@ export default function MeaningRound({
 
     wrongIdsRef.current.add(word.id)
     setStatus('wrong')
-    game.recordAnswer(word.id, false)
+    if (recordProgress) game.recordAnswer(word.id, false)
     if (game.settings.sound) sfx.wrong()
     if (timerRef.current) window.clearTimeout(timerRef.current)
     timerRef.current = window.setTimeout(() => goNext(), 2200)

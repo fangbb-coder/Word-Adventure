@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import KikoIcon from '../components/KikoIcon'
-import { exitToLogin } from '../components/AccountBar'
+import { exitToLogin } from '../services/exit'
 import { getDecayedFullness, petLevelFromFeeds, xpInLevel, DAILY_POINTS_CAP } from '../services/reward'
+import { countReviewTargets } from '../services/review'
 import { useGame } from '../store/gameStore'
 import { useTextbook } from '../store/textbookStore'
 import { nextLevelToPlay } from '../utils/course'
@@ -18,12 +19,11 @@ export default function HomePage({ user, offline }: { user: SessionUser; offline
   const petFullness = getDecayedFullness(game.pet)
   const cleared = Object.keys(game.levelClears).length
   const nextLevel = nextLevelToPlay(game, textbook.levels, textbook.units.length)
-  const dueToday = textbook.words.filter((word) => {
-    const item = game.wordProgress[word.id]
-    // 只统计已学过且到期的词，未学的不算复习
-    if (!item) return false
-    return !item.nextReviewAt || new Date(item.nextReviewAt).getTime() <= Date.now()
-  }).length
+  // 设置里的教材没加载出来（网络或资源异常）：当前用的是默认教材，明确提示并可重试
+  const wantedTextbookId = game.settings.textbookId
+  const textbookMismatch = Boolean(wantedTextbookId) && wantedTextbookId !== textbook.id
+  // 与家长中心、闯关计划同一口径：艾宾浩斯到期 + 曾经答错过
+  const dueToday = countReviewTargets(textbook.words, game.wordProgress)
 
   /** 退出当前账号：作废会话、清空内存数据后回到登录页 */
   async function handleLogout() {
@@ -101,17 +101,43 @@ export default function HomePage({ user, offline }: { user: SessionUser; offline
           </span>
         </div>
         <p className="mt-2 text-xs text-[var(--color-ink-soft)]">
-          今日到期复习 {dueToday} 个单词，先复习再学新词效果更好。
+          今日到期复习 {dueToday} 个错词（按记忆曲线到期），先复习再学新词效果更好。
         </p>
       </section>
 
-      <button
-        type="button"
-        onClick={() => navigate(`/play/${nextLevel.id}`)}
-        className="home-start btn-primary mb-4 h-16 w-full text-lg"
-      >
-        ⚔️ 开始学习 · 第 {nextLevel.id} 关 · 8 词
-      </button>
+      {textbookMismatch && (
+        <div className="card mb-4 border border-[#f3c6c6] px-4 py-3">
+          <p className="text-xs font-bold text-[#c0392b]">
+            教材「{wantedTextbookId}」加载失败，当前显示的是默认教材
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              if (wantedTextbookId) void useTextbook.getState().selectTextbook(wantedTextbookId)
+            }}
+            className="btn-soft mt-2 h-8 px-3 text-xs"
+          >
+            重试加载
+          </button>
+        </div>
+      )}
+
+      {nextLevel ? (
+        <button
+          type="button"
+          onClick={() => navigate(`/play/${nextLevel.id}`)}
+          className="home-start btn-primary mb-4 h-16 w-full text-lg"
+        >
+          ⚔️ 开始学习 · 第 {nextLevel.id} 关 · 8 词
+        </button>
+      ) : (
+        <div className="home-start card mb-4 px-5 py-4 text-center">
+          <p className="text-sm font-extrabold text-[#c0392b]">当前教材没有可用关卡</p>
+          <p className="mt-1 text-xs text-[var(--color-ink-soft)]">
+            请在家长中心重新选择教材，或检查网络后重试。
+          </p>
+        </div>
+      )}
 
       <div className="home-entries mb-4 grid grid-cols-4 gap-3">
         <EntryButton to="/map" icon="🗺️" label="冒险地图" />

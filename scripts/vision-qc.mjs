@@ -14,7 +14,7 @@
 //   node scripts/vision-qc.mjs --dir <dir> [--out json] [--limit N] [--batch N] [--shard N] [--shards M]
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFile, execFileSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 
 const execFileP = promisify(execFile);
@@ -22,7 +22,7 @@ const args = process.argv.slice(2);
 const opt = (n, d) => { const i = args.indexOf('--' + n); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
 
 const DIR = opt('dir', '');
-const OUT = opt('out', '');
+
 const LIMIT = parseInt(opt('limit', '999999'), 10);
 const BATCH = parseInt(opt('batch', '8'), 10);
 const SHARD = parseInt(opt('shard', '0'), 10);
@@ -40,9 +40,6 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const ARGS_FILE = 'data/.vision-args-' + process.pid + '.json';
 const JSONL = 'data/qc-shard-' + SHARD + '.jsonl';
 
-function sh(cmd, argv) {
-  return execFileSync(cmd, argv, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, windowsHide: true, shell: 'cmd.exe' });
-}
 
 async function uploadTempUrl(file) {
   // 必须带 shell:'cmd.exe'：mcode-tools 在 PATH 上是 .cmd shim，execFile 不带 shell 解析不到（ENOENT）

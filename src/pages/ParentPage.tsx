@@ -7,14 +7,18 @@ import { DEFAULT_TEXTBOOK_ID } from '../data/textbooks'
 import { logout } from '../services/auth'
 import { PIN_FORMAT_ERROR, PIN_LENGTH, isParentPinSet, isValidNewPin } from '../services/parentPin'
 import { speakWord } from '../services/speech'
-import { clearStorageUser, loadData, normalizeData, saveData, todayString } from '../services/storage'
+import { SCHEMA_VERSION, clearStorageUser, loadData, normalizeData, saveData, todayString } from '../services/storage'
+import { countReviewTargets } from '../services/review'
 import { cancelPush, fetchRemote, importRemote } from '../services/sync'
 import { useGame } from '../store/gameStore'
 import { useTextbook } from '../store/textbookStore'
 import { orderedUnits } from '../utils/course'
 import { useEffectiveOrientation } from '../utils/orientation'
 import { parseWordCsv, type CsvParseResult } from '../utils/csv'
-import type { SessionUser, TextbookMeta } from '../types'
+
+/** 应用版本号，写进备份文件便于日后判断备份来自哪一版 */
+const APP_VERSION = '1.0.0'
+import type { GameData, SessionUser, TextbookMeta } from '../types'
 
 export default function ParentPage({ user }: { user: SessionUser }) {
   const game = useGame()
@@ -30,6 +34,8 @@ export default function ParentPage({ user }: { user: SessionUser }) {
   const [unlocked, setUnlocked] = useState(false)
   const [pin, setPin] = useState('')
   const [pinError, setPinError] = useState('')
+  // 密码门上的说明性提示（如导入备份后密码被重置）
+  const [pinNotice, setPinNotice] = useState('')
   // 首次同步完成前不确定服务端保存的密码状态，此时先不显示密码门，
   // 免得拿本地旧值误判成「未设置」，覆盖掉家长已经设好的密码
   const hydrated = useGame((state) => state.hydrated)
@@ -58,12 +64,8 @@ export default function ParentPage({ user }: { user: SessionUser }) {
     const correct = progressList.reduce((sum, item) => sum + item.correctCount, 0)
     const incorrect = progressList.reduce((sum, item) => sum + item.incorrectCount, 0)
     const attempts = correct + incorrect
-    const due = textbook.words.filter((word) => {
-      const item = game.wordProgress[word.id]
-      // 只统计已学过且到期的词
-      if (!item) return false
-      return !item.nextReviewAt || new Date(item.nextReviewAt).getTime() <= Date.now()
-    }).length
+    // 与首页、闯关计划同一口径：艾宾浩斯到期 + 曾经答错过
+    const due = countReviewTargets(textbook.words, game.wordProgress)
     const topWrong = progressList
       .filter((item) => item.incorrectCount > 0)
       .sort((a, b) => b.incorrectCount - a.incorrectCount)
@@ -72,27 +74,39 @@ export default function ParentPage({ user }: { user: SessionUser }) {
     return { correct, incorrect, attempts, due, topWrong }
   }, [game.wordProgress, textbook.words])
 
-  /** 近 7 天每天练习过的单词数，用于学习曲线柱状图 */
-  const weekly = useMemo(() => {
-    const days: { date: string; label: string; count: number }[] = []
+  /**
+   * 近 7 天的日期基准：进入页面时取一次。
+   * 不在渲染期间读系统时间，避免同一次渲染里出现两个不同���今天」。
+   */
+  const [weekDays] = useState(() => {
     const today = new Date()
+    const list: { str: string; label: string }[] = []
     for (let i = 6; i >= 0; i--) {
       const date = new Date(today)
       date.setDate(today.getDate() - i)
-      const dateStr = todayString(date)
-      const count = Object.values(game.wordProgress).filter(
-        (item) => item.lastPracticedAt && item.lastPracticedAt.slice(0, 10) === dateStr,
-      ).length
-      days.push({ date: dateStr, label: `${date.getMonth() + 1}/${date.getDate()}`, count })
+      list.push({ str: todayString(date), label: `${date.getMonth() + 1}/${date.getDate()}` })
     }
-    return days
-  }, [game.wordProgress])
+    return list
+  })
+
+  /** 近 7 天每天练习过的单词数，用于学习曲线柱状图 */
+  const weekly = useMemo(() => {
+    const progressList = Object.values(game.wordProgress)
+    return weekDays.map((day) => ({
+      date: day.str,
+      label: day.label,
+      count: progressList.filter(
+        (item) => item.lastPracticedAt && item.lastPracticedAt.slice(0, 10) === day.str,
+      ).length,
+    }))
+  }, [game.wordProgress, weekDays])
 
   /** 用已设置的密码进入家长中心 */
   function tryUnlock() {
     if (pin && pin === game.settings.pin) {
       setUnlocked(true)
       setPinError('')
+      setPinNotice('')
       return
     }
     setPinError('密码不正确，请重试')
@@ -108,6 +122,7 @@ export default function ParentPage({ user }: { user: SessionUser }) {
     game.updateSettings({ pin, parentPinSet: true })
     setPin('')
     setPinError('')
+    setPinNotice('')
     setUnlocked(true)
   }
 
@@ -123,18 +138,37 @@ export default function ParentPage({ user }: { user: SessionUser }) {
     URL.revokeObjectURL(url)
   }
 
-  /** 导出当前账号的学习数据为 JSON 备份文件 */
+  /** 导出当前账号的学习数据为 JSON 备份文件（不含家长中心密码） */
   async function handleExport() {
     setBackupMessage('')
     // 优先导出服务器上的最新数据；离线时回退到本地缓存
     const remote = await fetchRemote()
-    const data = remote?.data ?? loadData()
+    // 只有明确拿到服务器数据才算「服务器最新」，其余一律用本地缓存
+    const source = remote.status === 'ok' ? '服务器最新' : '本地缓存'
+    const raw = remote.status === 'ok' ? (remote.data as GameData) : loadData()
+    // 家长中心密码不随备份导出：备份文件落到别人手里也不该能进家长中心
+    const data: GameData = {
+      ...raw,
+      settings: { ...raw.settings, pin: '', parentPinSet: false },
+    }
     const stamp = todayString()
     download(
       `foxwords-backup-${user.username}-${stamp}.json`,
-      JSON.stringify({ exportedAt: new Date().toISOString(), data }, null, 2),
+      JSON.stringify(
+        {
+          schemaVersion: SCHEMA_VERSION,
+          appVersion: APP_VERSION,
+          username: user.username,
+          exportedAt: new Date().toISOString(),
+          source,
+          note: '本备份不含家长中心密码，导入后需要重新设置',
+          data,
+        },
+        null,
+        2,
+      ),
     )
-    setBackupMessage('备份已导出，请妥善保存该文件')
+    setBackupMessage(`备份已导出（来源：${source}，不含家长中心密码），请妥善保存该文件`)
   }
 
   /** 选择备份文件并恢复到当前账号（会覆盖现有学习数据） */
@@ -147,14 +181,30 @@ export default function ParentPage({ user }: { user: SessionUser }) {
       const parsed = JSON.parse(text)
       // 兼容两种格式：{ data } 包装 或 裸 GameData
       const data = parsed?.data ?? parsed
+      // 导入会整份覆盖当前账号的数据，先把来源与影响讲清楚再动手
+      const summary = [
+        '确认导入这份备份？',
+        `备份账号：${parsed?.username ?? '未知'}`,
+        `导出时间：${parsed?.exportedAt ?? '未知'}`,
+        '导入后会覆盖当前账号的学习数据，并重置家长中心密码。',
+      ].join('\n')
+      if (!window.confirm(summary)) {
+        setBackupMessage('已取消导入')
+        return
+      }
       const result = await importRemote(data)
       if (result === 'ok') {
         // 备份里的 updatedAt 一般比本地旧：走 pullFromServer 会被判成「本地更新」，
         // 再把本地数据推回服务器，把刚导入的备份覆盖掉。这里直接以导入的数据为准。
         const fresh = normalizeData(data)
+        // 家长中心密码一律重置：备份里即使带着密码也不采纳，导入后必须重新设一个
+        const restored: GameData = {
+          ...fresh,
+          settings: { ...fresh.settings, pin: '', parentPinSet: false },
+        }
         cancelPush()
-        saveData(fresh)
-        useGame.setState({ ...fresh, syncStatus: 'synced' })
+        saveData(restored)
+        useGame.setState({ ...restored, syncStatus: 'synced' })
         // 教材与起始单元跟着备份一起恢复：重新加载对应词库，进度才对得上
         const target = fresh.settings.textbookId ?? DEFAULT_TEXTBOOK_ID
         await useTextbook.getState().selectTextbook(target)
@@ -164,6 +214,10 @@ export default function ParentPage({ user }: { user: SessionUser }) {
         } else {
           setBackupMessage('备份已导入，学习数据与教材设置已恢复')
         }
+        // 密码被重置，家长中心重新上锁：家长要重新设一个密码才能继续
+        setUnlocked(false)
+        setPin('')
+        setPinNotice('备份已导入，学习数据与教材设置已恢复；家长中心密码已重置，请重新设置')
         // 导入会推进服务器版本，刷新乐观锁基线，下一次写入才不会撞 409
         await fetchRemote()
       } else if (result === 'unauthorized') {
@@ -281,6 +335,11 @@ export default function ParentPage({ user }: { user: SessionUser }) {
               ? '设置 4 位数字密码，用于保护教材与学习设置，请牢记。'
               : '输入家长密码后才能进入家长中心，教材选择等设置同样需要密码。'}
           </p>
+          {pinNotice && (
+            <p className="mt-3 rounded-xl bg-[#eef1ff] px-3 py-2 text-xs font-bold text-[var(--color-primary-deep)]">
+              {pinNotice}
+            </p>
+          )}
           <input
             value={pin}
             onChange={(event) => {
@@ -632,6 +691,11 @@ export default function ParentPage({ user }: { user: SessionUser }) {
             onClick={() => {
               if (!isValidNewPin(newPin)) {
                 window.alert(PIN_FORMAT_ERROR)
+                return
+              }
+              // 新旧密码一样就没必要写一次
+              if (newPin === game.settings.pin) {
+                window.alert('密码相同，没有修改')
                 return
               }
               game.updateSettings({ pin: newPin, parentPinSet: true })

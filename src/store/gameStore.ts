@@ -9,6 +9,7 @@ import {
   getDecayedFullness,
   FULLNESS_MAX,
 } from '../services/reward'
+import { mergeGameData } from '../services/merge'
 import { createDefaultData, loadData, normalizeData, saveData, todayString } from '../services/storage'
 import {
   fetchRemote,
@@ -349,19 +350,32 @@ export const useGame = create<GameStore>()((set, get) => ({
   },
 
   pullFromServer: async () => {
-    const remote = await fetchRemote()
+    const result = await fetchRemote()
     const localData = loadData()
-    if (!remote) {
+
+    if (result.status === 'unauthorized') {
+      // 登录已失效：既不上传也不覆盖服务器，等重新登录后再同步
+      set({ syncStatus: 'unauthorized', hydrated: true })
+      return
+    }
+    if (result.status === 'offline' || result.status === 'invalid') {
+      // 离线或服务端返回无法理解的响应：绝不用本地旧数据覆盖服务器
+      set({ syncStatus: 'offline', hydrated: true })
+      return
+    }
+    if (result.status === 'empty') {
+      // 服务器明确没有数据：这是唯一允许把本地数据推上去的场景
       if (!localData.updatedAt) {
         // 服务器与本地都还没有数据，保持待同步状态，避免首次打开就显示离线
         set({ syncStatus: 'idle', hydrated: true })
         return
       }
-      const result = await pushRemote(localData)
-      set({ syncStatus: syncStatusFromPush(result), hydrated: true })
+      const pushed = await pushRemote(localData)
+      set({ syncStatus: syncStatusFromPush(pushed), hydrated: true })
       return
     }
-    const remoteData = normalizeData(remote.data)
+
+    const remoteData = normalizeData(result.data as GameData)
     if ((remoteData.updatedAt ?? '') >= (localData.updatedAt ?? '')) {
       // 服务器更新：丢弃本地尚未发出的旧数据，避免回写覆盖
       cancelPush()
@@ -369,19 +383,20 @@ export const useGame = create<GameStore>()((set, get) => ({
       saveData(remoteData)
       return
     }
-    // 本地更新：推送到服务器；若乐观锁冲突说明服务器在读取后又被改写，重新拉取一次按时间戳合并
-    const result = await pushRemote(localData)
-    if (result === 'conflict') {
-      const retryRemote = await fetchRemote()
-      if (retryRemote) {
-        const retryData = normalizeData(retryRemote.data)
+    // 本地更新：推送到服务器；乐观锁冲突说明服务器在读取后又被改写，
+    // 重新拉取后按条目合并（而不是整份覆盖），再把合并结果推回去
+    let pushed = await pushRemote(localData)
+    if (pushed === 'conflict') {
+      const retry = await fetchRemote()
+      if (retry.status === 'ok') {
+        const merged = mergeGameData(normalizeData(retry.data as GameData), localData)
         cancelPush()
-        set({ ...retryData, syncStatus: 'synced', hydrated: true })
-        saveData(retryData)
-        return
+        set({ ...merged, syncStatus: 'syncing', hydrated: true })
+        saveData(merged)
+        pushed = await pushRemote(merged)
       }
     }
-    set({ syncStatus: syncStatusFromPush(result), hydrated: true })
+    set({ syncStatus: syncStatusFromPush(pushed), hydrated: true })
   },
 
   activateUser: () => {

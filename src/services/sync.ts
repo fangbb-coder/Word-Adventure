@@ -11,6 +11,16 @@ export interface RemoteData {
   revision: number
 }
 
+/** 拉取结果的五种状态：调用方必须分别处理，不能再折叠成 null */
+export type FetchStatus = 'ok' | 'empty' | 'unauthorized' | 'offline' | 'invalid'
+
+export interface FetchResult {
+  status: FetchStatus
+  /** status 为 ok 时才有 */
+  data?: GameData
+  revision?: number
+}
+
 /** 统一带上同源 Cookie（服务端下发的 HttpOnly 会话），任何情况下都不在 JS 里保存凭据 */
 async function request(input: string, init?: RequestInit): Promise<Response | null> {
   try {
@@ -32,26 +42,37 @@ export function resetSyncRevision(): void {
   serverRevision = 0
 }
 
-/** 拉取服务器上的学习数据；无数据、未登录或网络失败返回 null */
-export async function fetchRemote(): Promise<RemoteData | null> {
+/**
+ * 拉取服务器上的学习数据。
+ * 五种结果必须分开处理：
+ * - ok：拿到数据，可以比较新旧；
+ * - empty：服务器明确没有数据，这是唯一允许首次上传的场景；
+ * - unauthorized：登录已失效，不能上传（否则会拿旧数据覆盖服务器）；
+ * - offline：网络不通，不能上传；
+ * - invalid：服务端返回了无法理解的响应，同样不能上传。
+ */
+export async function fetchRemote(): Promise<FetchResult> {
   const response = await request(ENDPOINT)
-  if (!response) return null
+  // 网络失败：离线
+  if (!response) return { status: 'offline' }
   // 204：服务器明确表示该账号还没有任何数据，乐观锁基线归零
   if (response.status === 204) {
     serverRevision = 0
-    return null
+    return { status: 'empty' }
   }
-  if (!response.ok) return null
+  // 登录失效：与服务端数据无关，不能触发上传
+  if (response.status === 401) return { status: 'unauthorized' }
+  if (!response.ok) return { status: 'invalid' }
   try {
     const payload = (await response.json()) as { data?: GameData; revision?: number }
     if (!payload.data) {
       serverRevision = 0
-      return null
+      return { status: 'empty' }
     }
     serverRevision = payload.revision ?? 0
-    return { data: payload.data, revision: serverRevision }
+    return { status: 'ok', data: payload.data, revision: serverRevision }
   } catch {
-    return null
+    return { status: 'invalid' }
   }
 }
 

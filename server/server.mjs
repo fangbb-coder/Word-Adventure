@@ -11,8 +11,8 @@
  *   - 超级管理员（admin）可以在用户管理页创建新的普通用户
  *
  * 首次启动（users.json 不存在时）自动创建：
- *   - 超级管理员 admin / FoxAdmin2026（可用 ADMIN_USERNAME / ADMIN_PASSWORD 覆盖）
- *   - 学习账号 lebao / 1234lebao
+ *   - 超级管理员 admin：口令优先取 ADMIN_PASSWORD；未设置时随机生成并打印在启动日志里
+ *   - 学习账号 lebao：口令取 CHILD_PASSWORD，默认 1234lebao（生产环境请显式设置）
  *   并把旧的单用户 data.json 复制为 lebao 的数据（迁移确认后归档为 data.json.archived）
  *
  * 接口：
@@ -70,7 +70,27 @@ const PASSWORD_MAX = 64
 const ADMIN_USERNAME = process.env.ADMIN_USERNAME || 'admin'
 const ADMIN_PASSWORD_ENV = process.env.ADMIN_PASSWORD || ''
 const CHILD_USERNAME = process.env.CHILD_USERNAME || 'lebao'
-const CHILD_PASSWORD = process.env.CHILD_PASSWORD || '1234lebao'
+const CHILD_PASSWORD_ENV = process.env.CHILD_PASSWORD || ''
+const CHILD_PASSWORD = CHILD_PASSWORD_ENV || '1234lebao'
+
+/**
+ * 是否采信反向代理传来的 X-Forwarded-For。
+ *
+ * 默认只在「后端只监听回环地址」时开启：此时 3001 端口外部连不到，
+ * 请求必定经过本机代理，这个头不可能被客户端伪造，登录限速仍能按真实 IP 计算。
+ * 一旦后端监听非回环地址（可能被直接暴露），默认不采信，
+ * 需要显式 TRUST_PROXY=1 开启，或用 TRUST_PROXY_IPS 限定可信代理 IP。
+ */
+const LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost', '::1'])
+const TRUST_PROXY =
+  process.env.TRUST_PROXY === '1' ||
+  (process.env.TRUST_PROXY !== '0' && LOOPBACK_HOSTS.has(HOST))
+const TRUST_PROXY_IPS = new Set(
+  (process.env.TRUST_PROXY_IPS ?? '')
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean),
+)
 
 /**
  * 默认教材：人教版（主编：吴欣）四年级上册。
@@ -89,10 +109,22 @@ let writeChain = Promise.resolve()
 
 /* ------------------------------ 基础工具 ------------------------------ */
 
+/**
+ * 取真实客户端 IP：仅在受信代理模式下采信 X-Forwarded-For。
+ * 非受信模式直接用 socket 地址，避免伪造该头绕过按 IP 的登录限速。
+ */
 function clientIp(request) {
-  const forwarded = request.headers['x-forwarded-for']
-  if (typeof forwarded === 'string' && forwarded.length > 0) return forwarded.split(',')[0].trim()
-  return request.socket.remoteAddress ?? 'unknown'
+  const remote = request.socket.remoteAddress ?? 'unknown'
+  if (TRUST_PROXY) {
+    const forwarded = request.headers['x-forwarded-for']
+    if (typeof forwarded === 'string' && forwarded.length > 0) {
+      // 指定了代理白名单时，只采信来自白名单代理的请求
+      if (TRUST_PROXY_IPS.size === 0 || TRUST_PROXY_IPS.has(remote)) {
+        return forwarded.split(',')[0].trim()
+      }
+    }
+  }
+  return remote
 }
 
 function json(response, status, payload, extraHeaders = {}) {
@@ -485,7 +517,7 @@ const server = createServer(async (request, response) => {
     }
     // 细粒度锁：该 IP + 该用户名已被反复猜，直接拒绝（不再消耗 scrypt）
     if (isAccountRateLimited(ip, username)) {
-      json(response, 429, { error: 'too many attempts' })
+      json(response, 429, { error: 'too many attempts', code: 'too-many-attempts' })
       return
     }
     const user = findUserByName(username)
@@ -497,7 +529,7 @@ const server = createServer(async (request, response) => {
       // 该 IP 试过太多不同用户名时统一回 429，攻击者无法再用状态码区分用户名是否存在。
       // 这里刻意不阻断正确凭据：限速一旦误伤正确密码，家长和孩子就进不去了。
       const limited = isIpScanLimited(ip)
-      json(response, limited ? 429 : 401, { error: limited ? 'too many attempts' : 'unauthorized' })
+      json(response, limited ? 429 : 401, { error: limited ? 'too many attempts' : 'unauthorized', code: limited ? 'too-many-attempts' : 'invalid-credentials' })
       return
     }
     const token = randomBytes(32).toString('hex')
@@ -580,15 +612,15 @@ const server = createServer(async (request, response) => {
         return
       }
       if (!USERNAME_PATTERN.test(username)) {
-        json(response, 400, { error: 'invalid username' })
+        json(response, 400, { error: 'invalid username', code: 'invalid-username' })
         return
       }
       if (password.length < PASSWORD_MIN || password.length > PASSWORD_MAX) {
-        json(response, 400, { error: 'invalid password' })
+        json(response, 400, { error: 'invalid password', code: 'invalid-password' })
         return
       }
       if (findUserByName(username)) {
-        json(response, 409, { error: 'username exists' })
+        json(response, 409, { error: 'username exists', code: 'username-exists' })
         return
       }
       const user = {
@@ -629,7 +661,7 @@ const server = createServer(async (request, response) => {
     }
     const target = findUserByName(targetName)
     if (!target) {
-      json(response, 404, { error: 'user not found' })
+      json(response, 404, { error: 'user not found', code: 'user-not-found' })
       return
     }
 
@@ -644,7 +676,7 @@ const server = createServer(async (request, response) => {
         return
       }
       if (newPassword.length < PASSWORD_MIN || newPassword.length > PASSWORD_MAX) {
-        json(response, 400, { error: 'invalid password' })
+        json(response, 400, { error: 'invalid password', code: 'invalid-password' })
         return
       }
       const hashed = await hashPassword(newPassword)
@@ -671,12 +703,12 @@ const server = createServer(async (request, response) => {
     // 删除用户：DELETE /api/users/:username
     if (segments.length === 1 && request.method === 'DELETE') {
       if (target.id === session.user.id) {
-        json(response, 400, { error: 'cannot delete yourself' })
+        json(response, 400, { error: 'cannot delete yourself', code: 'cannot-delete-yourself' })
         return
       }
       const adminCount = users.filter((user) => user.role === 'admin').length
       if (target.role === 'admin' && adminCount <= 1) {
-        json(response, 400, { error: 'cannot delete last admin' })
+        json(response, 400, { error: 'cannot delete last admin', code: 'cannot-delete-last-admin' })
         return
       }
       // 删除该用户的学习数据文件（含上一版备份），避免磁盘残留
@@ -731,7 +763,7 @@ const server = createServer(async (request, response) => {
     }
     const data = payload?.data
     if (!validateData(data)) {
-      json(response, 400, { error: 'invalid data' })
+      json(response, 400, { error: 'invalid data', code: 'invalid-data' })
       return
     }
     const userId = session.user.id
@@ -802,7 +834,7 @@ const server = createServer(async (request, response) => {
 
     let data = payload?.data
     if (!validateData(data)) {
-      json(response, 400, { error: 'invalid data' })
+      json(response, 400, { error: 'invalid data', code: 'invalid-data' })
       return
     }
     // lebao 账号的教材固定为默认册，防止误切换清空已有学习进度
@@ -850,6 +882,18 @@ const server = createServer(async (request, response) => {
 })
 
 /* ------------------------------ 启动 ------------------------------ */
+
+// 部署安全提示：把明显不安全的默认配置喊出来，别等出事才发现
+if (!LOOPBACK_HOSTS.has(HOST)) {
+  console.warn(
+    '[api] 警告：后端监听在非回环地址，X-Forwarded-For 默认不采信，登录限速会按代理 IP 计算',
+  )
+}
+if (!CHILD_PASSWORD_ENV) {
+  console.warn(
+    `[api] 警告：孩子账号 ${CHILD_USERNAME} 仍在使用默认口令，生产环境请设置 CHILD_PASSWORD`,
+  )
+}
 
 await mkdir(USER_DATA_DIR, { recursive: true })
 await loadUsers()

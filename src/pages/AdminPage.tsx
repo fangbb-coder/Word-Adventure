@@ -213,7 +213,7 @@ export default function AdminPage({ user }: { user: SessionUser }) {
           }}
           onFocus={() => setActiveField('password')}
           readOnly={virtualKeyboard}
-          type="text"
+          type="password"
           autoComplete="new-password"
           placeholder="6-64 位，建议含字母和数字"
           className={`mt-1 h-11 w-full rounded-xl border-2 bg-white px-3 text-sm outline-none ${
@@ -308,7 +308,7 @@ export default function AdminPage({ user }: { user: SessionUser }) {
                       }}
                       onFocus={() => setActiveField('reset')}
                       readOnly={virtualKeyboard}
-                      type="text"
+                      type="password"
                       autoComplete="new-password"
                       placeholder="新密码 6-64 位，建议含字母和数字"
                       className={`h-9 flex-1 rounded-xl border-2 bg-white px-3 text-sm outline-none ${
