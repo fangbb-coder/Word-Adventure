@@ -51,7 +51,11 @@ interface GameActions {
   reset: () => void
 }
 
-export type GameStore = GameData & GameActions & { syncStatus: SyncStatus }
+export type GameStore = GameData & GameActions & {
+  syncStatus: SyncStatus
+  /** 首次从服务器拉取是否已完成：家长中心据此判断服务端密码状态，避免用本地旧值误判 */
+  hydrated: boolean
+}
 
 function snapshot(state: GameStore): GameData {
   const {
@@ -120,6 +124,7 @@ const initialData = loadData()
 export const useGame = create<GameStore>()((set, get) => ({
   ...initialData,
   syncStatus: 'idle',
+  hydrated: false,
 
   recordAnswer: (wordId, correct) => {
     const state = get()
@@ -349,18 +354,18 @@ export const useGame = create<GameStore>()((set, get) => ({
     if (!remote) {
       if (!localData.updatedAt) {
         // 服务器与本地都还没有数据，保持待同步状态，避免首次打开就显示离线
-        set({ syncStatus: 'idle' })
+        set({ syncStatus: 'idle', hydrated: true })
         return
       }
       const result = await pushRemote(localData)
-      set({ syncStatus: syncStatusFromPush(result) })
+      set({ syncStatus: syncStatusFromPush(result), hydrated: true })
       return
     }
     const remoteData = normalizeData(remote.data)
     if ((remoteData.updatedAt ?? '') >= (localData.updatedAt ?? '')) {
       // 服务器更新：丢弃本地尚未发出的旧数据，避免回写覆盖
       cancelPush()
-      set({ ...remoteData, syncStatus: 'synced' })
+      set({ ...remoteData, syncStatus: 'synced', hydrated: true })
       saveData(remoteData)
       return
     }
@@ -371,12 +376,12 @@ export const useGame = create<GameStore>()((set, get) => ({
       if (retryRemote) {
         const retryData = normalizeData(retryRemote.data)
         cancelPush()
-        set({ ...retryData, syncStatus: 'synced' })
+        set({ ...retryData, syncStatus: 'synced', hydrated: true })
         saveData(retryData)
         return
       }
     }
-    set({ syncStatus: syncStatusFromPush(result) })
+    set({ syncStatus: syncStatusFromPush(result), hydrated: true })
   },
 
   activateUser: () => {
@@ -385,13 +390,13 @@ export const useGame = create<GameStore>()((set, get) => ({
     // 否则新账号会带着别人的 revision 去写入，服务端持续 409，数据永远同步不上去
     resetSyncRevision()
     const data = loadData()
-    set({ ...data, syncStatus: 'idle' })
+    set({ ...data, syncStatus: 'idle', hydrated: false })
   },
 
   deactivateUser: () => {
     cancelPush()
     resetSyncRevision()
-    set({ ...createDefaultData(), syncStatus: 'idle' })
+    set({ ...createDefaultData(), syncStatus: 'idle', hydrated: false })
   },
 
   reset: () => {

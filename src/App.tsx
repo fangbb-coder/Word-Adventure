@@ -11,6 +11,7 @@ const ResultPage = lazy(() => import('./pages/ResultPage'))
 const SpellingPage = lazy(() => import('./pages/SpellingPage'))
 const WordBookPage = lazy(() => import('./pages/WordBookPage'))
 import { fetchSession } from './services/auth'
+import { isParentPinSet } from './services/parentPin'
 import { unlockAudio } from './services/speech'
 import { clearStorageUser, recallLastUser, rememberLastUser, setStorageUser } from './services/storage'
 import { DEFAULT_TEXTBOOK_ID } from './data/textbooks'
@@ -52,7 +53,8 @@ export default function App() {
     useGame.getState().activateUser()
     setAuth({ status: 'ready', user, offline })
     if (offline) {
-      useGame.setState({ syncStatus: 'offline' })
+      // 离线时只有本地数据可用，直接标记已同步，避免家长中心一直卡在「正在同步」
+      useGame.setState({ syncStatus: 'offline', hydrated: true })
       void restoreTextbook()
       guideNewUserToParent(user)
       return
@@ -75,7 +77,8 @@ export default function App() {
   }
 
   /**
-   * 新账号引导：刚创建、还没有任何学习数据的账号，直接带去家长中心选教材。
+   * 新账号引导：刚创建、还没设过家长密码、也没有学习数据的账号，
+   * 第一次登录直接带进家长中心 —— 先设密码，再在里面选教材。
    * 已有学习数据的老账号（含 lebao）不受影响，继续按原进度学习。
    */
   function guideNewUserToParent(user: SessionUser) {
@@ -84,6 +87,8 @@ export default function App() {
     const hasProgress =
       Object.keys(state.wordProgress).length > 0 || Object.keys(state.levelClears).length > 0
     if (hasProgress) return
+    // 已经设过密码：说明家长已经进过家长中心，不再打扰
+    if (isParentPinSet(state.settings.pin)) return
     if (window.location.hash !== '#/parent') {
       window.location.hash = '#/parent'
     }

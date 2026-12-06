@@ -5,6 +5,7 @@ import LandscapeKeyboard from '../components/LandscapeKeyboard'
 import TextbookPicker from '../components/TextbookPicker'
 import { DEFAULT_TEXTBOOK_ID } from '../data/textbooks'
 import { logout } from '../services/auth'
+import { PIN_LENGTH, isParentPinSet, isValidNewPin, newPinError } from '../services/parentPin'
 import { speakWord } from '../services/speech'
 import { clearStorageUser, loadData, todayString } from '../services/storage'
 import { fetchRemote, importRemote } from '../services/sync'
@@ -29,6 +30,9 @@ export default function ParentPage({ user }: { user: SessionUser }) {
   const [unlocked, setUnlocked] = useState(false)
   const [pin, setPin] = useState('')
   const [pinError, setPinError] = useState('')
+  // 首次同步完成前不确定服务端保存的密码状态，此时先不显示密码门，
+  // 免得拿本地旧值误判成「未设置」，覆盖掉家长已经设好的密码
+  const hydrated = useGame((state) => state.hydrated)
 
   const [bookName, setBookName] = useState('')
   const [csvText, setCsvText] = useState('')
@@ -37,11 +41,6 @@ export default function ParentPage({ user }: { user: SessionUser }) {
   const [newPin, setNewPin] = useState('')
   const [confirmReset, setConfirmReset] = useState(false)
   const [loggingOut, setLoggingOut] = useState(false)
-  // 默认 PIN 不安全：解锁后强制先改 PIN 才能看到内容
-  const [forcePinChange, setForcePinChange] = useState(false)
-  const [forcePin, setForcePin] = useState('')
-  const [forcePin2, setForcePin2] = useState('')
-  const [forceActive, setForceActive] = useState<'pin' | 'pin2'>('pin')
   const [backupMessage, setBackupMessage] = useState('')
   const [backupBusy, setBackupBusy] = useState(false)
 
@@ -89,40 +88,26 @@ export default function ParentPage({ user }: { user: SessionUser }) {
     return days
   }, [game.wordProgress])
 
+  /** 用已设置的密码进入家长中心 */
   function tryUnlock() {
-    if (pin === game.settings.pin) {
+    if (pin && pin === game.settings.pin) {
       setUnlocked(true)
       setPinError('')
-      // 仍是默认 PIN：必须先修改，防止任何人用 1234 进入家长中心
-      if (game.settings.pin === '1234') {
-        setForcePin('')
-        setForcePin2('')
-        setForceActive('pin')
-        setForcePinChange(true)
-      }
-    } else {
-      setPinError('密码不正确，请重试')
+      return
     }
+    setPinError('密码不正确，请重试')
   }
 
-  function confirmForcePin() {
-    if (forcePin.length < 4) {
-      setPinError('新密码至少 4 位数字')
+  /** 首次设置家长密码：4 位数字，设置完直接进入家长中心 */
+  function confirmSetPin() {
+    if (!isValidNewPin(pin)) {
+      setPinError(newPinError(pin))
       return
     }
-    if (forcePin !== forcePin2) {
-      setPinError('两次输入的密码不一致')
-      return
-    }
-    if (forcePin === '1234') {
-      setPinError('不能继续使用默认密码 1234')
-      return
-    }
-    game.updateSettings({ pin: forcePin })
-    setForcePin('')
-    setForcePin2('')
+    game.updateSettings({ pin })
+    setPin('')
     setPinError('')
-    setForcePinChange(false)
+    setUnlocked(true)
   }
 
   function download(filename: string, text: string) {
@@ -249,33 +234,49 @@ export default function ParentPage({ user }: { user: SessionUser }) {
     }
   }
 
-  if (!unlocked) {
+  // 首次同步还没完成时不知道服务端密码状态，先等同步，别让人误设密码
+  if (!hydrated) {
     return (
       <PageShell>
         <TopBar title="家长中心" />
-        {/* 教材选择不敏感，放在 PIN 门之外：新账号还没设密码时也能选教材 */}
-        <div className="mb-4">
-          <TextbookPicker
-            currentId={game.settings.textbookId ?? DEFAULT_TEXTBOOK_ID}
-            currentStartUnit={game.settings.startUnit}
-            onConfirm={(book, startUnit) => void handleSelectTextbook(book, startUnit)}
-            busy={switching || textbookLoading}
-            locked={isTextbookLocked}
-          />
-        </div>
         <section className="card px-6 py-8 text-center">
-          <div className="text-4xl">🔒</div>
-          <h2 className="mt-2 text-lg font-extrabold">请输入家长密码</h2>
+          <div className="text-4xl">⏳</div>
+          <h2 className="mt-2 text-lg font-extrabold">正在同步账号数据…</h2>
+          <p className="mt-1 text-xs text-[var(--color-ink-soft)]">同步完成后才能查看家长中心设置。</p>
+        </section>
+      </PageShell>
+    )
+  }
+
+  if (!unlocked) {
+    // 没设置过密码（新账号，或旧版本遗留的默认密码 1234）：先设置再进家长中心
+    const setupMode = !isParentPinSet(game.settings.pin)
+    // 历史密码可能是 5-6 位，解锁时仍要能输入；新设的密码只收 4 位
+    const maxLength = setupMode ? PIN_LENGTH : 6
+    return (
+      <PageShell>
+        <TopBar title="家长中心" />
+        <section className="card px-6 py-8 text-center">
+          <div className="text-4xl">{setupMode ? '🔐' : '🔒'}</div>
+          <h2 className="mt-2 text-lg font-extrabold">
+            {setupMode ? '请设置家长中心密码' : '请输入家长密码'}
+          </h2>
+          <p className="mt-1 text-xs text-[var(--color-ink-soft)]">
+            {setupMode
+              ? '设置 4 位数字密码，用于保护教材与学习设置，请牢记。'
+              : '输入家长密码后才能进入家长中心，教材选择等设置同样需要密码。'}
+          </p>
           <input
             value={pin}
             onChange={(event) => {
-              setPin(event.target.value.replace(/\D/g, '').slice(0, 6))
+              setPin(event.target.value.replace(/\D/g, '').slice(0, maxLength))
               setPinError('')
             }}
             readOnly={virtualKeyboard}
             inputMode="numeric"
             type="password"
-            placeholder="····"
+            maxLength={maxLength}
+            placeholder={setupMode ? '请输入4个数字' : '····'}
             className="mt-4 h-12 w-40 rounded-2xl border-2 border-white bg-white/90 text-center text-xl font-extrabold tracking-[0.4em] outline-none focus:border-[var(--color-primary)]"
           />
           {virtualKeyboard && (
@@ -283,7 +284,7 @@ export default function ParentPage({ user }: { user: SessionUser }) {
               <LandscapeKeyboard
                 layout="numeric"
                 onKey={(key) => {
-                  setPin((prev) => (prev.length >= 6 ? prev : prev + key))
+                  setPin((prev) => (prev.length >= maxLength ? prev : prev + key))
                   setPinError('')
                 }}
                 onDelete={() => {
@@ -294,79 +295,18 @@ export default function ParentPage({ user }: { user: SessionUser }) {
             </div>
           )}
           {pinError && <p className="mt-2 text-xs font-bold text-[#c0392b]">{pinError}</p>}
-          <button type="button" onClick={tryUnlock} className="btn-primary mt-4 h-12 w-full">
-            进入家长中心
+          <button
+            type="button"
+            onClick={setupMode ? confirmSetPin : tryUnlock}
+            className="btn-primary mt-4 h-12 w-full"
+          >
+            {setupMode ? '设置密码并进入家长中心' : '进入家长中心'}
           </button>
         </section>
       </PageShell>
     )
   }
 
-  if (forcePinChange) {
-    return (
-      <PageShell>
-        <TopBar title="家长中心" />
-        <section className="card px-6 py-8 text-center">
-          <div className="text-4xl">⚠️</div>
-          <h2 className="mt-2 text-lg font-extrabold">请先修改家长密码</h2>
-          <p className="mt-1 text-xs text-[var(--color-ink-soft)]">
-            默认密码 1234 不安全，设置 4-6 位新密码后才能进入家长中心。
-          </p>
-          <input
-            value={forcePin}
-            onChange={(event) => {
-              setForcePin(event.target.value.replace(/\D/g, '').slice(0, 6))
-              setPinError('')
-            }}
-            onFocus={() => setForceActive('pin')}
-            readOnly={virtualKeyboard}
-            inputMode="numeric"
-            type="password"
-            placeholder="新密码（4-6 位数字）"
-            className={`mt-4 h-12 w-full rounded-2xl border-2 bg-white/90 text-center text-xl font-extrabold tracking-[0.3em] outline-none ${
-              virtualKeyboard && forceActive === 'pin' ? 'border-[var(--color-primary)]' : 'border-white'
-            }`}
-          />
-          <input
-            value={forcePin2}
-            onChange={(event) => {
-              setForcePin2(event.target.value.replace(/\D/g, '').slice(0, 6))
-              setPinError('')
-            }}
-            onFocus={() => setForceActive('pin2')}
-            readOnly={virtualKeyboard}
-            inputMode="numeric"
-            type="password"
-            placeholder="再次输入"
-            className={`mt-2 h-12 w-full rounded-2xl border-2 bg-white/90 text-center text-xl font-extrabold tracking-[0.3em] outline-none ${
-              virtualKeyboard && forceActive === 'pin2' ? 'border-[var(--color-primary)]' : 'border-white'
-            }`}
-          />
-          {virtualKeyboard && (
-            <div className="mx-auto mt-2 max-w-sm">
-              <LandscapeKeyboard
-                layout="numeric"
-                onKey={(key) => {
-                  const setter = forceActive === 'pin' ? setForcePin : setForcePin2
-                  setter((prev) => (prev.length >= 6 ? prev : prev + key))
-                  setPinError('')
-                }}
-                onDelete={() => {
-                  const setter = forceActive === 'pin' ? setForcePin : setForcePin2
-                  setter((prev) => prev.slice(0, -1))
-                  setPinError('')
-                }}
-              />
-            </div>
-          )}
-          {pinError && <p className="mt-2 text-xs font-bold text-[#c0392b]">{pinError}</p>}
-          <button type="button" onClick={confirmForcePin} className="btn-primary mt-4 h-12 w-full">
-            确认修改并进入
-          </button>
-        </section>
-      </PageShell>
-    )
-  }
 
   return (
     <PageShell>
@@ -661,25 +601,27 @@ export default function ParentPage({ user }: { user: SessionUser }) {
         <p className="mt-1 text-[11px] text-[var(--color-ink-soft)]">
           关闭后进入听音题和答对时不会自动发音，需要点击「🔊 听发音」。
         </p>
-        <div className="mt-3 flex items-center gap-2">
+        <p className="mt-3 text-xs font-bold text-[var(--color-ink-soft)]">家长中心密码（4 位数字）</p>
+        <div className="mt-2 flex items-center gap-2">
           <input
             value={newPin}
-            onChange={(event) => setNewPin(event.target.value.replace(/\D/g, '').slice(0, 6))}
+            onChange={(event) => setNewPin(event.target.value.replace(/\D/g, '').slice(0, PIN_LENGTH))}
             readOnly={virtualKeyboard}
             inputMode="numeric"
-            placeholder="新密码（4-6 位数字）"
+            maxLength={PIN_LENGTH}
+            placeholder="请输入4个数字"
             className="h-10 flex-1 rounded-xl border border-white bg-white/85 px-3 text-sm outline-none focus:border-[var(--color-primary)]"
           />
           <button
             type="button"
             onClick={() => {
-              if (newPin.length >= 4) {
-                game.updateSettings({ pin: newPin })
-                setNewPin('')
-                window.alert('家长密码已更新')
-              } else {
-                window.alert('密码至少 4 位数字')
+              if (!isValidNewPin(newPin)) {
+                window.alert(newPinError(newPin))
+                return
               }
+              game.updateSettings({ pin: newPin })
+              setNewPin('')
+              window.alert('家长密码已更新')
             }}
             className="btn-soft h-10 px-3 text-xs"
           >
@@ -690,7 +632,7 @@ export default function ParentPage({ user }: { user: SessionUser }) {
           <div className="mt-2 max-w-sm">
             <LandscapeKeyboard
               layout="numeric"
-              onKey={(key) => setNewPin((prev) => (prev.length >= 6 ? prev : prev + key))}
+              onKey={(key) => setNewPin((prev) => (prev.length >= PIN_LENGTH ? prev : prev + key))}
               onDelete={() => setNewPin((prev) => prev.slice(0, -1))}
             />
           </div>

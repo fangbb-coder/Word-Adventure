@@ -159,7 +159,7 @@ export interface CustomBook {
 }
 
 export interface Settings {
-  /** 家长中心 PIN，默认 1234 */
+  /** 家长中心密码：4 位数字；旧默认密码 1234 视为「未设置」，见 services/parentPin.ts */
   pin: string
   sound: boolean
   reduceMotion: boolean
