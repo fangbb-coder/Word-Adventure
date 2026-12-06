@@ -88,7 +88,7 @@ export default function App() {
       Object.keys(state.wordProgress).length > 0 || Object.keys(state.levelClears).length > 0
     if (hasProgress) return
     // 已经设过密码：说明家长已经进过家长中心，不再打扰
-    if (isParentPinSet(state.settings.pin)) return
+    if (isParentPinSet(state.settings.pin, state.settings.parentPinSet)) return
     if (window.location.hash !== '#/parent') {
       window.location.hash = '#/parent'
     }

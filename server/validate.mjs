@@ -42,6 +42,8 @@ export function validateData(data) {
   if (typeof settings.pin !== 'string' || settings.pin.length > 8) return false
   // 起始单元上限随教材而定：不同教材单元数 3-20 不等
   if (!Number.isFinite(settings.startUnit) || settings.startUnit < 1 || settings.startUnit > 20) return false
+  // 家长密码设置标记：存在时必须是布尔值
+  if (settings.parentPinSet !== undefined && typeof settings.parentPinSet !== 'boolean') return false
   for (const key of ['sound', 'reduceMotion', 'autoSpeak']) {
     if (key in settings && typeof settings[key] !== 'boolean') return false
   }

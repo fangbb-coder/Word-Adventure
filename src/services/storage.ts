@@ -46,7 +46,9 @@ export function createDefaultData(): GameData {
     claimedSessions: [],
     customBooks: [],
     settings: {
-      pin: '1234',
+      // 没有默认密码：pin 为空且 parentPinSet=false 表示家长还没设过
+      pin: '',
+      parentPinSet: false,
       sound: true,
       reduceMotion: false,
       startUnit: 1,
@@ -223,9 +225,9 @@ function normalizeSettings(raw: unknown): Settings {
       : undefined
   return {
     pin:
-      typeof source.pin === 'string' && source.pin.length > 0 && source.pin.length <= 8
-        ? source.pin
-        : base.pin,
+      typeof source.pin === 'string' && source.pin.length <= 8 ? source.pin : base.pin,
+    // 老数据没有这个标记时整个键都不写，由 parentPin.ts 按旧规则判断是否设过
+    ...(typeof source.parentPinSet === 'boolean' ? { parentPinSet: source.parentPinSet } : {}),
     sound: typeof source.sound === 'boolean' ? source.sound : base.sound,
     reduceMotion:
       typeof source.reduceMotion === 'boolean' ? source.reduceMotion : base.reduceMotion,

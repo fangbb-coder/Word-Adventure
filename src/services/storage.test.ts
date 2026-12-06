@@ -31,7 +31,7 @@ describe('normalizeData', () => {
     const data = normalizeData({})
     expect(data.schemaVersion).toBe(SCHEMA_VERSION)
     expect(data.nickname).toBe('小冒险家')
-    expect(data.settings.pin).toBe('1234')
+    expect(data.settings.pin).toBe('')
     expect(data.settings.startUnit).toBe(1)
   })
 
@@ -65,7 +65,7 @@ describe('normalizeData', () => {
 
   it('设置字段类型异常时回落到默认值', () => {
     const data = normalizeData(dirtyData())
-    expect(data.settings.pin).toBe('1234')
+    expect(data.settings.pin).toBe('')
     // 越界的起始单元夹到 1-20（不同教材单元数 3-20 不等，服务端接受这个范围）
     expect(data.settings.startUnit).toBe(20)
     expect(typeof data.settings.sound).toBe('boolean')

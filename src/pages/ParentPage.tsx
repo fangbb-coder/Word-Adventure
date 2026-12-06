@@ -5,10 +5,10 @@ import LandscapeKeyboard from '../components/LandscapeKeyboard'
 import TextbookPicker from '../components/TextbookPicker'
 import { DEFAULT_TEXTBOOK_ID } from '../data/textbooks'
 import { logout } from '../services/auth'
-import { PIN_LENGTH, isParentPinSet, isValidNewPin, newPinError } from '../services/parentPin'
+import { PIN_FORMAT_ERROR, PIN_LENGTH, isParentPinSet, isValidNewPin } from '../services/parentPin'
 import { speakWord } from '../services/speech'
-import { clearStorageUser, loadData, todayString } from '../services/storage'
-import { fetchRemote, importRemote } from '../services/sync'
+import { clearStorageUser, loadData, normalizeData, saveData, todayString } from '../services/storage'
+import { cancelPush, fetchRemote, importRemote } from '../services/sync'
 import { useGame } from '../store/gameStore'
 import { useTextbook } from '../store/textbookStore'
 import { orderedUnits } from '../utils/course'
@@ -101,10 +101,11 @@ export default function ParentPage({ user }: { user: SessionUser }) {
   /** 首次设置家长密码：4 位数字，设置完直接进入家长中心 */
   function confirmSetPin() {
     if (!isValidNewPin(pin)) {
-      setPinError(newPinError(pin))
+      setPinError(PIN_FORMAT_ERROR)
       return
     }
-    game.updateSettings({ pin })
+    // 写上标记位：1234 也能当正常密码用，不会再被当成「未设置」
+    game.updateSettings({ pin, parentPinSet: true })
     setPin('')
     setPinError('')
     setUnlocked(true)
@@ -148,9 +149,23 @@ export default function ParentPage({ user }: { user: SessionUser }) {
       const data = parsed?.data ?? parsed
       const result = await importRemote(data)
       if (result === 'ok') {
-        // 导入覆盖了服务器，拉取一次让本地与服务器一致
-        await useGame.getState().pullFromServer()
-        setBackupMessage('备份已导入，学习数据已恢复')
+        // 备份里的 updatedAt 一般比本地旧：走 pullFromServer 会被判成「本地更新」，
+        // 再把本地数据推回服务器，把刚导入的备份覆盖掉。这里直接以导入的数据为准。
+        const fresh = normalizeData(data)
+        cancelPush()
+        saveData(fresh)
+        useGame.setState({ ...fresh, syncStatus: 'synced' })
+        // 教材与起始单元跟着备份一起恢复：重新加载对应词库，进度才对得上
+        const target = fresh.settings.textbookId ?? DEFAULT_TEXTBOOK_ID
+        await useTextbook.getState().selectTextbook(target)
+        if (useTextbook.getState().error) {
+          await useTextbook.getState().selectTextbook(DEFAULT_TEXTBOOK_ID)
+          setBackupMessage('备份已导入，但备份里的教材已不存在，已回退到默认教材')
+        } else {
+          setBackupMessage('备份已导入，学习数据与教材设置已恢复')
+        }
+        // 导入会推进服务器版本，刷新乐观锁基线，下一次写入才不会撞 409
+        await fetchRemote()
       } else if (result === 'unauthorized') {
         setBackupMessage('登录已过期，请重新登录后再试')
       } else {
@@ -250,7 +265,7 @@ export default function ParentPage({ user }: { user: SessionUser }) {
 
   if (!unlocked) {
     // 没设置过密码（新账号，或旧版本遗留的默认密码 1234）：先设置再进家长中心
-    const setupMode = !isParentPinSet(game.settings.pin)
+    const setupMode = !isParentPinSet(game.settings.pin, game.settings.parentPinSet)
     // 历史密码可能是 5-6 位，解锁时仍要能输入；新设的密码只收 4 位
     const maxLength = setupMode ? PIN_LENGTH : 6
     return (
@@ -616,10 +631,10 @@ export default function ParentPage({ user }: { user: SessionUser }) {
             type="button"
             onClick={() => {
               if (!isValidNewPin(newPin)) {
-                window.alert(newPinError(newPin))
+                window.alert(PIN_FORMAT_ERROR)
                 return
               }
-              game.updateSettings({ pin: newPin })
+              game.updateSettings({ pin: newPin, parentPinSet: true })
               setNewPin('')
               window.alert('家长密码已更新')
             }}

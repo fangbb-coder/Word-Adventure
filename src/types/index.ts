@@ -159,8 +159,16 @@ export interface CustomBook {
 }
 
 export interface Settings {
-  /** 家长中心密码：4 位数字；旧默认密码 1234 视为「未设置」，见 services/parentPin.ts */
+  /**
+   * 家长中心密码：4 位数字。
+   * 空串表示还没设过；是否设过以 parentPinSet 为准，见 services/parentPin.ts。
+   */
   pin: string
+  /**
+   * 家长是否已经设置过密码。
+   * true/false 是明确状态；老数据没有这个字段（undefined），按旧规则判断。
+   */
+  parentPinSet?: boolean
   sound: boolean
   reduceMotion: boolean
   /** 起始单元 1-6：学习顺序从此单元开始，到 6 后轮回到 1 */

@@ -23,26 +23,38 @@ vi.mock('../services/speech', () => ({
   unlockAudio: vi.fn(),
 }))
 
-// 教材索引在测试里用空表，避免真的发请求
+// 教材索引在测试里用空表；loadTextbook 记录被请求的教材 id
 vi.mock('../services/textbook', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../services/textbook')>()
-  return { ...actual, loadTextbookIndex: vi.fn(async () => []) }
+  return {
+    ...actual,
+    loadTextbookIndex: vi.fn(async () => []),
+    loadTextbook: vi.fn(async (id: string) => {
+      const base = actual.defaultTextbook()
+      return { ...base, id, meta: { ...base.meta, id } }
+    }),
+  }
 })
 
 import ParentPage from './ParentPage'
 import { createDefaultData } from '../services/storage'
+import { loadTextbook } from '../services/textbook'
 import { useGame } from '../store/gameStore'
 
 const user = { username: 'kid', role: 'user' as const }
 
-/** 摆好账号状态：密码、是否已完成首次同步 */
-function setupStore(pin: string, hydrated = true): void {
+/** 摆好账号状态：密码、是否设过密码、是否已完成首次同步 */
+function setupStore(options: {
+  pin: string
+  parentPinSet?: boolean
+  hydrated?: boolean
+}): void {
   const base = createDefaultData()
   useGame.setState({
     ...base,
-    settings: { ...base.settings, pin },
+    settings: { ...base.settings, pin: options.pin, parentPinSet: options.parentPinSet },
     syncStatus: 'idle',
-    hydrated,
+    hydrated: options.hydrated ?? true,
   })
 }
 
@@ -68,11 +80,12 @@ async function click(element: HTMLElement) {
 
 beforeEach(() => {
   localStorage.clear()
+  vi.mocked(loadTextbook).mockClear()
 })
 
 describe('家长中心密码门', () => {
   it('没设过密码时提示设置，并挡住宿材选择', async () => {
-    setupStore('1234')
+    setupStore({ pin: '', parentPinSet: false })
     await renderParent()
     expect(screen.getByText('请设置家长中心密码')).toBeTruthy()
     expect(screen.getByPlaceholderText('请输入4个数字')).toBeTruthy()
@@ -83,27 +96,39 @@ describe('家长中心密码门', () => {
   })
 
   it('输入 4 位数字密码后设置成功并进入家长中心', async () => {
-    setupStore('1234')
+    setupStore({ pin: '', parentPinSet: false })
     await renderParent()
     fireEvent.change(screen.getByPlaceholderText('请输入4个数字'), { target: { value: '2345' } })
     await click(screen.getByRole('button', { name: '设置密码并进入家长中心' }))
     expect(screen.getByText('学习概况')).toBeTruthy()
     expect(screen.getByText('选择教材')).toBeTruthy()
     expect(useGame.getState().settings.pin).toBe('2345')
+    expect(useGame.getState().settings.parentPinSet).toBe(true)
+  })
+
+  it('1234 也可以被设成家长密码', async () => {
+    setupStore({ pin: '', parentPinSet: false })
+    await renderParent()
+    fireEvent.change(screen.getByPlaceholderText('请输入4个数字'), { target: { value: '1234' } })
+    await click(screen.getByRole('button', { name: '设置密码并进入家长中心' }))
+    expect(screen.getByText('学习概况')).toBeTruthy()
+    expect(useGame.getState().settings.pin).toBe('1234')
+    // 标记位写上后，1234 才不会被当成「未设置」
+    expect(useGame.getState().settings.parentPinSet).toBe(true)
   })
 
   it('不足 4 位给出提示且不进入家长中心', async () => {
-    setupStore('1234')
+    setupStore({ pin: '', parentPinSet: false })
     await renderParent()
     fireEvent.change(screen.getByPlaceholderText('请输入4个数字'), { target: { value: '23' } })
     await click(screen.getByRole('button', { name: '设置密码并进入家长中心' }))
     expect(screen.getByText('请输入4个数字')).toBeTruthy()
     expect(screen.queryByText('学习概况')).toBeNull()
-    expect(useGame.getState().settings.pin).toBe('1234')
+    expect(useGame.getState().settings.pin).toBe('')
   })
 
   it('已设过密码时改为输入密码，不再出现设置入口', async () => {
-    setupStore('2345')
+    setupStore({ pin: '2345', parentPinSet: true })
     await renderParent()
     expect(screen.getByText('请输入家长密码')).toBeTruthy()
     expect(screen.queryByText('请设置家长中心密码')).toBeNull()
@@ -111,8 +136,14 @@ describe('家长中心密码门', () => {
     expect(screen.queryByText('选择教材')).toBeNull()
   })
 
+  it('老数据没有设置标记时：旧默认密码 1234 视为未设置，其它密码视为已设置', async () => {
+    setupStore({ pin: '1234' })
+    await renderParent()
+    expect(screen.getByText('请设置家长中心密码')).toBeTruthy()
+  })
+
   it('密码错误时提示重试且不进入家长中心', async () => {
-    setupStore('2345')
+    setupStore({ pin: '2345', parentPinSet: true })
     await renderParent()
     fireEvent.change(screen.getByPlaceholderText('····'), { target: { value: '1111' } })
     await click(screen.getByRole('button', { name: '进入家长中心' }))
@@ -121,7 +152,7 @@ describe('家长中心密码门', () => {
   })
 
   it('密码正确才进入家长中心并解锁教材选择', async () => {
-    setupStore('2345')
+    setupStore({ pin: '2345', parentPinSet: true })
     await renderParent()
     fireEvent.change(screen.getByPlaceholderText('····'), { target: { value: '2345' } })
     await click(screen.getByRole('button', { name: '进入家长中心' }))
@@ -130,10 +161,49 @@ describe('家长中心密码门', () => {
   })
 
   it('首次同步完成前不显示密码门，避免用本地旧密码误判', async () => {
-    setupStore('2345', false)
+    setupStore({ pin: '2345', parentPinSet: true, hydrated: false })
     await renderParent()
     expect(screen.getByText('正在同步账号数据…')).toBeTruthy()
     expect(screen.queryByText('请输入家长密码')).toBeNull()
     expect(screen.queryByText('请设置家长中心密码')).toBeNull()
+  })
+})
+
+describe('备份导入', () => {
+  it('导入后恢复教材与起始单元，并重新加载对应词库', async () => {
+    setupStore({ pin: '2345', parentPinSet: true })
+    const { container } = await renderParent()
+    // 进入家长中心
+    fireEvent.change(screen.getByPlaceholderText('····'), { target: { value: '2345' } })
+    await click(screen.getByRole('button', { name: '进入家长中心' }))
+
+    const base = createDefaultData()
+    const backup = {
+      ...base,
+      updatedAt: '2026-01-01T00:00:00.000Z',
+      settings: {
+        ...base.settings,
+        pin: '8888',
+        parentPinSet: true,
+        textbookId: 'book-x',
+        startUnit: 4,
+      },
+    }
+    const file = new File([JSON.stringify({ exportedAt: '2026-01-01T00:00:00.000Z', data: backup })], 'backup.json', {
+      type: 'application/json',
+    })
+    const fileInput = container.querySelector('input[type="file"][accept*="json"]') as HTMLInputElement
+    expect(fileInput).toBeTruthy()
+    await act(async () => {
+      fireEvent.change(fileInput, { target: { files: [file] } })
+    })
+
+    // 教材与起始单元跟着备份恢复
+    expect(useGame.getState().settings.textbookId).toBe('book-x')
+    expect(useGame.getState().settings.startUnit).toBe(4)
+    expect(useGame.getState().settings.pin).toBe('8888')
+    // 对应词库被重新加载，进度才对得上
+    expect(vi.mocked(loadTextbook)).toHaveBeenCalledWith('book-x')
+    expect(screen.getByText('备份已导入，学习数据与教材设置已恢复')).toBeTruthy()
   })
 })
