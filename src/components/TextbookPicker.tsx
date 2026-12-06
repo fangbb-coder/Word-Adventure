@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { TextbookMeta } from '../types'
-import { GRADES, VOLUMES } from '../data/textbooks'
+import { gradesOf, volumesOf } from '../data/textbooks'
 import { filterTextbooks, loadTextbookIndex } from '../services/textbook'
 
 /**
@@ -57,10 +57,9 @@ export default function TextbookPicker({
     }
   }, [currentId, currentStartUnit])
 
-  const gradeList = useMemo(() => {
-    const set = new Set(books.map((book) => book.grade))
-    return GRADES.filter((item) => set.has(item))
-  }, [books])
+  // 年级/册次都从教材索引里推导：索引里有的才显示，加了新教材不用改代码
+  const gradeList = useMemo(() => gradesOf(books), [books])
+  const volumeList = useMemo(() => volumesOf(books, grade), [books, grade])
 
   const candidates = useMemo(
     () => (grade && volume ? filterTextbooks(books, grade, volume) : []),
@@ -181,9 +180,7 @@ export default function TextbookPicker({
         <div className="mt-3">
           <p className="mb-1.5 text-xs font-bold text-[var(--color-ink-soft)]">册次</p>
           <div className="flex flex-wrap gap-2">
-            {VOLUMES.map((item) => {
-              const has = books.some((book) => book.grade === grade && book.volume === item)
-              if (!has) return null
+            {volumeList.map((item) => {
               return (
                 <button
                   key={item}
