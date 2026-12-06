@@ -13,6 +13,7 @@ import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { parseCmudict, syllabifyWord } from '../src/data/syllabify.ts'
 import { fallbackSyllabify, isCleanSegment, segmentKey } from '../src/data/syllableText.ts'
+import { WORD_SYLLABLE_OVERRIDES } from '../src/data/syllableOverrides.ts'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const CACHE_DIR = path.join(ROOT, 'scripts', '.cache')
@@ -124,6 +125,14 @@ for (const key of segments) {
   table[key] = groups
 }
 
+// 单词级人工校验覆盖（第二优先级）
+let wordOverridden = 0
+for (const [key, groups] of Object.entries(WORD_SYLLABLE_OVERRIDES)) {
+  table[key] = groups
+  wordOverridden += 1
+}
+
+// 默认册 110 条人工层优先级最高
 let overridden = 0
 for (const [key, groups] of Object.entries(overrides)) {
   table[key] = groups
@@ -144,6 +153,7 @@ console.log('  cmudict 发音对齐成功：' + stats.fromCmudict)
 console.log('  cmudict 无词条：' + stats.noDict)
 console.log('  对齐失败：' + stats.alignFail)
 console.log('  兜底拼音分割：' + stats.fallback)
+console.log('  单词级校验覆盖：' + wordOverridden)
 console.log('  人工校对覆盖：' + overridden)
 console.log('写入 ' + path.relative(ROOT, OUT_FILE) + ' (' + (fs.statSync(OUT_FILE).size / 1024).toFixed(1) + ' KB)')
 if (fallbackWords.length) {

@@ -18,7 +18,7 @@ npm run build
 npm run preview
 ```
 
-运行单元测试（215 项 / 24 个测试文件，含服务端集成测试）：
+运行单元测试（219 项 / 25 个测试文件，含服务端集成测试）：
 
 ```bash
 npm test
@@ -78,7 +78,7 @@ node scripts/serve-local.mjs        # http://127.0.0.1:5173
 - React 19 + TypeScript + Vite（9 个页面全部 React.lazy 路由级懒加载）
 - Tailwind CSS 4
 - Zustand
-- Vitest（215 项 / 24 个测试文件：`src/**` 单测 + `server/__tests__` 起真实服务子进程的集成测试）
+- Vitest（219 项 / 25 个测试文件：`src/**` 单测 + `server/__tests__` 起真实服务子进程的集成测试）
 - 后端：零依赖 Node HTTP 服务，scrypt 口令哈希 + HttpOnly 会话 Cookie
 - 发音：预生成 mp3（`public/assets/audio`）优先，Web Speech API 兜底
 - 音效：Web Audio 合成，无外部音频文件
@@ -98,10 +98,12 @@ scripts/generate-word-audio.mjs  批量生成全部词头发音（edge-tts）
 scripts/generate-word-images.mjs 批量生成全部词头插画（连接器生图）
 scripts/generate-audio.mjs  批量生成发音音频（edge-tts）
 scripts/build-syllables.mjs  下载 cmudict → 全教材词头音节拆分 → 写 public/data/syllables.json
+scripts/validate-syllables-wolfram.mjs  用 Wolfram 音节数据交叉校验（只作疑点扫描器）
 scripts/serve-local.mjs      本地联调：静态托管 dist/ + /api 反向代理
 src/data/words.ts           默认册 110 个词条与 14 个关卡定义
 src/data/textbooks.ts       默认教材 id 与年级 / 册次常量
 src/data/syllables.ts       默认册 110 条人工校对音节（金标准，build-syllables.mjs 的输入）
+src/data/syllableOverrides.ts 单词级人工校验覆盖（交叉校验后确认的修正）
 src/data/syllabify.ts      音节引擎：字母↔音素对齐 + 音节边界规则（仅构建期使用）
 src/data/syllableText.ts    音节小工具：大小写还原、干净词段判定、元音组兜底
 src/services/syllables.ts   音节表运行时加载（按需 fetch + 缓存）与短语分组
@@ -150,7 +152,7 @@ node scripts/generate-audio.mjs --force  # 全部重新生成
 | --- | --- | --- |
 | 发音与音节数 | [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict) | 音素序列，唯一权威来源；许可允许再分发 |
 | 音节边界 | 本项目自研规则 | 最大合法音节首辅音丛、闭音节判定、不发音字母归属、卷舌元音合并 |
-| 人工校验 | `src/data/syllables.ts` | 默认册 110 条人工校对金标准，合并时永远优先 |
+| 人工校验 | `src/data/syllables.ts` + `src/data/syllableOverrides.ts` | 默认册 110 条人工金标准（最高优先）+ 单词级修正覆盖 |
 | 抽查 | Cambridge Dictionary | 只作人工核对参考，不抓取 |
 
 ```bash
@@ -162,6 +164,18 @@ node scripts/build-syllables.mjs   # 下载 cmudict → 全教材词头拆分 �
 - 表按**单词**建，短语在运行时按空格分组；含注释或整句的词条（如 `maths (=mathematics, math)`）不拆分、整体作一组，保证显示文字不丢
 - 专有名词按原文恢复大小写（`Chinese → Chi·nese`、`PE → P·E`）
 - 实测覆盖：2,771 个词头里 **2,660 个（96%）** 由 cmudict 对齐得出；词表里没有的 74 个词与对齐失败的 37 个词走元音组兜底
+
+### 交叉校验
+
+```bash
+node scripts/validate-syllables-wolfram.mjs   # 下载 Wolfram 音节数据 → 逐词比对 → 差异清单
+```
+
+对照源是 Wolfram Data Repository 的《Syllabified English Words》（Mark Greenberg，2026-02-25），**只作疑点扫描器，不作权威基准**：
+
+- 该资源页面**没有 License Information 字段**，notebook 内也没有许可声明，发布者是个人、Wolfram 只是托管方；Wolfram 自己的 Submission Agreement 写明「任何许可限制会在 License Information 字段里展示」——字段为空即没有再分发授权。所以脚本只在本地比对，**其数据不进入本项目任何产物，也不再分发**（缓存放在 gitignore 的 `scripts/.cache/`）
+- 实测：我们的 2,772 个词里 2,545 个（92%）能在它表里找到；其中 625 条边界差异**几乎全是系统性惯例差**（它用严格最大起始原则 a·pple / ba·sket，主流教学词典与本项目金标准把一个辅音留在前一音节 ap·ple / bas·ket），不是错误
+- 它的音节数在 15 条上与本项目不同，逐条判读后**多数是它自己切错**（把 fire/hour/iron/tired 拆成两音节、chameleon 少一个音节、cycling 多一个音节），只有 6 条确属本项目偏差，已修进 `src/data/syllableOverrides.ts`
 
 ## 第三方数据与许可
 
