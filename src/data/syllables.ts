@@ -1,4 +1,7 @@
-// 已按教材音节人工校对（用 `-` 划分音节）；重新运行 scripts/generate-syllables.py 会覆盖本文件
+// 默认册 110 条词条的**人工校对金标准**（按词条 id 索引，值为短语分组）。
+//
+// 本文件是 scripts/build-syllables.mjs 的**输入**：生成总表时会把它按单词平铺合并进去，
+// 命中的人工结果永远优先于自动拆分结果。请勿用脚本覆盖本文件。
 
 export const SYLLABLES: Record<string, string[][]> = {
   pe: [['P', 'E']],

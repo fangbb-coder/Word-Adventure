@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { SYLLABLES } from '../data/syllables'
+import { getSyllableTable, isSyllableTableReady, subscribeSyllables, syllableGroupsFor } from '../services/syllables'
 import { speakWord, stopSpeaking } from '../services/speech'
 import { useGame } from '../store/gameStore'
 import type { WordEntry } from '../types'
@@ -26,11 +27,19 @@ export default function StudyRound({
   onExit,
 }: StudyRoundProps) {
   const game = useGame()
+  const syllableTable = useSyncExternalStore(subscribeSyllables, getSyllableTable, getSyllableTable)
   const [index, setIndex] = useState(0)
   const [speaking, setSpeaking] = useState(false)
 
   const word = words[index]
   const progressPercent = ((index + 1) / Math.max(1, words.length)) * 100
+
+  // 音节分组：音节表就绪后用全量表，否则先用内置人工校对的 110 条
+  const groups = useMemo(() => {
+    if (!word) return []
+    if (!isSyllableTableReady()) return SYLLABLES[word.id] ?? [[word.word]]
+    return syllableGroupsFor(word.word, syllableTable)
+  }, [word, syllableTable])
 
   // 进入学习页自动播报第一个单词（首次点击已解锁音频）
   useEffect(() => {
@@ -77,7 +86,6 @@ export default function StudyRound({
     )
   }
 
-  const groups = SYLLABLES[word.id] ?? [[word.word]]
   let syllableCursor = 0
 
   return (

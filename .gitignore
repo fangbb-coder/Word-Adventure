@@ -53,3 +53,6 @@ val-images/
 
 # pollinations 下载临时文件
 public/assets/words-gen/.dl-*
+
+# 音节生成脚本的下载缓存（cmudict 词典，可由 scripts/build-syllables.mjs 重新拉取）
+scripts/.cache/

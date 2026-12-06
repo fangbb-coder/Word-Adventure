@@ -18,7 +18,7 @@ npm run build
 npm run preview
 ```
 
-运行单元测试（196 项 / 21 个测试文件，含服务端集成测试）：
+运行单元测试（215 项 / 24 个测试文件，含服务端集成测试）：
 
 ```bash
 npm test
@@ -49,7 +49,7 @@ node scripts/serve-local.mjs        # http://127.0.0.1:5173
 - **每次 8 个单词**：到期复习词最多 4 个并排在最前面（到期早、错得多的优先），其余名额给本关新词；新词不够时用学过但没到期的词补足（巩固词，不计入复习数）。复习词只取「按记忆曲线到期且答错过」的词，详见「学习口径」
 - **先学后测再拼**：进入关卡先逐个认读 8 个单词（完整拼写 + 音节彩色 + 发音），接着做汉语意思选择题，最后开始拼写
 - **汉语意思选择题**：显示英文单词与发音，把正确的汉语意思拖进答题框；干扰项自动从同类别、同单元的单词中生成，选项按释义去重；答错会计入本轮成绩与错词本，并高亮正确答案
-- **音节彩色**：单词按音节拆分成不同颜色（如 bas·ket·ball），帮助建立音节意识；短语按单词分组。**目前只覆盖默认册的 110 个词条**，换成其它教材后按整词单色显示
+- **音节彩色**：单词按音节拆分成不同颜色（如 bas·ket·ball），帮助建立音节意识；短语按单词分组。**覆盖全部 180 本教材的 2,771 个词头**，切到任何教材都有分色
 - **错词回炉**：意思选错或拼错的词全部记入错题本；本轮结束后再学一遍、再选一次意思、再重拼一次（最多两轮）
 - **键盘拼写**：PC 直接敲击键盘输入，手机 / 平板 / 微信唤起系统键盘；横屏时改用页面内自绘键盘（伪横屏下系统输入法不跟随旋转）；保留原槽位输入框，输入完整后自动判定，无需点选字母卡
 - **三种题型**：看图拼写（只给图片）、听音拼写（只给发音）、快速拼写（只给中文意思），题型轮换出现，每种题型只给该题型该有的线索
@@ -78,7 +78,7 @@ node scripts/serve-local.mjs        # http://127.0.0.1:5173
 - React 19 + TypeScript + Vite（9 个页面全部 React.lazy 路由级懒加载）
 - Tailwind CSS 4
 - Zustand
-- Vitest（196 项 / 21 个测试文件：`src/**` 单测 + `server/__tests__` 起真实服务子进程的集成测试）
+- Vitest（215 项 / 24 个测试文件：`src/**` 单测 + `server/__tests__` 起真实服务子进程的集成测试）
 - 后端：零依赖 Node HTTP 服务，scrypt 口令哈希 + HttpOnly 会话 Cookie
 - 发音：预生成 mp3（`public/assets/audio`）优先，Web Speech API 兜底
 - 音效：Web Audio 合成，无外部音频文件
@@ -91,16 +91,20 @@ public/assets/words-gen/    批量生成的插画（512px WebP，按规范化词
 public/assets/audio/        4,439 个发音（en-GB mp3，按词头 slug 命名）
 public/assets/textbooks/    180 张教材封面（480px JPEG）
 public/data/textbooks/      教材索引 index.json + 180 册词表（<id>.json）
+public/data/syllables.json  音节总表（2,771 个词头，按需加载）
 scripts/build-textbooks.mjs  从素材包生成教材索引 / 词表 / 封面
 scripts/verify-textbooks.mjs 校验教材构建产物自洽（可当回归门禁）
 scripts/generate-word-audio.mjs  批量生成全部词头发音（edge-tts）
 scripts/generate-word-images.mjs 批量生成全部词头插画（连接器生图）
 scripts/generate-audio.mjs  批量生成发音音频（edge-tts）
-scripts/generate-syllables.py  按音节拆分词库（pyphen，en_US）
+scripts/build-syllables.mjs  下载 cmudict → 全教材词头音节拆分 → 写 public/data/syllables.json
 scripts/serve-local.mjs      本地联调：静态托管 dist/ + /api 反向代理
 src/data/words.ts           默认册 110 个词条与 14 个关卡定义
 src/data/textbooks.ts       默认教材 id 与年级 / 册次常量
-src/data/syllables.ts       音节拆分数据（由脚本生成）
+src/data/syllables.ts       默认册 110 条人工校对音节（金标准，build-syllables.mjs 的输入）
+src/data/syllabify.ts      音节引擎：字母↔音素对齐 + 音节边界规则（仅构建期使用）
+src/data/syllableText.ts    音节小工具：大小写还原、干净词段判定、元音组兜底
+src/services/syllables.ts   音节表运行时加载（按需 fetch + 缓存）与短语分组
 src/services/textbook.ts    教材加载与过滤（默认册走静态词库，其余按需 fetch）
 src/store/textbookStore.ts  当前教材状态（zustand）
 src/components/TextbookPicker.tsx  家长中心三级选择面板
@@ -136,15 +140,37 @@ node scripts/generate-audio.mjs --force  # 全部重新生成
 
 ## 音节
 
-学习页按音节给单词分色，数据已按**默认册**人工校对（`src/data/syllables.ts`），例如 `basketball → bas·ket·ball`、`office worker → of·fice work·er`。
+学习页按音节给单词分色，例如 `basketball → bas·ket·ball`、`office worker → of·fice work·er`。
 
-> 音节表只覆盖默认册的 110 个词条；切到其它教材时词条 id 体系不同，会退化成整词单色显示。
+音节表**覆盖全部 180 本教材的 2,771 个词头**（`public/data/syllables.json`，59 KB），按需 fetch 后缓存、不进主包；表未就绪时先回退到内置的 110 条人工校对。
+
+### 数据来源
+
+| 环节 | 来源 | 说明 |
+| --- | --- | --- |
+| 发音与音节数 | [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict) | 音素序列，唯一权威来源；许可允许再分发 |
+| 音节边界 | 本项目自研规则 | 最大合法音节首辅音丛、闭音节判定、不发音字母归属、卷舌元音合并 |
+| 人工校验 | `src/data/syllables.ts` | 默认册 110 条人工校对金标准，合并时永远优先 |
+| 抽查 | Cambridge Dictionary | 只作人工核对参考，不抓取 |
 
 ```bash
-python scripts/generate-syllables.py   # 重新生成 src/data/syllables.ts
+node scripts/build-syllables.mjs   # 下载 cmudict → 全教材词头拆分 → 写 public/data/syllables.json
 ```
 
-脚本会校验音节拼接后与单词一致；连字符保留在所在音节末尾，专有名词保持原大小写。
+- 首次运行自动把 cmudict 下载到 `scripts/.cache/`（不入库）；需要代理时设置 `HTTPS_PROXY`
+- 引擎把字母逐一对齐到音素再切音节，**音节拼回去必须等于原词**（测试断言）
+- 表按**单词**建，短语在运行时按空格分组；含注释或整句的词条（如 `maths (=mathematics, math)`）不拆分、整体作一组，保证显示文字不丢
+- 专有名词按原文恢复大小写（`Chinese → Chi·nese`、`PE → P·E`）
+- 实测覆盖：2,771 个词头里 **2,660 个（96%）** 由 cmudict 对齐得出；词表里没有的 74 个词与对齐失败的 37 个词走元音组兜底
+
+## 第三方数据与许可
+
+| 来源 | 用途 | 许可 |
+| --- | --- | --- |
+| [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict) | 单词发音音素（音节拆分依据） | BSD 三条款式，允许再分发 |
+| 国家中小学智慧教育平台公开教学资料 | 教材词表 | 教学用途 |
+
+cmudict 的许可要求再分发时保留版权声明、条款与免责声明，因此其 LICENSE 原文随仓库保留在 `third-party/cmudict.LICENSE.txt`。
 
 ## 账号体系与数据同步
 
@@ -314,4 +340,4 @@ node scripts/generate-word-images.mjs # 补插画（可续跑，额度不足会�
 
 ## 内容说明
 
-本项目为家庭学习用途。教材词表来自国家中小学智慧教育平台的公开教学资料，仅包含单词与释义，未打包教材插图、课文或配套音频；教材封面为素材包原图，插画为 AI 生成的原创示意图。
+本项目为家庭学习用途。教材词表来自国家中小学智慧教育平台的公开教学资料，仅包含单词与释义，未打包教材插图、课文或配套音频；教材封面为素材包原图，插画为 AI 生成的原创示意图。音节拆分使用 CMU Pronouncing Dictionary 的发音音素（BSD 许可，见「第三方数据与许可」），不含教材原文内容。
