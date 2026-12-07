@@ -30,7 +30,7 @@ interface BuiltWord {
 
 interface BuiltBook {
   id: string
-  meta: { wordCount: number; unitCount: number }
+  meta: { wordCount: number; unitCount: number; cover: string }
   units: { unit: number; count: number }[]
   levels: { id: number; unit: number; title: string; subtitle: string }[]
   words: BuiltWord[]
@@ -38,6 +38,7 @@ interface BuiltBook {
 
 const index = JSON.parse(bookFiles['/public/data/textbooks/index.json'] as string) as {
   id: string
+  cover: string
   wordCount: number
   unitCount: number
 }[]
@@ -47,9 +48,9 @@ function loadBook(id: string): BuiltBook {
 }
 
 describe('教材构建产物', () => {
-  it('索引里有 180 本教材', () => {
-    expect(index).toHaveLength(180)
-    expect(new Set(index.map((item) => item.id)).size).toBe(180)
+  it('索引里有 184 本教材', () => {
+    expect(index).toHaveLength(184)
+    expect(new Set(index.map((item) => item.id)).size).toBe(184)
   })
 
   it('每本教材的词表文件都存在且词条数与索引一致', () => {
@@ -77,7 +78,9 @@ describe('教材构建产物', () => {
       for (const word of book.words) {
         expect(audioNames.has(word.audio), meta.id + '/' + word.id + ' 缺发音 ' + word.audio).toBe(true)
       }
-      expect(coverNames.has(meta.id.slice(0, 8).toLowerCase()), '缺封面 ' + meta.id).toBe(true)
+      // 封面文件名以 meta.cover 为准：平台教材用 id 前 8 位，导入教材可能用完整 id
+      const coverName = String(meta.cover || '').split('/').pop()!.replace(/\.jpg$/, '')
+      expect(coverName.length > 0 && coverNames.has(coverName), '缺封面 ' + meta.id).toBe(true)
     }
   })
 
