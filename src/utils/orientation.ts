@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react'
+import { useSyncExternalStore, useState } from 'react'
 
 /**
  * 屏幕方向适配（纯手动，不再自动跟随设备旋转）：
@@ -92,4 +92,16 @@ export function useEffectiveOrientation(): EffectiveOrientation {
 
 export function useOrientationMode(): OrientationMode {
   return useSyncExternalStore(subscribe, getOrientationMode, getOrientationMode)
+}
+
+/** 账号、搜索等自由文本输入：默认应用键盘，也允许切换到系统键盘输入中文和符号 */
+export function useTextInputKeyboard() {
+  const landscape = useEffectiveOrientation() !== 'portrait'
+  const [systemKeyboard, setSystemKeyboard] = useState(false)
+  return {
+    landscape,
+    systemKeyboard,
+    virtualKeyboard: landscape && !systemKeyboard,
+    setSystemKeyboard,
+  }
 }

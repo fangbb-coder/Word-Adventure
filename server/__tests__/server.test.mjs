@@ -9,7 +9,8 @@
  * 各用例用不同的 x-forwarded-for 隔离限速计数（直连时服务端会采信该头）。
  */
 import { spawn } from 'node:child_process'
-import { rmSync } from 'node:fs'
+import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { request as httpRequest } from 'node:http'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -33,6 +34,7 @@ beforeAll(async () => {
       HOST: '127.0.0.1',
       ADMIN_PASSWORD,
       CHILD_PASSWORD: '1234lebao',
+      WA_TEST_FAULT_DIR: DATA_DIR,
     },
     stdio: 'ignore',
   })
@@ -101,6 +103,45 @@ function makeData(marker) {
     settings: { pin: '1234', sound: true, reduceMotion: false, startUnit: 1, autoSpeak: true },
     lastResult: null,
     marker,
+  }
+}
+
+function usersOnDisk() {
+  return JSON.parse(readFileSync(join(DATA_DIR, 'users.json'), 'utf8')).users
+}
+
+function dataFileForUsername(username) {
+  const user = usersOnDisk().find((item) => item.username === username)
+  if (!user) throw new Error('测试用户不存在：' + username)
+  return join(DATA_DIR, 'data', user.id + '.json')
+}
+
+function faultFile(name) {
+  return join(DATA_DIR, name)
+}
+
+function rawRequest({ path: requestPath, method = 'GET', headers = {} }) {
+  return new Promise((resolve, reject) => {
+    const req = httpRequest(
+      { host: '127.0.0.1', port: PORT, path: requestPath, method, headers },
+      (response) => {
+        let body = ''
+        response.setEncoding('utf8')
+        response.on('data', (chunk) => { body += chunk })
+        response.on('end', () => resolve({ status: response.statusCode, body }))
+      },
+    )
+    req.on('error', reject)
+    req.end()
+  })
+}
+
+function dataHeaders(cookie, ip) {
+  return {
+    cookie,
+    'content-type': 'application/json',
+    'x-requested-with': 'word-adventure',
+    'x-forwarded-for': ip,
   }
 }
 
@@ -347,5 +388,170 @@ describe('教材设置', () => {
     const payload = await read.json()
     expect(payload.data.settings.textbookId).toBe('be6e00c8-0068-8453-927f-646f6f753a5a')
     expect(payload.data.settings.startUnit).toBe(3)
+  })
+})
+
+describe('畸形请求不会杀死服务进程', () => {
+  it('畸形 Cookie 与 Host 都返回正常 HTTP 响应', async () => {
+    const session = await rawRequest({ path: '/api/session', headers: { cookie: 'wa_session=%' } })
+    expect(session.status).toBe(200)
+    expect(JSON.parse(session.body).authorized).toBe(false)
+
+    const health = await rawRequest({ path: '/api/health', headers: { host: '%' } })
+    expect(health.status).toBe(200)
+    expect(JSON.parse(health.body).ok).toBe(true)
+
+    const alive = await fetch(BASE + '/api/health')
+    expect(alive.status).toBe(200)
+  })
+})
+
+describe('账号并发与落盘失败', () => {
+  it('并发创建同名账号只有一个成功，users.json 中只有一条', async () => {
+    const ip = fakeIp(11)
+    const admin = await login('admin', ADMIN_PASSWORD, ip)
+    expect(admin.status).toBe(200)
+    const statuses = await Promise.all(
+      Array.from({ length: 8 }, () => createUser(admin.cookie, 'same_name', 'samepass123', ip)),
+    )
+    expect(statuses.filter((status) => status === 201)).toHaveLength(1)
+    expect(statuses.filter((status) => status === 409)).toHaveLength(7)
+    expect(usersOnDisk().filter((user) => user.username === 'same_name')).toHaveLength(1)
+  })
+
+  it('users.json 写失败时创建会回滚，故障移除后可重新创建', async () => {
+    const ip = fakeIp(12)
+    const admin = await login('admin', ADMIN_PASSWORD, ip)
+    expect(admin.status).toBe(200)
+    const fault = faultFile('users_write')
+    writeFileSync(fault, '1')
+    let failed
+    try {
+      failed = await createUser(admin.cookie, 'faultcreate', 'faultpass123', ip)
+    } finally {
+      rmSync(fault, { force: true })
+    }
+    expect(failed).toBe(500)
+    expect(usersOnDisk().some((user) => user.username === 'faultcreate')).toBe(false)
+    expect(await createUser(admin.cookie, 'faultcreate', 'faultpass123', ip)).toBe(201)
+  })
+
+  it('重置密码写失败时恢复旧密码哈希，不会返回假成功', async () => {
+    const ip = fakeIp(13)
+    const admin = await login('admin', ADMIN_PASSWORD, ip)
+    expect(admin.status).toBe(200)
+    expect(await createUser(admin.cookie, 'faultreset', 'oldpass123', ip)).toBe(201)
+
+    const fault = faultFile('users_write')
+    writeFileSync(fault, '1')
+    let resetStatus
+    try {
+      const response = await fetch(BASE + '/api/users/faultreset/password', {
+        method: 'POST',
+        headers: { cookie: admin.cookie, 'content-type': 'application/json', 'x-forwarded-for': ip },
+        body: JSON.stringify({ password: 'newpass123' }),
+      })
+      resetStatus = response.status
+    } finally {
+      rmSync(fault, { force: true })
+    }
+    expect(resetStatus).toBe(500)
+    expect((await login('faultreset', 'oldpass123', ip)).status).toBe(200)
+    expect((await login('faultreset', 'newpass123', ip)).status).toBe(401)
+  })
+
+  it('删除用户写失败时恢复账号，故障移除后可正常删除', async () => {
+    const ip = fakeIp(14)
+    const admin = await login('admin', ADMIN_PASSWORD, ip)
+    expect(admin.status).toBe(200)
+    expect(await createUser(admin.cookie, 'faultdelete', 'deletepass123', ip)).toBe(201)
+
+    const fault = faultFile('users_write')
+    writeFileSync(fault, '1')
+    let deleteStatus
+    try {
+      const response = await fetch(BASE + '/api/users/faultdelete', {
+        method: 'DELETE',
+        headers: { cookie: admin.cookie, 'x-forwarded-for': ip },
+      })
+      deleteStatus = response.status
+    } finally {
+      rmSync(fault, { force: true })
+    }
+    expect(deleteStatus).toBe(500)
+    expect(usersOnDisk().some((user) => user.username === 'faultdelete')).toBe(true)
+
+    const retry = await fetch(BASE + '/api/users/faultdelete', {
+      method: 'DELETE',
+      headers: { cookie: admin.cookie, 'x-forwarded-for': ip },
+    })
+    expect(retry.status).toBe(200)
+    expect(usersOnDisk().some((user) => user.username === 'faultdelete')).toBe(false)
+  })
+})
+
+describe('损坏学习数据保护', () => {
+  it('损坏 JSON 不会被当成空数据覆盖，也不会污染上一份好备份', async () => {
+    const ip = fakeIp(15)
+    const admin = await login('admin', ADMIN_PASSWORD, ip)
+    expect(admin.status).toBe(200)
+    expect(await createUser(admin.cookie, 'corruptuser', 'corruptpass123', ip)).toBe(201)
+    const session = await login('corruptuser', 'corruptpass123', ip)
+    expect(session.status).toBe(200)
+    const headers = dataHeaders(session.cookie, ip)
+
+    const first = await fetch(BASE + '/api/data', {
+      method: 'PUT', headers,
+      body: JSON.stringify({ data: makeData('good-1'), baseRevision: 0 }),
+    })
+    expect(first.status).toBe(200)
+    const second = await fetch(BASE + '/api/data', {
+      method: 'PUT', headers,
+      body: JSON.stringify({ data: makeData('good-2'), baseRevision: 1 }),
+    })
+    expect(second.status).toBe(200)
+
+    const file = dataFileForUsername('corruptuser')
+    const backupBefore = readFileSync(file + '.bak', 'utf8')
+    writeFileSync(file, '{bad json', 'utf8')
+
+    const put = await fetch(BASE + '/api/data', {
+      method: 'PUT', headers,
+      body: JSON.stringify({ data: makeData('attempt'), baseRevision: 2 }),
+    })
+    expect(put.status).toBe(500)
+    expect(readFileSync(file, 'utf8')).toBe('{bad json')
+    expect(readFileSync(file + '.bak', 'utf8')).toBe(backupBefore)
+    expect(existsSync(file + '.corrupt')).toBe(true)
+
+    const imported = await fetch(BASE + '/api/data/import', {
+      method: 'POST', headers,
+      body: JSON.stringify({ data: makeData('import-attempt') }),
+    })
+    expect(imported.status).toBe(500)
+    expect(readFileSync(file + '.bak', 'utf8')).toBe(backupBefore)
+  })
+})
+
+describe('导入备份的教材固定', () => {
+  it('lebao 通过 import 写入的教材设置同样会被纠正', async () => {
+    const ip = fakeIp(16)
+    const session = await login('lebao', '1234lebao', ip)
+    expect(session.status).toBe(200)
+    const headers = dataHeaders(session.cookie, ip)
+    const data = makeData('import-locked')
+    data.settings.textbookId = 'some-other-book-id'
+    data.settings.startUnit = 12
+
+    const imported = await fetch(BASE + '/api/data/import', {
+      method: 'POST', headers,
+      body: JSON.stringify({ data }),
+    })
+    expect(imported.status).toBe(200)
+
+    const read = await fetch(BASE + '/api/data', { headers: { cookie: session.cookie } })
+    const payload = await read.json()
+    expect(payload.data.settings.textbookId).toBeUndefined()
+    expect(payload.data.settings.startUnit).toBe(6)
   })
 })

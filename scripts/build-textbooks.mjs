@@ -29,6 +29,8 @@ import { existsSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
+import { planBookIds } from './lib/textbook-ids.mjs'
+import { atomicWriteJson } from './lib/qc-common.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const argIndex = process.argv.indexOf('--material')
@@ -39,6 +41,10 @@ const OUT_DATA = join(ROOT, 'public/data/textbooks')
 const OUT_COVER = join(ROOT, 'public/assets/textbooks')
 const WORDS_DIR = join(ROOT, 'public/assets/words')
 const WORDS_GEN_DIR = join(ROOT, 'public/assets/words-gen')
+const ID_REPORT_FILE = join(ROOT, 'scripts/reports/textbook-id-diff.json')
+const ID_HISTORY_FILE = join(ROOT, 'scripts/reports/textbook-id-history.json')
+const ALLOW_ID_DRIFT = process.argv.includes('--allow-id-drift')
+const CHECK_IDS_ONLY = process.argv.includes('--check-ids')
 
 /** 默认教材：人教版（主编：吴欣）四年级上册 —— 应用现有词库即出自此册 */
 const DEFAULT_BOOK_ID = 'be6e00c8-0068-8453-927f-646f6f753a5a'
@@ -178,6 +184,11 @@ function difficultyOf(word) {
   return 4
 }
 
+async function readOptionalJson(file) {
+  if (!existsSync(file)) return null
+  return JSON.parse(await readFile(file, 'utf8'))
+}
+
 async function main() {
   const books = JSON.parse(await readFile(join(MATERIAL_DIR, 'books.json'), 'utf8'))
   const legacy = await readLegacyBook()
@@ -186,6 +197,79 @@ async function main() {
   }
   const bookFiles = await indexByBookFiles()
   const audioIndex = await buildAudioIndex()
+
+  // 先读完素材并完成全部 ID 分配。发现未确认漂移时，在写任何教材/封面前中止。
+  const sourceData = new Map()
+  const idPlans = new Map()
+  const idAudits = []
+  const idHistory = (await readOptionalJson(ID_HISTORY_FILE)) || { version: 1, books: {} }
+  let removedIdCount = 0
+  let addedIdCount = 0
+  let reusedIdCount = 0
+  for (const book of books) {
+    const id8 = String(book['教材ID']).slice(0, 8).toLowerCase()
+    const sourceFile = bookFiles.get(id8)
+    if (!sourceFile) continue
+    const data = JSON.parse(await readFile(join(MATERIAL_DIR, 'by_book', sourceFile), 'utf8'))
+    sourceData.set(book['教材ID'], data)
+    if (book['教材ID'] === DEFAULT_BOOK_ID) continue
+    const previous = await readOptionalJson(join(OUT_DATA, book['教材ID'] + '.json'))
+    const previousWords = Array.isArray(previous?.words) ? previous.words : []
+    const retired = idHistory.books?.[book['教材ID']] || {}
+    const plan = planBookIds({
+      entries: data['词条'] || [],
+      previousWords,
+      reservedIds: Object.keys(retired),
+      slugOf,
+      canonicalKey,
+    })
+    idPlans.set(book['教材ID'], plan)
+    removedIdCount += plan.removed.length
+    addedIdCount += plan.added.length
+    reusedIdCount += plan.reusedCount
+    idAudits.push({
+      bookId: book['教材ID'],
+      previousWordCount: previousWords.length,
+      reusedCount: plan.reusedCount,
+      addedCount: plan.added.length,
+      removedCount: plan.removed.length,
+      duplicateGroupCount: plan.duplicateGroups.length,
+      added: plan.added,
+      removed: plan.removed,
+      duplicateGroups: plan.duplicateGroups,
+    })
+  }
+  const idReport = {
+    version: 1,
+    generatedAt: new Date().toISOString(),
+    allowIdDrift: ALLOW_ID_DRIFT,
+    totals: {
+      books: idAudits.length,
+      reused: reusedIdCount,
+      added: addedIdCount,
+      removed: removedIdCount,
+    },
+    books: idAudits,
+  }
+  atomicWriteJson(ID_REPORT_FILE, idReport)
+  console.log('稳定 ID 预检：复用 ' + reusedIdCount + '，新增 ' + addedIdCount + '，退役 ' + removedIdCount)
+  if (removedIdCount > 0 && !ALLOW_ID_DRIFT) {
+    if (CHECK_IDS_ONLY) {
+      console.error('检测到 ' + removedIdCount + ' 个旧词条 ID 无法按业务键复用；详见 ' + ID_REPORT_FILE)
+      console.error('请核对释义/单元变化。确认这些 ID 应退役后，使用 --allow-id-drift 构建并记录墓碑。')
+      process.exitCode = 1
+      return
+    }
+    throw new Error(
+      '检测到 ' + removedIdCount + ' 个旧词条 ID 无法按业务键复用，已在写入前中止。' +
+      '请核对 scripts/reports/textbook-id-diff.json；确认后使用 --allow-id-drift。',
+    )
+  }
+  if (CHECK_IDS_ONLY) {
+    console.log('ID 检查完成，未生成教材或封面：' + ID_REPORT_FILE)
+    return
+  }
+
   await mkdir(OUT_DATA, { recursive: true })
   await mkdir(OUT_COVER, { recursive: true })
 
@@ -203,7 +287,8 @@ async function main() {
       missing++
       continue
     }
-    const data = JSON.parse(await readFile(join(MATERIAL_DIR, 'by_book', file), 'utf8'))
+    const data = sourceData.get(book['教材ID'])
+    if (!data) throw new Error('预检后缺少教材数据：' + book['教材ID'])
     const entries = data['词条'] || []
 
     // 按单元标准名分组，保持词表原始顺序
@@ -219,7 +304,7 @@ async function main() {
     }
 
     const isDefault = book['教材ID'] === DEFAULT_BOOK_ID
-    const usedIds = new Set()
+    const idPlan = isDefault ? null : idPlans.get(book['教材ID'])
     let words = []
     let levels = []
 
@@ -279,14 +364,8 @@ async function main() {
           }
           const entry = unit.words[i]
           const head = String(entry['英文']).trim()
-          const base = slugOf(head)
-          let id = base
-          let n = 2
-          while (usedIds.has(id)) {
-            id = base + '-' + n
-            n += 1
-          }
-          usedIds.add(id)
+          const id = idPlan.idByEntry.get(entry)
+          if (!id) throw new Error('词条缺少稳定 ID 分配：' + head)
           const canonical = canonicalKey(head)
           const audio = audioIndex.get(canonical) || ''
           const image = findImage(id, canonical)
@@ -369,6 +448,26 @@ async function main() {
   }
 
   await writeFile(join(OUT_DATA, 'index.json'), JSON.stringify(index))
+
+  if (ALLOW_ID_DRIFT && removedIdCount > 0) {
+    idHistory.version = 1
+    if (!idHistory.books) idHistory.books = {}
+    const retiredAt = new Date().toISOString()
+    for (const audit of idAudits) {
+      if (!audit.removed.length) continue
+      if (!idHistory.books[audit.bookId]) idHistory.books[audit.bookId] = {}
+      for (const item of audit.removed) {
+        idHistory.books[audit.bookId][item.id] = {
+          key: item.key,
+          word: item.word,
+          meaning: item.meaning,
+          retiredAt,
+        }
+      }
+    }
+    atomicWriteJson(ID_HISTORY_FILE, idHistory)
+    console.log('已记录 ' + removedIdCount + ' 个退役 ID 墓碑：' + ID_HISTORY_FILE)
+  }
   console.log('教材数：' + index.length + '（缺 by_book 文件 ' + missing + ' 本）')
   console.log('索引写入：' + join(OUT_DATA, 'index.json'))
   console.log('词表写入：' + OUT_DATA)

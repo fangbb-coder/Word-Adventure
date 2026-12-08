@@ -14,9 +14,10 @@ dist-ssr
 *.local.*
 *.tar.gz
 
-# 环境变量（含服务器共享密钥），禁止入库
+# 环境变量（含服务器共享密钥），禁止入库；仅放行不含真实凭据的模板
 .env
 .env.*
+!.env.example
 
 # 交接文档含服务器与账号信息，仅本地保留
 HANDOFF.local.md
@@ -34,8 +35,18 @@ HANDOFF.local.md
 
 # 插画质检运行时状态（认领文件/分片判读记录/隔离备份）
 data/.claims/
+data/.ocr-args*.json
+data/.vision-args*.json
+data/.test-url.txt
+data/.agnes-models.json
+data/.scnet-models.json
 data/qc-shard-*.jsonl
+data/qc-shard-*.report.json
+data/qc-run-summary.json
 data/quarantine-text/
+
+# 教材稳定 ID 预检报告每次构建都会重新生成；历史墓碑文件仍需跟踪
+scripts/reports/textbook-id-diff.json
 
 # 本地探测产物与临时文件
 data/_*

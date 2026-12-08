@@ -68,3 +68,48 @@ describe('parseWordCsv', () => {
     expect(result.words).toEqual([{ word: 'doctor', meaning: '医生; 主任', phonetic: undefined }])
   })
 })
+
+
+describe('引号与列数边界', () => {
+  it('引号内的换行不会被截断成两行', () => {
+    const result = parseWordCsv('doctor,"医生\n（也可作动词）",/ˈdɒktə(r)/')
+    expect(result.words).toEqual([
+      { word: 'doctor', meaning: '医生\n（也可作动词）', phonetic: '/ˈdɒktə(r)/' },
+    ])
+    expect(result.errors).toHaveLength(0)
+  })
+
+  it('引号内的逗号不会被当成分隔符', () => {
+    const result = parseWordCsv('doctor,"医生, 博士"')
+    expect(result.words[0].meaning).toBe('医生, 博士')
+  })
+
+  it('转义引号还原成一个引号', () => {
+    const result = parseWordCsv('doctor,"医生 ""医生"""')
+    expect(result.words[0].meaning).toBe('医生 "医生"')
+  })
+
+  it('引号没有闭合时报错并给出行号', () => {
+    const result = parseWordCsv('doctor,医生\nnurse,"护士')
+    expect(result.words.map((word) => word.word)).toEqual(['doctor'])
+    expect(result.errors).toEqual([{ line: 2, message: '引号没有闭合，请检查这一行的引号' }])
+  })
+
+  it('列数超过 3 列时报错并给出行号', () => {
+    const result = parseWordCsv('doctor,医生,/dɒk/,多余')
+    expect(result.words).toHaveLength(0)
+    expect(result.errors[0].line).toBe(1)
+    expect(result.errors[0].message).toContain('列数超出 3 列')
+  })
+
+  it('CRLF 换行与引号内换行可以同时出现', () => {
+    const result = parseWordCsv('word,meaning\r\ndoctor,"医生\n博士"\r\nnurse,护士\r\n')
+    expect(result.words.map((word) => word.word)).toEqual(['doctor', 'nurse'])
+    expect(result.words[0].meaning).toBe('医生\n博士')
+  })
+
+  it('多行引号字段之后的行号仍然正确', () => {
+    const result = parseWordCsv('doctor,"医生\n博士"\nnurse')
+    expect(result.errors).toEqual([{ line: 3, message: '缺少中文释义：nurse' }])
+  })
+})

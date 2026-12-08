@@ -36,10 +36,10 @@ export function isSyllableTableReady(): boolean {
   return table !== null && Object.keys(table).length > 0
 }
 
-/** 加载音节表（只执行一次）。 */
+/** 加载音节表；成功结果只加载一次，失败结果不缓存，下次调用可以重试。 */
 export function loadSyllables(): Promise<SyllableTable> {
   if (pending) return pending
-  pending = (async () => {
+  const task = (async () => {
     try {
       const response = await fetch('/data/syllables.json')
       if (!response.ok) return EMPTY
@@ -52,7 +52,12 @@ export function loadSyllables(): Promise<SyllableTable> {
       return EMPTY
     }
   })()
-  return pending
+  pending = task
+  void task.then((result) => {
+    // 网络失败或服务端异常时不要把空表钉死，否则本页面生命周期内再也拉不到音节表
+    if (pending === task && Object.keys(result).length === 0) pending = null
+  })
+  return task
 }
 
 /** 把词条文本拆成音节分组（每个单词一组）。 */
@@ -67,10 +72,20 @@ export function syllableGroupsFor(text: string, source: SyllableTable = getSylla
   return groups
 }
 
+/**
+ * 还原原词的撇号写法：查找表里统一存直撇号，
+ * 原词用弯撇号时输出也要用弯撇号，否则界面上撇号会悄悄变样。
+ */
+function applyApostropheStyle(syllables: string[], original: string): string[] {
+  if (!original.includes('\u2019')) return syllables
+  return syllables.map((item) => item.replace(/'/g, '\u2019'))
+}
+
 function groupsForPart(part: string, source: SyllableTable): string[][] {
   const whole = source[segmentKey(part)]
-  if (whole && whole.length && whole.join('').toLowerCase() === part.toLowerCase()) {
-    return [restoreCase(whole, part)]
+  // 两边都按查找表口径归一（大小写 + 弯撇号）后再比，避免撇号写法不同导致整词命中失败
+  if (whole && whole.length && segmentKey(whole.join('')) === segmentKey(part)) {
+    return [applyApostropheStyle(restoreCase(whole, part), part)]
   }
   const chunks = part.split('-')
   const groups: string[][] = []
@@ -83,7 +98,7 @@ function groupsForPart(part: string, source: SyllableTable): string[][] {
       const last = groups[groups.length - 1]
       last[last.length - 1] += '-'
     }
-    groups.push(restoreCase(syllables, chunk))
+    groups.push(applyApostropheStyle(restoreCase(syllables, chunk), chunk))
   }
   return groups
 }

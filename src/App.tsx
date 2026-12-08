@@ -41,6 +41,8 @@ export default function App() {
   const effectiveOrientation = useEffectiveOrientation()
   const [auth, setAuth] = useState<AuthState>({ status: 'checking' })
   const syncStatus = useGame((state) => state.syncStatus)
+  const textbookId = useGame((state) => state.settings.textbookId)
+  const selectTextbook = useTextbook((state) => state.selectTextbook)
 
   useEffect(() => {
     document.documentElement.dataset.orientation = effectiveOrientation
@@ -55,31 +57,14 @@ export default function App() {
     if (offline) {
       // 离线时只有本地数据可用，直接标记已同步，避免家长中心一直卡在「正在同步」
       useGame.setState({ syncStatus: 'offline', hydrated: true })
-      void restoreTextbook()
       guideNewUserToParent(user)
       return
     }
     void useGame.getState()
       .pullFromServer()
-      .then(() => {
-        void restoreTextbook()
-        guideNewUserToParent(user)
-      })
+      .then(() => guideNewUserToParent(user))
   }
 
-  /**
-   * 按账号已保存的教材设置加载词库。
-   * 缺省教材就是内置词库，无需请求；换过教材的账号才会去取对应词表。
-   */
-  async function restoreTextbook() {
-    const id = useGame.getState().settings.textbookId ?? DEFAULT_TEXTBOOK_ID
-    await useTextbook.getState().selectTextbook(id)
-    // 教材加载失败：回退到默认教材，保证孩子还能继续学习；
-    // 设置里的教材选择保持原样，网络恢复后首页可以一键重试
-    if (useTextbook.getState().error) {
-      await useTextbook.getState().selectTextbook(DEFAULT_TEXTBOOK_ID)
-    }
-  }
 
   /**
    * 新账号引导：刚创建、还没设过家长密码、也没有学习数据的账号，
@@ -135,6 +120,24 @@ export default function App() {
       setAuth({ status: 'anonymous', offline: false })
     }
   }, [syncStatus, auth.status])
+
+  // 教材词库始终跟随当前账号设置：首次登录、远端采纳新设置、导入或清零后都会触发。
+  // 加载失败只回退实际词库，不改学习设置；首页仍保留“重试加载”入口。
+  const authReady = auth.status === 'ready'
+  const authUsername = authReady ? auth.user.username : ''
+  const authAdmin = authReady && auth.user.role === 'admin'
+  useEffect(() => {
+    if (!authReady || authAdmin || !authUsername) return
+    let active = true
+    const wanted = textbookId ?? DEFAULT_TEXTBOOK_ID
+    void (async () => {
+      const result = await selectTextbook(wanted)
+      if (result === 'error' && active) await selectTextbook(DEFAULT_TEXTBOOK_ID)
+    })()
+    return () => {
+      active = false
+    }
+  }, [authAdmin, authReady, authUsername, selectTextbook, textbookId])
 
   // 回到前台时拉取服务器数据，实现换设备同步（仅在已登录时）
   useEffect(() => {

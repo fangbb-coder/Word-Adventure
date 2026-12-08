@@ -32,7 +32,9 @@ export function isLevelUnlocked(
 ): boolean {
   const ordered = orderedLevels(data.settings.startUnit, levels, unitCount)
   const index = ordered.findIndex((level) => level.id === levelId)
-  if (index <= 0) return true
+  // 未知关卡不能算已解锁：否则拼错 id 或传入已下线的关卡都会直接放行
+  if (index < 0) return false
+  if (index === 0) return true
   return Boolean(data.levelClears[String(ordered[index - 1].id)])
 }
 

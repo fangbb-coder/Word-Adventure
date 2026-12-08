@@ -5,6 +5,7 @@ export const SCHEMA_VERSION = 1
 const LEGACY_STORAGE_KEY = 'word-adventure:data'
 const LEGACY_OWNER_USERNAME = 'lebao'
 const USER_STORAGE_PREFIX = 'word-adventure:data:'
+const SYNC_META_PREFIX = 'word-adventure:sync-meta:'
 /** 当前登录用户；未登录时不读写任何学习数据，避免串号 */
 let activeUser = ''
 
@@ -316,6 +317,25 @@ export function normalizeData(raw: unknown): GameData {
   return merged
 }
 
+/** 服务端固定使用默认教材的账号：与 server.mjs 的 CHILD_USERNAME 默认值保持一致 */
+export const LOCKED_TEXTBOOK_USERNAME = 'lebao'
+
+/**
+ * 导入备份时生成唯一一份待恢复数据：服务端与本地都使用它。
+ * - 先规范化，保证能通过服务端校验；
+ * - 家长中心密码一律清除，导入后必须重新设置；
+ * - 固定教材账号按服务端同一规则纠正，避免本地与服务器存下两套教材设置。
+ */
+export function sanitizeImportedData(raw: unknown, username: string): GameData {
+  const fresh = normalizeData(raw)
+  const settings = { ...fresh.settings, pin: '', parentPinSet: false }
+  if (username === LOCKED_TEXTBOOK_USERNAME) {
+    delete settings.textbookId
+    settings.startUnit = Math.min(6, Math.max(1, Math.round(settings.startUnit)))
+  }
+  return { ...fresh, settings }
+}
+
 export function loadData(): GameData {
   if (typeof window === 'undefined' || !activeUser) return createDefaultData()
   try {
@@ -340,6 +360,65 @@ export function saveData(data: GameData): void {
 export function clearData(): void {
   if (typeof window === 'undefined' || !activeUser) return
   window.localStorage.removeItem(userStorageKey(activeUser))
+  window.localStorage.removeItem(syncMetaKey(activeUser))
+}
+
+export interface LocalSyncMeta {
+  /** 每次本地修改递增，用于判断异步 push 期间是否又产生了新改动 */
+  seq: number
+  /** true=有未上传修改；false=已确认与服务端一致；null=旧版本没有记录，按未知处理 */
+  dirty: boolean | null
+  /** 用户显式清零/切换教材：同步时必须覆盖远端，不能用合并把旧进度复活 */
+  forceOverwrite: boolean
+}
+
+function syncMetaKey(username: string): string {
+  return `${SYNC_META_PREFIX}${username}`
+}
+
+export function readLocalSyncMeta(): LocalSyncMeta {
+  const fallback: LocalSyncMeta = { seq: 0, dirty: null, forceOverwrite: false }
+  if (typeof window === 'undefined' || !activeUser) return fallback
+  try {
+    const raw = window.localStorage.getItem(syncMetaKey(activeUser))
+    if (!raw) return fallback
+    const parsed = JSON.parse(raw) as Partial<LocalSyncMeta>
+    return {
+      seq: Number.isFinite(parsed.seq) ? Math.max(0, Math.floor(Number(parsed.seq))) : 0,
+      dirty: typeof parsed.dirty === 'boolean' ? parsed.dirty : null,
+      forceOverwrite: parsed.forceOverwrite === true,
+    }
+  } catch {
+    return fallback
+  }
+}
+
+function writeLocalSyncMeta(meta: LocalSyncMeta): void {
+  if (typeof window === 'undefined' || !activeUser) return
+  try {
+    window.localStorage.setItem(syncMetaKey(activeUser), JSON.stringify(meta))
+  } catch (error) {
+    console.warn('保存同步状态失败', error)
+  }
+}
+
+/** 记录一次本地修改；返回修改序号，供 push 成功后按序清除 dirty */
+export function noteLocalMutation(options: { forceOverwrite?: boolean } = {}): number {
+  const current = readLocalSyncMeta()
+  const next: LocalSyncMeta = {
+    seq: current.seq + 1,
+    dirty: true,
+    forceOverwrite: current.forceOverwrite || options.forceOverwrite === true,
+  }
+  writeLocalSyncMeta(next)
+  return next.seq
+}
+
+/** 只有序号仍一致时才清除 dirty，避免清掉 push 进行中新增的修改 */
+export function markLocalClean(seq?: number): void {
+  const current = readLocalSyncMeta()
+  if (seq !== undefined && seq !== current.seq) return
+  writeLocalSyncMeta({ ...current, dirty: false, forceOverwrite: false })
 }
 
 function userStorageKey(username: string): string {

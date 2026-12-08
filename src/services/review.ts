@@ -46,8 +46,11 @@ export function sortByReviewUrgency<T extends { id: string }>(
   return [...words].sort((a, b) => {
     const pa = progress[a.id]
     const pb = progress[b.id]
-    const dueDiff = dueTime(pa) - dueTime(pb)
-    if (dueDiff !== 0) return dueDiff
+    // 两个都没有到期时间时 dueTime 都是 -Infinity，相减得到 NaN，
+    // 直接比较大小才能落到「错得多的在前」这一档。
+    const dueA = dueTime(pa)
+    const dueB = dueTime(pb)
+    if (dueA !== dueB) return dueA < dueB ? -1 : 1
     return (pb?.incorrectCount ?? 0) - (pa?.incorrectCount ?? 0)
   })
 }

@@ -1,6 +1,18 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { validateData } from '../../server/validate.mjs'
-import { createDefaultData, normalizeData, SCHEMA_VERSION, todayString } from './storage'
+import {
+  clearData,
+  clearStorageUser,
+  createDefaultData,
+  markLocalClean,
+  normalizeData,
+  noteLocalMutation,
+  readLocalSyncMeta,
+  sanitizeImportedData,
+  SCHEMA_VERSION,
+  setStorageUser,
+  todayString,
+} from './storage'
 
 /** 构造一份"被污染"的本地数据：字段类型异常、缺字段、超长 */
 function dirtyData(): Record<string, unknown> {
@@ -124,5 +136,103 @@ describe('教材设置', () => {
     const data = normalizeData({ settings: { startUnit: 12 } })
     expect(data.settings.startUnit).toBe(12)
     expect(validateData({ ...data, updatedAt: new Date().toISOString() })).toBe(true)
+  })
+})
+
+
+describe('导入数据清洗', () => {
+  it('家长中心密码一律清除', () => {
+    const restored = sanitizeImportedData(
+      { ...createDefaultData(), settings: { pin: '4321', parentPinSet: true, startUnit: 2 } },
+      'kid',
+    )
+    expect(restored.settings.pin).toBe('')
+    expect(restored.settings.parentPinSet).toBe(false)
+  })
+
+  it('lebao 账号导入时教材被纠正为默认册，起始单元夹到 1-6', () => {
+    const restored = sanitizeImportedData(
+      {
+        ...createDefaultData(),
+        settings: {
+          pin: '',
+          parentPinSet: false,
+          startUnit: 12,
+          textbookId: 'be6e00c8-0068-8453-927f-646f6f753a5a',
+        },
+      },
+      'lebao',
+    )
+    expect('textbookId' in restored.settings).toBe(false)
+    expect(restored.settings.startUnit).toBe(6)
+  })
+
+  it('其他账号导入时保留教材设置', () => {
+    const restored = sanitizeImportedData(
+      {
+        ...createDefaultData(),
+        settings: {
+          pin: '',
+          parentPinSet: false,
+          startUnit: 12,
+          textbookId: 'be6e00c8-0068-8453-927f-646f6f753a5a',
+        },
+      },
+      'kid',
+    )
+    expect(restored.settings.textbookId).toBe('be6e00c8-0068-8453-927f-646f6f753a5a')
+    expect(restored.settings.startUnit).toBe(12)
+  })
+
+  it('清洗后的数据能通过服务端校验', () => {
+    const restored = sanitizeImportedData(
+      { ...createDefaultData(), updatedAt: new Date().toISOString() },
+      'kid',
+    )
+    expect(validateData(restored)).toBe(true)
+  })
+})
+
+describe('本地同步元数据', () => {
+  beforeEach(() => {
+    localStorage.clear()
+    setStorageUser('kid')
+  })
+
+  afterEach(() => {
+    clearStorageUser()
+  })
+
+  it('没有记录时 dirty 为未知（null），不当作已同步', () => {
+    expect(readLocalSyncMeta()).toEqual({ seq: 0, dirty: null, forceOverwrite: false })
+  })
+
+  it('每次本地修改递增序号并标记未上传', () => {
+    const first = noteLocalMutation()
+    const second = noteLocalMutation()
+    expect(second).toBe(first + 1)
+    expect(readLocalSyncMeta()).toEqual({ seq: second, dirty: true, forceOverwrite: false })
+  })
+
+  it('序号不一致时不清除未上传标记', () => {
+    const first = noteLocalMutation()
+    noteLocalMutation()
+    markLocalClean(first)
+    expect(readLocalSyncMeta().dirty).toBe(true)
+    markLocalClean()
+    expect(readLocalSyncMeta().dirty).toBe(false)
+  })
+
+  it('显式清零会置强制覆盖标记，成功同步后才清除', () => {
+    const seq = noteLocalMutation({ forceOverwrite: true })
+    expect(readLocalSyncMeta().forceOverwrite).toBe(true)
+    markLocalClean(seq)
+    expect(readLocalSyncMeta()).toEqual({ seq, dirty: false, forceOverwrite: false })
+  })
+
+  it('clearData 同时删除同步元数据', () => {
+    noteLocalMutation()
+    clearData()
+    expect(readLocalSyncMeta()).toEqual({ seq: 0, dirty: null, forceOverwrite: false })
   })
 })

@@ -7,7 +7,16 @@ import { DEFAULT_TEXTBOOK_ID } from '../data/textbooks'
 import { logout } from '../services/auth'
 import { PIN_FORMAT_ERROR, PIN_LENGTH, isParentPinSet, isValidNewPin } from '../services/parentPin'
 import { speakWord } from '../services/speech'
-import { SCHEMA_VERSION, clearStorageUser, loadData, normalizeData, saveData, todayString } from '../services/storage'
+import {
+  SCHEMA_VERSION,
+  clearStorageUser,
+  loadData,
+  markLocalClean,
+  readLocalSyncMeta,
+  sanitizeImportedData,
+  saveData,
+  todayString,
+} from '../services/storage'
 import { countReviewTargets } from '../services/review'
 import { cancelPush, fetchRemote, importRemote } from '../services/sync'
 import { useGame } from '../store/gameStore'
@@ -60,19 +69,31 @@ export default function ParentPage({ user }: { user: SessionUser }) {
   }
 
   const stats = useMemo(() => {
+    // 统计口径限定在当前教材：自定义词表的进度不进分子，避免比例超过分母
+    const textbookIds = new Set(textbook.words.map((word) => word.id))
     const progressList = Object.values(game.wordProgress)
-    const correct = progressList.reduce((sum, item) => sum + item.correctCount, 0)
-    const incorrect = progressList.reduce((sum, item) => sum + item.incorrectCount, 0)
+    const inTextbook = progressList.filter((item) => textbookIds.has(item.wordId))
+    const correct = inTextbook.reduce((sum, item) => sum + item.correctCount, 0)
+    const incorrect = inTextbook.reduce((sum, item) => sum + item.incorrectCount, 0)
     const attempts = correct + incorrect
     // 与首页、闯关计划同一口径：艾宾浩斯到期 + 曾经答错过
     const due = countReviewTargets(textbook.words, game.wordProgress)
-    const topWrong = progressList
+    const topWrong = inTextbook
       .filter((item) => item.incorrectCount > 0)
       .sort((a, b) => b.incorrectCount - a.incorrectCount)
       .slice(0, 10)
       .map((item) => ({ id: item.wordId, count: item.incorrectCount }))
-    return { correct, incorrect, attempts, due, topWrong }
-  }, [game.wordProgress, textbook.words])
+    return {
+      correct,
+      incorrect,
+      attempts,
+      due,
+      topWrong,
+      learnedInTextbook: inTextbook.length,
+      learnedCustom: progressList.length - inTextbook.length,
+      wrongInTextbook: game.wrongBook.filter((id) => textbookIds.has(id)).length,
+    }
+  }, [game.wordProgress, game.wrongBook, textbook.words])
 
   /**
    * 近 7 天的日期基准：进入页面时取一次。
@@ -90,8 +111,16 @@ export default function ParentPage({ user }: { user: SessionUser }) {
   })
 
   /** 近 7 天每天练习过的单词数，用于学习曲线柱状图 */
+  /**
+   * 近 7 天每天练习过的单词数。
+   * 现有数据只保存每词最后一次练习时间，无法还原一天多次或跨多天的真实次数；
+   * 这里只保证口径正确（当前教材），不把它当成真实学习时长。
+   */
   const weekly = useMemo(() => {
-    const progressList = Object.values(game.wordProgress)
+    const textbookIds = new Set(textbook.words.map((word) => word.id))
+    const progressList = Object.values(game.wordProgress).filter((item) =>
+      textbookIds.has(item.wordId),
+    )
     return weekDays.map((day) => ({
       date: day.str,
       label: day.label,
@@ -99,7 +128,7 @@ export default function ParentPage({ user }: { user: SessionUser }) {
         (item) => item.lastPracticedAt && item.lastPracticedAt.slice(0, 10) === day.str,
       ).length,
     }))
-  }, [game.wordProgress, weekDays])
+  }, [game.wordProgress, textbook.words, weekDays])
 
   /** 用已设置的密码进入家长中心 */
   function tryUnlock() {
@@ -192,23 +221,24 @@ export default function ParentPage({ user }: { user: SessionUser }) {
         setBackupMessage('已取消导入')
         return
       }
-      const result = await importRemote(data)
+      // 上传前生成唯一一份待恢复数据：服务器与本地使用同一份。
+      // 家长密码在这里就被清掉，不会随备份进入服务器；固定教材账号按服务端同一规则纠正。
+      const restored = sanitizeImportedData(data, user.username)
+      cancelPush()
+      const seqBeforeImport = readLocalSyncMeta().seq
+      const result = await importRemote(restored)
       if (result === 'ok') {
         // 备份里的 updatedAt 一般比本地旧：走 pullFromServer 会被判成「本地更新」，
         // 再把本地数据推回服务器，把刚导入的备份覆盖掉。这里直接以导入的数据为准。
-        const fresh = normalizeData(data)
-        // 家长中心密码一律重置：备份里即使带着密码也不采纳，导入后必须重新设一个
-        const restored: GameData = {
-          ...fresh,
-          settings: { ...fresh.settings, pin: '', parentPinSet: false },
-        }
         cancelPush()
         saveData(restored)
+        // 服务器现在就是这份数据：仅当导入期间没有新的本地修改时才标记为已同步
+        markLocalClean(seqBeforeImport)
         useGame.setState({ ...restored, syncStatus: 'synced' })
         // 教材与起始单元跟着备份一起恢复：重新加载对应词库，进度才对得上
-        const target = fresh.settings.textbookId ?? DEFAULT_TEXTBOOK_ID
-        await useTextbook.getState().selectTextbook(target)
-        if (useTextbook.getState().error) {
+        const target = restored.settings.textbookId ?? DEFAULT_TEXTBOOK_ID
+        const targetResult = await useTextbook.getState().selectTextbook(target)
+        if (targetResult === 'error') {
           await useTextbook.getState().selectTextbook(DEFAULT_TEXTBOOK_ID)
           setBackupMessage('备份已导入，但备份里的教材已不存在，已回退到默认教材')
         } else {
@@ -233,35 +263,42 @@ export default function ParentPage({ user }: { user: SessionUser }) {
   }
 
   /** 清零全部数据并同步到服务器，然后回到首页重新开始 */
-  function handleReset() {
+  async function handleReset() {
     game.reset()
     setConfirmReset(false)
+    // 清零会把教材设置恢复成默认：词库必须一起切回默认册，
+    // 否则设置说默认教材、页面却还在用旧教材的词和关卡。
+    await useTextbook.getState().selectTextbook(DEFAULT_TEXTBOOK_ID)
     navigate('/', { replace: true })
   }
 
   /**
-   * 确认切换教材：先加载词库，再把教材与起始单元写入设置。
-   * 学习进度按词条 id 记录，不同教材的 id 体系不同，
-   * 因此切换时清空进度，避免旧教材的进度错误地套用到新教材上。
+   * 确认切换教材：先加载词库，成功后再一次性写入设置并清空旧教材进度。
+   * 加载失败时词库与设置都保持旧的一组，不会出现「设置已换、词库还是旧的」。
    */
   async function handleSelectTextbook(book: TextbookMeta, startUnit: number) {
     if (switching) return
     setSwitching(true)
-    // 先记下切换前的教材：进度按词条 id 记录，换教材后旧 id 的进度不再适用
-    const previousId = useTextbook.getState().textbook.id
-    await selectTextbook(book.id)
-    const current = useTextbook.getState()
-    if (current.error || current.textbook.id !== book.id) {
+    try {
+      // 先记下切换前的教材：进度按词条 id 记录，换教材后旧 id 的进度不再适用
+      const previousId = useTextbook.getState().textbook.id
+      const result = await selectTextbook(book.id)
+      if (result === 'stale') return
+      const current = useTextbook.getState()
+      if (result === 'error' || current.textbook.id !== book.id) {
+        window.alert('教材加载失败，请检查网络后重试')
+        return
+      }
+      if (previousId !== book.id) {
+        // 设置与进度清空在同一次本地修改里落盘，避免中间态被同步出去
+        game.switchTextbook(book.id, startUnit)
+      } else {
+        game.updateSettings({ startUnit })
+      }
+      window.alert('已切换到：' + book.version + '\n从 Unit ' + startUnit + ' 开始学习')
+    } finally {
       setSwitching(false)
-      window.alert('教材加载失败，请检查网络后重试')
-      return
     }
-    game.updateSettings({ textbookId: book.id, startUnit })
-    if (previousId !== book.id) {
-      game.resetProgress()
-    }
-    setSwitching(false)
-    window.alert('已切换到：' + book.version + '\n从 Unit ' + startUnit + ' 开始学习')
   }
 
   function parseInput() {
@@ -399,22 +436,26 @@ export default function ParentPage({ user }: { user: SessionUser }) {
       <section className="card mb-4 px-5 py-4">
         <h2 className="text-sm font-extrabold">学习概况</h2>
         <div className="mt-3 grid grid-cols-2 gap-2 text-center">
-          <Stat label="学过的单词" value={`${Object.keys(game.wordProgress).length} / ${textbook.words.length}`} />
+          <Stat label="学过的单词" value={`${stats.learnedInTextbook} / ${textbook.words.length}`} />
           <Stat label="今日待复习" value={`${stats.due}`} />
           <Stat
             label="累计正确率"
             value={stats.attempts ? `${Math.round((stats.correct / stats.attempts) * 100)}%` : '—'}
           />
-          <Stat label="错词本" value={`${game.wrongBook.length}`} />
+          <Stat label="错词本" value={`${stats.wrongInTextbook}`} />
         </div>
         <p className="mt-2 text-[11px] text-[var(--color-ink-soft)]">
-          累计作答 {stats.attempts} 次，答对 {stats.correct} 次，答错 {stats.incorrect} 次。
+          以上只统计当前教材：累计作答 {stats.attempts} 次，答对 {stats.correct} 次，答错 {stats.incorrect} 次。
+          {stats.learnedCustom > 0 && `自定义词表另学过 ${stats.learnedCustom} 个单词。`}
         </p>
       </section>
 
       <section className="card mb-4 px-5 py-4">
         <h2 className="text-sm font-extrabold">近 7 天学习曲线</h2>
         <WeeklyChart days={weekly} />
+        <p className="mt-1 text-[11px] text-[var(--color-ink-soft)]">
+          按每个单词最后一次练习的日期统计，只含当前教材；同一天多次练习不重复计数。
+        </p>
       </section>
 
       {stats.topWrong.length > 0 && (
@@ -741,7 +782,7 @@ export default function ParentPage({ user }: { user: SessionUser }) {
                 </button>
                 <button
                   type="button"
-                  onClick={handleReset}
+                  onClick={() => void handleReset()}
                   className="h-9 flex-1 rounded-xl bg-[#c0392b] text-xs font-bold text-white"
                 >
                   确认清零

@@ -1,16 +1,16 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import LandscapeKeyboard from '../components/LandscapeKeyboard'
+import LandscapeKeyboard, { SystemKeyboardSwitch } from '../components/LandscapeKeyboard'
 import { PageShell, TopBar } from '../components/Common'
 import { createUser, deleteUser, fetchUsers, resetUserPassword, type AccountUser } from '../services/auth'
 import type { SessionUser } from '../types'
-import { useEffectiveOrientation } from '../utils/orientation'
+import { useTextInputKeyboard } from '../utils/orientation'
 
 type Field = 'username' | 'password' | 'reset'
 
 export default function AdminPage({ user }: { user: SessionUser }) {
   const navigate = useNavigate()
-  const virtualKeyboard = useEffectiveOrientation() !== 'portrait'
+  const { landscape, virtualKeyboard, systemKeyboard, setSystemKeyboard } = useTextInputKeyboard()
   const [users, setUsers] = useState<AccountUser[]>([])
   const [listMessage, setListMessage] = useState('')
   const [username, setUsername] = useState('')
@@ -226,7 +226,10 @@ export default function AdminPage({ user }: { user: SessionUser }) {
           建议包含字母和数字，6-64 位（仅提示，不强制）。
         </p>
 
-        {virtualKeyboard && (
+        {landscape && (
+  <SystemKeyboardSwitch enabled={systemKeyboard} onChange={setSystemKeyboard} />
+)}
+{virtualKeyboard && (
           <LandscapeKeyboard
             allowCase
             onKey={(key) => applyInput(input + key)}

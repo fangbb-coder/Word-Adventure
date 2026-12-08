@@ -65,6 +65,12 @@ const MAX_SESSIONS = 200
 const USERNAME_PATTERN = /^[A-Za-z0-9_]{2,20}$/
 const PASSWORD_MIN = 6
 const PASSWORD_MAX = 64
+/** scrypt 消耗 CPU 和内存：全局只允许少量并发，避免登录扫描拖垮进程 */
+const SCRYPT_MAX_CONCURRENCY = Math.max(
+  1,
+  Math.min(8, Number(process.env.SCRYPT_MAX_CONCURRENCY) || 4),
+)
+const SCRYPT_MAX_QUEUE = 64
 
 /** 首次启动的默认账号，可用环境变量覆盖 */
 const ADMIN_USERNAME = process.env.ADMIN_USERNAME || 'admin'
@@ -105,6 +111,15 @@ const sessions = new Map()
 const loginFailures = new Map()
 
 let usersSaveChain = Promise.resolve()
+
+let userMutationChain = Promise.resolve()
+
+function withUserMutation(operation) {
+  const task = userMutationChain.catch(() => {}).then(operation)
+  // 锁链本身始终可继续：一次失败不能卡死后续账号操作
+  userMutationChain = task.catch(() => {})
+  return task
+}
 let writeChain = Promise.resolve()
 
 /* ------------------------------ 基础工具 ------------------------------ */
@@ -138,13 +153,45 @@ function json(response, status, payload, extraHeaders = {}) {
   response.end(body)
 }
 
+function httpError(status, message, code) {
+  return Object.assign(new Error(message), { status, code })
+}
+
+/** 仅回归测试启用：该目录下出现与故障同名的文件时，注入一次写失败 */
+const TEST_FAULT_DIR = process.env.WA_TEST_FAULT_DIR ?? ''
+
+async function maybeInjectFault(name) {
+  if (!TEST_FAULT_DIR) return
+  try {
+    await access(join(TEST_FAULT_DIR, name))
+  } catch (error) {
+    if (error?.code === 'ENOENT') return
+    throw error
+  }
+  throw new Error(`[test] injected fault: ${name}`)
+}
+
+function sendHttpError(response, error, fallbackMessage) {
+  const status = Number.isInteger(error?.status) ? error.status : 500
+  if (status >= 500) console.error(`[api] ${fallbackMessage}`, error)
+  const message = status >= 500 ? fallbackMessage : (error?.message ?? fallbackMessage)
+  json(response, status, { error: message, ...(error?.code ? { code: error.code } : {}) })
+}
+
 function readCookie(request, name) {
   const header = request.headers.cookie
   if (!header) return ''
   for (const part of header.split(';')) {
     const index = part.indexOf('=')
     if (index < 0) continue
-    if (part.slice(0, index).trim() === name) return decodeURIComponent(part.slice(index + 1).trim())
+    if (part.slice(0, index).trim() === name) {
+      try {
+        return decodeURIComponent(part.slice(index + 1).trim())
+      } catch {
+        // 畸形百分号编码按无效会话处理，不能让异常打断整个请求
+        return ''
+      }
+    }
   }
   return ''
 }
@@ -227,12 +274,44 @@ function clearLoginFailures(ip, username) {
 
 /* ------------------------------ 密码处理 ------------------------------ */
 
+let scryptActive = 0
+const scryptWaiters = []
+
+function acquireScrypt() {
+  if (scryptActive < SCRYPT_MAX_CONCURRENCY) {
+    scryptActive += 1
+    return Promise.resolve(releaseScrypt)
+  }
+  if (scryptWaiters.length >= SCRYPT_MAX_QUEUE) {
+    return Promise.reject(httpError(429, 'too many attempts', 'server-busy'))
+  }
+  return new Promise((resolve, reject) => {
+    scryptWaiters.push({ resolve, reject })
+  })
+}
+
+function releaseScrypt() {
+  const next = scryptWaiters.shift()
+  if (next) {
+    // 把当前执行槽直接交给下一个等待者，active 计数不变
+    next.resolve(releaseScrypt)
+    return
+  }
+  scryptActive = Math.max(0, scryptActive - 1)
+}
+
 async function hashPassword(password, salt = randomBytes(16).toString('hex')) {
-  const derived = await scryptAsync(password, salt, 64)
-  return { salt, passwordHash: derived.toString('hex') }
+  const release = await acquireScrypt()
+  try {
+    const derived = await scryptAsync(password, salt, 64)
+    return { salt, passwordHash: derived.toString('hex') }
+  } finally {
+    release()
+  }
 }
 
 async function verifyPassword(password, salt, passwordHash) {
+  const release = await acquireScrypt()
   try {
     // 盐/哈希缺失（用户名不存在）时用固定占位值，仍完整跑一次 scrypt，
     // 使「用户名不存在」与「密码错误」的响应时间无法区分
@@ -242,6 +321,8 @@ async function verifyPassword(password, salt, passwordHash) {
     return timingSafeEqual(derived, expected)
   } catch {
     return false
+  } finally {
+    release()
   }
 }
 
@@ -306,16 +387,18 @@ async function loadUsers() {
 
 function persistUsers() {
   const payload = JSON.stringify({ version: 1, users })
-  usersSaveChain = usersSaveChain
+  const task = usersSaveChain
     .catch(() => {})
     .then(async () => {
+      await maybeInjectFault('users_write')
       await mkdir(DATA_DIR, { recursive: true })
       const tmp = `${USERS_FILE}.${process.pid}.tmp`
       await writeFile(tmp, payload, 'utf8')
       await rename(tmp, USERS_FILE)
     })
-    .catch((error) => console.error('[api] 保存用户失败', error))
-  return usersSaveChain
+  // 链尾单独兜底，避免未处理 rejection 中断进程；原始 task 仍返回给调用方判断成败
+  usersSaveChain = task.catch((error) => console.error('[api] 保存用户失败', error))
+  return task
 }
 
 async function createDefaultUsers() {
@@ -426,15 +509,17 @@ let sessionSaveChain = Promise.resolve()
 
 function persistSessions() {
   const payload = JSON.stringify({ tokens: Object.fromEntries(sessions) })
-  sessionSaveChain = sessionSaveChain
+  const task = sessionSaveChain
     .catch(() => {})
     .then(async () => {
+      await maybeInjectFault('sessions_write')
       await mkdir(DATA_DIR, { recursive: true })
       const tmp = `${SESSIONS_FILE}.${process.pid}.tmp`
       await writeFile(tmp, payload, 'utf8')
       await rename(tmp, SESSIONS_FILE)
     })
-    .catch((error) => console.error('[api] 保存会话失败', error))
+  sessionSaveChain = task.catch((error) => console.error('[api] 保存会话失败', error))
+  return task
 }
 
 async function loadSessions() {
@@ -458,27 +543,55 @@ async function loadSessions() {
 /* ------------------------------ 学习数据读写 ------------------------------ */
 
 async function readState(userId) {
-  return readFile(dataFileFor(userId), 'utf8')
-    .then((raw) => {
-      const parsed = JSON.parse(raw)
-      if (!parsed || typeof parsed !== 'object' || !parsed.data) return null
-      return { data: parsed.data, revision: Number(parsed.revision) || 0 }
-    })
-    .catch((error) => {
-      if (error?.code === 'ENOENT') return null
-      throw error
-    })
+  const file = dataFileFor(userId)
+  let raw
+  try {
+    raw = await readFile(file, 'utf8')
+  } catch (error) {
+    if (error?.code === 'ENOENT') return null
+    throw error
+  }
+  try {
+    const parsed = JSON.parse(raw)
+    if (!parsed || typeof parsed !== 'object' || !parsed.data) {
+      throw new Error('学习数据文件结构不正确')
+    }
+    return { data: parsed.data, revision: Number(parsed.revision) || 0 }
+  } catch (error) {
+    // 损坏文件不能被当成「没有数据」静默覆盖；先保留一份证据，再让接口返回 500
+    try {
+      await copyFile(file, `${file}.corrupt`)
+    } catch (copyError) {
+      if (copyError?.code !== 'ENOENT') console.error('[api] 保留损坏数据副本失败', copyError)
+    }
+    throw error
+  }
 }
 
 async function saveState(userId, state) {
   await mkdir(USER_DATA_DIR, { recursive: true })
   const file = dataFileFor(userId)
-  // 覆盖前保留上一版，误写/投毒时可人工回滚
+  // 覆盖前保留上一版；但主文件已损坏时不能拿它顶掉最后一份好备份
   try {
-    await copyFile(file, `${file}.bak`)
+    const raw = await readFile(file, 'utf8')
+    let valid = false
+    try {
+      const previous = JSON.parse(raw)
+      valid = Boolean(previous && typeof previous === 'object' && previous.data)
+    } catch {
+      valid = false
+    }
+    if (valid) {
+      await copyFile(file, `${file}.bak`)
+    } else {
+      // 保留损坏证据，并跳过 .bak 覆盖，避免唯一的好备份被污染
+      await copyFile(file, `${file}.corrupt`)
+      console.error(`[api] 主数据文件结构异常，已保留证据并跳过备份覆盖：${file}`)
+    }
   } catch (error) {
     if (error?.code !== 'ENOENT') throw error
   }
+  await maybeInjectFault('state_write')
   const tmp = `${file}.${process.pid}.tmp`
   await writeFile(tmp, JSON.stringify(state), 'utf8')
   await rename(tmp, file)
@@ -486,8 +599,9 @@ async function saveState(userId, state) {
 
 /* ------------------------------ 路由 ------------------------------ */
 
-const server = createServer(async (request, response) => {
-  const url = new URL(request.url ?? '/', `http://${request.headers.host ?? 'localhost'}`)
+async function handleRequest(request, response) {
+  // 固定 base：不信任 Host，也避免畸形 Host 让 URL 解析抛出未捕获异常
+  const url = new URL(request.url ?? '/', 'http://127.0.0.1')
   const path = url.pathname
   const ip = clientIp(request)
 
@@ -522,7 +636,16 @@ const server = createServer(async (request, response) => {
     }
     const user = findUserByName(username)
     // 用户不存在时同样走一次 scrypt（占位），消除用响应时间枚举用户名的可能
-    const ok = await verifyPassword(password, user?.salt, user?.passwordHash)
+    let ok = false
+    try {
+      ok = await verifyPassword(password, user?.salt, user?.passwordHash)
+    } catch (error) {
+      if (error?.status === 429) {
+        json(response, 429, { error: 'too many attempts', code: 'server-busy' })
+        return
+      }
+      throw error
+    }
     if (!user || !ok) {
       registerLoginFailure(ip, username)
       console.warn(`[api] 登录失败 username=${username || '(空)'} ip=${ip}`)
@@ -623,17 +746,32 @@ const server = createServer(async (request, response) => {
         json(response, 409, { error: 'username exists', code: 'username-exists' })
         return
       }
-      const user = {
-        id: randomBytes(8).toString('hex'),
-        username,
-        role: 'user',
-        createdAt: new Date().toISOString(),
-        ...(await hashPassword(password)),
+      try {
+        const created = await withUserMutation(async () => {
+          // 进入账号锁后重新查重；哈希期间不会有另一个创建请求插队
+          if (findUserByName(username)) throw httpError(409, 'username exists', 'username-exists')
+          const candidate = {
+            id: randomBytes(8).toString('hex'),
+            username,
+            role: 'user',
+            createdAt: new Date().toISOString(),
+            ...(await hashPassword(password)),
+          }
+          if (findUserByName(username)) throw httpError(409, 'username exists', 'username-exists')
+          users.push(candidate)
+          try {
+            await persistUsers()
+          } catch (error) {
+            users = users.filter((item) => item.id !== candidate.id)
+            throw error
+          }
+          return candidate
+        })
+        console.log(`[api] 管理员 ${session.user.username} 创建用户 ${username}`)
+        json(response, 201, { ok: true, user: publicUser(created) })
+      } catch (error) {
+        sendHttpError(response, error, 'create user failed')
       }
-      users.push(user)
-      await persistUsers()
-      console.log(`[api] 管理员 ${session.user.username} 创建用户 ${username}`)
-      json(response, 201, { ok: true, user: publicUser(user) })
       return
     }
 
@@ -679,24 +817,40 @@ const server = createServer(async (request, response) => {
         json(response, 400, { error: 'invalid password', code: 'invalid-password' })
         return
       }
-      const hashed = await hashPassword(newPassword)
-      target.salt = hashed.salt
-      target.passwordHash = hashed.passwordHash
-      await persistUsers()
-      // 改密码即视为凭据轮换：作废该账号的全部旧会话，
-      // 否则旧 Cookie 在 180 天有效期内仍能继续读写学习数据
-      let revoked = 0
-      for (const [token, record] of sessions) {
-        if (record.userId === target.id) {
-          sessions.delete(token)
-          revoked += 1
-        }
+      try {
+        await withUserMutation(async () => {
+          const current = findUserByName(targetName)
+          if (!current) throw httpError(404, 'user not found', 'user-not-found')
+          const previousSalt = current.salt
+          const previousHash = current.passwordHash
+          const hashed = await hashPassword(newPassword)
+          current.salt = hashed.salt
+          current.passwordHash = hashed.passwordHash
+          try {
+            await persistUsers()
+          } catch (error) {
+            current.salt = previousSalt
+            current.passwordHash = previousHash
+            throw error
+          }
+          // 改密码即视为凭据轮换：作废该账号的全部旧会话，
+          // 否则旧 Cookie 在 180 天有效期内仍能继续读写学习数据
+          let revoked = 0
+          for (const [token, record] of sessions) {
+            if (record.userId === current.id) {
+              sessions.delete(token)
+              revoked += 1
+            }
+          }
+          if (revoked > 0) await persistSessions()
+          console.log(
+            `[api] 管理员 ${session.user.username} 重置了 ${current.username} 的密码，作废 ${revoked} 个旧会话`,
+          )
+        })
+        json(response, 200, { ok: true })
+      } catch (error) {
+        sendHttpError(response, error, 'reset password failed')
       }
-      if (revoked > 0) persistSessions()
-      console.log(
-        `[api] 管理员 ${session.user.username} 重置了 ${target.username} 的密码，作废 ${revoked} 个旧会话`,
-      )
-      json(response, 200, { ok: true })
       return
     }
 
@@ -711,24 +865,49 @@ const server = createServer(async (request, response) => {
         json(response, 400, { error: 'cannot delete last admin', code: 'cannot-delete-last-admin' })
         return
       }
-      // 删除该用户的学习数据文件（含上一版备份），避免磁盘残留
-      const file = dataFileFor(target.id)
-      for (const fileToUnlink of [file, `${file}.bak`]) {
-        try {
-          await unlink(fileToUnlink)
-        } catch (error) {
-          if (error?.code !== 'ENOENT') console.error('[api] 删除用户数据文件失败', error)
-        }
+      try {
+        await withUserMutation(async () => {
+          const current = findUserByName(targetName)
+          if (!current) throw httpError(404, 'user not found', 'user-not-found')
+          if (current.id === session.user.id) {
+            throw httpError(400, 'cannot delete yourself', 'cannot-delete-yourself')
+          }
+          const adminCount = users.filter((user) => user.role === 'admin').length
+          if (current.role === 'admin' && adminCount <= 1) {
+            throw httpError(400, 'cannot delete last admin', 'cannot-delete-last-admin')
+          }
+          const previousUsers = users
+          users = users.filter((user) => user.id !== current.id)
+          try {
+            await persistUsers()
+          } catch (error) {
+            users = previousUsers
+            throw error
+          }
+          // 账号删除已落盘，再吊销会话；会话写盘失败会返回 500，提示管理员结果不完整
+          let revoked = 0
+          for (const [token, record] of sessions) {
+            if (record.userId === current.id) {
+              sessions.delete(token)
+              revoked += 1
+            }
+          }
+          if (revoked > 0) await persistSessions()
+          // 删除该用户的学习数据文件（含上一版备份），避免磁盘残留
+          const file = dataFileFor(current.id)
+          for (const fileToUnlink of [file, `${file}.bak`, `${file}.corrupt`]) {
+            try {
+              await unlink(fileToUnlink)
+            } catch (error) {
+              if (error?.code !== 'ENOENT') console.error('[api] 删除用户数据文件失败', error)
+            }
+          }
+          console.log(`[api] 管理员 ${session.user.username} 删除了用户 ${current.username}`)
+        })
+        json(response, 200, { ok: true })
+      } catch (error) {
+        sendHttpError(response, error, 'delete user failed')
       }
-      // 作废该用户的全部会话，阻止被删账号继续凭旧 Cookie 访问
-      for (const [token, record] of sessions) {
-        if (record.userId === target.id) sessions.delete(token)
-      }
-      persistSessions()
-      users = users.filter((user) => user.id !== target.id)
-      await persistUsers()
-      console.log(`[api] 管理员 ${session.user.username} 删除了用户 ${target.username}`)
-      json(response, 200, { ok: true })
       return
     }
 
@@ -761,18 +940,20 @@ const server = createServer(async (request, response) => {
       json(response, status, { error: status === 413 ? 'payload too large' : 'invalid json' })
       return
     }
-    const data = payload?.data
+    let data = payload?.data
     if (!validateData(data)) {
       json(response, 400, { error: 'invalid data', code: 'invalid-data' })
       return
     }
+    // 与 PUT 相同：导入也不能绕过 lebao 的默认教材固定
+    data = enforceTextbook(session.user.username, data)
     const userId = session.user.id
     try {
       let revision = 0
       const task = (writeChain = writeChain
         .catch(() => {})
         .then(async () => {
-          const current = await readState(userId).catch(() => null)
+          const current = await readState(userId)
           revision = (current?.revision ?? 0) + 1
           await saveState(userId, { revision, savedAt: new Date().toISOString(), data })
         }))
@@ -849,7 +1030,7 @@ const server = createServer(async (request, response) => {
       const task = (writeChain = writeChain
         .catch(() => {})
         .then(async () => {
-          const current = await readState(userId).catch(() => null)
+          const current = await readState(userId)
           const currentRevision = current?.revision ?? 0
           if (baseRevision !== null && currentRevision !== baseRevision) {
             return { conflict: true, revision: currentRevision, data: current?.data ?? null }
@@ -879,6 +1060,21 @@ const server = createServer(async (request, response) => {
   }
 
   json(response, 405, { error: 'method not allowed' })
+}
+
+const server = createServer((request, response) => {
+  handleRequest(request, response).catch((error) => {
+    console.error('[api] 未处理的请求异常', error)
+    if (response.headersSent || response.destroyed) {
+      response.destroy()
+      return
+    }
+    try {
+      json(response, 500, { error: 'internal server error' })
+    } catch {
+      response.destroy()
+    }
+  })
 })
 
 /* ------------------------------ 启动 ------------------------------ */
@@ -911,10 +1107,30 @@ server.listen(PORT, HOST, () => {
   console.log(`[api] fox words listening on http://${HOST}:${PORT}, data dir: ${DATA_DIR}`)
 })
 
-function shutdown(signal) {
+let shuttingDown = false
+async function shutdown(signal) {
+  if (shuttingDown) return
+  shuttingDown = true
   console.log(`[api] 收到 ${signal}，正在关闭`)
-  server.close(() => process.exit(0))
-  setTimeout(() => process.exit(1), 5000).unref()
+  const forceTimer = setTimeout(() => process.exit(1), 10000)
+  forceTimer.unref()
+
+  let serverClosed = false
+  let writesSettled = false
+  const finishIfReady = () => {
+    if (serverClosed && writesSettled) process.exit(0)
+  }
+  server.close(() => {
+    serverClosed = true
+    finishIfReady()
+  })
+  server.closeIdleConnections?.()
+
+  // 等用户、会话和学习数据写盘链结束，避免 systemd 重启时丢最后一次写入
+  await Promise.allSettled([usersSaveChain, sessionSaveChain, writeChain])
+  writesSettled = true
+  server.closeIdleConnections?.()
+  finishIfReady()
 }
 
 process.on('SIGTERM', () => shutdown('SIGTERM'))

@@ -286,6 +286,10 @@ export default function PetPage() {
                 onPointerMove={handlePointerMove}
                 onPointerUp={handlePointerUp}
                 onPointerCancel={handlePointerCancel}
+                onClick={(event) => {
+                  // 避免 pointerup 与 click 重复喂食；键盘触发的 click detail 为 0。
+                  if (event.detail === 0) feedFood(food.id)
+                }}
                 className="flex touch-none select-none items-center gap-1 rounded-2xl border border-[var(--color-primary)]/25 bg-white/85 px-3 py-2 text-sm font-bold shadow-sm transition active:scale-95"
                 aria-label={`喂 ${food.name}`}
               >

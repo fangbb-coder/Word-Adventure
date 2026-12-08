@@ -10,13 +10,24 @@ import {
   FULLNESS_MAX,
 } from '../services/reward'
 import { mergeGameData } from '../services/merge'
-import { createDefaultData, loadData, normalizeData, saveData, todayString } from '../services/storage'
+import {
+  createDefaultData,
+  loadData,
+  markLocalClean,
+  normalizeData,
+  noteLocalMutation,
+  readLocalSyncMeta,
+  saveData,
+  todayString,
+} from '../services/storage'
 import {
   fetchRemote,
   pushRemote,
   schedulePush,
   cancelPush,
   resetSyncRevision,
+  getSyncEpoch,
+  waitForPushIdle,
   syncStatusFromPush,
   type SyncStatus,
 } from '../services/sync'
@@ -42,6 +53,8 @@ interface GameActions {
   updateSettings: (patch: Partial<Settings>) => void
   /** 清空与教材绑定的学习进度（词条进度、通关记录、错词本）：换教材时调用 */
   resetProgress: () => void
+  /** 切换教材：设置与进度清空在同一次本地修改里完成，避免中间态被同步出去 */
+  switchTextbook: (textbookId: string, startUnit: number) => void
   renamePlayer: (name: string) => void
   /** 从服务器拉取最新数据；本地更新时改为上传 */
   pullFromServer: () => Promise<void>
@@ -103,13 +116,15 @@ function snapshot(state: GameStore): GameData {
   }
 }
 
-function persist(next: GameStore): void {
+function persist(next: GameStore, options: { forceOverwrite?: boolean } = {}): void {
+  const seq = noteLocalMutation(options)
   const data = { ...snapshot(next), updatedAt: new Date().toISOString() }
   saveData(data)
   schedulePush(
     data,
+    seq,
     (status) => useGame.setState({ syncStatus: status }),
-    // 乐观锁冲突：服务器已有更新版本，重新拉取按 updatedAt 合并，避免旧数据覆盖新数据
+    // 乐观锁冲突：重新拉取，并按 dirty/forceOverwrite 决定合并或显式覆盖
     () => void useGame.getState().pullFromServer(),
   )
 }
@@ -339,7 +354,25 @@ export const useGame = create<GameStore>()((set, get) => ({
       lastResult: null,
     }
     set(next)
-    persist(next)
+    persist(next, { forceOverwrite: true })
+  },
+
+  switchTextbook: (textbookId, startUnit) => {
+    const state = get()
+    // 进度按词条 id 记录，不同教材 id 体系不同：设置与清空必须一起落盘，
+    // 否则同步会把「已换教材但还留着旧进度」的中间态推给服务器。
+    const next = {
+      ...state,
+      levelClears: {},
+      wordProgress: {},
+      wrongBook: [],
+      claimedSessions: [],
+      lastResult: null,
+      settings: { ...state.settings, textbookId, startUnit },
+    }
+    set(next)
+    // 显式清空：强制覆盖，防止合并把旧教材的关卡、错词和通关记录复活
+    persist(next, { forceOverwrite: true })
   },
 
   renamePlayer: (name) => {
@@ -350,9 +383,19 @@ export const useGame = create<GameStore>()((set, get) => ({
   },
 
   pullFromServer: async () => {
-    const result = await fetchRemote()
-    const localData = loadData()
+    const epoch = getSyncEpoch()
+    const isCurrent = () => epoch === getSyncEpoch()
 
+    // 本轮拉取会负责上传本地最新数据：先取消防抖任务并等待在途 PUT，
+    // 避免同一个账号的旧上传在 GET 之后才落盘。
+    cancelPush()
+    await waitForPushIdle()
+    if (!isCurrent()) return
+    cancelPush()
+    const startedSeq = readLocalSyncMeta().seq
+
+    const result = await fetchRemote()
+    if (!isCurrent() || result.status === 'stale') return
     if (result.status === 'unauthorized') {
       // 登录已失效：既不上传也不覆盖服务器，等重新登录后再同步
       set({ syncStatus: 'unauthorized', hydrated: true })
@@ -363,40 +406,93 @@ export const useGame = create<GameStore>()((set, get) => ({
       set({ syncStatus: 'offline', hydrated: true })
       return
     }
-    if (result.status === 'empty') {
-      // 服务器明确没有数据：这是唯一允许把本地数据推上去的场景
-      if (!localData.updatedAt) {
+
+    let hasRemote = result.status === 'ok'
+    let remoteData: GameData | null = hasRemote ? normalizeData(result.data) : null
+
+    // 乐观锁最多重试一次：冲突后重新拉取，再按同一套本地修改标记决定合并或覆盖。
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      if (!isCurrent()) return
+      const localData = loadData()
+      const meta = readLocalSyncMeta()
+      const hasLocalData = Boolean(localData.updatedAt)
+
+      if (!hasRemote && !hasLocalData) {
         // 服务器与本地都还没有数据，保持待同步状态，避免首次打开就显示离线
         set({ syncStatus: 'idle', hydrated: true })
         return
       }
-      const pushed = await pushRemote(localData)
-      set({ syncStatus: syncStatusFromPush(pushed), hydrated: true })
-      return
-    }
 
-    const remoteData = normalizeData(result.data as GameData)
-    if ((remoteData.updatedAt ?? '') >= (localData.updatedAt ?? '')) {
-      // 服务器更新：丢弃本地尚未发出的旧数据，避免回写覆盖
-      cancelPush()
-      set({ ...remoteData, syncStatus: 'synced', hydrated: true })
-      saveData(remoteData)
-      return
-    }
-    // 本地更新：推送到服务器；乐观锁冲突说明服务器在读取后又被改写，
-    // 重新拉取后按条目合并（而不是整份覆盖），再把合并结果推回去
-    let pushed = await pushRemote(localData)
-    if (pushed === 'conflict') {
-      const retry = await fetchRemote()
-      if (retry.status === 'ok') {
-        const merged = mergeGameData(normalizeData(retry.data as GameData), localData)
+      const canAdoptRemote =
+        hasRemote &&
+        remoteData !== null &&
+        !meta.forceOverwrite &&
+        meta.dirty === false &&
+        meta.seq === startedSeq &&
+        (!hasLocalData || remoteData.updatedAt >= localData.updatedAt)
+
+      if (canAdoptRemote && remoteData) {
+        // 只有确认本地没有未上传修改、且拉取期间没有新修改，才能整份采纳远端。
+        cancelPush()
+        set({ ...remoteData, syncStatus: 'synced', hydrated: true })
+        saveData(remoteData)
+        markLocalClean(meta.seq)
+        return
+      }
+
+      let dataToPush = localData
+      const shouldMerge =
+        hasRemote &&
+        remoteData !== null &&
+        hasLocalData &&
+        !meta.forceOverwrite &&
+        (meta.dirty === true || meta.dirty === null)
+
+      if (shouldMerge && remoteData) {
+        // dirty=true 或旧版本遗留的 unknown：即使远端 updatedAt 更新，也不能整份覆盖。
+        const merged = mergeGameData(remoteData, localData)
         cancelPush()
         set({ ...merged, syncStatus: 'syncing', hydrated: true })
         saveData(merged)
-        pushed = await pushRemote(merged)
+        dataToPush = merged
       }
+
+      // 丢弃尚未发出的旧快照；loadData() 已包含取消前的所有同步修改。
+      cancelPush()
+      const pushSeq = meta.seq
+      const pushed = await pushRemote(dataToPush)
+      if (!isCurrent() || pushed === 'stale') return
+      if (pushed === 'ok') {
+        if (readLocalSyncMeta().seq === pushSeq) markLocalClean(pushSeq)
+        const stillDirty = readLocalSyncMeta().dirty === true
+        set({
+          syncStatus: stillDirty ? 'syncing' : syncStatusFromPush(pushed),
+          hydrated: true,
+        })
+        return
+      }
+      if (pushed === 'conflict' && attempt === 0) {
+        const retry = await fetchRemote()
+        if (!isCurrent() || retry.status === 'stale') return
+        if (retry.status === 'ok') {
+          remoteData = normalizeData(retry.data)
+          hasRemote = true
+          continue
+        }
+        if (retry.status === 'empty') {
+          remoteData = null
+          hasRemote = false
+          continue
+        }
+        set({
+          syncStatus: retry.status === 'unauthorized' ? 'unauthorized' : 'offline',
+          hydrated: true,
+        })
+        return
+      }
+      set({ syncStatus: syncStatusFromPush(pushed), hydrated: true })
+      return
     }
-    set({ syncStatus: syncStatusFromPush(pushed), hydrated: true })
   },
 
   activateUser: () => {
@@ -415,13 +511,21 @@ export const useGame = create<GameStore>()((set, get) => ({
   },
 
   reset: () => {
+    const epoch = getSyncEpoch()
     const fresh = { ...createDefaultData(), updatedAt: new Date().toISOString() }
+    // 清零是显式删除：必须标记强制覆盖，否则下次拉取会把旧关卡、错词和通关记录合并回来。
+    const seq = noteLocalMutation({ forceOverwrite: true })
     cancelPush()
     set({ ...fresh, syncStatus: 'syncing' } as GameStore)
     saveData(fresh)
-    // 清零必须立刻覆盖服务器，否则下次拉取会把旧数据带回来
+    // 立即覆盖服务器，不等 700ms 防抖，避免用户刷新后看到旧数据
     void pushRemote(fresh).then((result) => {
-      useGame.setState({ syncStatus: syncStatusFromPush(result) })
+      if (epoch !== getSyncEpoch() || result === 'stale') return
+      if (result === 'ok' && readLocalSyncMeta().seq === seq) markLocalClean(seq)
+      const stillDirty = readLocalSyncMeta().dirty === true
+      useGame.setState({
+        syncStatus: result === 'ok' && stillDirty ? 'syncing' : syncStatusFromPush(result),
+      })
     })
   },
 }))

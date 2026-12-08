@@ -12,6 +12,7 @@ import {
 } from '../services/levelStats'
 import { buildSessionPlan, isLevelCompleted } from '../services/session'
 import { preloadWords } from '../services/speech'
+import { isLevelUnlocked, orderedLevels } from '../utils/course'
 import { useGame } from '../store/gameStore'
 import { useTextbook } from '../store/textbookStore'
 import type { LevelDef, WordEntry } from '../types'
@@ -35,6 +36,23 @@ function PlaySession({ levelId }: { levelId?: string }) {
     : textbook.levels.find((item) => item.id === Number(levelId))
   const customBook = isCustom ? game.customBooks.find((book) => book.id === levelId) : undefined
 
+  // 路由级保护：直接输入 #/play/<关卡> 也要按地图同一套解锁规则判断，
+  // 否则锁着的关卡可以绕过地图按钮直接开练。
+  const locked = Boolean(
+    level &&
+      !isLevelUnlocked(level.id, game, textbook.levels, textbook.units.length),
+  )
+  const previousLevel = (() => {
+    if (!level || !locked) return null
+    const ordered = orderedLevels(
+      game.settings.startUnit,
+      textbook.levels,
+      textbook.units.length,
+    )
+    const index = ordered.findIndex((item) => item.id === level.id)
+    return index > 0 ? ordered[index - 1] : null
+  })()
+
   // 进入关卡时生成一次：4 个新词 + 4 个前面关卡的复习词
   const [plan] = useState(() => (level ? buildSessionPlan(level.id, game, textbook.words) : null))
   const [wrongWords, setWrongWords] = useState<WordEntry[]>([])
@@ -50,7 +68,7 @@ function PlaySession({ levelId }: { levelId?: string }) {
 
   // 进入关卡即预热本组 8 个单词的发音 + 图片，播放与显示都不再等待网络
   useEffect(() => {
-    if (!plan) return
+    if (!plan || locked) return
     preloadWords(
       plan.words.map((word) => word.id),
       new Map(
@@ -65,7 +83,7 @@ function PlaySession({ levelId }: { levelId?: string }) {
       const image = new Image()
       image.src = word.image
     }
-  }, [plan])
+  }, [plan, locked])
 
   function exit() {
     navigate(-1)
@@ -91,6 +109,24 @@ function PlaySession({ levelId }: { levelId?: string }) {
         onFinish={() => navigate('/words', { replace: true })}
         onExit={exit}
       />
+    )
+  }
+
+  if (level && locked) {
+    return (
+      <div className="min-h-screen px-4 py-10">
+        <div className="card mx-auto max-w-xl px-6 py-10 text-center">
+          <p className="text-lg font-bold">这一关还没有解锁</p>
+          <p className="mt-2 text-sm text-[var(--color-ink-soft)]">
+            {previousLevel
+              ? `先通过「${previousLevel.title}」就能解锁这一关。`
+              : '请从冒险地图按顺序开始练习。'}
+          </p>
+          <button type="button" onClick={() => navigate('/map')} className="btn-primary mt-4 h-12 w-full">
+            返回地图
+          </button>
+        </div>
+      </div>
     )
   }
 

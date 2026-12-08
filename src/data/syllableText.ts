@@ -7,9 +7,11 @@ const VOWEL_LETTERS = new Set(['a', 'e', 'i', 'o', 'u', 'y'])
 
 export { VOWEL_LETTERS }
 
-/** 可以按音节拆的清洁单词段（仅字母、拼句符、连字符）。 */
+/** 可以按音节拆的清洁单词段（仅字母、撇号、连字符）。 */
 export function isCleanSegment(text: string): boolean {
-  return /^[A-Za-z''-]+$/.test(String(text).trim())
+  // 先按查找表的口径统一撇号（弯撇号 U+2019 → '）再判断，
+  // 否则含弯撇号的词条会被当成非清洁文本整体回退。
+  return /^[A-Za-z'-]+$/.test(segmentKey(text))
 }
 
 /** 查找表的键：小写、拼句符统一。 */

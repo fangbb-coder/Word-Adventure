@@ -112,14 +112,16 @@ export function WordArt({
   className?: string
   emojiClass?: string
 }) {
-  const [failed, setFailed] = useState(false)
-  if (word.image && !failed) {
+  // 记录「加载失败的那个地址」而不是布尔值：同一实例换到下一个词时，
+  // 只要图片地址变了就重新尝试，不会被上一个词的失败状态污染。
+  const [failedSrc, setFailedSrc] = useState<string | null>(null)
+  if (word.image && failedSrc !== word.image) {
     return (
       <img
         src={word.image}
         alt={word.word}
         loading="lazy"
-        onError={() => setFailed(true)}
+        onError={() => setFailedSrc(word.image as string)}
         className={`${className} object-contain`}
       />
     )

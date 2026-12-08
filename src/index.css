@@ -794,11 +794,11 @@ html[data-orientation='landscape'] body {
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-header {
   margin-bottom: 0.4rem;
 }
-/* 槽位是内联尺寸，横屏强制放大，配合大键盘一起撑满右列 */
+/* 槽位是内联尺寸，横屏强制放大，方便小朋友看清输入的字母 */
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-slots span {
-  height: 2.4rem !important;
-  width: 2.2rem !important;
-  font-size: 1.15rem !important;
+  height: 2.9rem !important;
+  width: 2.35rem !important;
+  font-size: 1.35rem !important;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-keyboard > div {
   margin-bottom: 0.35rem;
@@ -1004,22 +1004,25 @@ html[data-orientation='fake-landscape'] .page-shell:has(.study-card) {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  margin-top: 0.4rem;
+  /* 键盘紧跟输入槽位下方排列，剩余空间留在底部，避免中间出现大片空白 */
+  justify-content: flex-start;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-input .spell-keyboard > div {
-  flex: 1;
-  min-height: 0;
+  flex: 0 0 auto;
   display: flex;
   justify-content: center;
   gap: 0.35rem;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0;
 }
+/* 按键保持固定的矮宽比例：行高不再被拉伸，避免微信伪横屏下变成细高条 */
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-input .spell-keyboard .spell-key {
   flex: 1 1 0;
   min-width: 0;
-  height: 100%;
-  min-height: 1.75rem;
-  font-size: clamp(0.95rem, 3.4vh, 1.3rem);
+  height: clamp(1.9rem, 5.5vh, 2.5rem);
+  font-size: clamp(0.95rem, 3.2vh, 1.25rem);
+  border-radius: 0.5rem;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-input .spell-keyboard .spell-key-wide {
   flex: 0 0 auto;

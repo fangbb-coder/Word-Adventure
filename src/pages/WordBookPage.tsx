@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { EmptyState, PageShell, TopBar, WordArt } from '../components/Common'
-import LandscapeKeyboard from '../components/LandscapeKeyboard'
+import LandscapeKeyboard, { SystemKeyboardSwitch } from '../components/LandscapeKeyboard'
 import { isReviewTarget } from '../services/review'
 import { speakWord } from '../services/speech'
 import { useGame } from '../store/gameStore'
 import { useTextbook } from '../store/textbookStore'
-import { useEffectiveOrientation } from '../utils/orientation'
+import { useTextInputKeyboard } from '../utils/orientation'
 import type { WordEntry } from '../types'
 
 type Filter = 'all' | 'wrong' | 'mastered' | 'due'
@@ -22,10 +22,13 @@ export default function WordBookPage() {
   const game = useGame()
   const textbook = useTextbook((state) => state.textbook)
   // 横屏禁用系统输入法，改用应用内键盘（伪横屏下系统键盘不会旋转）
-  const virtualKeyboard = useEffectiveOrientation() !== 'portrait'
+  const { landscape, virtualKeyboard, systemKeyboard, setSystemKeyboard } = useTextInputKeyboard()
   const [params, setParams] = useSearchParams()
-  const initial = (params.get('filter') as Filter | null) ?? 'all'
-  const [filter, setFilter] = useState<Filter>(initial)
+  // 筛选条件以 URL 为唯一来源：浏览器前进/后退、直接分享链接都能得到同一界面
+  const rawFilter = params.get('filter')
+  const filter: Filter = FILTERS.some((item) => item.key === rawFilter)
+    ? (rawFilter as Filter)
+    : 'all'
   const [unit, setUnit] = useState<number>(0)
   const [query, setQuery] = useState('')
 
@@ -65,7 +68,6 @@ export default function WordBookPage() {
   })
 
   function changeFilter(next: Filter) {
-    setFilter(next)
     if (next === 'all') setParams({})
     else setParams({ filter: next })
   }
@@ -81,7 +83,10 @@ export default function WordBookPage() {
         placeholder="搜索英文或中文"
         className="mb-3 h-11 w-full rounded-2xl border border-white bg-white/85 px-4 text-sm font-bold outline-none focus:border-[var(--color-primary)]"
       />
-      {virtualKeyboard && (
+      {landscape && (
+  <SystemKeyboardSwitch enabled={systemKeyboard} onChange={setSystemKeyboard} />
+)}
+{virtualKeyboard && (
         <div className="mb-3 max-w-lg">
           <LandscapeKeyboard
             onKey={(key) => setQuery((prev) => prev + key)}

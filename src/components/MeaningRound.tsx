@@ -339,6 +339,10 @@ export default function MeaningRound({
               onPointerMove={moveDrag}
               onPointerUp={(event) => endDrag(event, option)}
               onPointerCancel={cancelDrag}
+              onClick={(event) => {
+                // 指针操作已在 pointerup 提交；detail=0 是键盘/辅助技术触发的 click。
+                if (event.detail === 0) submit(option)
+              }}
               style={{ touchAction: 'none' }}
               className={`select-none rounded-2xl border-2 px-3 py-4 text-center text-sm font-extrabold transition ${
                 revealed ? '' : 'active:scale-95'

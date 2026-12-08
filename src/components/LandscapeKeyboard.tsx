@@ -8,6 +8,25 @@
 
 import { useState } from 'react'
 
+/** 在应用内键盘与系统输入法之间切换；系统模式可输入中文、下划线和任意密码符号 */
+export function SystemKeyboardSwitch({
+  enabled,
+  onChange,
+}: {
+  enabled: boolean
+  onChange: (enabled: boolean) => void
+}) {
+  return (
+    <button
+      type="button"
+      onClick={() => onChange(!enabled)}
+      className="mb-2 h-8 rounded-xl bg-white/80 px-3 text-xs font-bold text-[var(--color-primary-deep)]"
+    >
+      {enabled ? '切换回应用键盘' : '使用系统键盘（中文 / 符号）'}
+    </button>
+  )
+}
+
 const LETTER_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((row) => row.split(''))
 const DIGIT_ROW = '1234567890'.split('')
 const NUMERIC_ROWS = [

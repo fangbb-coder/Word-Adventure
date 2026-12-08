@@ -111,3 +111,19 @@ describe('wordsForLevelWithWrong', () => {
     expect(wordsForLevelWithWrong(1, ['cw-123-0', 'missing'], WORDS)).toHaveLength(base.length)
   })
 })
+
+
+describe('isLevelUnlocked 边界', () => {
+  it('未知关卡不算已解锁（findIndex 返回 -1）', () => {
+    expect(isLevelUnlocked(999, makeData(1), LEVELS, UNIT_COUNT)).toBe(false)
+    expect(isLevelUnlocked(0, makeData(1), LEVELS, UNIT_COUNT)).toBe(false)
+  })
+
+  it('关卡列表为空时任何关卡都不解锁', () => {
+    expect(isLevelUnlocked(1, makeData(1), [], UNIT_COUNT)).toBe(false)
+  })
+
+  it('轮换顺序第一关仍然默认开放', () => {
+    expect(isLevelUnlocked(9, makeData(5), LEVELS, UNIT_COUNT)).toBe(true)
+  })
+})

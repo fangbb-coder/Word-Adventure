@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import LandscapeKeyboard from '../components/LandscapeKeyboard'
+import LandscapeKeyboard, { SystemKeyboardSwitch } from '../components/LandscapeKeyboard'
 import { PageShell } from '../components/Common'
 import { login } from '../services/auth'
 import type { SessionUser } from '../types'
-import { useEffectiveOrientation } from '../utils/orientation'
+import { useTextInputKeyboard } from '../utils/orientation'
 
 type Field = 'username' | 'password'
 
@@ -14,8 +14,8 @@ export default function LoginPage({
   offline: boolean
   onLoggedIn: (user: SessionUser) => void
 }) {
-  // 横屏时系统输入法不会跟着旋转，改用应用内键盘
-  const virtualKeyboard = useEffectiveOrientation() !== 'portrait'
+  // 默认使用应用内键盘；需要中文、下划线或特殊符号时可切换系统输入法
+  const { landscape, virtualKeyboard, systemKeyboard, setSystemKeyboard } = useTextInputKeyboard()
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [activeField, setActiveField] = useState<Field>('username')
@@ -137,7 +137,10 @@ export default function LoginPage({
         </form>
         </div>
 
-        {virtualKeyboard && (
+        {landscape && (
+  <SystemKeyboardSwitch enabled={systemKeyboard} onChange={setSystemKeyboard} />
+)}
+{virtualKeyboard && (
           <div className="login-keyboard">
             <LandscapeKeyboard
               allowCase

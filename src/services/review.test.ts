@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { WordProgress } from '../types'
-import { countReviewTargets, isDue, isReviewTarget } from './review'
+import { countReviewTargets, isDue, isReviewTarget, sortByReviewUrgency } from './review'
 
 const NOW = new Date('2026-12-06T00:00:00.000Z')
 
@@ -50,5 +50,47 @@ describe('复习口径', () => {
       c: progress({ wordId: 'c', nextReviewAt: '2026-12-20T00:00:00.000Z', incorrectCount: 2 }),
     }
     expect(countReviewTargets(words, progressMap, NOW)).toBe(1)
+  })
+})
+
+
+describe('sortByReviewUrgency', () => {
+  it('到期时间早的排在前面', () => {
+    const words = [{ id: 'late' }, { id: 'early' }]
+    const progressMap: Record<string, WordProgress> = {
+      late: progress({ wordId: 'late', nextReviewAt: '2026-12-10T00:00:00.000Z', incorrectCount: 5 }),
+      early: progress({ wordId: 'early', nextReviewAt: '2026-12-01T00:00:00.000Z', incorrectCount: 1 }),
+    }
+    expect(sortByReviewUrgency(words, progressMap).map((word) => word.id)).toEqual(['early', 'late'])
+  })
+
+  it('都没有到期时间时按错误次数排序（不能返回 NaN）', () => {
+    const words = [{ id: 'a' }, { id: 'b' }, { id: 'c' }]
+    const progressMap: Record<string, WordProgress> = {
+      a: progress({ wordId: 'a', nextReviewAt: '', incorrectCount: 1 }),
+      b: progress({ wordId: 'b', nextReviewAt: '', incorrectCount: 3 }),
+      c: progress({ wordId: 'c', nextReviewAt: '', incorrectCount: 2 }),
+    }
+    const sorted = sortByReviewUrgency(words, progressMap)
+    expect(sorted.map((word) => word.id)).toEqual(['b', 'c', 'a'])
+  })
+
+  it('到期时间相同时按错误次数排序', () => {
+    const words = [{ id: 'a' }, { id: 'b' }]
+    const progressMap: Record<string, WordProgress> = {
+      a: progress({ wordId: 'a', nextReviewAt: '2026-12-01T00:00:00.000Z', incorrectCount: 1 }),
+      b: progress({ wordId: 'b', nextReviewAt: '2026-12-01T00:00:00.000Z', incorrectCount: 4 }),
+    }
+    expect(sortByReviewUrgency(words, progressMap).map((word) => word.id)).toEqual(['b', 'a'])
+  })
+
+  it('非法到期时间不会让排序变成 NaN', () => {
+    const words = [{ id: 'a' }, { id: 'b' }]
+    const progressMap: Record<string, WordProgress> = {
+      a: progress({ wordId: 'a', nextReviewAt: 'not-a-date', incorrectCount: 1 }),
+      b: progress({ wordId: 'b', nextReviewAt: 'not-a-date', incorrectCount: 2 }),
+    }
+    const sorted = sortByReviewUrgency(words, progressMap)
+    expect(sorted.map((word) => word.id)).toEqual(['b', 'a'])
   })
 })
