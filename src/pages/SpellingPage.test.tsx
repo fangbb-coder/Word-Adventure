@@ -34,6 +34,15 @@ vi.mock('../components/StudyRound', () => ({
   ),
 }))
 
+// 学习后新增的拖拽拼写环节同样一键通过
+vi.mock('../components/DragSpellRound', () => ({
+  default: ({ onDone }: { onDone: () => void }) => (
+    <button type="button" onClick={() => onDone()}>
+      拼一拼完成
+    </button>
+  ),
+}))
+
 vi.mock('../components/MeaningRound', () => ({
   default: ({
     words,
@@ -117,11 +126,17 @@ import SpellingPage from './SpellingPage'
 import { createDefaultData } from '../services/storage'
 import { useGame } from '../store/gameStore'
 
-/** 走完一整场练习：认读 → 选意思 → 拼写 →（错词回炉）→ 选意思 → 重拼 */
+/** 走完一整场练习：认读 → 拖拽拼写 → 选意思 → 拼写 →（错词回炉）→ 选意思 → 重拼 */
 async function playSession(): Promise<void> {
   await act(async () => {
     fireEvent.click(screen.getByText('认读完成'))
   })
+  // 首轮学习后进入拖拽拼写；错词回炉没有这个环节
+  if (screen.queryByText('拼一拼完成')) {
+    await act(async () => {
+      fireEvent.click(screen.getByText('拼一拼完成'))
+    })
+  }
   await act(async () => {
     fireEvent.click(screen.getByText('意思完成'))
   })
@@ -211,6 +226,9 @@ describe('闯关结算口径', () => {
     renderPage()
     await act(async () => {
       fireEvent.click(screen.getByText('认读完成'))
+    })
+    await act(async () => {
+      fireEvent.click(screen.getByText('拼一拼完成'))
     })
     expect(screen.getByTestId('meaning-record').textContent).toBe('false')
     await act(async () => {

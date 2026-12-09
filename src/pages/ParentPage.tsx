@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { PageShell, TopBar } from '../components/Common'
 import LandscapeKeyboard from '../components/LandscapeKeyboard'
+import SyllableWord from '../components/SyllableWord'
 import TextbookPicker from '../components/TextbookPicker'
 import { DEFAULT_TEXTBOOK_ID } from '../data/textbooks'
 import { logout } from '../services/auth'
@@ -468,7 +469,7 @@ export default function ParentPage({ user }: { user: SessionUser }) {
               return (
                 <div key={item.id} className="flex items-center justify-between text-sm">
                   <span className="font-bold">
-                    {word.word}
+                    <SyllableWord id={word.id} word={word.word} />
                     <span className="ml-2 text-xs font-normal text-[var(--color-ink-soft)]">{word.meaning}</span>
                   </span>
                   <span className="flex items-center gap-2 text-xs text-[var(--color-ink-soft)]">
@@ -575,7 +576,7 @@ export default function ParentPage({ user }: { user: SessionUser }) {
             <div className="mt-1 max-h-32 space-y-0.5 overflow-y-auto">
               {parsed.words.slice(0, 8).map((word) => (
                 <p key={word.word} className="text-[var(--color-ink-soft)]">
-                  {word.word} — {word.meaning}
+                  <SyllableWord id={word.word} word={word.word} /> — {word.meaning}
                 </p>
               ))}
               {parsed.words.length > 8 && <p className="text-[var(--color-ink-soft)]">…</p>}

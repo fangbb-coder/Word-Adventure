@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import MeaningRound, { type MeaningRoundResult } from '../components/MeaningRound'
 import SpellRound, { type SpellRoundResult } from '../components/SpellRound'
 import StudyRound from '../components/StudyRound'
+import DragSpellRound from '../components/DragSpellRound'
 import {
   applyMeaning,
   applySpell,
@@ -17,7 +18,7 @@ import { useGame } from '../store/gameStore'
 import { useTextbook } from '../store/textbookStore'
 import type { LevelDef, WordEntry } from '../types'
 
-type Phase = 'study' | 'meaning' | 'spell' | 'restudy' | 'remeaning' | 'respell'
+type Phase = 'study' | 'drag' | 'meaning' | 'spell' | 'restudy' | 'remeaning' | 'respell'
 
 export default function SpellingPage() {
   const { levelId } = useParams()
@@ -223,7 +224,21 @@ function PlaySession({ levelId }: { levelId?: string }) {
         words={plan.words}
         title={level.title}
         subtitle={subtitle}
-        doneLabel="选意思"
+        doneLabel="拼一拼"
+        onDone={() => setPhase('drag')}
+        onExit={exit}
+      />
+    )
+  }
+
+  if (phase === 'drag') {
+    // 新学单词先做一轮拖拽拼写，熟悉拼写后再进入选意思与键盘拼写
+    const dragWords = plan.newWords.length > 0 ? plan.newWords : plan.words
+    return (
+      <DragSpellRound
+        words={dragWords}
+        title={`${level.title} · 拼一拼`}
+        subtitle={`${dragWords.length} 个新词`}
         onDone={() => setPhase('meaning')}
         onExit={exit}
       />

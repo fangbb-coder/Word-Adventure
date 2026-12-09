@@ -7,6 +7,7 @@ import { useTextbook } from '../store/textbookStore'
 import type { WordEntry } from '../types'
 import { buildMeaningOptions, type MeaningOption } from '../utils/meaning'
 import { PageShell } from './Common'
+import SyllableWord from './SyllableWord'
 
 export interface MeaningRoundResult {
   correct: number
@@ -261,7 +262,9 @@ export default function MeaningRound({
       >
         {/* 不给图片和"它的汉语意思是"提示，避免直接看图猜答案 */}
         <div className="meaning-wordbox">
-          <p className="meaning-word mt-2 text-3xl font-extrabold tracking-wide">{word.word}</p>
+          <p className="meaning-word mt-2 text-3xl font-extrabold tracking-wide">
+            <SyllableWord id={word.id} word={word.word} />
+          </p>
           {word.phonetic && (
             <p className="meaning-phonetic mt-1 text-sm font-bold text-[var(--color-ink-soft)]">{word.phonetic}</p>
           )}
@@ -309,7 +312,7 @@ export default function MeaningRound({
       <div className="meaning-right">
       {status === 'correct' && (
         <p className="mb-3 text-center text-sm font-extrabold text-[#1d9c6d]">
-          ✅ 答对啦！{word.word} 就是「{word.meaning}」
+          ✅ 答对啦！<SyllableWord id={word.id} word={word.word} /> 就是「{word.meaning}」
         </p>
       )}
       {status === 'wrong' && (

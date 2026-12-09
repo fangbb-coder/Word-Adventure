@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { EmptyState, PageShell, TopBar, WordArt } from '../components/Common'
 import LandscapeKeyboard, { SystemKeyboardSwitch } from '../components/LandscapeKeyboard'
+import SyllableWord from '../components/SyllableWord'
 import { isReviewTarget } from '../services/review'
 import { speakWord } from '../services/speech'
 import { useGame } from '../store/gameStore'
@@ -157,7 +158,9 @@ export default function WordBookPage() {
                   <WordArt word={word} className="h-11 w-11" emojiClass="text-3xl" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-base font-extrabold">{word.word}</p>
+                  <p className="truncate text-base font-extrabold">
+                    <SyllableWord id={word.id} word={word.word} />
+                  </p>
                   {word.phonetic && <p className="truncate text-xs text-[var(--color-ink-soft)]">{word.phonetic}</p>}
                   <p className="truncate text-xs">{word.meaning}</p>
                   <p className="mt-0.5 text-[10px] text-[var(--color-ink-soft)]">

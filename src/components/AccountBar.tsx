@@ -14,8 +14,8 @@ export function AccountBar({ user }: { user: SessionUser }) {
   if (location.pathname === '/') return null
 
   return (
-    // right-6：比默认右间距多退约一个汉字，避开右下角横竖屏切换按钮旋转后的遮挡
-    <div className="fixed right-6 top-3 z-40 flex items-center gap-2 rounded-full border border-white/70 bg-white/90 px-3 py-1.5 shadow-md backdrop-blur">
+    // 竖屏靠右避开题号；横屏由 .account-bar 样式再左移到 right: 7rem，避开横竖屏切换按钮
+    <div className="account-bar fixed right-10 top-3 z-40 flex items-center gap-2 rounded-full border border-white/70 bg-white/90 px-3 py-1.5 shadow-md backdrop-blur">
       <span className="max-w-[7rem] truncate text-[11px] text-[var(--color-ink-soft)]">
         {user.username}
         {user.role === 'admin' && <span className="ml-1 font-bold text-[#a4711b]">超管</span>}

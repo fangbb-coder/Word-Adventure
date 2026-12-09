@@ -6,7 +6,8 @@
  * 改用这个页面内绘制的键盘，方向与布局完全可控。
  */
 
-import { useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import type { PointerEvent as ReactPointerEvent } from 'react'
 
 /** 在应用内键盘与系统输入法之间切换；系统模式可输入中文、下划线和任意密码符号 */
 export function SystemKeyboardSwitch({
@@ -60,6 +61,35 @@ export default function LandscapeKeyboard({
   const showDigits = !numeric && digits
   const [uppercase, setUppercase] = useState(false)
   const output = (key: string) => (uppercase ? key.toUpperCase() : key)
+
+  // 删除键长按连续删除：按下先删一个，停住约 450ms 后每 80ms 删一个
+  const holdTimer = useRef<number | null>(null)
+  const repeatTimer = useRef<number | null>(null)
+
+  const stopRepeat = useCallback(() => {
+    if (holdTimer.current !== null) {
+      window.clearTimeout(holdTimer.current)
+      holdTimer.current = null
+    }
+    if (repeatTimer.current !== null) {
+      window.clearInterval(repeatTimer.current)
+      repeatTimer.current = null
+    }
+  }, [])
+
+  useEffect(() => stopRepeat, [stopRepeat])
+
+  function startDeleteHold(event: ReactPointerEvent<HTMLButtonElement>) {
+    if (disabled) return
+    // 阻止长按触发系统菜单 / 选中 / 二次聚焦
+    event.preventDefault()
+    event.currentTarget.setPointerCapture?.(event.pointerId)
+    stopRepeat()
+    onDelete()
+    holdTimer.current = window.setTimeout(() => {
+      repeatTimer.current = window.setInterval(() => onDelete(), 80)
+    }, 450)
+  }
   return (
     <div className="spell-keyboard mt-2 select-none">
       {(numeric ? NUMERIC_ROWS : LETTER_ROWS).map((row) => (
@@ -107,7 +137,15 @@ export default function LandscapeKeyboard({
         <button
           type="button"
           disabled={disabled}
-          onClick={onDelete}
+          onPointerDown={startDeleteHold}
+          onPointerUp={stopRepeat}
+          onPointerCancel={stopRepeat}
+          onPointerLeave={stopRepeat}
+          onContextMenu={(event) => event.preventDefault()}
+          onClick={(event) => {
+            // 键盘（Tab + 回车）触发时没有 pointer 事件，补一次删除
+            if (event.detail === 0) onDelete()
+          }}
           className="spell-key spell-key-wide"
         >
           ⌫ 删除

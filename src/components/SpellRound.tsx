@@ -7,6 +7,7 @@ import { useGame } from '../store/gameStore'
 import { useEffectiveOrientation } from '../utils/orientation'
 import { PageShell, WordArt } from './Common'
 import LandscapeKeyboard from './LandscapeKeyboard'
+import SyllableWord from './SyllableWord'
 import {
   composeAnswer,
   fillableCount,
@@ -185,6 +186,19 @@ export default function SpellRound({
     setCheckedKey('')
   }
 
+  /** 不会：直接记为错词并展示答案，随后自动进入下一个 */
+  function giveUp() {
+    if (!word || status === 'correct' || showAnswer) return
+    wrongIdsRef.current.add(word.id)
+    failedIdsRef.current.add(word.id)
+    if (recordProgress) game.recordAnswer(word.id, false)
+    if (game.settings.sound) sfx.wrong()
+    setStatus('wrong')
+    setShowAnswer(true)
+    if (resetTimer.current) window.clearTimeout(resetTimer.current)
+    resetTimer.current = window.setTimeout(() => goNext(), 1800)
+  }
+
   function evaluate() {
     if (!word || !answerComplete) return
     const input = composeAnswer(layout, filled)
@@ -317,11 +331,11 @@ export default function SpellRound({
           </div>
         )}
 
-        <p className="text-sm font-bold text-[var(--color-ink-soft)]">{label.hint}</p>
-        {type === 'puzzle' && <p className="mt-2 text-2xl font-extrabold">{word.meaning}</p>}
-        {type === 'listen' && <p className="mt-1 text-xs text-[var(--color-ink-soft)]">先听发音再拼写</p>}
+        <p className="spell-face-hint text-sm font-bold text-[var(--color-ink-soft)]">{label.hint}</p>
+        {type === 'puzzle' && <p className="spell-face-meaning mt-2 text-2xl font-extrabold">{word.meaning}</p>}
+        {type === 'listen' && <p className="spell-face-sub mt-1 text-xs text-[var(--color-ink-soft)]">先听发音再拼写</p>}
         {type === 'picture' && (
-          <p className="mt-1 text-xs text-[var(--color-ink-soft)]">根据图片拼出英文单词</p>
+          <p className="spell-face-sub mt-1 text-xs text-[var(--color-ink-soft)]">根据图片拼出英文单词</p>
         )}
 
         <div className="mt-3 flex items-center justify-center gap-2">
@@ -347,7 +361,7 @@ export default function SpellRound({
 
         {showAnswer && (
           <p className="mt-3 rounded-xl bg-[#fff1f0] px-3 py-2 text-lg font-extrabold tracking-wide text-[#c0392b]">
-            正确拼写：{word.word}
+            正确拼写：<SyllableWord id={word.id} word={word.word} />
           </p>
         )}
 
@@ -360,7 +374,7 @@ export default function SpellRound({
 
         {status === 'correct' && (
           <p className="mt-3 text-base font-extrabold text-[#1d9c6d]">
-            ✅ 太棒了！{word.word} · {word.phonetic}
+            ✅ 太棒了！<SyllableWord id={word.id} word={word.word} /> · {word.phonetic}
           </p>
         )}
       </section>
@@ -456,6 +470,14 @@ export default function SpellRound({
       <div className="spell-footer flex gap-3">
         <button type="button" onClick={onExit} className="btn-soft h-14 flex-1">
           退出
+        </button>
+        <button
+          type="button"
+          onClick={giveUp}
+          disabled={status === 'correct' || showAnswer}
+          className="btn-soft h-14 flex-1 disabled:opacity-50"
+        >
+          不会
         </button>
         <button
           type="button"

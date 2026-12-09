@@ -775,12 +775,23 @@ html[data-orientation='landscape'] body {
   padding: 0.5rem 0.9rem;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-face .word-art {
-  height: 3.5rem;
-  width: 3.5rem;
+  height: clamp(5rem, 34vh, 8rem);
+  width: clamp(5rem, 34vh, 8rem);
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-face .text-7xl {
-  font-size: 2.2rem;
+  font-size: clamp(3rem, 16vh, 4.5rem);
   line-height: 1;
+}
+/* 横屏左列题面文字同步放大，孩子离得远也能看清 */
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-face-hint {
+  font-size: clamp(0.85rem, 3vh, 1.05rem);
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-face-meaning {
+  font-size: clamp(1.5rem, 6.5vh, 2.2rem);
+  line-height: 1.2;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-face-sub {
+  font-size: clamp(0.72rem, 2.4vh, 0.9rem);
 }
 /* 横屏空间紧张：题型行、提示文字与重复的试听按钮隐藏，题面里已有「听发音」 */
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-type-row,
@@ -880,12 +891,13 @@ html[data-orientation='landscape'] body {
   padding-bottom: 0.65rem;
   margin-bottom: 0.5rem;
 }
-:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .study-card .word-art {
-  height: 3.75rem;
-  width: 3.75rem;
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .study-card img {
+  height: clamp(5rem, 34vh, 8rem);
+  width: clamp(5rem, 34vh, 8rem);
+  object-fit: contain;
 }
 :is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .study-card .text-7xl {
-  font-size: 2.25rem;
+  font-size: clamp(3rem, 16vh, 4.5rem);
   line-height: 1;
 }
 /* 音节字号是内联样式，横屏需强制缩小 */
@@ -935,6 +947,43 @@ html[data-orientation='landscape'] body {
     height: 2.2rem;
     font-size: 0.95rem;
   }
+}
+
+/* ===== 横屏头部让位：右上角固定账号条会遮住题号，右侧留出账号条宽度 ===== */
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .account-bar {
+  right: 7rem;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .spell-header,
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .study-header {
+  padding-right: 17rem;
+}
+
+/* ===== 拖拽拼写练习：横屏压缩题面与字母块，保证一屏可见 ===== */
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .drag-card {
+  padding-top: 0.4rem;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .drag-card .drag-art {
+  height: clamp(3rem, 16vh, 5rem);
+  width: clamp(3rem, 16vh, 5rem);
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .drag-card .text-6xl {
+  font-size: clamp(2rem, 9vh, 3rem);
+  line-height: 1;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .drag-meaning {
+  font-size: 0.9rem;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .drag-card [data-slot-index] {
+  width: 1.95rem !important;
+  height: 2.3rem !important;
+  font-size: 1rem !important;
+}
+:is(html[data-orientation='landscape'], html[data-orientation='fake-landscape']) .letter-tile {
+  width: 2.2rem !important;
+  height: 2.2rem !important;
+  font-size: 1rem !important;
 }
 
 /* ===== 横屏学习页自适应一屏：先锁定可视高度，再用 flex 分配，任何屏幕尺寸/比例都不超出 ===== */
