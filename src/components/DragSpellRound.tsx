@@ -100,7 +100,15 @@ export default function DragSpellRound({
       dragRef.current = null
       setDragTileId(null)
       const moved = Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) > 10
-      if (!moved) return // 轻点交给 click 处理
+      if (!moved) {
+        // 轻点直接填入第一个空槽，不依赖浏览器是否补发 click（触摸端更稳）
+        suppressClick.current = true
+        window.setTimeout(() => {
+          suppressClick.current = false
+        }, 0)
+        placeTile(drag.tileId)
+        return
+      }
       const target = document.elementFromPoint(event.clientX, event.clientY) as HTMLElement | null
       const slot = target?.closest('[data-slot-index]') as HTMLElement | null
       if (!slot) return

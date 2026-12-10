@@ -3,19 +3,20 @@ import { LEVELS, UNIT_TITLES, WORDS, wordsOfLevel } from './words'
 import { SYLLABLES } from './syllables'
 import { isAnswerCorrect } from '../utils/spelling'
 
-/** 预生成资源清单：发音 mp3 与插画 webp */
+/** 预生成资源清单：发音 mp3 与插画 webp（插画分 words 与 words-gen 两个目录） */
 const audioAssets = import.meta.glob('/public/assets/audio/*.mp3')
 const petAudioAssets = import.meta.glob('/public/assets/audio/pet/*.mp3')
-const imageAssets = import.meta.glob('/public/assets/words/*.webp')
+const imageAssets = {
+  ...import.meta.glob('/public/assets/words/*.webp'),
+  ...import.meta.glob('/public/assets/words-gen/*.webp'),
+}
 
 const audioIds = new Set(
   [...Object.keys(audioAssets), ...Object.keys(petAudioAssets)].map((path) =>
     path.split('/').pop()!.replace(/\.mp3$/, ''),
   ),
 )
-const imageFiles = new Set(
-  Object.keys(imageAssets).map((path) => path.split('/').pop()!.replace(/\.webp$/, '')),
-)
+const imageFiles = new Set(Object.keys(imageAssets).map((path) => path.replace(/^\/public/, '')))
 
 describe('词库完整性', () => {
   it('词条 id 唯一', () => {
@@ -47,8 +48,7 @@ describe('词库完整性', () => {
   it('引用了插画的词条都有对应图片', () => {
     for (const word of WORDS) {
       if (!word.image) continue
-      const file = word.image.replace('/assets/words/', '').replace(/\.webp$/, '')
-      expect(imageFiles.has(file), `${word.id} 缺少插画 ${file}`).toBe(true)
+      expect(imageFiles.has(word.image), `${word.id} 缺少插画 ${word.image}`).toBe(true)
     }
   })
 

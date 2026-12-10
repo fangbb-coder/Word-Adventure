@@ -69,17 +69,17 @@ describe('SpellRound 三种题型', () => {
     expect(screen.queryByText('医生')).toBeNull()
   })
 
-  it('听音拼写既不给图片也不给中文意思', async () => {
+  it('听音拼写也给图片帮助回忆，但不给中文意思', async () => {
     render(<SpellRound words={words} title="测试" onFinish={() => {}} onExit={() => {}} />)
     await answerWith('doctor')
     await advance(1600)
 
     expect(screen.getByText('听音拼单词')).toBeTruthy()
-    expect(screen.queryByAltText('farmer')).toBeNull()
+    expect(screen.getByAltText('farmer')).toBeTruthy()
     expect(screen.queryByText('农场主；农民')).toBeNull()
   })
 
-  it('快速拼写给中文意思、不给图片', async () => {
+  it('快速拼写给中文意思，也给图片', async () => {
     render(<SpellRound words={words} title="测试" onFinish={() => {}} onExit={() => {}} />)
     await answerWith('doctor')
     await advance(1600)
@@ -87,7 +87,7 @@ describe('SpellRound 三种题型', () => {
     await advance(1600)
 
     expect(screen.getByText('快速拼写')).toBeTruthy()
-    expect(screen.queryByAltText('nurse')).toBeNull()
+    expect(screen.getByAltText('nurse')).toBeTruthy()
     expect(screen.getByText('护士')).toBeTruthy()
   })
 })

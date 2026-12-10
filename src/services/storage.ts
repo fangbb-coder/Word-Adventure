@@ -94,6 +94,11 @@ function normalizeInventory(raw: unknown): Record<string, number> {
       result[key] = Math.floor(value)
     }
   }
+  // 田鼠已下架换成鸡腿，旧库存折算成鸡腿，避免升级后食物凭空消失
+  if (result.vole) {
+    result.drumstick = (result.drumstick ?? 0) + result.vole
+    delete result.vole
+  }
   return result
 }
 

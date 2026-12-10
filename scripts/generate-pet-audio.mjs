@@ -47,8 +47,8 @@ const LINES = [
   { id: 'food-carrot-2', text: '吃胡萝卜，眼睛亮晶晶！' },
   { id: 'food-cake-1', text: '哇，是蛋糕！太幸福了！' },
   { id: 'food-cake-2', text: '蛋糕软软的，甜甜的！' },
-  { id: 'food-vole-1', text: '哇！是田鼠！我要开动啦！' },
-  { id: 'food-vole-2', text: '抓到田鼠啦，好香！' },
+  { id: 'food-drumstick-1', text: '哇！是香喷喷的鸡腿！我要开动啦！' },
+  { id: 'food-drumstick-2', text: '鸡腿油亮亮的，好香呀！' },
 
   // 英文感叹词（与 foods.ts 的 cheer 对应）
   { id: 'cheer-biscuit', text: 'Crunchy!', voice: EN_VOICE },
@@ -56,7 +56,7 @@ const LINES = [
   { id: 'cheer-blueberry', text: 'Sweet!', voice: EN_VOICE },
   { id: 'cheer-carrot', text: 'Crunch!', voice: EN_VOICE },
   { id: 'cheer-cake', text: 'Delicious!', voice: EN_VOICE },
-  { id: 'cheer-vole', text: 'Vole!', voice: EN_VOICE },
+  { id: 'cheer-drumstick', text: 'Yummy!', voice: EN_VOICE },
 
   // 食物英文单词（购买时朗读，教孩子认词）
   { id: 'word-biscuit', text: 'biscuit', voice: EN_VOICE },
@@ -64,7 +64,7 @@ const LINES = [
   { id: 'word-blueberry', text: 'blueberry', voice: EN_VOICE },
   { id: 'word-carrot', text: 'carrot', voice: EN_VOICE },
   { id: 'word-cake', text: 'cake', voice: EN_VOICE },
-  { id: 'word-vole', text: 'vole', voice: EN_VOICE },
+  { id: 'word-drumstick', text: 'drumstick', voice: EN_VOICE },
 ]
 
 function runTts(text, output, voice) {

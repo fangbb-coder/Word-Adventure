@@ -324,8 +324,8 @@ export default function SpellRound({
       <section
         className={`spell-face card mb-4 px-5 py-6 text-center ${status === 'wrong' ? 'animate-shake' : 'animate-pop'}`}
       >
-        {/* 三种题型给出不同的线索：看图 / 听音 / 看中文意思，互不重复 */}
-        {type === 'picture' && (
+        {/* 三种题型都展示图片帮助回忆；没有图片的词保持纯文字线索 */}
+        {word.image && (
           <div className="mb-2 flex justify-center">
             <WordArt word={word} className="word-art h-28 w-28" emojiClass="text-7xl" />
           </div>

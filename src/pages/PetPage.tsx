@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent } from 'react'
+import { createPortal } from 'react-dom'
 import KikoStage, { type FoxParticle } from '../components/KikoFox'
 import { PageShell, ProgressBar, TopBar } from '../components/Common'
 import { FOODS, getFood, type FoodDef } from '../data/foods'
@@ -62,7 +63,7 @@ export default function PetPage() {
   const [speaking, setSpeaking] = useState(false)
   const [dragGhost, setDragGhost] = useState<{ foodId: string; x: number; y: number } | null>(null)
 
-  const stageRef = useRef<HTMLDivElement>(null)
+  const foxRef = useRef<HTMLDivElement>(null)
   const dragRef = useRef<{ foodId: string; startX: number; startY: number; moved: boolean } | null>(null)
   const timerRef = useRef<number | null>(null)
 
@@ -192,7 +193,8 @@ export default function PetPage() {
     if (drag.moved) setDragGhost({ foodId: drag.foodId, x: event.clientX, y: event.clientY })
   }
 
-  function handlePointerUp(event: ReactPointerEvent<HTMLButtonElement>) {
+  /** 结束一次拖拽：判断落点是否在小狐狸跟前并投喂 */
+  function finishDrag(clientX: number, clientY: number) {
     const drag = dragRef.current
     dragRef.current = null
     setDragGhost(null)
@@ -202,22 +204,46 @@ export default function PetPage() {
       feedFood(drag.foodId)
       return
     }
-    const rect = stageRef.current?.getBoundingClientRect()
+    // 拖到小狐狸跟前（含一小圈容差）即投喂
+    const rect = foxRef.current?.getBoundingClientRect()
+    const pad = 24
     if (
       rect &&
-      event.clientX >= rect.left &&
-      event.clientX <= rect.right &&
-      event.clientY >= rect.top &&
-      event.clientY <= rect.bottom
+      clientX >= rect.left - pad &&
+      clientX <= rect.right + pad &&
+      clientY >= rect.top - pad &&
+      clientY <= rect.bottom + pad
     ) {
       feedFood(drag.foodId)
     }
+  }
+
+  function handlePointerUp(event: ReactPointerEvent<HTMLButtonElement>) {
+    finishDrag(event.clientX, event.clientY)
   }
 
   function handlePointerCancel() {
     dragRef.current = null
     setDragGhost(null)
   }
+
+  // 兜底：部分 WebView 指针捕获失效时，松手落在按钮外也能结束拖拽并投喂
+  useEffect(() => {
+    function onWindowUp(event: PointerEvent) {
+      finishDrag(event.clientX, event.clientY)
+    }
+    function onWindowCancel() {
+      dragRef.current = null
+      setDragGhost(null)
+    }
+    window.addEventListener('pointerup', onWindowUp)
+    window.addEventListener('pointercancel', onWindowCancel)
+    return () => {
+      window.removeEventListener('pointerup', onWindowUp)
+      window.removeEventListener('pointercancel', onWindowCancel)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [game])
 
   const ghostFood = dragGhost ? getFood(dragGhost.foodId) : null
 
@@ -227,8 +253,8 @@ export default function PetPage() {
 
       {/* 横屏：左上小狐狸，右上我的食物 + 商店，下方成长记录，整屏对齐无空白 */}
       <div className="pet-grid">
-      <section ref={stageRef} className="pet-stage card mb-4 px-6 py-6 text-center">
-        <div className="flex justify-center">
+      <section className="pet-stage card mb-4 px-6 py-6 text-center">
+        <div ref={foxRef} className="flex justify-center">
         <KikoStage
           reaction={reaction}
           message={message}
@@ -374,15 +400,19 @@ export default function PetPage() {
       </section>
       </div>
 
-      {dragGhost && ghostFood && (
-        <div
-          className="pointer-events-none fixed z-[60] -translate-x-1/2 -translate-y-1/2 text-3xl drop-shadow-lg"
-          style={{ left: dragGhost.x, top: dragGhost.y }}
-          aria-hidden="true"
-        >
-          {ghostFood.emoji}
-        </div>
-      )}
+      {dragGhost &&
+        ghostFood &&
+        createPortal(
+          // 挂到 body：伪横屏是内部容器旋转 90°，挂在旋转容器里会让拖拽物位置错乱、看起来从下方冒出
+          <div
+            className="pointer-events-none fixed z-[60] -translate-x-1/2 -translate-y-1/2 text-4xl drop-shadow-lg"
+            style={{ left: dragGhost.x, top: dragGhost.y }}
+            aria-hidden="true"
+          >
+            {ghostFood.emoji}
+          </div>,
+          document.body,
+        )}
     </PageShell>
   )
 }

@@ -69,14 +69,14 @@ export const FOODS: FoodDef[] = [
     cheer: 'Delicious!',
   },
   {
-    id: 'vole',
-    name: '田鼠',
-    word: 'vole',
-    emoji: '🐭',
-    price: 80,
-    fullness: 80,
-    lines: ['哇！是田鼠！我要开动啦！', '抓到田鼠啦，好香！'],
-    cheer: 'Vole!',
+    id: 'drumstick',
+    name: '鸡腿',
+    word: 'drumstick',
+    emoji: '🍗',
+    price: 60,
+    fullness: 60,
+    lines: ['哇！是香喷喷的鸡腿！我要开动啦！', '鸡腿油亮亮的，好香呀！'],
+    cheer: 'Yummy!',
   },
 ]
 
