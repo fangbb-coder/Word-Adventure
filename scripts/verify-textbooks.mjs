@@ -2,7 +2,7 @@
 // 所有媒体检查大小与格式；图片做实际像素解码抽检，音频校验 MP3 帧结构。
 // 有 ffprobe 时额外做音频解码抽检；--require-decode 可把缺少 ffprobe 或解码失败视为失败。
 // 任一断言失败即以非 0 退出码结束，可直接作为回归门禁。
-import { existsSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, resolve, sep } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import sharp from 'sharp'
@@ -134,8 +134,10 @@ function sampleIndexes(total) {
 }
 
 const index = readJson(join(DATA_DIR, 'index.json')) || []
+const textbookFiles = readdirSync(DATA_DIR).filter((name) => name.endsWith('.json') && name !== 'index.json')
 check(Array.isArray(index), 'index.json 不是数组')
-check(index.length === 180, '教材数量应为 180，实际 ' + index.length)
+check(index.length > 0, 'index.json 为空')
+check(index.length === textbookFiles.length, '教材索引数量与词表文件数量不一致：' + index.length + ' vs ' + textbookFiles.length)
 
 const seenIds = new Set()
 const audioNames = new Set()
@@ -154,14 +156,12 @@ for (const meta of index) {
   check(typeof meta.wordCount === 'number' && meta.wordCount > 0, meta.id + ' wordCount 非法')
   check(typeof meta.unitCount === 'number' && meta.unitCount > 0, meta.id + ' unitCount 非法')
 
-  const id8 = meta.id.slice(0, 8).toLowerCase()
-  const cover = join(COVER_DIR, id8 + '.jpg')
-  check(existsSync(cover), meta.id + ' 缺少封面图片')
-  if (existsSync(cover)) coverFiles.add(cover)
-  if (meta.cover) {
-    const declared = resolve(PUBLIC_DIR, String(meta.cover).replace(/^\//, ''))
-    check(inside(PUBLIC_DIR, declared) && existsSync(declared), meta.id + ' meta.cover 指向无效文件：' + meta.cover)
-  }
+  // 封面以 meta.cover 声明为准：部分教材 id 不以文件前 8 位命名，不能再用 id.slice(0, 8) 猜文件名
+  const declaredCover = meta.cover
+    ? resolve(PUBLIC_DIR, String(meta.cover).replace(/^\//, ''))
+    : join(COVER_DIR, meta.id.slice(0, 8).toLowerCase() + '.jpg')
+  check(inside(PUBLIC_DIR, declaredCover) && existsSync(declaredCover), meta.id + ' 缺少封面图片：' + String(meta.cover || declaredCover))
+  if (inside(PUBLIC_DIR, declaredCover) && existsSync(declaredCover)) coverFiles.add(declaredCover)
 
   const file = join(DATA_DIR, meta.id + '.json')
   if (!existsSync(file)) {

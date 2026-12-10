@@ -11,6 +11,7 @@ const ResultPage = lazy(() => import('./pages/ResultPage'))
 const SpellingPage = lazy(() => import('./pages/SpellingPage'))
 const WordBookPage = lazy(() => import('./pages/WordBookPage'))
 import { fetchSession } from './services/auth'
+import { onNetworkReconnect } from './services/sync'
 import { isParentPinSet } from './services/parentPin'
 import { unlockAudio } from './services/speech'
 import { clearStorageUser, recallLastUser, rememberLastUser, setStorageUser } from './services/storage'
@@ -147,6 +148,12 @@ export default function App() {
     }
     document.addEventListener('visibilitychange', onVisible)
     return () => document.removeEventListener('visibilitychange', onVisible)
+  }, [auth])
+
+  // 网络从离线恢复时主动重试一次同步：离线失败的上传已出队，必须重新拉取后带出 dirty 数据
+  useEffect(() => {
+    if (auth.status !== 'ready' || auth.offline) return
+    return onNetworkReconnect(() => void useGame.getState().pullFromServer())
   }, [auth])
 
   // 首次点击时解锁音频，保证进入关卡后首个单词能自动播报

@@ -17,6 +17,7 @@ import {
   normalizeData,
   noteLocalMutation,
   readLocalSyncMeta,
+  rememberRemoteRevision,
   saveData,
   todayString,
 } from '../services/storage'
@@ -409,6 +410,8 @@ export const useGame = create<GameStore>()((set, get) => ({
 
     let hasRemote = result.status === 'ok'
     let remoteData: GameData | null = hasRemote ? normalizeData(result.data) : null
+    let remoteRevision = result.revision ?? 0
+    if (hasRemote) rememberRemoteRevision(remoteRevision)
 
     // 乐观锁最多重试一次：冲突后重新拉取，再按同一套本地修改标记决定合并或覆盖。
     for (let attempt = 0; attempt < 2; attempt += 1) {
@@ -423,13 +426,17 @@ export const useGame = create<GameStore>()((set, get) => ({
         return
       }
 
+      // revision 是服务端唯一可信的版本号；只有本地无快照或本地已确认无未上传修改时，
+      // 才允许整份采纳远端。没有本地快照时不能要求 dirty===false，否则新设备永远恢复不了云端。
+      const localTrusted = !hasLocalData || meta.dirty === false
+      const remoteAheadOrSame = !hasLocalData || remoteRevision >= meta.lastRemoteRevision
       const canAdoptRemote =
         hasRemote &&
         remoteData !== null &&
         !meta.forceOverwrite &&
-        meta.dirty === false &&
-        meta.seq === startedSeq &&
-        (!hasLocalData || remoteData.updatedAt >= localData.updatedAt)
+        localTrusted &&
+        remoteAheadOrSame &&
+        meta.seq === startedSeq
 
       if (canAdoptRemote && remoteData) {
         // 只有确认本地没有未上传修改、且拉取期间没有新修改，才能整份采纳远端。
@@ -476,11 +483,14 @@ export const useGame = create<GameStore>()((set, get) => ({
         if (!isCurrent() || retry.status === 'stale') return
         if (retry.status === 'ok') {
           remoteData = normalizeData(retry.data)
+          remoteRevision = retry.revision ?? 0
+          rememberRemoteRevision(remoteRevision)
           hasRemote = true
           continue
         }
         if (retry.status === 'empty') {
           remoteData = null
+          remoteRevision = 0
           hasRemote = false
           continue
         }

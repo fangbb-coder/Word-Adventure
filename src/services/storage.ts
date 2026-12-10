@@ -91,12 +91,12 @@ function normalizeInventory(raw: unknown): Record<string, number> {
   const result: Record<string, number> = {}
   for (const [key, value] of Object.entries(safeObject(raw))) {
     if (typeof value === 'number' && Number.isFinite(value) && value > 0) {
-      result[key] = Math.floor(value)
+      result[key] = Math.min(9999, Math.floor(value))
     }
   }
   // 田鼠已下架换成鸡腿，旧库存折算成鸡腿，避免升级后食物凭空消失
   if (result.vole) {
-    result.drumstick = (result.drumstick ?? 0) + result.vole
+    result.drumstick = Math.min(9999, (result.drumstick ?? 0) + result.vole)
     delete result.vole
   }
   return result
@@ -375,6 +375,8 @@ export interface LocalSyncMeta {
   dirty: boolean | null
   /** 用户显式清零/切换教材：同步时必须覆盖远端，不能用合并把旧进度复活 */
   forceOverwrite: boolean
+  /** 上一次确认过的服务端 revision；判断新旧时以它为准，避免设备时钟偏差覆盖新数据 */
+  lastRemoteRevision: number
 }
 
 function syncMetaKey(username: string): string {
@@ -382,7 +384,7 @@ function syncMetaKey(username: string): string {
 }
 
 export function readLocalSyncMeta(): LocalSyncMeta {
-  const fallback: LocalSyncMeta = { seq: 0, dirty: null, forceOverwrite: false }
+  const fallback: LocalSyncMeta = { seq: 0, dirty: null, forceOverwrite: false, lastRemoteRevision: 0 }
   if (typeof window === 'undefined' || !activeUser) return fallback
   try {
     const raw = window.localStorage.getItem(syncMetaKey(activeUser))
@@ -392,10 +394,21 @@ export function readLocalSyncMeta(): LocalSyncMeta {
       seq: Number.isFinite(parsed.seq) ? Math.max(0, Math.floor(Number(parsed.seq))) : 0,
       dirty: typeof parsed.dirty === 'boolean' ? parsed.dirty : null,
       forceOverwrite: parsed.forceOverwrite === true,
+      lastRemoteRevision: Number.isFinite(parsed.lastRemoteRevision)
+        ? Math.max(0, Math.floor(Number(parsed.lastRemoteRevision)))
+        : 0,
     }
   } catch {
     return fallback
   }
+}
+
+/** 记住服务器返回的 revision；后续比较新旧时优先用它，而不是设备本地时间戳 */
+export function rememberRemoteRevision(revision: number): void {
+  const current = readLocalSyncMeta()
+  const next = Number.isFinite(revision) ? Math.max(current.lastRemoteRevision, Math.floor(revision)) : current.lastRemoteRevision
+  if (next === current.lastRemoteRevision) return
+  writeLocalSyncMeta({ ...current, lastRemoteRevision: next })
 }
 
 function writeLocalSyncMeta(meta: LocalSyncMeta): void {
@@ -414,6 +427,7 @@ export function noteLocalMutation(options: { forceOverwrite?: boolean } = {}): n
     seq: current.seq + 1,
     dirty: true,
     forceOverwrite: current.forceOverwrite || options.forceOverwrite === true,
+    lastRemoteRevision: current.lastRemoteRevision,
   }
   writeLocalSyncMeta(next)
   return next.seq

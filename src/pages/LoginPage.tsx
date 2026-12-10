@@ -145,7 +145,12 @@ export default function LoginPage({
             <LandscapeKeyboard
               allowCase
               onKey={(key) => applyInput(input + key)}
-              onDelete={() => applyInput(input.slice(0, -1))}
+              onDelete={() => {
+                if (activeField === 'username') setUsername((value) => value.slice(0, -1))
+                else setPassword((value) => value.slice(0, -1))
+                setMessage('')
+                setFailed(false)
+              }}
             />
           </div>
         )}

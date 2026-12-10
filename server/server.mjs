@@ -336,6 +336,12 @@ function findUserById(id) {
   return users.find((user) => user.id === id) ?? null
 }
 
+/** 凭据代次：旧数据没有该字段时按 1 处理；改密后递增，旧会话即使落盘也不能复活 */
+function credentialVersionOf(user) {
+  const version = Number(user?.credentialVersion)
+  return Number.isFinite(version) ? Math.max(1, Math.floor(version)) : 1
+}
+
 function publicUser(user) {
   return { username: user.username, role: user.role, createdAt: user.createdAt }
 }
@@ -489,7 +495,17 @@ function currentSession(request) {
     persistSessions()
     return null
   }
+  // 改密后用户的凭据代次会递增；旧 Cookie 即使还在磁盘里也必须作废
+  if (credentialVersionOf(record) !== credentialVersionOf(user)) {
+    sessions.delete(token)
+    persistSessions()
+    return null
+  }
   return { token, user }
+}
+
+function sessionUserStillActive(session) {
+  return Boolean(session?.user?.id && findUserById(session.user.id))
 }
 
 function pruneSessions() {
@@ -533,7 +549,11 @@ async function loadSessions() {
       if (typeof token !== 'string' || token.length < 32) continue
       if (typeof record.userId !== 'string' || !findUserById(record.userId)) continue
       if (!Number.isFinite(record.expiresAt) || record.expiresAt <= now) continue
-      sessions.set(token, { userId: record.userId, expiresAt: Number(record.expiresAt) })
+      sessions.set(token, {
+        userId: record.userId,
+        expiresAt: Number(record.expiresAt),
+        credentialVersion: credentialVersionOf(record),
+      })
     }
   } catch (error) {
     if (error?.code !== 'ENOENT') console.error('[api] 读取会话失败', error)
@@ -635,6 +655,8 @@ async function handleRequest(request, response) {
       return
     }
     const user = findUserByName(username)
+    // scrypt 排队期间管理员可能原地修改同一个 user 对象，这里先快照凭据代次
+    const expectedCredentialVersion = credentialVersionOf(user)
     // 用户不存在时同样走一次 scrypt（占位），消除用响应时间枚举用户名的可能
     let ok = false
     try {
@@ -655,8 +677,21 @@ async function handleRequest(request, response) {
       json(response, limited ? 429 : 401, { error: limited ? 'too many attempts' : 'unauthorized', code: limited ? 'too-many-attempts' : 'invalid-credentials' })
       return
     }
+    // scrypt 排队期间密码可能已被管理员重置：验证通过后必须重新按当前凭据代次签发，
+    // 否则旧密码请求会在改密完成后建立一个新的有效会话。
+    const currentUser = findUserById(user.id)
+    const credentialVersion = credentialVersionOf(currentUser)
+    if (!currentUser || credentialVersion !== expectedCredentialVersion) {
+      registerLoginFailure(ip, username)
+      json(response, 401, { error: 'unauthorized', code: 'invalid-credentials' })
+      return
+    }
     const token = randomBytes(32).toString('hex')
-    sessions.set(token, { userId: user.id, expiresAt: Date.now() + SESSION_TTL_MS })
+    sessions.set(token, {
+      userId: currentUser.id,
+      expiresAt: Date.now() + SESSION_TTL_MS,
+      credentialVersion,
+    })
     pruneSessions()
     persistSessions()
     clearLoginFailures(ip, username)
@@ -823,14 +858,17 @@ async function handleRequest(request, response) {
           if (!current) throw httpError(404, 'user not found', 'user-not-found')
           const previousSalt = current.salt
           const previousHash = current.passwordHash
+          const previousCredentialVersion = credentialVersionOf(current)
           const hashed = await hashPassword(newPassword)
           current.salt = hashed.salt
           current.passwordHash = hashed.passwordHash
+          current.credentialVersion = previousCredentialVersion + 1
           try {
             await persistUsers()
           } catch (error) {
             current.salt = previousSalt
             current.passwordHash = previousHash
+            current.credentialVersion = previousCredentialVersion
             throw error
           }
           // 改密码即视为凭据轮换：作废该账号的全部旧会话，
@@ -945,6 +983,11 @@ async function handleRequest(request, response) {
       json(response, 400, { error: 'invalid data', code: 'invalid-data' })
       return
     }
+    // 请求体读取期间账号可能已被删除，不能让一个已删除账号的旧请求重新建数据
+    if (!sessionUserStillActive(session)) {
+      json(response, 401, { error: 'unauthorized' })
+      return
+    }
     // 与 PUT 相同：导入也不能绕过 lebao 的默认教材固定
     data = enforceTextbook(session.user.username, data)
     const userId = session.user.id
@@ -1016,6 +1059,11 @@ async function handleRequest(request, response) {
     let data = payload?.data
     if (!validateData(data)) {
       json(response, 400, { error: 'invalid data', code: 'invalid-data' })
+      return
+    }
+    // 请求体读取期间账号可能已被删除；即使乐观锁允许写入，也必须先拒绝已失效会话
+    if (!sessionUserStillActive(session)) {
+      json(response, 401, { error: 'unauthorized' })
       return
     }
     // lebao 账号的教材固定为默认册，防止误切换清空已有学习进度

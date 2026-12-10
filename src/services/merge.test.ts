@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { GameData, WordProgress } from '../types'
+import type { CustomBook, GameData, WordProgress } from '../types'
 import { mergeGameData } from './merge'
 
 function progress(partial: Partial<WordProgress>): WordProgress {
@@ -99,12 +99,30 @@ describe('多设备冲突合并', () => {
     expect(merged.levelClears['1'].clearedAt).toBe('2026-12-05')
   })
 
+  function customBook(id: string): CustomBook {
+    return { id, name: `词书${id}`, words: [{ id, word: id, meaning: id }], createdAt: '2026-12-01' }
+  }
+
   it('错词本与已发奖的结算 ID 取并集', () => {
     const remote = makeData({ wrongBook: ['a'], claimedSessions: ['s1'] })
     const local = makeData({ wrongBook: ['b'], claimedSessions: ['s2'] })
     const merged = mergeGameData(remote, local)
     expect(merged.wrongBook.sort()).toEqual(['a', 'b'])
     expect(merged.claimedSessions.sort()).toEqual(['s1', 's2'])
+  })
+
+  it('库存按道具取较大值，远端新增的道具不会被本地空库存覆盖', () => {
+    const remote = makeData({ inventory: { drumstick: 3, apple: 2 } })
+    const local = makeData({ inventory: { drumstick: 5 } })
+    const merged = mergeGameData(remote, local)
+    expect(merged.inventory).toEqual({ drumstick: 5, apple: 2 })
+  })
+
+  it('自定义词书按 id 取并集，远端新增的词书不会被本地覆盖丢失', () => {
+    const remote = makeData({ customBooks: [customBook('remote')] })
+    const local = makeData({ customBooks: [customBook('local')] })
+    const merged = mergeGameData(remote, local)
+    expect(merged.customBooks.map((book) => book.id).sort()).toEqual(['local', 'remote'])
   })
 
   it('金币、经验、喂养次数取较大值，任一设备挣到的都不会被抹掉', () => {

@@ -112,14 +112,56 @@ describe('同步决策：本地未上传修改不被远端覆盖', () => {
     expect(vi.mocked(pushRemote)).not.toHaveBeenCalled()
   })
 
+  it('新设备本地还没有快照时直接恢复云端数据，不发送空 updatedAt 的默认快照', async () => {
+    vi.mocked(fetchRemote).mockResolvedValueOnce({
+      status: 'ok',
+      data: remoteData({ xp: 123 }),
+      revision: 3,
+    })
+
+    await useGame.getState().pullFromServer()
+
+    expect(vi.mocked(pushRemote)).not.toHaveBeenCalled()
+    expect(useGame.getState().xp).toBe(123)
+    expect(useGame.getState().updatedAt).toBe('2026-12-09T00:00:00.000Z')
+  })
+
+  it('本地已同步但远端 revision 更高时，即使远端 updatedAt 较旧也采纳远端', async () => {
+    localStorage.setItem(
+      'word-adventure:sync-meta:kid',
+      JSON.stringify({ seq: 0, dirty: false, forceOverwrite: false, lastRemoteRevision: 5 }),
+    )
+    const local = {
+      ...createDefaultData(),
+      updatedAt: '2026-12-20T00:00:00.000Z',
+      xp: 100,
+    }
+    saveData(local)
+    useGame.setState({ ...local })
+
+    vi.mocked(fetchRemote).mockResolvedValueOnce({
+      status: 'ok',
+      data: remoteData({ updatedAt: '2026-12-09T00:00:00.000Z', xp: 200 }),
+      revision: 9,
+    })
+
+    await useGame.getState().pullFromServer()
+
+    expect(vi.mocked(pushRemote)).not.toHaveBeenCalled()
+    expect(useGame.getState().xp).toBe(200)
+  })
+
   it('本地确认已同步但远端更旧时上传本地', async () => {
+    localStorage.setItem(
+      'word-adventure:sync-meta:kid',
+      JSON.stringify({ seq: 0, dirty: false, forceOverwrite: false, lastRemoteRevision: 5 }),
+    )
     const local = {
       ...createDefaultData(),
       updatedAt: '2026-12-20T00:00:00.000Z',
       wordProgress: { doctor: progress('doctor') },
     }
     saveData(local)
-    markLocalClean()
     useGame.setState({ ...local })
 
     vi.mocked(fetchRemote).mockResolvedValueOnce({ status: 'ok', data: remoteData(), revision: 4 })

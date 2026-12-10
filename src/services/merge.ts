@@ -1,4 +1,4 @@
-import type { GameData, LevelClearRecord, Settings, WordProgress } from '../types'
+import type { CustomBook, GameData, LevelClearRecord, Settings, WordProgress } from '../types'
 import { levelFromXp } from './reward'
 
 /**
@@ -83,6 +83,24 @@ function mergeSettings(remote: Settings, local: Settings): Settings {
   return result
 }
 
+/** 库存按道具取较大值：两台设备各自获得的食物都保留，取大值避免同一基线重复累加 */
+function mergeInventory(
+  remote: Record<string, number>,
+  local: Record<string, number>,
+): Record<string, number> {
+  const result: Record<string, number> = { ...remote }
+  for (const [id, count] of Object.entries(local)) {
+    result[id] = Math.max(result[id] ?? 0, count)
+  }
+  return result
+}
+
+/** 自定义词书按 id 取并集；本地顺序优先，同 id 时保留本地版本 */
+function mergeCustomBooks(remote: CustomBook[], local: CustomBook[]): CustomBook[] {
+  const localIds = new Set(local.map((book) => book.id))
+  return [...local, ...remote.filter((book) => !localIds.has(book.id))].slice(0, 50)
+}
+
 /**
  * 合并服务端快照与本地快照。
  * remote 是服务器上更新的一版，local 是本机准备上传的一版。
@@ -95,6 +113,8 @@ export function mergeGameData(remote: GameData, local: GameData): GameData {
     levelClears: mergeLevelClears(remote.levelClears, local.levelClears),
     wrongBook: mergeIdLists(remote.wrongBook, local.wrongBook, 500),
     claimedSessions: mergeIdLists(remote.claimedSessions, local.claimedSessions, 200),
+    inventory: mergeInventory(remote.inventory, local.inventory),
+    customBooks: mergeCustomBooks(remote.customBooks, local.customBooks),
     coins: Math.max(remote.coins, local.coins),
     xp,
     totalFeeds: Math.max(remote.totalFeeds, local.totalFeeds),

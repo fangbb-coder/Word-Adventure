@@ -204,14 +204,14 @@ describe('本地同步元数据', () => {
   })
 
   it('没有记录时 dirty 为未知（null），不当作已同步', () => {
-    expect(readLocalSyncMeta()).toEqual({ seq: 0, dirty: null, forceOverwrite: false })
+    expect(readLocalSyncMeta()).toEqual({ seq: 0, dirty: null, forceOverwrite: false, lastRemoteRevision: 0 })
   })
 
   it('每次本地修改递增序号并标记未上传', () => {
     const first = noteLocalMutation()
     const second = noteLocalMutation()
     expect(second).toBe(first + 1)
-    expect(readLocalSyncMeta()).toEqual({ seq: second, dirty: true, forceOverwrite: false })
+    expect(readLocalSyncMeta()).toEqual({ seq: second, dirty: true, forceOverwrite: false, lastRemoteRevision: 0 })
   })
 
   it('序号不一致时不清除未上传标记', () => {
@@ -227,12 +227,12 @@ describe('本地同步元数据', () => {
     const seq = noteLocalMutation({ forceOverwrite: true })
     expect(readLocalSyncMeta().forceOverwrite).toBe(true)
     markLocalClean(seq)
-    expect(readLocalSyncMeta()).toEqual({ seq, dirty: false, forceOverwrite: false })
+    expect(readLocalSyncMeta()).toEqual({ seq, dirty: false, forceOverwrite: false, lastRemoteRevision: 0 })
   })
 
   it('clearData 同时删除同步元数据', () => {
     noteLocalMutation()
     clearData()
-    expect(readLocalSyncMeta()).toEqual({ seq: 0, dirty: null, forceOverwrite: false })
+    expect(readLocalSyncMeta()).toEqual({ seq: 0, dirty: null, forceOverwrite: false, lastRemoteRevision: 0 })
   })
 })

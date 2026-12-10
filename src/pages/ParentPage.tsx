@@ -25,6 +25,7 @@ import { useTextbook } from '../store/textbookStore'
 import { orderedUnits } from '../utils/course'
 import { useEffectiveOrientation } from '../utils/orientation'
 import { parseWordCsv, type CsvParseResult } from '../utils/csv'
+import { toLocalDateKey } from '../utils/date'
 
 /** 应用版本号，写进备份文件便于日后判断备份来自哪一版 */
 const APP_VERSION = '1.0.0'
@@ -126,7 +127,7 @@ export default function ParentPage({ user }: { user: SessionUser }) {
       date: day.str,
       label: day.label,
       count: progressList.filter(
-        (item) => item.lastPracticedAt && item.lastPracticedAt.slice(0, 10) === day.str,
+        (item) => item.lastPracticedAt && toLocalDateKey(item.lastPracticedAt) === day.str,
       ).length,
     }))
   }, [game.wordProgress, textbook.words, weekDays])

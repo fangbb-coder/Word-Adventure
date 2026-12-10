@@ -60,7 +60,7 @@ export default function DragSpellRound({
   )
   const tileById = useMemo(() => new Map(tiles.map((tile) => [tile.id, tile])), [tiles])
 
-  const dragRef = useRef<{ tileId: string; startX: number; startY: number } | null>(null)
+  const dragRef = useRef<{ tileId: string; pointerId: number; startX: number; startY: number } | null>(null)
   const suppressClick = useRef(false)
   const nextTimer = useRef<number | null>(null)
 
@@ -92,10 +92,23 @@ export default function DragSpellRound({
     [status],
   )
 
-  // 触摸 / 鼠标拖拽：松手时用落点找槽位
+  // 触摸 / 鼠标拖拽：松手时用落点找槽位；多指或系统取消不能误落字
   useEffect(() => {
-    function handleUp(event: PointerEvent) {
+    function currentDrag(event: PointerEvent) {
       const drag = dragRef.current
+      if (!drag || drag.pointerId !== event.pointerId) return null
+      return drag
+    }
+
+    function handleCancel(event: PointerEvent) {
+      const drag = currentDrag(event)
+      if (!drag) return
+      dragRef.current = null
+      setDragTileId(null)
+    }
+
+    function handleUp(event: PointerEvent) {
+      const drag = currentDrag(event)
       if (!drag) return
       dragRef.current = null
       setDragTileId(null)
@@ -116,10 +129,10 @@ export default function DragSpellRound({
       placeTile(drag.tileId, Number(slot.dataset.slotIndex))
     }
     window.addEventListener('pointerup', handleUp)
-    window.addEventListener('pointercancel', handleUp)
+    window.addEventListener('pointercancel', handleCancel)
     return () => {
       window.removeEventListener('pointerup', handleUp)
-      window.removeEventListener('pointercancel', handleUp)
+      window.removeEventListener('pointercancel', handleCancel)
     }
   }, [placeTile])
 
@@ -300,7 +313,14 @@ export default function DragSpellRound({
                 disabled={status !== 'answering' || used}
                 onPointerDown={(event: ReactPointerEvent<HTMLButtonElement>) => {
                   if (status !== 'answering' || used) return
-                  dragRef.current = { tileId: tile.id, startX: event.clientX, startY: event.clientY }
+                  // 已有手指在拖时，忽略其它 pointer，避免多指相互覆盖或误触发
+                  if (dragRef.current && dragRef.current.pointerId !== event.pointerId) return
+                  dragRef.current = {
+                    tileId: tile.id,
+                    pointerId: event.pointerId,
+                    startX: event.clientX,
+                    startY: event.clientY,
+                  }
                   setDragTileId(tile.id)
                 }}
                 onClick={() => {

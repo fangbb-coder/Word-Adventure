@@ -58,9 +58,11 @@ export default function AdminPage({ user }: { user: SessionUser }) {
   }
 
   function startReset(username: string) {
-    setResetting(resetting === username ? null : username)
+    const closing = resetting === username
+    setResetting(closing ? null : username)
     setResetPassword('')
-    setActiveField('reset')
+    // 关闭行内重置后，键盘焦点必须回到新建账号字段，不能继续写隐藏的 resetPassword
+    setActiveField(closing ? 'username' : 'reset')
     setRowMessage(null)
   }
 
@@ -233,7 +235,13 @@ export default function AdminPage({ user }: { user: SessionUser }) {
           <LandscapeKeyboard
             allowCase
             onKey={(key) => applyInput(input + key)}
-            onDelete={() => applyInput(input.slice(0, -1))}
+            onDelete={() => {
+              if (activeField === 'username') setUsername((value) => value.slice(0, -1))
+              else if (activeField === 'password') setPassword((value) => value.slice(0, -1))
+              else setResetPassword((value) => value.slice(0, -1))
+              setMessage('')
+              setError(false)
+            }}
           />
         )}
 

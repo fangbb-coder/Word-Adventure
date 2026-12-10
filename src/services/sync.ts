@@ -159,6 +159,20 @@ export async function importRemote(data: GameData): Promise<PushResult> {
   return 'ok'
 }
 
+/**
+ * 监听浏览器网络恢复事件。
+ * 离线时排队失败的上传会被丢弃，这里在重新联网后通知外层触发一次 pull，
+ * 让本地 dirty 数据随 pull 重新上传，而不是只能等用户再做一次操作。
+ */
+export function onNetworkReconnect(handler: () => void): () => void {
+  if (typeof window === 'undefined') return () => {}
+  const onOnline = () => {
+    if (navigator.onLine) handler()
+  }
+  window.addEventListener('online', onOnline)
+  return () => window.removeEventListener('online', onOnline)
+}
+
 export function syncStatusFromPush(result: PushResult): SyncStatus {
   if (result === 'stale') return 'idle'
   if (result === 'ok') return 'synced'
