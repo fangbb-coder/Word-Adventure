@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>单词大冒险 · 使用说明</title>
+<style>
+  :root {
+    --ink: #2b2545;
+    --ink-soft: #6b6386;
+    --primary: #5b5bd6;
+    --primary-deep: #3d3da8;
+    --bg: #f6f4ff;
+    --card: #ffffff;
+    --line: #e6e1f5;
+    --green: #1d9c6d;
+    --red: #c0392b;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    padding: 20px 16px 56px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    line-height: 1.7;
+    overflow-x: clip;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  header {
+    text-align: center;
+    padding: 8px 0 20px;
+  }
+  header .logo { font-size: 44px; line-height: 1; }
+  header h1 { font-size: 24px; margin: 10px 0 6px; letter-spacing: 0.5px; }
+  header p { margin: 0; color: var(--ink-soft); font-size: 14px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 6px 18px rgba(91, 91, 214, 0.06);
+  }
+  h2 {
+    font-size: 18px;
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  h2 .num {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-size: 14px;
+    flex: 0 0 auto;
+  }
+  p { margin: 8px 0; font-size: 15px; }
+  ul, ol { margin: 8px 0; padding-left: 22px; font-size: 15px; }
+  li { margin: 6px 0; }
+  .url {
+    display: block;
+    margin: 10px 0 4px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: #eef1ff;
+    color: var(--primary-deep);
+    font-size: 20px;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 0.3px;
+    word-break: break-all;
+    text-decoration: none;
+  }
+  .tip {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #fff8e6;
+    color: #8a6516;
+    font-size: 13px;
+  }
+  .tip.red { background: #fff1f0; color: var(--red); }
+  .tip.green { background: #eafaf2; color: var(--green); }
+  .steps { counter-reset: step; list-style: none; padding-left: 0; }
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 38px;
+    margin: 10px 0;
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #eef1ff;
+    color: var(--primary-deep);
+    font-size: 13px;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .item {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .item b { display: block; font-size: 15px; margin-bottom: 2px; }
+  .item span { font-size: 13px; color: var(--ink-soft); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--ink-soft); font-size: 13px; font-weight: 700; }
+  tr:last-child td { border-bottom: none; }
+  .kv b { color: var(--primary-deep); }
+  footer {
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 12px;
+    margin-top: 22px;
+  }
+  @media (max-width: 380px) {
+    .grid { grid-template-columns: 1fr; }
+    .url { font-size: 18px; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .card { box-shadow: none; break-inside: avoid; }
+    .url { background: #f2f2f2; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">🦊</div>
+    <h1>单词大冒险 · 使用说明</h1>
+    <p>给小朋友和家长的一页上手说明</p>
+  </header>
+
+  <section class="card">
+    <h2><span class="num">1</span>打开网址</h2>
+    <p>用手机或平板的浏览器打开下面的地址（建议用 Chrome、Edge、Safari 或微信内置浏览器）：</p>
+    <a class="url" href="http://43.130.46.61/" target="_blank" rel="noopener">http://43.130.46.61/</a>
+    <div class="tip">打开后建议把页面「添加到主屏幕」，下次一点就进，和 App 一样方便。</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">2</span>登录账号</h2>
+    <ul>
+      <li>账号和密码由<b>家长在管理后台创建</b>后告诉小朋友，不能自己注册。</li>
+      <li>每个小朋友一个独立账号，学习进度、金币、宠物各自保存，互不影响。</li>
+      <li>忘记密码：找家长在管理后台点「重置密码」即可，学习数据不会丢失。</li>
+    </ul>
+    <div class="tip">第一次登录时如果直接进了「家长中心」，说明这是新账号：家长需要先设置 4 位家长密码、选好教材，再开始学习。</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">3</span>每天怎么学</h2>
+    <p>首页点「⚔️ 开始学习」，每一关有 4 个环节，按顺序完成即可：</p>
+    <ol class="steps">
+      <li><b>学一学</b>：先看图片、听发音，认识这一关的新单词。</li>
+      <li><b>拖字母</b>：把字母拖进空格拼出单词。拼不出来可以点「🔊 听发音」听一遍，或点「🤔 不会」直接跳过。</li>
+      <li><b>选意思</b>：从选项里选出正确的汉语意思。</li>
+      <li><b>拼一拼</b>：用键盘把单词拼出来。拼错会提示第二个字母，连续错 3 次会显示答案并进入下一个。</li>
+    </ol>
+    <div class="tip green">没拼对的单词会自动进入错题本，本关结束前会再练一遍，不用手动记录。</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">4</span>首页都有什么</h2>
+    <div class="grid">
+      <div class="item"><b>⚔️ 开始学习</b><span>接着上次的进度进入下一关</span></div>
+      <div class="item"><b>🗺️ 冒险地图</b><span>查看已通关和待解锁的关卡</span></div>
+      <div class="item"><b>📖 单词图鉴</b><span>翻看学过的单词和发音</span></div>
+      <div class="item"><b>🍎 喂养 / 我的宠物</b><span>用金币买食物喂小狐狸，升级宠物</span></div>
+      <div class="item"><b>👨‍👩‍👧 家长中心</b><span>查看学习情况、换教材、备份数据</span></div>
+      <div class="item"><b>每日任务</b><span>完成当天任务可领额外金币</span></div>
+    </div>
+    <p style="margin-top:12px">答对题目会得到经验、金币和等级提升，金币可以在宠物页买食物。</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">5</span>家长怎么用</h2>
+    <ul>
+      <li><b>进家长中心</b>：点首页「家长中心」，输入 4 位家长密码。第一次进入需要自己设置并牢记。</li>
+      <li><b>换教材</b>：在家长中心选择孩子正在学的教材和起始单元。</li>
+      <li><b>看学习情况</b>：家长中心有学习概况和近 7 天学习曲线，能看出每天学了多少。</li>
+      <li><b>备份数据</b>：家长中心可导出 / 导入学习数据，换设备或重装前建议先导出备份。</li>
+      <li><b>新建账号</b>：家长用管理员账号登录后会直接进入管理后台，可以在那里给其他小朋友创建账号、重置密码、删除账号。</li>
+    </ul>
+    <div class="tip red">家长密码不要告诉孩子；管理员账号密码只保存在家长自己手里，不要发到群里。</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">6</span>常见问题</h2>
+    <table class="kv">
+      <tr>
+        <th style="width:34%">问题</th>
+        <th>处理办法</th>
+      </tr>
+      <tr>
+        <td><b>打不开网页</b></td>
+        <td>先确认手机已联网；换一个浏览器重试；网址要完整包含 <code>http://</code>。</td>
+      </tr>
+      <tr>
+        <td><b>没有声音</b></td>
+        <td>检查手机是否静音或音量过低；点一下页面再点「🔊 听发音」；部分浏览器需要先点一次页面才允许播放。</td>
+      </tr>
+      <tr>
+        <td><b>换设备后进度不对</b></td>
+        <td>用同一个账号登录，打开首页会自动从服务器同步；同步需要网络。</td>
+      </tr>
+      <tr>
+        <td><b>断网还能学吗</b></td>
+        <td>可以。断网时进度先存在本机，恢复网络后会自动同步到服务器。</td>
+      </tr>
+      <tr>
+        <td><b>提示登录已过期</b></td>
+        <td>重新登录即可，学习数据不会丢失。</td>
+      </tr>
+      <tr>
+        <td><b>想从头再学</b></td>
+        <td>在家长中心使用「清零」功能，操作前建议先导出备份。</td>
+      </tr>
+    </table>
+  </section>
+
+  <footer>单词大冒险 · 使用说明 · 2026-12</footer>
+</div>
+</body>
+</html>
