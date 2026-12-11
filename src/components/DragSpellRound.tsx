@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent } from 'react'
 import { sfx } from '../services/audio'
+import { speakWord, stopSpeaking } from '../services/speech'
 import { useGame } from '../store/gameStore'
 import type { WordEntry } from '../types'
 import {
@@ -27,10 +28,13 @@ interface DragTile {
   char: string
 }
 
+/** 连续拼错达到该次数即判定为没掌握：记一次错题并自动进入下一个单词 */
+const MAX_ATTEMPTS = 3
+
 /**
  * 学习环节的拖拽拼写练习：把字母块拖到槽位里组成单词。
  * 触摸端按住拖动，鼠标端按住拖动；轻点字母块会填进第一个空槽。
- * 拼错清空重来，不计入错题与进度，只用于学习时熟悉拼写。
+ * 拼错先清空重来，连续失败 3 次或点「不会」时记入错题并自动跳过。
  */
 export default function DragSpellRound({
   words,
@@ -45,6 +49,9 @@ export default function DragSpellRound({
   const [attempts, setAttempts] = useState(0)
   const [slots, setSlots] = useState<(string | null)[]>([])
   const [dragTileId, setDragTileId] = useState<string | null>(null)
+  const [speaking, setSpeaking] = useState(false)
+  const [ttsError, setTtsError] = useState(false)
+  const [showAnswer, setShowAnswer] = useState(false)
 
   const word = words[index]
   const chars = useMemo(() => (word ? lettersOf(word.word) : []), [word])
@@ -70,10 +77,24 @@ export default function DragSpellRound({
     setStatus('answering')
     setAttempts(0)
     setDragTileId(null)
+    setShowAnswer(false)
+    setTtsError(false)
+    setSpeaking(false)
     return () => {
       if (nextTimer.current) window.clearTimeout(nextTimer.current)
+      stopSpeaking()
     }
   }, [index, fillableCount, word?.id])
+
+  /** 播放当前单词发音：优先预生成 mp3，失败时回退系统语音 */
+  async function playWord() {
+    if (!word) return
+    setSpeaking(true)
+    setTtsError(false)
+    const ok = await speakWord(word.word, word.id, 0.85, word.audio)
+    setSpeaking(false)
+    if (!ok) setTtsError(true)
+  }
 
   const placeTile = useCallback(
     (tileId: string, slotIndex?: number) => {
@@ -158,22 +179,48 @@ export default function DragSpellRound({
     } else {
       setStatus('wrong')
       if (game.settings.sound) sfx.wrong()
+      const nextAttempts = attempts + 1
+      if (nextAttempts >= MAX_ATTEMPTS) {
+        // 连续失败达到上限：只记一次错题，展示答案后自动进入下一个
+        setAttempts(nextAttempts)
+        if (word) game.recordAnswer(word.id, false)
+        setShowAnswer(true)
+        nextTimer.current = window.setTimeout(() => {
+          goNext()
+        }, 2600)
+        return
+      }
       nextTimer.current = window.setTimeout(() => {
         setSlots(Array.from({ length: fillableCount }, () => null))
         setStatus('answering')
-        setAttempts((value) => value + 1)
+        setAttempts(nextAttempts)
       }, 700)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [slots, status, tileById, word?.id])
+  }, [slots, status, tileById, word?.id, attempts])
 
   function goNext() {
     if (nextTimer.current) window.clearTimeout(nextTimer.current)
+    stopSpeaking()
     if (index >= words.length - 1) {
       onDone()
       return
     }
     setIndex((value) => value + 1)
+  }
+
+  /** 不会：直接记为错题并展示答案，随后自动进入下一个单词 */
+  function giveUp() {
+    if (!word || status !== 'answering' || showAnswer) return
+    stopSpeaking()
+    game.recordAnswer(word.id, false)
+    if (game.settings.sound) sfx.wrong()
+    setStatus('wrong')
+    setShowAnswer(true)
+    if (nextTimer.current) window.clearTimeout(nextTimer.current)
+    nextTimer.current = window.setTimeout(() => {
+      goNext()
+    }, 2000)
   }
 
   function removeSlot(slotIndex: number) {
@@ -243,6 +290,30 @@ export default function DragSpellRound({
         <p className="drag-meaning text-sm font-bold text-[var(--color-ink-soft)]">{word.meaning}</p>
         {word.phonetic && <p className="mt-1 text-xs text-[var(--color-ink-soft)]">{word.phonetic}</p>}
 
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+          <button
+            type="button"
+            onClick={() => void playWord()}
+            disabled={speaking}
+            className="btn-soft h-10 rounded-full px-4 text-sm"
+          >
+            {speaking ? '🔊 播放中…' : '🔊 听发音'}
+          </button>
+          <button
+            type="button"
+            onClick={giveUp}
+            disabled={status !== 'answering' || showAnswer}
+            className="btn-soft h-10 rounded-full px-4 text-sm disabled:opacity-50"
+          >
+            🤔 不会
+          </button>
+        </div>
+        {ttsError && (
+          <p className="mt-2 text-xs text-[#c0392b]">
+            语音暂时无法播放，请点击 🔊 再试一次；仍可继续拼写。
+          </p>
+        )}
+
         {status === 'correct' ? (
           <p className="mt-3 text-xl font-extrabold text-[#1d9c6d]">
             ✅ <SyllableWord id={word.id} word={word.word} />
@@ -290,8 +361,16 @@ export default function DragSpellRound({
           </div>
         )}
 
-        {status === 'wrong' && (
+        {showAnswer && (
+          <p className="mt-3 rounded-xl bg-[#fff1f0] px-3 py-2 text-base font-extrabold tracking-wide text-[#c0392b]">
+            正确拼写：<SyllableWord id={word.id} word={word.word} />
+          </p>
+        )}
+        {status === 'wrong' && !showAnswer && (
           <p className="mt-2 text-xs font-bold text-[#c0392b]">再试一次，把字母顺序排对哦</p>
+        )}
+        {status === 'wrong' && showAnswer && (
+          <p className="mt-2 text-xs font-bold text-[#c0392b]">已记入错题本，马上进入下一个单词</p>
         )}
         {attempts > 0 && status !== 'correct' && (
           <p className="mt-1 text-[11px] text-[var(--color-ink-soft)]">已尝试 {attempts} 次</p>
