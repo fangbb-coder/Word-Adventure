@@ -78,6 +78,8 @@ export async function logout(): Promise<void> {
 
 export interface AccountUser extends SessionUser {
   createdAt: string
+  lastLoginAt: string
+  clearedLevels: number
 }
 
 export type UsersResult =
@@ -87,8 +89,14 @@ export type UsersResult =
 function normalizeAccountUser(raw: unknown): AccountUser | null {
   const user = normalizeUser(raw)
   if (!user) return null
-  const createdAt = (raw as { createdAt?: unknown }).createdAt
-  return { ...user, createdAt: typeof createdAt === 'string' ? createdAt : '' }
+  const extra = raw as { createdAt?: unknown; lastLoginAt?: unknown; clearedLevels?: unknown }
+  const cleared = Number(extra.clearedLevels)
+  return {
+    ...user,
+    createdAt: typeof extra.createdAt === 'string' ? extra.createdAt : '',
+    lastLoginAt: typeof extra.lastLoginAt === 'string' ? extra.lastLoginAt : '',
+    clearedLevels: Number.isFinite(cleared) ? Math.max(0, Math.floor(cleared)) : 0,
+  }
 }
 
 /** 读取账号列表 */

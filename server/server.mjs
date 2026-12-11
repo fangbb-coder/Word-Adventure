@@ -343,7 +343,12 @@ function credentialVersionOf(user) {
 }
 
 function publicUser(user) {
-  return { username: user.username, role: user.role, createdAt: user.createdAt }
+  return {
+    username: user.username,
+    role: user.role,
+    createdAt: user.createdAt,
+    lastLoginAt: typeof user.lastLoginAt === 'string' ? user.lastLoginAt : '',
+  }
 }
 
 /**
@@ -477,6 +482,21 @@ async function archiveLegacyData() {
 
 function dataFileFor(userId) {
   return join(USER_DATA_DIR, `${userId}.json`)
+}
+
+/** 统计某用户已通关关卡数：读取其 data 文件中带 clearedAt 的 levelClears 条目，失败按 0 处理 */
+async function countClearedLevels(userId) {
+  try {
+    const raw = await readFile(dataFileFor(userId), 'utf8')
+    const data = JSON.parse(raw)
+    const clears = data?.levelClears
+    if (!clears || typeof clears !== 'object') return 0
+    return Object.values(clears).filter(
+      (item) => item && typeof item.clearedAt === 'string' && item.clearedAt.length > 0,
+    ).length
+  } catch {
+    return 0
+  }
 }
 
 function currentSession(request) {
@@ -695,11 +715,20 @@ async function handleRequest(request, response) {
     pruneSessions()
     persistSessions()
     clearLoginFailures(ip, username)
+    // 记录上次登录时间：仅写服务端账号表 users.json，不进入客户端同步数据，写入失败不阻断登录
+    try {
+      await withUserMutation(async () => {
+        const target = findUserById(currentUser.id)
+        if (target) target.lastLoginAt = new Date().toISOString()
+      })
+    } catch (error) {
+      console.error('[api] 写入上次登录时间失败', error)
+    }
     console.log(`[api] 登录成功 username=${user.username} ip=${ip}`)
     json(
       response,
       200,
-      { ok: true, user: publicUser(user) },
+      { ok: true, user: publicUser(findUserById(currentUser.id) ?? currentUser) },
       {
         'set-cookie': `${COOKIE_NAME}=${token}; Path=/api; HttpOnly; SameSite=Strict; Max-Age=${Math.floor(
           SESSION_TTL_MS / 1000,
@@ -751,9 +780,14 @@ async function handleRequest(request, response) {
     }
 
     if (request.method === 'GET') {
-      const list = [...users]
-        .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
-        .map((user) => publicUser(user))
+      const list = await Promise.all(
+        [...users]
+          .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
+          .map(async (user) => ({
+            ...publicUser(user),
+            clearedLevels: await countClearedLevels(user.id),
+          })),
+      )
       json(response, 200, { users: list })
       return
     }

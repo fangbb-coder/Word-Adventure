@@ -8,6 +8,13 @@ import { useTextInputKeyboard } from '../utils/orientation'
 
 type Field = 'username' | 'password' | 'reset'
 
+function formatLastLogin(iso: string): string {
+  if (!iso) return '从未登录'
+  const date = new Date(iso)
+  if (Number.isNaN(date.getTime())) return '未知'
+  return date.toLocaleString('zh-CN', { hour12: false })
+}
+
 export default function AdminPage({ user }: { user: SessionUser }) {
   const navigate = useNavigate()
   const { landscape, virtualKeyboard, systemKeyboard, setSystemKeyboard } = useTextInputKeyboard()
@@ -308,6 +315,10 @@ export default function AdminPage({ user }: { user: SessionUser }) {
                       删除
                     </button>
                   </div>
+                </div>
+                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-[var(--color-ink-soft)]">
+                  <span>上次登录：{formatLastLogin(item.lastLoginAt)}</span>
+                  <span>闯关：{item.clearedLevels} 关</span>
                 </div>
                 {resetting === item.username && (
                   <div className="mt-2 flex items-center gap-2">
