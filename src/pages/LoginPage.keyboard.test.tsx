@@ -14,6 +14,7 @@ vi.mock('../utils/orientation', () => ({
 
 vi.mock('../services/auth', () => ({
   login: vi.fn(async () => ({ ok: false, reason: 'offline' as const })),
+  register: vi.fn(async () => ({ ok: false, reason: 'offline' as const })),
 }))
 
 async function advance(ms: number) {

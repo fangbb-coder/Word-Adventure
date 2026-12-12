@@ -13,6 +13,13 @@ export type LoginResult =
   | { ok: true; user: SessionUser }
   | { ok: false; reason: 'invalid' | 'rate-limited' | 'offline' }
 
+export type RegisterResult =
+  | { ok: true; user: SessionUser }
+  | {
+      ok: false
+      reason: 'daily-limit' | 'rate-limited' | 'rejected' | 'invalid-username' | 'invalid-password' | 'offline'
+    }
+
 /** 统一带上同源 Cookie；网络异常统一返回 null，由调用方判定离线 */
 async function request(input: string, init?: RequestInit): Promise<Response | null> {
   try {
@@ -65,6 +72,44 @@ export async function login(username: string, password: string): Promise<LoginRe
     return { ok: true, user }
   } catch {
     return { ok: false, reason: 'invalid' }
+  }
+}
+
+/** 自助注册：成功后服务端已签发会话，直接进入应用 */
+export async function register(username: string, password: string): Promise<RegisterResult> {
+  const response = await request('/api/register', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-requested-with': 'word-adventure' },
+    body: JSON.stringify({ username, password }),
+  })
+  if (!response) return { ok: false, reason: 'offline' }
+  if (!response.ok) {
+    let code = ''
+    try {
+      const payload = (await response.json()) as { code?: unknown }
+      code = typeof payload.code === 'string' ? payload.code : ''
+    } catch {
+      code = ''
+    }
+    if (response.status === 429) {
+      return { ok: false, reason: code === 'too-many-attempts' ? 'rate-limited' : 'daily-limit' }
+    }
+    if (response.status === 400 && code === 'invalid-username') {
+      return { ok: false, reason: 'invalid-username' }
+    }
+    if (response.status === 400) return { ok: false, reason: 'invalid-password' }
+    if (response.status === 409) return { ok: false, reason: 'rejected' }
+    if (response.status === 401) return { ok: false, reason: 'rejected' }
+    return { ok: false, reason: 'offline' }
+  }
+  try {
+    const payload = (await response.json()) as { user?: unknown }
+    const user = normalizeUser(payload.user)
+    if (!user) return { ok: false, reason: 'offline' }
+    rememberLastUser(user)
+    return { ok: true, user }
+  } catch {
+    return { ok: false, reason: 'offline' }
   }
 }
 

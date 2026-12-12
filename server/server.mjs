@@ -28,7 +28,7 @@
  *   PUT    /api/data          → 保存当前用户的数据，可选 baseRevision 做乐观锁（冲突 409）
  *   POST   /api/data/import   → 用备份覆盖当前用户的数据（仅登录用户本人）
  */
-import { randomBytes, scrypt, timingSafeEqual } from 'node:crypto'
+import { createHmac, randomBytes, scrypt, timingSafeEqual } from 'node:crypto'
 import { promisify } from 'node:util'
 import { access, copyFile, mkdir, readFile, rename, unlink, writeFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
@@ -42,6 +42,8 @@ const PORT = Number(process.env.PORT ?? 3001)
 const DATA_DIR = process.env.DATA_DIR ?? '/var/lib/word-adventure'
 const USERS_FILE = join(DATA_DIR, 'users.json')
 const SESSIONS_FILE = join(DATA_DIR, 'sessions.json')
+const REGISTRATION_LIMITS_FILE = join(DATA_DIR, 'registration-limits.json')
+const REGISTRATION_IP_KEY_FILE = join(DATA_DIR, 'registration-ip.key')
 const USER_DATA_DIR = join(DATA_DIR, 'data')
 /** 多用户改造前的单文件数据，首次启动时迁移给 lebao */
 const LEGACY_DATA_FILE = join(DATA_DIR, 'data.json')
@@ -65,6 +67,12 @@ const MAX_SESSIONS = 200
 const USERNAME_PATTERN = /^[A-Za-z0-9_]{2,20}$/
 const PASSWORD_MIN = 6
 const PASSWORD_MAX = 64
+/** 公开注册专用：恰好 6 位 ASCII 字母数字，且两类字符都必须出现 */
+const REGISTRATION_PASSWORD_PATTERN = /^(?=.*[A-Za-z])(?=.*[0-9])[A-Za-z0-9]{6}$/
+const REGISTRATION_DAILY_LIMIT = 2
+const REGISTRATION_BODY_BYTES = 4096
+const REGISTRATION_FAILURE_LIMIT = 10
+const REGISTRATION_FAILURE_WINDOW_MS = 10 * 60 * 1000
 /** scrypt 消耗 CPU 和内存：全局只允许少量并发，避免登录扫描拖垮进程 */
 const SCRYPT_MAX_CONCURRENCY = Math.max(
   1,
@@ -109,6 +117,11 @@ let users = []
 /** token → { userId, expiresAt } */
 const sessions = new Map()
 const loginFailures = new Map()
+const registrationFailures = new Map()
+/** 只保存当天成功次数；键为服务端 HMAC 后的 IP，不落明文 IP */
+let registrationLimits = { day: '', counts: {} }
+let registrationIpSecret = ''
+let registrationSaveChain = Promise.resolve()
 
 let usersSaveChain = Promise.resolve()
 
@@ -126,7 +139,8 @@ let writeChain = Promise.resolve()
 
 /**
  * 取真实客户端 IP：仅在受信代理模式下采信 X-Forwarded-For。
- * 非受信模式直接用 socket 地址，避免伪造该头绕过按 IP 的登录限速。
+ * 取链尾而不是链首：反向代理（Caddy）会把真实来源追加到末尾，
+ * 客户端自带的伪造值只会出现在前面；信任链首等于让请求方自定义 IP 绕过限流。
  */
 function clientIp(request) {
   const remote = request.socket.remoteAddress ?? 'unknown'
@@ -135,7 +149,8 @@ function clientIp(request) {
     if (typeof forwarded === 'string' && forwarded.length > 0) {
       // 指定了代理白名单时，只采信来自白名单代理的请求
       if (TRUST_PROXY_IPS.size === 0 || TRUST_PROXY_IPS.has(remote)) {
-        return forwarded.split(',')[0].trim()
+        const chain = forwarded.split(',').map((item) => item.trim()).filter(Boolean)
+        if (chain.length > 0) return chain[chain.length - 1]
       }
     }
   }
@@ -147,6 +162,9 @@ function json(response, status, payload, extraHeaders = {}) {
   response.writeHead(status, {
     'content-type': 'application/json; charset=utf-8',
     'cache-control': 'no-store',
+    'x-content-type-options': 'nosniff',
+    'x-frame-options': 'DENY',
+    'referrer-policy': 'no-referrer',
     ...extraHeaders,
     'content-length': Buffer.byteLength(body),
   })
@@ -178,6 +196,27 @@ function sendHttpError(response, error, fallbackMessage) {
   json(response, status, { error: message, ...(error?.code ? { code: error.code } : {}) })
 }
 
+function hasSameOrigin(request) {
+  const origin = request.headers.origin
+  if (!origin) return true
+  try {
+    return new URL(origin).host === request.headers.host
+  } catch {
+    return false
+  }
+}
+
+function sessionCookie(request, token) {
+  const remote = request.socket.remoteAddress ?? ''
+  const trustedProxy = TRUST_PROXY && (TRUST_PROXY_IPS.size === 0 || TRUST_PROXY_IPS.has(remote))
+  const forwardedProto = trustedProxy ? request.headers['x-forwarded-proto'] : ''
+  const secure = process.env.COOKIE_SECURE === '1' ||
+    (typeof forwardedProto === 'string' && forwardedProto.split(',')[0].trim() === 'https')
+  return `${COOKIE_NAME}=${token}; Path=/api; HttpOnly; SameSite=Strict; Max-Age=${Math.floor(
+    SESSION_TTL_MS / 1000,
+  )}${secure ? '; Secure' : ''}`
+}
+
 function readCookie(request, name) {
   const header = request.headers.cookie
   if (!header) return ''
@@ -196,13 +235,13 @@ function readCookie(request, name) {
   return ''
 }
 
-function readBody(request) {
+function readBody(request, maxBytes = MAX_BODY_BYTES) {
   return new Promise((resolve, reject) => {
     const chunks = []
     let size = 0
     request.on('data', (chunk) => {
       size += chunk.length
-      if (size > MAX_BODY_BYTES) {
+      if (size > maxBytes) {
         reject(Object.assign(new Error('body too large'), { status: 413 }))
         request.destroy()
         return
@@ -410,6 +449,105 @@ function persistUsers() {
   // 链尾单独兜底，避免未处理 rejection 中断进程；原始 task 仍返回给调用方判断成败
   usersSaveChain = task.catch((error) => console.error('[api] 保存用户失败', error))
   return task
+}
+
+function registrationDay(date = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Shanghai',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(date)
+  const values = Object.fromEntries(parts.map((part) => [part.type, part.value]))
+  return `${values.year}-${values.month}-${values.day}`
+}
+
+function ensureRegistrationDay() {
+  const today = registrationDay()
+  if (registrationLimits.day !== today) registrationLimits = { day: today, counts: {} }
+  return today
+}
+
+function registrationIpHash(ip) {
+  return createHmac('sha256', registrationIpSecret).update(ip).digest('hex')
+}
+
+function registrationSuccessCount(ip) {
+  ensureRegistrationDay()
+  return Number(registrationLimits.counts[registrationIpHash(ip)]) || 0
+}
+
+function isRegistrationFailureLimited(ip) {
+  const record = registrationFailures.get(ip)
+  return Boolean(record && record.count >= REGISTRATION_FAILURE_LIMIT && record.resetAt > Date.now())
+}
+
+function noteRegistrationFailure(ip) {
+  const now = Date.now()
+  if (registrationFailures.size > 500) {
+    for (const [key, record] of registrationFailures) {
+      if (record.resetAt <= now) registrationFailures.delete(key)
+    }
+  }
+  const current = registrationFailures.get(ip)
+  if (!current || current.resetAt <= now) {
+    registrationFailures.set(ip, { count: 1, resetAt: now + REGISTRATION_FAILURE_WINDOW_MS })
+  } else {
+    current.count += 1
+  }
+}
+
+function persistRegistrationLimits() {
+  const payload = JSON.stringify({ version: 1, ...registrationLimits })
+  const task = registrationSaveChain
+    .catch(() => {})
+    .then(async () => {
+      await maybeInjectFault('registration_limits_write')
+      await mkdir(DATA_DIR, { recursive: true })
+      const tmp = `${REGISTRATION_LIMITS_FILE}.${process.pid}.tmp`
+      await writeFile(tmp, payload, { encoding: 'utf8', mode: 0o600 })
+      await rename(tmp, REGISTRATION_LIMITS_FILE)
+    })
+  registrationSaveChain = task.catch((error) => console.error('[api] 保存注册限额失败', error))
+  return task
+}
+
+async function loadRegistrationLimits() {
+  const configuredSecret = (process.env.REGISTRATION_IP_SECRET ?? '').trim()
+  if (configuredSecret) {
+    if (configuredSecret.length < 32) throw new Error('REGISTRATION_IP_SECRET 至少需要 32 个字符')
+    registrationIpSecret = configuredSecret
+  } else {
+    try {
+      registrationIpSecret = (await readFile(REGISTRATION_IP_KEY_FILE, 'utf8')).trim()
+    } catch (error) {
+      if (error?.code !== 'ENOENT') throw error
+      const generated = randomBytes(32).toString('hex')
+      try {
+        await writeFile(REGISTRATION_IP_KEY_FILE, generated, { encoding: 'utf8', mode: 0o600, flag: 'wx' })
+        registrationIpSecret = generated
+      } catch (writeError) {
+        if (writeError?.code !== 'EEXIST') throw writeError
+        registrationIpSecret = (await readFile(REGISTRATION_IP_KEY_FILE, 'utf8')).trim()
+      }
+    }
+  }
+  if (registrationIpSecret.length < 32) throw new Error('注册 IP 密钥无效')
+
+  const today = registrationDay()
+  registrationLimits = { day: today, counts: {} }
+  try {
+    const parsed = JSON.parse(await readFile(REGISTRATION_LIMITS_FILE, 'utf8'))
+    if (parsed?.day !== today || !parsed.counts || typeof parsed.counts !== 'object') return
+    for (const [key, value] of Object.entries(parsed.counts)) {
+      const count = Number(value)
+      if (/^[a-f0-9]{64}$/.test(key) && Number.isInteger(count) && count > 0) {
+        registrationLimits.counts[key] = count
+      }
+    }
+  } catch (error) {
+    if (error?.code !== 'ENOENT') throw error
+  }
 }
 
 async function createDefaultUsers() {
@@ -654,6 +792,117 @@ async function handleRequest(request, response) {
     return
   }
 
+  if (path === '/api/register') {
+    if (request.method !== 'POST') {
+      request.resume()
+      json(response, 405, { error: 'Method Not Allowed' }, { allow: 'POST' })
+      return
+    }
+    const ip = clientIp(request)
+    if (!String(request.headers['content-type'] ?? '').toLowerCase().startsWith('application/json')) {
+      request.resume()
+      json(response, 415, { error: '请使用 JSON 提交', code: 'invalid-content-type' })
+      return
+    }
+    if (request.headers['x-requested-with'] !== 'word-adventure' || !hasSameOrigin(request)) {
+      request.resume()
+      noteRegistrationFailure(ip)
+      json(response, 403, { error: '注册请求无效', code: 'request-rejected' })
+      return
+    }
+    if (isRegistrationFailureLimited(ip)) {
+      json(response, 429, { error: '尝试次数过多，请稍后再试', code: 'too-many-attempts' })
+      return
+    }
+
+    try {
+      const rawBody = await readBody(request, REGISTRATION_BODY_BYTES)
+      let payload
+      try {
+        payload = JSON.parse(rawBody)
+      } catch {
+        throw httpError(400, '请求格式不正确', 'invalid-body')
+      }
+      const username = typeof payload?.username === 'string' ? payload.username.trim() : ''
+      const password = typeof payload?.password === 'string' ? payload.password : ''
+      if (!USERNAME_PATTERN.test(username)) {
+        noteRegistrationFailure(ip)
+        throw httpError(400, '用户名需为 2-20 位字母、数字或下划线', 'invalid-username')
+      }
+      if (!REGISTRATION_PASSWORD_PATTERN.test(password)) {
+        noteRegistrationFailure(ip)
+        throw httpError(400, '密码需为 6 位，且同时包含字母和数字', 'invalid-password')
+      }
+
+      const created = await withUserMutation(async () => {
+        const ipKey = registrationIpHash(ip)
+        const previousCount = registrationSuccessCount(ip)
+        if (previousCount >= REGISTRATION_DAILY_LIMIT) {
+          throw httpError(429, '因安全策略限制，当前网络今天注册用户较多，请明天再试', 'daily-limit')
+        }
+
+        const existing = findUserByName(username)
+        // 即使重名也执行一次真实哈希，降低通过响应时间枚举账号的可能性
+        const credentials = await hashPassword(password)
+        if (existing) {
+          throw httpError(409, '注册失败，请更换用户名或稍后重试', 'registration-failed')
+        }
+
+        const now = new Date().toISOString()
+        const candidate = {
+          id: randomBytes(8).toString('hex'),
+          username,
+          role: 'user',
+          ...credentials,
+          credentialVersion: 1,
+          createdAt: now,
+          lastLoginAt: now,
+        }
+        registrationLimits.counts[ipKey] = previousCount + 1
+        try {
+          await persistRegistrationLimits()
+        } catch (error) {
+          registrationLimits.counts[ipKey] = previousCount
+          throw error
+        }
+
+        users.push(candidate)
+        try {
+          await persistUsers()
+        } catch (error) {
+          users = users.filter((item) => item.id !== candidate.id)
+          registrationLimits.counts[ipKey] = previousCount
+          try {
+            await persistRegistrationLimits()
+          } catch (rollbackError) {
+            console.error('[api] 回滚注册限额失败', rollbackError)
+          }
+          throw error
+        }
+        return candidate
+      })
+
+      registrationFailures.delete(ip)
+      const token = randomBytes(32).toString('hex')
+      const userId = created.id
+      sessions.set(token, {
+        userId,
+        credentialVersion: credentialVersionOf(created),
+        expiresAt: Date.now() + SESSION_TTL_MS,
+      })
+      pruneSessions()
+      persistSessions()
+      console.log(`[api] 注册成功 username=${created.username} ip=${ip}`)
+      json(response, 201, { ok: true, user: publicUser(created) }, {
+        'set-cookie': sessionCookie(request, token),
+      })
+    } catch (error) {
+      if ([400, 409].includes(error?.status)) noteRegistrationFailure(ip)
+      sendHttpError(response, error)
+    }
+    return
+  }
+
   if (path === '/api/login') {
     if (request.method !== 'POST') {
       json(response, 405, { error: 'method not allowed' })
@@ -730,9 +979,7 @@ async function handleRequest(request, response) {
       200,
       { ok: true, user: publicUser(findUserById(currentUser.id) ?? currentUser) },
       {
-        'set-cookie': `${COOKIE_NAME}=${token}; Path=/api; HttpOnly; SameSite=Strict; Max-Age=${Math.floor(
-          SESSION_TTL_MS / 1000,
-        )}`,
+        'set-cookie': sessionCookie(request, token),
       },
     )
     return
@@ -1175,6 +1422,7 @@ if (!CHILD_PASSWORD_ENV) {
 
 await mkdir(USER_DATA_DIR, { recursive: true })
 await loadUsers()
+await loadRegistrationLimits()
 // 兼容升级场景：users.json 已存在但 lebao 的数据还没迁移
 const childUser = findUserByName(CHILD_USERNAME)
 if (childUser) await migrateLegacyData(childUser.id)
@@ -1208,8 +1456,8 @@ async function shutdown(signal) {
   })
   server.closeIdleConnections?.()
 
-  // 等用户、会话和学习数据写盘链结束，避免 systemd 重启时丢最后一次写入
-  await Promise.allSettled([usersSaveChain, sessionSaveChain, writeChain])
+  // 等用户、会话、注册限额和学习数据写盘链结束，避免 systemd 重启时丢最后一次写入
+  await Promise.allSettled([usersSaveChain, sessionSaveChain, registrationSaveChain, writeChain])
   writesSettled = true
   server.closeIdleConnections?.()
   finishIfReady()
