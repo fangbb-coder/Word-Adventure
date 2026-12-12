@@ -1,0 +1,851 @@
+{
+  "textbook": {
+    "id": "ac2f99d6-d609-4b5e-8a46-369898eaf0c4",
+    "grade": "五年级",
+    "volume": "下册",
+    "version": "川教版",
+    "publisher": "四川教育出版社",
+    "year": "",
+    "platform": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=ac2f99d6-d609-4b5e-8a46-369898eaf0c4"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "name": "Lesson 1",
+      "count": 21
+    },
+    {
+      "unit": 2,
+      "name": "Lesson 2",
+      "count": 28
+    },
+    {
+      "unit": 3,
+      "name": "Lesson 3",
+      "count": 30
+    },
+    {
+      "unit": 4,
+      "name": "Unit 3 A Birthday Party",
+      "count": 23
+    }
+  ],
+  "words": [
+    {
+      "word": "sweep the floor",
+      "meaning": "扫地",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 4
+    },
+    {
+      "word": "make the bed",
+      "meaning": "整理床铺",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 4
+    },
+    {
+      "word": "clean the windows",
+      "meaning": "擦窗户",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 4
+    },
+    {
+      "word": "wash vegetables",
+      "meaning": "洗菜",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 4
+    },
+    {
+      "word": "do some washing",
+      "meaning": "洗衣服",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 4
+    },
+    {
+      "word": "put away the clothes",
+      "meaning": "收拾衣服",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 4
+    },
+    {
+      "word": "look at this picture",
+      "meaning": "看这幅图",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 4
+    },
+    {
+      "word": "plant trees",
+      "meaning": "种树",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 4
+    },
+    {
+      "word": "now",
+      "meaning": "现在",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 1
+    },
+    {
+      "word": "earth",
+      "meaning": "泥土",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 2
+    },
+    {
+      "word": "stamp",
+      "meaning": "用力跺",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 2
+    },
+    {
+      "word": "earth",
+      "meaning": "地球",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 2
+    },
+    {
+      "word": "clothes",
+      "meaning": "服装，衣服",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 3
+    },
+    {
+      "word": "jeans",
+      "meaning": "牛仔裤",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 2
+    },
+    {
+      "word": "shirt",
+      "meaning": "（男式）衬衣",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 2
+    },
+    {
+      "word": "T-shirt",
+      "meaning": "T恤",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 3
+    },
+    {
+      "word": "sweater",
+      "meaning": "毛衣",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 3
+    },
+    {
+      "word": "shoes",
+      "meaning": "鞋（复数）",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 2
+    },
+    {
+      "word": "coat",
+      "meaning": "外套；上衣",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 2
+    },
+    {
+      "word": "get warm",
+      "meaning": "变得暖和",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 3
+    },
+    {
+      "word": "wear",
+      "meaning": "穿；戴",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 2
+    },
+    {
+      "word": "garden",
+      "meaning": "花园",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 3
+    },
+    {
+      "word": "table",
+      "meaning": "桌子",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "people",
+      "meaning": "人，人们（单复数同形）",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 3
+    },
+    {
+      "word": "watermelons",
+      "meaning": "西瓜（复数）",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 4
+    },
+    {
+      "word": "grass",
+      "meaning": "草",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "them",
+      "meaning": "他们",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "squirrel",
+      "meaning": "松鼠",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 3
+    },
+    {
+      "word": "any",
+      "meaning": "任何的",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 1
+    },
+    {
+      "word": "plants grow",
+      "meaning": "植物生长",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 4
+    },
+    {
+      "word": "wind blows",
+      "meaning": "风起",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 4
+    },
+    {
+      "word": "turn yellow",
+      "meaning": "变黄",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 4
+    },
+    {
+      "word": "leaves fall",
+      "meaning": "叶落",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 4
+    },
+    {
+      "word": "snow",
+      "meaning": "下雪",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "from...to",
+      "meaning": "从……到",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 3
+    },
+    {
+      "word": "It's time to...",
+      "meaning": "该（做）……",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 4
+    },
+    {
+      "word": "come out",
+      "meaning": "出现；（花）开",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 3
+    },
+    {
+      "word": "go for an outing",
+      "meaning": "去郊游",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 4
+    },
+    {
+      "word": "last",
+      "meaning": "持续",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "harvest",
+      "meaning": "收割",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 3
+    },
+    {
+      "word": "socks",
+      "meaning": "袜子",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "blouse",
+      "meaning": "（女式）衬衣",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 3
+    },
+    {
+      "word": "piano",
+      "meaning": "钢琴",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "money",
+      "meaning": "钱",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "tape",
+      "meaning": "磁带",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "phone",
+      "meaning": "电话",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "mobile phone",
+      "meaning": "手机",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 4
+    },
+    {
+      "word": "look like",
+      "meaning": "看起来像",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 3
+    },
+    {
+      "word": "expensive",
+      "meaning": "贵的",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 4
+    },
+    {
+      "word": "sea",
+      "meaning": "海，海洋",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 1
+    },
+    {
+      "word": "shark",
+      "meaning": "鲨鱼",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 2
+    },
+    {
+      "word": "mountain",
+      "meaning": "大山",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 3
+    },
+    {
+      "word": "forest",
+      "meaning": "森林",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 3
+    },
+    {
+      "word": "desert",
+      "meaning": "沙漠",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 3
+    },
+    {
+      "word": "grassland",
+      "meaning": "草地",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 4
+    },
+    {
+      "word": "have a look",
+      "meaning": "看一眼",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 4
+    },
+    {
+      "word": "live",
+      "meaning": "居住",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 2
+    },
+    {
+      "word": "hey",
+      "meaning": "（引起注意）嘿",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 1
+    },
+    {
+      "word": "swallow",
+      "meaning": "燕子",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 3
+    },
+    {
+      "word": "Easter egg",
+      "meaning": "复活节彩蛋",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 4
+    },
+    {
+      "word": "boat",
+      "meaning": "小船",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 2
+    },
+    {
+      "word": "give a card to",
+      "meaning": "给……卡片",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 4
+    },
+    {
+      "word": "be made of chocolate",
+      "meaning": "由巧克力制成",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 4
+    },
+    {
+      "word": "a piece of paper",
+      "meaning": "一张纸",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 4
+    },
+    {
+      "word": "think",
+      "meaning": "认为",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 2
+    },
+    {
+      "word": "used to",
+      "meaning": "过去时常",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 3
+    },
+    {
+      "word": "holiday",
+      "meaning": "节日，假日",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 3
+    },
+    {
+      "word": "bank",
+      "meaning": "银行",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 2
+    },
+    {
+      "word": "symbol",
+      "meaning": "象征",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 3
+    },
+    {
+      "word": "celebrate",
+      "meaning": "庆祝",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 4
+    },
+    {
+      "word": "national",
+      "meaning": "全国的",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 3
+    },
+    {
+      "word": "light the candles",
+      "meaning": "点蜡烛",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 4
+    },
+    {
+      "word": "sing a song",
+      "meaning": "唱歌",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 4
+    },
+    {
+      "word": "blow out the candles",
+      "meaning": "吹蜡烛",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 4
+    },
+    {
+      "word": "make a wish",
+      "meaning": "许愿",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 4
+    },
+    {
+      "word": "late",
+      "meaning": "晚的",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 2
+    },
+    {
+      "word": "early",
+      "meaning": "早的",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 2
+    },
+    {
+      "word": "be worried about",
+      "meaning": "为……担心",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 4
+    },
+    {
+      "word": "must",
+      "meaning": "必须",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 2
+    },
+    {
+      "word": "first",
+      "meaning": "第一",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 A Birthday Party",
+      "difficulty": 2
+    },
+    {
+      "word": "second",
+      "meaning": "第二",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 A Birthday Party",
+      "difficulty": 3
+    },
+    {
+      "word": "third",
+      "meaning": "第三",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 A Birthday Party",
+      "difficulty": 2
+    },
+    {
+      "word": "fourth",
+      "meaning": "第四",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 A Birthday Party",
+      "difficulty": 3
+    },
+    {
+      "word": "fifth",
+      "meaning": "第五",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 A Birthday Party",
+      "difficulty": 2
+    },
+    {
+      "word": "sixth",
+      "meaning": "第六",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 A Birthday Party",
+      "difficulty": 2
+    },
+    {
+      "word": "seventh",
+      "meaning": "第七",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 A Birthday Party",
+      "difficulty": 3
+    },
+    {
+      "word": "eighth",
+      "meaning": "第八",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 A Birthday Party",
+      "difficulty": 3
+    },
+    {
+      "word": "ninth",
+      "meaning": "第九",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 A Birthday Party",
+      "difficulty": 2
+    },
+    {
+      "word": "tenth",
+      "meaning": "第十",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 A Birthday Party",
+      "difficulty": 2
+    },
+    {
+      "word": "eleventh",
+      "meaning": "第十一",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 A Birthday Party",
+      "difficulty": 3
+    },
+    {
+      "word": "twelfth",
+      "meaning": "第十二",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 A Birthday Party",
+      "difficulty": 3
+    },
+    {
+      "word": "thirteenth",
+      "meaning": "第十三",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 A Birthday Party",
+      "difficulty": 4
+    },
+    {
+      "word": "fourteenth",
+      "meaning": "第十四",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 A Birthday Party",
+      "difficulty": 4
+    },
+    {
+      "word": "fifteenth",
+      "meaning": "第十五",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 A Birthday Party",
+      "difficulty": 4
+    },
+    {
+      "word": "sixteenth",
+      "meaning": "第十六",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 A Birthday Party",
+      "difficulty": 4
+    },
+    {
+      "word": "seventeenth",
+      "meaning": "第十七",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 A Birthday Party",
+      "difficulty": 4
+    },
+    {
+      "word": "eighteenth",
+      "meaning": "第十八",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 A Birthday Party",
+      "difficulty": 4
+    },
+    {
+      "word": "nineteenth",
+      "meaning": "第十九",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 A Birthday Party",
+      "difficulty": 4
+    },
+    {
+      "word": "This is... speaking.",
+      "meaning": "（电话用语）我是……",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 A Birthday Party",
+      "difficulty": 4
+    },
+    {
+      "word": "be free",
+      "meaning": "有空",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 A Birthday Party",
+      "difficulty": 3
+    },
+    {
+      "word": "birthday party",
+      "meaning": "生日聚会",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 A Birthday Party",
+      "difficulty": 4
+    },
+    {
+      "word": "on time",
+      "meaning": "准时",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 A Birthday Party",
+      "difficulty": 3
+    }
+  ]
+}

@@ -1,0 +1,755 @@
+{
+  "textbook": {
+    "id": "1417c7bc-52d9-4c4d-92fd-796a92a6d275",
+    "grade": "六年级",
+    "volume": "下册",
+    "version": "人教版（主编：吴欣）",
+    "publisher": "人民教育出版社",
+    "year": "",
+    "platform": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=1417c7bc-52d9-4c4d-92fd-796a92a6d275"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "name": "Unit 1",
+      "count": 21
+    },
+    {
+      "unit": 2,
+      "name": "Unit 2",
+      "count": 24
+    },
+    {
+      "unit": 3,
+      "name": "Unit 3",
+      "count": 23
+    },
+    {
+      "unit": 4,
+      "name": "Unit 4",
+      "count": 22
+    }
+  ],
+  "words": [
+    {
+      "word": "younger",
+      "meaning": "（young 的比较级）更年轻的",
+      "phonetic": "/ˈjʌŋgə(r)/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "older",
+      "meaning": "（old 的比较级）更年长的",
+      "phonetic": "/ˈəʊldə(r)/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "taller",
+      "meaning": "（tall 的比较级）更高的",
+      "phonetic": "/ˈtɔːlə(r)/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "shorter",
+      "meaning": "（short 的比较级）更矮的；更短的",
+      "phonetic": "/ˈʃɔːtə(r)/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "longer",
+      "meaning": "（long 的比较级）更长的",
+      "phonetic": "/ˈlɒŋgə(r)/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "thinner",
+      "meaning": "（thin 的比较级）更瘦的",
+      "phonetic": "/ˈθɪnə(r)/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "heavier",
+      "meaning": "（heavy /ˈhevi/ 的比较级）更重的",
+      "phonetic": "/ˈheviə(r)/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "bigger",
+      "meaning": "（big 的比较级）更大的",
+      "phonetic": "/ˈbɪgə(r)/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "smaller",
+      "meaning": "（small 的比较级）更小的",
+      "phonetic": "/ˈsmɔːlə(r)/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "stronger",
+      "meaning": "（strong 的比较级）更强壮的",
+      "phonetic": "/ˈstrɒŋgə(r)/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "dinosaur",
+      "meaning": "恐龙",
+      "phonetic": "/ˈdaɪnəsɔː(r)/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "hall",
+      "meaning": "大厅",
+      "phonetic": "/hɔːl/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "metre",
+      "meaning": "米（美式英语：meter /ˈmiːtə(r)/）",
+      "phonetic": "/ˈmiːtə(r)/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "than",
+      "meaning": "比",
+      "phonetic": "/ðæn; ðən/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "both",
+      "meaning": "两个都",
+      "phonetic": "/bəʊθ/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "kilogram",
+      "meaning": "千克；公斤",
+      "phonetic": "/ˈkɪləgræm/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "countryside",
+      "meaning": "乡村",
+      "phonetic": "/ˈkʌntrisaɪd/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "lower",
+      "meaning": "（low /ləʊ/ 的比较级）更低",
+      "phonetic": "/ˈləʊə(r)/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "shadow",
+      "meaning": "阴影；影子",
+      "phonetic": "/ˈʃædəʊ/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "smarter",
+      "meaning": "（smart /smɑːt/ 的比较级）更聪明的",
+      "phonetic": "/ˈsmɑːtə(r)/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "become",
+      "meaning": "开始变得；变成",
+      "phonetic": "/bɪˈkʌm/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "cleaned",
+      "meaning": "（clean 的过去式）打扫",
+      "phonetic": "/kliːnd/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "stayed",
+      "meaning": "（stay 的过去式）停留；待",
+      "phonetic": "/steɪd/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "washed",
+      "meaning": "（wash 的过去式）洗",
+      "phonetic": "/wɒʃt/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "watched",
+      "meaning": "（watch 的过去式）看",
+      "phonetic": "/wɒtʃt/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "had",
+      "meaning": "（have 的过去式）患病；得病",
+      "phonetic": "/hæd/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 1
+    },
+    {
+      "word": "had a cold",
+      "meaning": "感冒",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "slept",
+      "meaning": "（sleep 的过去式）睡觉",
+      "phonetic": "/slept/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "read",
+      "meaning": "（read /riːd/ 的过去式）读",
+      "phonetic": "/red/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "saw",
+      "meaning": "（see 的过去式）看见",
+      "phonetic": "/sɔː/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 1
+    },
+    {
+      "word": "last",
+      "meaning": "最近的；上一个的",
+      "phonetic": "/lɑːst/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "yesterday",
+      "meaning": "昨天",
+      "phonetic": "/ˈjestədeɪ/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "before",
+      "meaning": "在……之前",
+      "phonetic": "/bɪˈfɔː(r)/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "drank",
+      "meaning": "（drink 的过去式）喝",
+      "phonetic": "/dræŋk/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "show",
+      "meaning": "演出",
+      "phonetic": "/ʃəʊ/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "magazine",
+      "meaning": "杂志",
+      "phonetic": "/ˌmæɡəˈziːn/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "better",
+      "meaning": "（well 的比较级）更好的",
+      "phonetic": "/ˈbetə(r)/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "faster",
+      "meaning": "（fast 的比较级）更快的",
+      "phonetic": "/ˈfɑːstə(r)/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "hotel",
+      "meaning": "旅馆",
+      "phonetic": "/həʊˈtel/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "fixed",
+      "meaning": "（fix /fɪks/ 的过去式）修理",
+      "phonetic": "/fɪkst/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "broken",
+      "meaning": "破损的",
+      "phonetic": "/ˈbrəʊkən/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "lamp",
+      "meaning": "台灯",
+      "phonetic": "/læmp/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "loud",
+      "meaning": "喧闹的；大声的",
+      "phonetic": "/laʊd/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "enjoy",
+      "meaning": "享受……乐趣；喜爱",
+      "phonetic": "/ɪnˈdʒɔɪ/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "stay",
+      "meaning": "暂住；逗留",
+      "phonetic": "/steɪ/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "went",
+      "meaning": "（go 的过去式）去",
+      "phonetic": "/went/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "camp",
+      "meaning": "野营",
+      "phonetic": "/kæmp/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "went camping",
+      "meaning": "（尤指在假日）野营",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "fish",
+      "meaning": "钓鱼；捕鱼",
+      "phonetic": "/fɪʃ/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "went fishing",
+      "meaning": "去钓鱼",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "rode",
+      "meaning": "（ride /raɪd/ 的过去式）骑（马；自行车）",
+      "phonetic": "/rəʊd/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "hurt",
+      "meaning": "（hurt 的过去式）（使）受伤",
+      "phonetic": "/hɜːt/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "ate",
+      "meaning": "（eat 的过去式）吃",
+      "phonetic": "/eɪt/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 1
+    },
+    {
+      "word": "took",
+      "meaning": "（take 的过去式）拍照",
+      "phonetic": "/tʊk/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "took pictures",
+      "meaning": "照相",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "bought",
+      "meaning": "（buy 的过去式）买",
+      "phonetic": "/bɔːt/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "gift",
+      "meaning": "礼物",
+      "phonetic": "/ɡɪft/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "fell",
+      "meaning": "（fall 的过去式）摔倒",
+      "phonetic": "/fel/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "off",
+      "meaning": "从（某处）落下",
+      "phonetic": "/ɒf/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 1
+    },
+    {
+      "word": "mule",
+      "meaning": "骡子",
+      "phonetic": "/mjuːl/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "Turpan",
+      "meaning": "吐鲁番",
+      "phonetic": "/ˈtuəpɑːn/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "could",
+      "meaning": "（can 的过去式）能",
+      "phonetic": "/kʊd; kʊd/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "till",
+      "meaning": "直到",
+      "phonetic": "/tɪl/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "beach",
+      "meaning": "海滩；沙滩",
+      "phonetic": "/biːtʃ/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "basket",
+      "meaning": "篮；筐",
+      "phonetic": "/ˈbɑːskɪt/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "part",
+      "meaning": "角色",
+      "phonetic": "/pɑːt/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "licked",
+      "meaning": "（lick /lɪk/ 的过去式）舔",
+      "phonetic": "/lɪkt/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "laughed",
+      "meaning": "（laugh /lɑːf/ 的过去式）笑",
+      "phonetic": "/lɑːft/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "dining hall",
+      "meaning": "饭厅",
+      "phonetic": "/ˈdaɪnɪŋ hɔːl/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "grass",
+      "meaning": "草坪",
+      "phonetic": "/ɡrɑːs/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "gym",
+      "meaning": "体育馆",
+      "phonetic": "/dʒɪm/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 1
+    },
+    {
+      "word": "ago",
+      "meaning": "以前",
+      "phonetic": "/əˈgəʊ/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 1
+    },
+    {
+      "word": "cycling",
+      "meaning": "骑自行车运动（或活动）",
+      "phonetic": "/ˈsaɪklɪŋ/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "go cycling",
+      "meaning": "去骑自行车",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "ice-skate",
+      "meaning": "滑冰",
+      "phonetic": "/ˈaɪsskeɪt/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "badminton",
+      "meaning": "羽毛球运动",
+      "phonetic": "/ˈbædmɪntən/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "star",
+      "meaning": "星",
+      "phonetic": "/stɑː(r)/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "easy",
+      "meaning": "容易的",
+      "phonetic": "/ˈiːzi/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "look up",
+      "meaning": "（在词典中或通过电脑）查阅",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "Internet",
+      "meaning": "互联网",
+      "phonetic": "/ˈɪntənet/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "different",
+      "meaning": "不同的",
+      "phonetic": "/ˈdɪfrənt/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "active",
+      "meaning": "积极的；活跃的",
+      "phonetic": "/ˈæktɪv/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "race",
+      "meaning": "赛跑",
+      "phonetic": "/reɪs/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "nothing",
+      "meaning": "没有什么",
+      "phonetic": "/ˈnʌθɪŋ/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "thought",
+      "meaning": "（think的过去式）想",
+      "phonetic": "/θɔːt/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "felt",
+      "meaning": "（feel的过去式）感觉",
+      "phonetic": "/felt/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "cheetah",
+      "meaning": "猎豹",
+      "phonetic": "/ˈtʃiːtə/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "trip",
+      "meaning": "绊倒",
+      "phonetic": "/trɪp/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "woke",
+      "meaning": "（wake的过去式）醒",
+      "phonetic": "/wəʊk/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "dream",
+      "meaning": "梦",
+      "phonetic": "/driːm/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    }
+  ]
+}

@@ -1,0 +1,1117 @@
+{
+  "textbook": {
+    "id": "f0a47834-970c-3ed8-dc1a-e669e7389a21",
+    "grade": "四年级",
+    "volume": "上册",
+    "version": "北京版",
+    "publisher": "北京出版社",
+    "year": "2026年度",
+    "platform": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=f0a47834-970c-3ed8-dc1a-e669e7389a21"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "name": "Unit One",
+      "count": 30
+    },
+    {
+      "unit": 2,
+      "name": "Unit Two",
+      "count": 22
+    },
+    {
+      "unit": 3,
+      "name": "Unit Three",
+      "count": 18
+    },
+    {
+      "unit": 4,
+      "name": "Unit Five",
+      "count": 23
+    },
+    {
+      "unit": 5,
+      "name": "Unit Six",
+      "count": 21
+    },
+    {
+      "unit": 6,
+      "name": "Unit Seven",
+      "count": 20
+    }
+  ],
+  "words": [
+    {
+      "word": "worried",
+      "meaning": "担心的",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit One",
+      "difficulty": 3
+    },
+    {
+      "word": "late",
+      "meaning": "晚的",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit One",
+      "difficulty": 2
+    },
+    {
+      "word": "worry",
+      "meaning": "担心",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit One",
+      "difficulty": 2
+    },
+    {
+      "word": "just",
+      "meaning": "正，恰恰",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit One",
+      "difficulty": 2
+    },
+    {
+      "word": "in time",
+      "meaning": "及时，按时",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit One",
+      "difficulty": 3
+    },
+    {
+      "word": "welcome",
+      "meaning": "欢迎",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit One",
+      "difficulty": 3
+    },
+    {
+      "word": "feel",
+      "meaning": "感受",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit One",
+      "difficulty": 2
+    },
+    {
+      "word": "today",
+      "meaning": "今天",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit One",
+      "difficulty": 2
+    },
+    {
+      "word": "so",
+      "meaning": "如此，非常",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit One",
+      "difficulty": 1
+    },
+    {
+      "word": "excited",
+      "meaning": "兴奋的",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit One",
+      "difficulty": 3
+    },
+    {
+      "word": "matter",
+      "meaning": "问题；事情",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit One",
+      "difficulty": 3
+    },
+    {
+      "word": "sad",
+      "meaning": "悲伤的",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit One",
+      "difficulty": 1
+    },
+    {
+      "word": "find",
+      "meaning": "找到",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit One",
+      "difficulty": 2
+    },
+    {
+      "word": "dog",
+      "meaning": "狗",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit One",
+      "difficulty": 1
+    },
+    {
+      "word": "cry",
+      "meaning": "哭泣",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit One",
+      "difficulty": 1
+    },
+    {
+      "word": "together",
+      "meaning": "一起",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit One",
+      "difficulty": 3
+    },
+    {
+      "word": "with",
+      "meaning": "有",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit One",
+      "difficulty": 2
+    },
+    {
+      "word": "model",
+      "meaning": "模型",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit One",
+      "difficulty": 2
+    },
+    {
+      "word": "plane",
+      "meaning": "飞机",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit One",
+      "difficulty": 2
+    },
+    {
+      "word": "angry",
+      "meaning": "生气的",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit One",
+      "difficulty": 2
+    },
+    {
+      "word": "better",
+      "meaning": "更好地",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit One",
+      "difficulty": 3
+    },
+    {
+      "word": "calm down",
+      "meaning": "冷静",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit One",
+      "difficulty": 3
+    },
+    {
+      "word": "fix",
+      "meaning": "修理",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit One",
+      "difficulty": 1
+    },
+    {
+      "word": "his",
+      "meaning": "他的",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit One",
+      "difficulty": 1
+    },
+    {
+      "word": "mouse (pl. mice)",
+      "meaning": "老鼠",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit One",
+      "difficulty": 4
+    },
+    {
+      "word": "come",
+      "meaning": "来",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit One",
+      "difficulty": 2
+    },
+    {
+      "word": "have (has)",
+      "meaning": "有",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit One",
+      "difficulty": 3
+    },
+    {
+      "word": "idea",
+      "meaning": "主意",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit One",
+      "difficulty": 2
+    },
+    {
+      "word": "stop",
+      "meaning": "停止",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit One",
+      "difficulty": 2
+    },
+    {
+      "word": "but",
+      "meaning": "但是",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit One",
+      "difficulty": 1
+    },
+    {
+      "word": "animal",
+      "meaning": "动物",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit Two",
+      "difficulty": 3
+    },
+    {
+      "word": "different",
+      "meaning": "不同的",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit Two",
+      "difficulty": 4
+    },
+    {
+      "word": "interesting",
+      "meaning": "有趣的",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit Two",
+      "difficulty": 4
+    },
+    {
+      "word": "story",
+      "meaning": "故事",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit Two",
+      "difficulty": 2
+    },
+    {
+      "word": "brush",
+      "meaning": "刷子；画笔",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit Two",
+      "difficulty": 2
+    },
+    {
+      "word": "remember",
+      "meaning": "记住",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit Two",
+      "difficulty": 3
+    },
+    {
+      "word": "poem",
+      "meaning": "诗",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit Two",
+      "difficulty": 2
+    },
+    {
+      "word": "hard",
+      "meaning": "难的",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit Two",
+      "difficulty": 2
+    },
+    {
+      "word": "may",
+      "meaning": "可能，也许",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit Two",
+      "difficulty": 1
+    },
+    {
+      "word": "try",
+      "meaning": "尝试",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit Two",
+      "difficulty": 1
+    },
+    {
+      "word": "ill",
+      "meaning": "生病的，不舒服的；疾病",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit Two",
+      "difficulty": 1
+    },
+    {
+      "word": "call",
+      "meaning": "打电话",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit Two",
+      "difficulty": 2
+    },
+    {
+      "word": "her",
+      "meaning": "她（宾格）；她的",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit Two",
+      "difficulty": 1
+    },
+    {
+      "word": "tomorrow",
+      "meaning": "明天",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit Two",
+      "difficulty": 3
+    },
+    {
+      "word": "should",
+      "meaning": "应该",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit Two",
+      "difficulty": 3
+    },
+    {
+      "word": "rest",
+      "meaning": "休息",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit Two",
+      "difficulty": 2
+    },
+    {
+      "word": "wait",
+      "meaning": "等待",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit Two",
+      "difficulty": 2
+    },
+    {
+      "word": "mouth",
+      "meaning": "嘴",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit Two",
+      "difficulty": 2
+    },
+    {
+      "word": "best",
+      "meaning": "最好的",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit Two",
+      "difficulty": 2
+    },
+    {
+      "word": "share",
+      "meaning": "分享",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit Two",
+      "difficulty": 2
+    },
+    {
+      "word": "little",
+      "meaning": "小的",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit Two",
+      "difficulty": 3
+    },
+    {
+      "word": "small",
+      "meaning": "小的",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit Two",
+      "difficulty": 2
+    },
+    {
+      "word": "excuse me",
+      "meaning": "抱歉",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit Three",
+      "difficulty": 3
+    },
+    {
+      "word": "please",
+      "meaning": "请",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit Three",
+      "difficulty": 3
+    },
+    {
+      "word": "bat",
+      "meaning": "球拍",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit Three",
+      "difficulty": 1
+    },
+    {
+      "word": "use",
+      "meaning": "使用",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit Three",
+      "difficulty": 1
+    },
+    {
+      "word": "sorry",
+      "meaning": "抱歉的；难过的",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit Three",
+      "difficulty": 2
+    },
+    {
+      "word": "would",
+      "meaning": "将会",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit Three",
+      "difficulty": 2
+    },
+    {
+      "word": "open",
+      "meaning": "打开；敞开的",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit Three",
+      "difficulty": 2
+    },
+    {
+      "word": "door",
+      "meaning": "门",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit Three",
+      "difficulty": 2
+    },
+    {
+      "word": "problem",
+      "meaning": "问题",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit Three",
+      "difficulty": 3
+    },
+    {
+      "word": "must",
+      "meaning": "必须",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit Three",
+      "difficulty": 2
+    },
+    {
+      "word": "stand",
+      "meaning": "站立",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit Three",
+      "difficulty": 2
+    },
+    {
+      "word": "polite",
+      "meaning": "有礼貌的",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit Three",
+      "difficulty": 3
+    },
+    {
+      "word": "could",
+      "meaning": "能够（表礼貌）",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit Three",
+      "difficulty": 2
+    },
+    {
+      "word": "get",
+      "meaning": "给；得到；使得",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit Three",
+      "difficulty": 1
+    },
+    {
+      "word": "monkey",
+      "meaning": "猴子",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit Three",
+      "difficulty": 3
+    },
+    {
+      "word": "banana",
+      "meaning": "香蕉",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit Three",
+      "difficulty": 3
+    },
+    {
+      "word": "garden",
+      "meaning": "果园，花园",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit Three",
+      "difficulty": 3
+    },
+    {
+      "word": "want",
+      "meaning": "想要",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit Three",
+      "difficulty": 2
+    },
+    {
+      "word": "sandwich",
+      "meaning": "三明治",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit Five",
+      "difficulty": 3
+    },
+    {
+      "word": "tomato",
+      "meaning": "西红柿",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit Five",
+      "difficulty": 3
+    },
+    {
+      "word": "potato",
+      "meaning": "土豆",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit Five",
+      "difficulty": 3
+    },
+    {
+      "word": "meatball",
+      "meaning": "肉丸子",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit Five",
+      "difficulty": 3
+    },
+    {
+      "word": "eat",
+      "meaning": "吃",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit Five",
+      "difficulty": 1
+    },
+    {
+      "word": "steak",
+      "meaning": "牛排",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit Five",
+      "difficulty": 2
+    },
+    {
+      "word": "soup",
+      "meaning": "汤，羹",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit Five",
+      "difficulty": 2
+    },
+    {
+      "word": "dessert",
+      "meaning": "甜点",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit Five",
+      "difficulty": 3
+    },
+    {
+      "word": "ice cream",
+      "meaning": "冰激凌",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit Five",
+      "difficulty": 3
+    },
+    {
+      "word": "chopsticks",
+      "meaning": "筷子",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit Five",
+      "difficulty": 4
+    },
+    {
+      "word": "them",
+      "meaning": "他们；她们；它们",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit Five",
+      "difficulty": 2
+    },
+    {
+      "word": "cut",
+      "meaning": "切，割",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit Five",
+      "difficulty": 1
+    },
+    {
+      "word": "knife",
+      "meaning": "餐刀，刀具",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit Five",
+      "difficulty": 2
+    },
+    {
+      "word": "fork",
+      "meaning": "餐叉",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit Five",
+      "difficulty": 2
+    },
+    {
+      "word": "right",
+      "meaning": "右边的；正确的",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit Five",
+      "difficulty": 2
+    },
+    {
+      "word": "left",
+      "meaning": "左边的",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit Five",
+      "difficulty": 2
+    },
+    {
+      "word": "apple",
+      "meaning": "苹果",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit Five",
+      "difficulty": 2
+    },
+    {
+      "word": "salad",
+      "meaning": "沙拉",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit Five",
+      "difficulty": 2
+    },
+    {
+      "word": "first",
+      "meaning": "首先",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit Five",
+      "difficulty": 2
+    },
+    {
+      "word": "next",
+      "meaning": "接下来，随后",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit Five",
+      "difficulty": 2
+    },
+    {
+      "word": "then",
+      "meaning": "然后，接着",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit Five",
+      "difficulty": 2
+    },
+    {
+      "word": "plate",
+      "meaning": "盘子",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit Five",
+      "difficulty": 2
+    },
+    {
+      "word": "last",
+      "meaning": "最后",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit Five",
+      "difficulty": 2
+    },
+    {
+      "word": "nature",
+      "meaning": "自然",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit Six",
+      "difficulty": 3
+    },
+    {
+      "word": "Internet",
+      "meaning": "互联网",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit Six",
+      "difficulty": 3
+    },
+    {
+      "word": "everything",
+      "meaning": "每件事；一切",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit Six",
+      "difficulty": 4
+    },
+    {
+      "word": "air",
+      "meaning": "空气",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit Six",
+      "difficulty": 1
+    },
+    {
+      "word": "around",
+      "meaning": "到处",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit Six",
+      "difficulty": 3
+    },
+    {
+      "word": "live",
+      "meaning": "生活；活着",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit Six",
+      "difficulty": 2
+    },
+    {
+      "word": "without",
+      "meaning": "没有，缺乏",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit Six",
+      "difficulty": 3
+    },
+    {
+      "word": "farm",
+      "meaning": "农场",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit Six",
+      "difficulty": 2
+    },
+    {
+      "word": "feed",
+      "meaning": "饲养，喂养",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit Six",
+      "difficulty": 2
+    },
+    {
+      "word": "pig",
+      "meaning": "猪",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit Six",
+      "difficulty": 1
+    },
+    {
+      "word": "smell",
+      "meaning": "闻，嗅",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit Six",
+      "difficulty": 2
+    },
+    {
+      "word": "listen",
+      "meaning": "听",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit Six",
+      "difficulty": 3
+    },
+    {
+      "word": "hear",
+      "meaning": "听到",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit Six",
+      "difficulty": 2
+    },
+    {
+      "word": "glass",
+      "meaning": "玻璃",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit Six",
+      "difficulty": 2
+    },
+    {
+      "word": "turn",
+      "meaning": "转向，改变",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit Six",
+      "difficulty": 2
+    },
+    {
+      "word": "after",
+      "meaning": "在……之后",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit Six",
+      "difficulty": 2
+    },
+    {
+      "word": "sun",
+      "meaning": "太阳",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit Six",
+      "difficulty": 1
+    },
+    {
+      "word": "bad",
+      "meaning": "糟糕的",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit Six",
+      "difficulty": 1
+    },
+    {
+      "word": "start",
+      "meaning": "开始",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit Six",
+      "difficulty": 2
+    },
+    {
+      "word": "forest",
+      "meaning": "森林，林区",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit Six",
+      "difficulty": 3
+    },
+    {
+      "word": "cross",
+      "meaning": "穿过",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit Six",
+      "difficulty": 2
+    },
+    {
+      "word": "gift",
+      "meaning": "礼物",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit Seven",
+      "difficulty": 2
+    },
+    {
+      "word": "firework",
+      "meaning": "鞭炮，烟花",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit Seven",
+      "difficulty": 3
+    },
+    {
+      "word": "January",
+      "meaning": "一月",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit Seven",
+      "difficulty": 3
+    },
+    {
+      "word": "goal",
+      "meaning": "目标",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit Seven",
+      "difficulty": 2
+    },
+    {
+      "word": "fifty",
+      "meaning": "五十",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit Seven",
+      "difficulty": 2
+    },
+    {
+      "word": "sixty",
+      "meaning": "六十",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit Seven",
+      "difficulty": 2
+    },
+    {
+      "word": "Spring Festival",
+      "meaning": "春节",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit Seven",
+      "difficulty": 4
+    },
+    {
+      "word": "Mrs (AmE Mrs.)",
+      "meaning": "女士；太太",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit Seven",
+      "difficulty": 4
+    },
+    {
+      "word": "lucky",
+      "meaning": "幸运的",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit Seven",
+      "difficulty": 2
+    },
+    {
+      "word": "money",
+      "meaning": "金钱",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit Seven",
+      "difficulty": 2
+    },
+    {
+      "word": "wish",
+      "meaning": "希望",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit Seven",
+      "difficulty": 2
+    },
+    {
+      "word": "mean",
+      "meaning": "意味着；代表",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit Seven",
+      "difficulty": 2
+    },
+    {
+      "word": "Lantern Festival",
+      "meaning": "元宵节",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit Seven",
+      "difficulty": 4
+    },
+    {
+      "word": "February",
+      "meaning": "二月",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit Seven",
+      "difficulty": 3
+    },
+    {
+      "word": "riddle",
+      "meaning": "谜语",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit Seven",
+      "difficulty": 3
+    },
+    {
+      "word": "guess",
+      "meaning": "猜测",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit Seven",
+      "difficulty": 2
+    },
+    {
+      "word": "of",
+      "meaning": "……的",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit Seven",
+      "difficulty": 1
+    },
+    {
+      "word": "loud",
+      "meaning": "大声的",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit Seven",
+      "difficulty": 2
+    },
+    {
+      "word": "sound",
+      "meaning": "声音",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit Seven",
+      "difficulty": 2
+    },
+    {
+      "word": "run",
+      "meaning": "跑",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit Seven",
+      "difficulty": 1
+    }
+  ]
+}

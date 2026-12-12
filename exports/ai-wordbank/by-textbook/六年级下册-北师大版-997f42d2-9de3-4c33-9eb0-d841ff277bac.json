@@ -1,0 +1,374 @@
+{
+  "textbook": {
+    "id": "997f42d2-9de3-4c33-9eb0-d841ff277bac",
+    "grade": "六年级",
+    "volume": "下册",
+    "version": "北师大版",
+    "publisher": "北京师范大学出版社",
+    "year": "",
+    "platform": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=997f42d2-9de3-4c33-9eb0-d841ff277bac"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "name": "Unit 7",
+      "count": 15
+    },
+    {
+      "unit": 2,
+      "name": "Unit 8",
+      "count": 13
+    },
+    {
+      "unit": 3,
+      "name": "Unit 9",
+      "count": 15
+    }
+  ],
+  "words": [
+    {
+      "word": "vacation",
+      "meaning": "假期",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 7",
+      "difficulty": 3
+    },
+    {
+      "word": "travel (traveled)",
+      "meaning": "旅行",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "housework",
+      "meaning": "家务劳动",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "over",
+      "meaning": "在……期间",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 7",
+      "difficulty": 2
+    },
+    {
+      "word": "trip",
+      "meaning": "旅行，出行",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 7",
+      "difficulty": 2
+    },
+    {
+      "word": "London",
+      "meaning": "伦敦",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 7",
+      "difficulty": 3
+    },
+    {
+      "word": "exciting",
+      "meaning": "令人兴奋的，使人激动的",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 7",
+      "difficulty": 3
+    },
+    {
+      "word": "photo",
+      "meaning": "照片",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 7",
+      "difficulty": 2
+    },
+    {
+      "word": "tour",
+      "meaning": "游览，观光",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 7",
+      "difficulty": 2
+    },
+    {
+      "word": "top",
+      "meaning": "顶部，上端",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 7",
+      "difficulty": 1
+    },
+    {
+      "word": "special",
+      "meaning": "特别的",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 7",
+      "difficulty": 3
+    },
+    {
+      "word": "bring (brought)",
+      "meaning": "带来，带回",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "weekend",
+      "meaning": "周末",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 7",
+      "difficulty": 3
+    },
+    {
+      "word": "read (read)",
+      "meaning": "阅读",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 7",
+      "difficulty": 3
+    },
+    {
+      "word": "write (wrote)",
+      "meaning": "写",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "concert",
+      "meaning": "音乐会",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 8",
+      "difficulty": 3
+    },
+    {
+      "word": "program",
+      "meaning": "节目单；节目",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 8",
+      "difficulty": 3
+    },
+    {
+      "word": "piano",
+      "meaning": "钢琴",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 8",
+      "difficulty": 2
+    },
+    {
+      "word": "drum",
+      "meaning": "鼓",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 8",
+      "difficulty": 2
+    },
+    {
+      "word": "guitar",
+      "meaning": "吉他",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 8",
+      "difficulty": 3
+    },
+    {
+      "word": "flute",
+      "meaning": "笛子",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 8",
+      "difficulty": 2
+    },
+    {
+      "word": "will",
+      "meaning": "将，会，要",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 8",
+      "difficulty": 2
+    },
+    {
+      "word": "wonderful",
+      "meaning": "美妙的",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 8",
+      "difficulty": 4
+    },
+    {
+      "word": "begin",
+      "meaning": "开始",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 8",
+      "difficulty": 2
+    },
+    {
+      "word": "soon",
+      "meaning": "不久",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 8",
+      "difficulty": 2
+    },
+    {
+      "word": "tonight",
+      "meaning": "今晚",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 8",
+      "difficulty": 3
+    },
+    {
+      "word": "worried",
+      "meaning": "担忧的",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 8",
+      "difficulty": 3
+    },
+    {
+      "word": "violin",
+      "meaning": "小提琴",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 8",
+      "difficulty": 3
+    },
+    {
+      "word": "year",
+      "meaning": "年",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 9",
+      "difficulty": 2
+    },
+    {
+      "word": "live",
+      "meaning": "居住",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 9",
+      "difficulty": 2
+    },
+    {
+      "word": "people",
+      "meaning": "人，人们",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 9",
+      "difficulty": 3
+    },
+    {
+      "word": "think",
+      "meaning": "认为，以为；思考",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 9",
+      "difficulty": 2
+    },
+    {
+      "word": "life",
+      "meaning": "生活；生命",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 9",
+      "difficulty": 2
+    },
+    {
+      "word": "hard",
+      "meaning": "困难的",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 9",
+      "difficulty": 2
+    },
+    {
+      "word": "happen",
+      "meaning": "发生",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 9",
+      "difficulty": 3
+    },
+    {
+      "word": "future",
+      "meaning": "未来",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 9",
+      "difficulty": 3
+    },
+    {
+      "word": "everything",
+      "meaning": "一切，每件事",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 9",
+      "difficulty": 4
+    },
+    {
+      "word": "more",
+      "meaning": "更多",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 9",
+      "difficulty": 2
+    },
+    {
+      "word": "better",
+      "meaning": "更好的，较好的",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 9",
+      "difficulty": 3
+    },
+    {
+      "word": "dirty",
+      "meaning": "脏的",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 9",
+      "difficulty": 2
+    },
+    {
+      "word": "terrible",
+      "meaning": "糟糕的",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 9",
+      "difficulty": 3
+    },
+    {
+      "word": "believe",
+      "meaning": "认为，相信",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 9",
+      "difficulty": 3
+    },
+    {
+      "word": "sea",
+      "meaning": "海洋",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 9",
+      "difficulty": 1
+    }
+  ]
+}

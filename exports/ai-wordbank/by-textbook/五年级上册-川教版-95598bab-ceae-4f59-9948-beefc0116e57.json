@@ -1,0 +1,1100 @@
+{
+  "textbook": {
+    "id": "95598bab-ceae-4f59-9948-beefc0116e57",
+    "grade": "五年级",
+    "volume": "上册",
+    "version": "川教版",
+    "publisher": "四川教育出版社",
+    "year": "",
+    "platform": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=95598bab-ceae-4f59-9948-beefc0116e57"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "name": "Unit 1 I Have Music Class on Friday",
+      "count": 18
+    },
+    {
+      "unit": 2,
+      "name": "Unit 2",
+      "count": 22
+    },
+    {
+      "unit": 3,
+      "name": "Challenge Yourself A My Story of Learning",
+      "count": 9
+    },
+    {
+      "unit": 4,
+      "name": "Unit 3",
+      "count": 18
+    },
+    {
+      "unit": 5,
+      "name": "Unit 4",
+      "count": 10
+    },
+    {
+      "unit": 6,
+      "name": "Challenge Yourself B",
+      "count": 6
+    },
+    {
+      "unit": 7,
+      "name": "Unit 5",
+      "count": 37
+    },
+    {
+      "unit": 8,
+      "name": "Challenge Yourself C",
+      "count": 1
+    },
+    {
+      "unit": 9,
+      "name": "Challenge Yourself C The Monster “Nian”",
+      "count": 9
+    }
+  ],
+  "words": [
+    {
+      "word": "Friday",
+      "meaning": "星期五",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1 I Have Music Class on Friday",
+      "difficulty": 3
+    },
+    {
+      "word": "Tuesday",
+      "meaning": "星期二",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1 I Have Music Class on Friday",
+      "difficulty": 3
+    },
+    {
+      "word": "Sunday",
+      "meaning": "星期天",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1 I Have Music Class on Friday",
+      "difficulty": 3
+    },
+    {
+      "word": "Monday",
+      "meaning": "星期一",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1 I Have Music Class on Friday",
+      "difficulty": 3
+    },
+    {
+      "word": "Wednesday",
+      "meaning": "星期三",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1 I Have Music Class on Friday",
+      "difficulty": 4
+    },
+    {
+      "word": "Thursday",
+      "meaning": "星期四",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1 I Have Music Class on Friday",
+      "difficulty": 3
+    },
+    {
+      "word": "Saturday",
+      "meaning": "星期六",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1 I Have Music Class on Friday",
+      "difficulty": 3
+    },
+    {
+      "word": "week",
+      "meaning": "星期；周",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1 I Have Music Class on Friday",
+      "difficulty": 2
+    },
+    {
+      "word": "day",
+      "meaning": "一天；白天",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1 I Have Music Class on Friday",
+      "difficulty": 1
+    },
+    {
+      "word": "why",
+      "meaning": "为什么",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1 I Have Music Class on Friday",
+      "difficulty": 1
+    },
+    {
+      "word": "maybe",
+      "meaning": "也许",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1 I Have Music Class on Friday",
+      "difficulty": 2
+    },
+    {
+      "word": "very much",
+      "meaning": "非常",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1 I Have Music Class on Friday",
+      "difficulty": 3
+    },
+    {
+      "word": "very well",
+      "meaning": "非常好",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1 I Have Music Class on Friday",
+      "difficulty": 3
+    },
+    {
+      "word": "student",
+      "meaning": "学生",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1 I Have Music Class on Friday",
+      "difficulty": 3
+    },
+    {
+      "word": "shop",
+      "meaning": "商店",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1 I Have Music Class on Friday",
+      "difficulty": 2
+    },
+    {
+      "word": "enjoy",
+      "meaning": "欣赏",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1 I Have Music Class on Friday",
+      "difficulty": 2
+    },
+    {
+      "word": "cook",
+      "meaning": "烹饪",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1 I Have Music Class on Friday",
+      "difficulty": 2
+    },
+    {
+      "word": "travel",
+      "meaning": "旅游",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1 I Have Music Class on Friday",
+      "difficulty": 3
+    },
+    {
+      "word": "review",
+      "meaning": "复习",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "understand",
+      "meaning": "理解",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "improve",
+      "meaning": "提高",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "repeat",
+      "meaning": "重复",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "practise",
+      "meaning": "练习",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "discuss",
+      "meaning": "讨论",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "remember",
+      "meaning": "记住",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "word",
+      "meaning": "单词",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "better",
+      "meaning": "更好",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "meaning",
+      "meaning": "意思",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "often",
+      "meaning": "经常",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "correctly",
+      "meaning": "正确地",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "seem",
+      "meaning": "似乎",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "think",
+      "meaning": "认为；思考",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "take notes",
+      "meaning": "记笔记",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "use a dictionary",
+      "meaning": "使用词典",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "learn from mistakes",
+      "meaning": "从错误中学习",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "after class",
+      "meaning": "课后",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "subject",
+      "meaning": "学科",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "go to college",
+      "meaning": "上大学",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "study hard",
+      "meaning": "努力学习",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "collect money",
+      "meaning": "筹钱",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "heart",
+      "meaning": "心",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Challenge Yourself A My Story of Learning",
+      "difficulty": 2
+    },
+    {
+      "word": "doll",
+      "meaning": "洋娃娃",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Challenge Yourself A My Story of Learning",
+      "difficulty": 2
+    },
+    {
+      "word": "everything",
+      "meaning": "每件事物",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Challenge Yourself A My Story of Learning",
+      "difficulty": 4
+    },
+    {
+      "word": "deaf",
+      "meaning": "聋的",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Challenge Yourself A My Story of Learning",
+      "difficulty": 2
+    },
+    {
+      "word": "blind",
+      "meaning": "盲的",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Challenge Yourself A My Story of Learning",
+      "difficulty": 2
+    },
+    {
+      "word": "finish",
+      "meaning": "完成",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Challenge Yourself A My Story of Learning",
+      "difficulty": 3
+    },
+    {
+      "word": "have a bad fever",
+      "meaning": "烧得很厉害",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Challenge Yourself A My Story of Learning",
+      "difficulty": 4
+    },
+    {
+      "word": "in this way",
+      "meaning": "用这种方法",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Challenge Yourself A My Story of Learning",
+      "difficulty": 4
+    },
+    {
+      "word": "with one’s help",
+      "meaning": "在……的帮助下",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Challenge Yourself A My Story of Learning",
+      "difficulty": 4
+    },
+    {
+      "word": "buy",
+      "meaning": "买",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 1
+    },
+    {
+      "word": "tomato",
+      "meaning": "西红柿",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "potato",
+      "meaning": "土豆",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "cup",
+      "meaning": "杯子",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 1
+    },
+    {
+      "word": "plate",
+      "meaning": "盘子",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "plan",
+      "meaning": "计划",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "drink",
+      "meaning": "饮料",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "need",
+      "meaning": "需要",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "sandwich",
+      "meaning": "三明治",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "answer",
+      "meaning": "回答",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "go to the park",
+      "meaning": "去公园",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "have a picnic",
+      "meaning": "野餐",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "go to the cinema",
+      "meaning": "去看电影",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "such as",
+      "meaning": "例如",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "so much",
+      "meaning": "如此多",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "science",
+      "meaning": "科学",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "science show",
+      "meaning": "科学展",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "robot",
+      "meaning": "机器人",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "tomorrow",
+      "meaning": "明天",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "show",
+      "meaning": "显示；表明",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "bring",
+      "meaning": "带上",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "gift",
+      "meaning": "礼物",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "gate",
+      "meaning": "大门",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "Double Ninth Festival",
+      "meaning": "重阳节",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "What about going to ...?",
+      "meaning": "去……如何？",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "When shall we meet?",
+      "meaning": "我们何时碰头？",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "See you then.",
+      "meaning": "到时见。",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "weekend",
+      "meaning": "周末",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "lovely",
+      "meaning": "可爱的",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Challenge Yourself B",
+      "difficulty": 3
+    },
+    {
+      "word": "catch",
+      "meaning": "抓住（过去时caught）",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Challenge Yourself B",
+      "difficulty": 2
+    },
+    {
+      "word": "come back",
+      "meaning": "回来",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Challenge Yourself B",
+      "difficulty": 3
+    },
+    {
+      "word": "play with ...",
+      "meaning": "与……玩耍",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Challenge Yourself B",
+      "difficulty": 3
+    },
+    {
+      "word": "a few minutes later",
+      "meaning": "几分钟后",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Challenge Yourself B",
+      "difficulty": 4
+    },
+    {
+      "word": "be proud of ...",
+      "meaning": "为……感到骄傲",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Challenge Yourself B",
+      "difficulty": 4
+    },
+    {
+      "word": "month",
+      "meaning": "月份",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "June",
+      "meaning": "六月",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "July",
+      "meaning": "七月",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "August",
+      "meaning": "八月",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "September",
+      "meaning": "九月",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "October",
+      "meaning": "十月",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "November",
+      "meaning": "十一月",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "March",
+      "meaning": "三月",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "April",
+      "meaning": "四月",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "May",
+      "meaning": "五月",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 1
+    },
+    {
+      "word": "December",
+      "meaning": "十二月",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "January",
+      "meaning": "一月",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "February",
+      "meaning": "二月",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "festival",
+      "meaning": "节日",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "important",
+      "meaning": "重要的",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "15th (fifteenth)",
+      "meaning": "第十五",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "8th (eighth)",
+      "meaning": "第八",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "family members",
+      "meaning": "家庭成员",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "get together for ...",
+      "meaning": "聚在一起做……",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "delicious",
+      "meaning": "美味的",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "enjoy the full moon",
+      "meaning": "欣赏满月",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "because of ...",
+      "meaning": "因为……",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "on the Internet",
+      "meaning": "在网上",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "so many",
+      "meaning": "这么多",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "What else ...?",
+      "meaning": "还有什么……？",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "money",
+      "meaning": "钱",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "parent",
+      "meaning": "父亲；母亲",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "snack",
+      "meaning": "零食",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "lantern",
+      "meaning": "灯笼",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "dumpling",
+      "meaning": "饺子",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "sweet dumpling",
+      "meaning": "汤圆",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "clean",
+      "meaning": "打扫",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "happiness",
+      "meaning": "快乐；幸福",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "hang",
+      "meaning": "挂",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "traditional food",
+      "meaning": "传统食物",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "New Year cake",
+      "meaning": "年糕",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "put up couplets",
+      "meaning": "贴春联",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "The Monster “Nian”",
+      "meaning": "门",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Challenge Yourself C",
+      "difficulty": 4
+    },
+    {
+      "word": "door",
+      "meaning": "门",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Challenge Yourself C The Monster “Nian”",
+      "difficulty": 2
+    },
+    {
+      "word": "woman",
+      "meaning": "妇女",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Challenge Yourself C The Monster “Nian”",
+      "difficulty": 2
+    },
+    {
+      "word": "start",
+      "meaning": "开始",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Challenge Yourself C The Monster “Nian”",
+      "difficulty": 2
+    },
+    {
+      "word": "*once upon a time",
+      "meaning": "从前",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Challenge Yourself C The Monster “Nian”",
+      "difficulty": 4
+    },
+    {
+      "word": "stay at home",
+      "meaning": "呆在家里",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Challenge Yourself C The Monster “Nian”",
+      "difficulty": 4
+    },
+    {
+      "word": "ask for food",
+      "meaning": "讨食物",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Challenge Yourself C The Monster “Nian”",
+      "difficulty": 4
+    },
+    {
+      "word": "*scare off",
+      "meaning": "吓跑",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Challenge Yourself C The Monster “Nian”",
+      "difficulty": 3
+    },
+    {
+      "word": "run away",
+      "meaning": "逃跑",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Challenge Yourself C The Monster “Nian”",
+      "difficulty": 3
+    },
+    {
+      "word": "*ever since then",
+      "meaning": "从那以后",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Challenge Yourself C The Monster “Nian”",
+      "difficulty": 4
+    }
+  ]
+}

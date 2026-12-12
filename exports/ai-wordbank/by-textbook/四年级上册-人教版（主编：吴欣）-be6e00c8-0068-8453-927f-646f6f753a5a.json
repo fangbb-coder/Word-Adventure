@@ -1,0 +1,925 @@
+{
+  "textbook": {
+    "id": "be6e00c8-0068-8453-927f-646f6f753a5a",
+    "grade": "四年级",
+    "volume": "上册",
+    "version": "人教版（主编：吴欣）",
+    "publisher": "人民教育出版社",
+    "year": "2026年度",
+    "platform": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=be6e00c8-0068-8453-927f-646f6f753a5a"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "name": "Unit 1 · 职业与家务",
+      "count": 19
+    },
+    {
+      "unit": 2,
+      "name": "Unit 2 · 朋友与特征",
+      "count": 13
+    },
+    {
+      "unit": 3,
+      "name": "Unit 3 · 社区与场所",
+      "count": 18
+    },
+    {
+      "unit": 4,
+      "name": "Unit 4 · 职业与日常",
+      "count": 15
+    },
+    {
+      "unit": 5,
+      "name": "Unit 5 · 天气",
+      "count": 24
+    },
+    {
+      "unit": 6,
+      "name": "Unit 6 · 衣物与季节",
+      "count": 21
+    }
+  ],
+  "words": [
+    {
+      "word": "PE",
+      "meaning": "体育（课）",
+      "phonetic": "/ˌpiː ˈiː/",
+      "unit": 1,
+      "unitName": "Unit 1 · 职业与家务",
+      "difficulty": 1
+    },
+    {
+      "word": "job",
+      "meaning": "工作；职业",
+      "phonetic": "/dʒɒb/",
+      "unit": 1,
+      "unitName": "Unit 1 · 职业与家务",
+      "difficulty": 1
+    },
+    {
+      "word": "doctor",
+      "meaning": "医生",
+      "phonetic": "/ˈdɒktə(r)/",
+      "unit": 1,
+      "unitName": "Unit 1 · 职业与家务",
+      "difficulty": 2
+    },
+    {
+      "word": "farmer",
+      "meaning": "农场主；农民",
+      "phonetic": "/ˈfɑːmə(r)/",
+      "unit": 1,
+      "unitName": "Unit 1 · 职业与家务",
+      "difficulty": 2
+    },
+    {
+      "word": "nurse",
+      "meaning": "护士",
+      "phonetic": "/nɜːs/",
+      "unit": 1,
+      "unitName": "Unit 1 · 职业与家务",
+      "difficulty": 2
+    },
+    {
+      "word": "office worker",
+      "meaning": "公司职员",
+      "phonetic": "/ˈɒfɪs ˈwɜːkə(r)/",
+      "unit": 1,
+      "unitName": "Unit 1 · 职业与家务",
+      "difficulty": 4
+    },
+    {
+      "word": "factory worker",
+      "meaning": "工厂工人",
+      "phonetic": "/ˈfæktri ˈwɜːkə(r)/",
+      "unit": 1,
+      "unitName": "Unit 1 · 职业与家务",
+      "difficulty": 4
+    },
+    {
+      "word": "busy",
+      "meaning": "忙碌的",
+      "phonetic": "/ˈbɪzi/",
+      "unit": 1,
+      "unitName": "Unit 1 · 职业与家务",
+      "difficulty": 2
+    },
+    {
+      "word": "tired",
+      "meaning": "疲倦的",
+      "phonetic": "/ˈtaɪəd/",
+      "unit": 1,
+      "unitName": "Unit 1 · 职业与家务",
+      "difficulty": 2
+    },
+    {
+      "word": "chore",
+      "meaning": "家庭杂务",
+      "phonetic": "/tʃɔː(r)/",
+      "unit": 1,
+      "unitName": "Unit 1 · 职业与家务",
+      "difficulty": 3
+    },
+    {
+      "word": "cook",
+      "meaning": "烹饪；煮",
+      "phonetic": "/kʊk/",
+      "unit": 1,
+      "unitName": "Unit 1 · 职业与家务",
+      "difficulty": 1
+    },
+    {
+      "word": "clean",
+      "meaning": "打扫；干净的",
+      "phonetic": "/kliːn/",
+      "unit": 1,
+      "unitName": "Unit 1 · 职业与家务",
+      "difficulty": 2
+    },
+    {
+      "word": "room",
+      "meaning": "房间",
+      "phonetic": "/ruːm/",
+      "unit": 1,
+      "unitName": "Unit 1 · 职业与家务",
+      "difficulty": 1
+    },
+    {
+      "word": "look after",
+      "meaning": "照顾",
+      "phonetic": "/lʊk ˈɑːftə(r)/",
+      "unit": 1,
+      "unitName": "Unit 1 · 职业与家务",
+      "difficulty": 4
+    },
+    {
+      "word": "sweep",
+      "meaning": "扫",
+      "phonetic": "/swiːp/",
+      "unit": 1,
+      "unitName": "Unit 1 · 职业与家务",
+      "difficulty": 3
+    },
+    {
+      "word": "floor",
+      "meaning": "地板；地面",
+      "phonetic": "/flɔː(r)/",
+      "unit": 1,
+      "unitName": "Unit 1 · 职业与家务",
+      "difficulty": 3
+    },
+    {
+      "word": "together",
+      "meaning": "在一起；共同",
+      "phonetic": "/təˈɡeðə(r)/",
+      "unit": 1,
+      "unitName": "Unit 1 · 职业与家务",
+      "difficulty": 4
+    },
+    {
+      "word": "people",
+      "meaning": "人；人们",
+      "phonetic": "/ˈpiːpl/",
+      "unit": 1,
+      "unitName": "Unit 1 · 职业与家务",
+      "difficulty": 3
+    },
+    {
+      "word": "child",
+      "meaning": "儿童；小孩",
+      "phonetic": "/tʃaɪld/",
+      "unit": 1,
+      "unitName": "Unit 1 · 职业与家务",
+      "difficulty": 3
+    },
+    {
+      "word": "his",
+      "meaning": "他的",
+      "phonetic": "/hɪz/",
+      "unit": 2,
+      "unitName": "Unit 2 · 朋友与特征",
+      "difficulty": 1
+    },
+    {
+      "word": "strong",
+      "meaning": "强壮的",
+      "phonetic": "/strɒŋ/",
+      "unit": 2,
+      "unitName": "Unit 2 · 朋友与特征",
+      "difficulty": 3
+    },
+    {
+      "word": "hair",
+      "meaning": "头发",
+      "phonetic": "/heə(r)/",
+      "unit": 2,
+      "unitName": "Unit 2 · 朋友与特征",
+      "difficulty": 2
+    },
+    {
+      "word": "kind",
+      "meaning": "友好的",
+      "phonetic": "/kaɪnd/",
+      "unit": 2,
+      "unitName": "Unit 2 · 朋友与特征",
+      "difficulty": 2
+    },
+    {
+      "word": "quiet",
+      "meaning": "文静的",
+      "phonetic": "/ˈkwaɪət/",
+      "unit": 2,
+      "unitName": "Unit 2 · 朋友与特征",
+      "difficulty": 3
+    },
+    {
+      "word": "best",
+      "meaning": "最好的",
+      "phonetic": "/best/",
+      "unit": 2,
+      "unitName": "Unit 2 · 朋友与特征",
+      "difficulty": 2
+    },
+    {
+      "word": "read",
+      "meaning": "阅读",
+      "phonetic": "/riːd/",
+      "unit": 2,
+      "unitName": "Unit 2 · 朋友与特征",
+      "difficulty": 2
+    },
+    {
+      "word": "Chinese",
+      "meaning": "中文；中国人；中国的",
+      "phonetic": "/ˌtʃaɪˈniːz/",
+      "unit": 2,
+      "unitName": "Unit 2 · 朋友与特征",
+      "difficulty": 3
+    },
+    {
+      "word": "play",
+      "meaning": "玩耍",
+      "phonetic": "/pleɪ/",
+      "unit": 2,
+      "unitName": "Unit 2 · 朋友与特征",
+      "difficulty": 2
+    },
+    {
+      "word": "game",
+      "meaning": "游戏",
+      "phonetic": "/ɡeɪm/",
+      "unit": 2,
+      "unitName": "Unit 2 · 朋友与特征",
+      "difficulty": 2
+    },
+    {
+      "word": "football",
+      "meaning": "足球运动",
+      "phonetic": "/ˈfʊtbɔːl/",
+      "unit": 2,
+      "unitName": "Unit 2 · 朋友与特征",
+      "difficulty": 3
+    },
+    {
+      "word": "basketball",
+      "meaning": "篮球运动",
+      "phonetic": "/ˈbɑːskɪtbɔːl/",
+      "unit": 2,
+      "unitName": "Unit 2 · 朋友与特征",
+      "difficulty": 4
+    },
+    {
+      "word": "always",
+      "meaning": "总是",
+      "phonetic": "/ˈɔːlweɪz/",
+      "unit": 2,
+      "unitName": "Unit 2 · 朋友与特征",
+      "difficulty": 3
+    },
+    {
+      "word": "afternoon",
+      "meaning": "下午",
+      "phonetic": "/ˌɑːftəˈnuːn/",
+      "unit": 3,
+      "unitName": "Unit 3 · 社区与场所",
+      "difficulty": 4
+    },
+    {
+      "word": "there",
+      "meaning": "（表示存在或发生）；在那里",
+      "phonetic": "/ðeə(r)/",
+      "unit": 3,
+      "unitName": "Unit 3 · 社区与场所",
+      "difficulty": 3
+    },
+    {
+      "word": "playground",
+      "meaning": "游乐场；操场",
+      "phonetic": "/ˈpleɪɡraʊnd/",
+      "unit": 3,
+      "unitName": "Unit 3 · 社区与场所",
+      "difficulty": 4
+    },
+    {
+      "word": "park",
+      "meaning": "公园",
+      "phonetic": "/pɑːk/",
+      "unit": 3,
+      "unitName": "Unit 3 · 社区与场所",
+      "difficulty": 2
+    },
+    {
+      "word": "over",
+      "meaning": "在……的远端（或对面）",
+      "phonetic": "/ˈəʊvə(r)/",
+      "unit": 3,
+      "unitName": "Unit 3 · 社区与场所",
+      "difficulty": 2
+    },
+    {
+      "word": "hospital",
+      "meaning": "医院",
+      "phonetic": "/ˈhɒspɪtl/",
+      "unit": 3,
+      "unitName": "Unit 3 · 社区与场所",
+      "difficulty": 3
+    },
+    {
+      "word": "shop",
+      "meaning": "商店",
+      "phonetic": "/ʃɒp/",
+      "unit": 3,
+      "unitName": "Unit 3 · 社区与场所",
+      "difficulty": 2
+    },
+    {
+      "word": "toilet",
+      "meaning": "厕所；卫生间",
+      "phonetic": "/ˈtɔɪlət/",
+      "unit": 3,
+      "unitName": "Unit 3 · 社区与场所",
+      "difficulty": 3
+    },
+    {
+      "word": "bus stop",
+      "meaning": "公共汽车站",
+      "phonetic": "/bʌs stɒp/",
+      "unit": 3,
+      "unitName": "Unit 3 · 社区与场所",
+      "difficulty": 3
+    },
+    {
+      "word": "library",
+      "meaning": "图书馆",
+      "phonetic": "/ˈlaɪbrəri/",
+      "unit": 3,
+      "unitName": "Unit 3 · 社区与场所",
+      "difficulty": 3
+    },
+    {
+      "word": "sport",
+      "meaning": "体育运动",
+      "phonetic": "/spɔːt/",
+      "unit": 3,
+      "unitName": "Unit 3 · 社区与场所",
+      "difficulty": 3
+    },
+    {
+      "word": "walk",
+      "meaning": "散步；行走",
+      "phonetic": "/wɔːk/",
+      "unit": 3,
+      "unitName": "Unit 3 · 社区与场所",
+      "difficulty": 2
+    },
+    {
+      "word": "community",
+      "meaning": "社区",
+      "phonetic": "/kəˈmjuːnəti/",
+      "unit": 3,
+      "unitName": "Unit 3 · 社区与场所",
+      "difficulty": 4
+    },
+    {
+      "word": "favourite",
+      "meaning": "最喜欢的",
+      "phonetic": "/ˈfeɪvərɪt/",
+      "unit": 3,
+      "unitName": "Unit 3 · 社区与场所",
+      "difficulty": 4
+    },
+    {
+      "word": "place",
+      "meaning": "地方；场所",
+      "phonetic": "/pleɪs/",
+      "unit": 3,
+      "unitName": "Unit 3 · 社区与场所",
+      "difficulty": 3
+    },
+    {
+      "word": "photo",
+      "meaning": "照片",
+      "phonetic": "/ˈfəʊtəʊ/",
+      "unit": 3,
+      "unitName": "Unit 3 · 社区与场所",
+      "difficulty": 3
+    },
+    {
+      "word": "story",
+      "meaning": "故事",
+      "phonetic": "/ˈstɔːri/",
+      "unit": 3,
+      "unitName": "Unit 3 · 社区与场所",
+      "difficulty": 3
+    },
+    {
+      "word": "buy",
+      "meaning": "购买",
+      "phonetic": "/baɪ/",
+      "unit": 3,
+      "unitName": "Unit 3 · 社区与场所",
+      "difficulty": 2
+    },
+    {
+      "word": "firefighter",
+      "meaning": "消防队员",
+      "phonetic": "/ˈfaɪəfaɪtə(r)/",
+      "unit": 4,
+      "unitName": "Unit 4 · 职业与日常",
+      "difficulty": 4
+    },
+    {
+      "word": "why",
+      "meaning": "为什么",
+      "phonetic": "/waɪ/",
+      "unit": 4,
+      "unitName": "Unit 4 · 职业与日常",
+      "difficulty": 1
+    },
+    {
+      "word": "driver",
+      "meaning": "司机",
+      "phonetic": "/ˈdraɪvə(r)/",
+      "unit": 4,
+      "unitName": "Unit 4 · 职业与日常",
+      "difficulty": 3
+    },
+    {
+      "word": "important",
+      "meaning": "重要的",
+      "phonetic": "/ɪmˈpɔːtnt/",
+      "unit": 4,
+      "unitName": "Unit 4 · 职业与日常",
+      "difficulty": 4
+    },
+    {
+      "word": "cleaner",
+      "meaning": "清洁工",
+      "phonetic": "/ˈkliːnə(r)/",
+      "unit": 4,
+      "unitName": "Unit 4 · 职业与日常",
+      "difficulty": 3
+    },
+    {
+      "word": "cook",
+      "meaning": "厨师",
+      "phonetic": "/kʊk/",
+      "unit": 4,
+      "unitName": "Unit 4 · 职业与日常",
+      "difficulty": 1
+    },
+    {
+      "word": "delivery worker",
+      "meaning": "快递员",
+      "phonetic": "/dɪˈlɪvəri ˈwɜːkə(r)/",
+      "unit": 4,
+      "unitName": "Unit 4 · 职业与日常",
+      "difficulty": 4
+    },
+    {
+      "word": "police officer",
+      "meaning": "警察；警员",
+      "phonetic": "/pəˈliːs ˈɒfɪsə(r)/",
+      "unit": 4,
+      "unitName": "Unit 4 · 职业与日常",
+      "difficulty": 4
+    },
+    {
+      "word": "a lot of",
+      "meaning": "大量；许多",
+      "phonetic": "/ə lɒt əv/",
+      "unit": 4,
+      "unitName": "Unit 4 · 职业与日常",
+      "difficulty": 3
+    },
+    {
+      "word": "now",
+      "meaning": "现在",
+      "phonetic": "/naʊ/",
+      "unit": 4,
+      "unitName": "Unit 4 · 职业与日常",
+      "difficulty": 1
+    },
+    {
+      "word": "make the bed",
+      "meaning": "铺床",
+      "phonetic": "/meɪk ðə bed/",
+      "unit": 4,
+      "unitName": "Unit 4 · 职业与日常",
+      "difficulty": 4
+    },
+    {
+      "word": "old",
+      "meaning": "过去的；年纪大的；老的",
+      "phonetic": "/əʊld/",
+      "unit": 4,
+      "unitName": "Unit 4 · 职业与日常",
+      "difficulty": 1
+    },
+    {
+      "word": "tell",
+      "meaning": "讲述；告诉",
+      "phonetic": "/tel/",
+      "unit": 4,
+      "unitName": "Unit 4 · 职业与日常",
+      "difficulty": 2
+    },
+    {
+      "word": "everyone",
+      "meaning": "每人",
+      "phonetic": "/ˈevriwʌn/",
+      "unit": 4,
+      "unitName": "Unit 4 · 职业与日常",
+      "difficulty": 4
+    },
+    {
+      "word": "Ms",
+      "meaning": "（女士）女士",
+      "phonetic": "/mɪz/",
+      "unit": 4,
+      "unitName": "Unit 4 · 职业与日常",
+      "difficulty": 1
+    },
+    {
+      "word": "speak",
+      "meaning": "说话；发言",
+      "phonetic": "/spiːk/",
+      "unit": 5,
+      "unitName": "Unit 5 · 天气",
+      "difficulty": 3
+    },
+    {
+      "word": "weather",
+      "meaning": "天气",
+      "phonetic": "/ˈweðə(r)/",
+      "unit": 5,
+      "unitName": "Unit 5 · 天气",
+      "difficulty": 4
+    },
+    {
+      "word": "sunny",
+      "meaning": "阳光充足的",
+      "phonetic": "/ˈsʌni/",
+      "unit": 5,
+      "unitName": "Unit 5 · 天气",
+      "difficulty": 3
+    },
+    {
+      "word": "hot",
+      "meaning": "热的",
+      "phonetic": "/hɒt/",
+      "unit": 5,
+      "unitName": "Unit 5 · 天气",
+      "difficulty": 1
+    },
+    {
+      "word": "bad",
+      "meaning": "令人不快的；坏的",
+      "phonetic": "/bæd/",
+      "unit": 5,
+      "unitName": "Unit 5 · 天气",
+      "difficulty": 1
+    },
+    {
+      "word": "cold",
+      "meaning": "冷的",
+      "phonetic": "/kəʊld/",
+      "unit": 5,
+      "unitName": "Unit 5 · 天气",
+      "difficulty": 2
+    },
+    {
+      "word": "windy",
+      "meaning": "多风的",
+      "phonetic": "/ˈwɪndi/",
+      "unit": 5,
+      "unitName": "Unit 5 · 天气",
+      "difficulty": 3
+    },
+    {
+      "word": "cloudy",
+      "meaning": "多云的",
+      "phonetic": "/ˈklaʊdi/",
+      "unit": 5,
+      "unitName": "Unit 5 · 天气",
+      "difficulty": 3
+    },
+    {
+      "word": "rainy",
+      "meaning": "阴雨的",
+      "phonetic": "/ˈreɪni/",
+      "unit": 5,
+      "unitName": "Unit 5 · 天气",
+      "difficulty": 3
+    },
+    {
+      "word": "snowy",
+      "meaning": "多雪的",
+      "phonetic": "/ˈsnəʊi/",
+      "unit": 5,
+      "unitName": "Unit 5 · 天气",
+      "difficulty": 3
+    },
+    {
+      "word": "cool",
+      "meaning": "凉爽的",
+      "phonetic": "/kuːl/",
+      "unit": 5,
+      "unitName": "Unit 5 · 天气",
+      "difficulty": 2
+    },
+    {
+      "word": "warm",
+      "meaning": "温暖的",
+      "phonetic": "/wɔːm/",
+      "unit": 5,
+      "unitName": "Unit 5 · 天气",
+      "difficulty": 2
+    },
+    {
+      "word": "tomorrow",
+      "meaning": "在明天",
+      "phonetic": "/təˈmɒrəʊ/",
+      "unit": 5,
+      "unitName": "Unit 5 · 天气",
+      "difficulty": 4
+    },
+    {
+      "word": "rain",
+      "meaning": "下雨；雨",
+      "phonetic": "/reɪn/",
+      "unit": 5,
+      "unitName": "Unit 5 · 天气",
+      "difficulty": 2
+    },
+    {
+      "word": "closed",
+      "meaning": "关闭的",
+      "phonetic": "/kləʊzd/",
+      "unit": 5,
+      "unitName": "Unit 5 · 天气",
+      "difficulty": 3
+    },
+    {
+      "word": "film",
+      "meaning": "电影",
+      "phonetic": "/fɪlm/",
+      "unit": 5,
+      "unitName": "Unit 5 · 天气",
+      "difficulty": 2
+    },
+    {
+      "word": "idea",
+      "meaning": "想法；主意",
+      "phonetic": "/aɪˈdɪə/",
+      "unit": 5,
+      "unitName": "Unit 5 · 天气",
+      "difficulty": 3
+    },
+    {
+      "word": "fly",
+      "meaning": "操纵（飞行器等）；飞",
+      "phonetic": "/flaɪ/",
+      "unit": 5,
+      "unitName": "Unit 5 · 天气",
+      "difficulty": 2
+    },
+    {
+      "word": "kite",
+      "meaning": "风筝",
+      "phonetic": "/kaɪt/",
+      "unit": 5,
+      "unitName": "Unit 5 · 天气",
+      "difficulty": 2
+    },
+    {
+      "word": "snowman",
+      "meaning": "雪人",
+      "phonetic": "/ˈsnəʊmæn/",
+      "unit": 5,
+      "unitName": "Unit 5 · 天气",
+      "difficulty": 3
+    },
+    {
+      "word": "fun",
+      "meaning": "享乐；乐趣",
+      "phonetic": "/fʌn/",
+      "unit": 5,
+      "unitName": "Unit 5 · 天气",
+      "difficulty": 1
+    },
+    {
+      "word": "their",
+      "meaning": "他们的；她们的；它们的",
+      "phonetic": "/ðeə(r)/",
+      "unit": 5,
+      "unitName": "Unit 5 · 天气",
+      "difficulty": 3
+    },
+    {
+      "word": "swim",
+      "meaning": "游泳",
+      "phonetic": "/swɪm/",
+      "unit": 5,
+      "unitName": "Unit 5 · 天气",
+      "difficulty": 2
+    },
+    {
+      "word": "Sydney",
+      "meaning": "悉尼",
+      "phonetic": "/ˈsɪdni/",
+      "unit": 5,
+      "unitName": "Unit 5 · 天气",
+      "difficulty": 3
+    },
+    {
+      "word": "whose",
+      "meaning": "谁的",
+      "phonetic": "/huːz/",
+      "unit": 6,
+      "unitName": "Unit 6 · 衣物与季节",
+      "difficulty": 2
+    },
+    {
+      "word": "sweater",
+      "meaning": "毛衣",
+      "phonetic": "/ˈswetə(r)/",
+      "unit": 6,
+      "unitName": "Unit 6 · 衣物与季节",
+      "difficulty": 3
+    },
+    {
+      "word": "sock",
+      "meaning": "短袜",
+      "phonetic": "/sɒk/",
+      "unit": 6,
+      "unitName": "Unit 6 · 衣物与季节",
+      "difficulty": 2
+    },
+    {
+      "word": "mine",
+      "meaning": "我的",
+      "phonetic": "/maɪn/",
+      "unit": 6,
+      "unitName": "Unit 6 · 衣物与季节",
+      "difficulty": 2
+    },
+    {
+      "word": "wear",
+      "meaning": "穿；戴",
+      "phonetic": "/weə(r)/",
+      "unit": 6,
+      "unitName": "Unit 6 · 衣物与季节",
+      "difficulty": 2
+    },
+    {
+      "word": "shirt",
+      "meaning": "衬衫",
+      "phonetic": "/ʃɜːt/",
+      "unit": 6,
+      "unitName": "Unit 6 · 衣物与季节",
+      "difficulty": 2
+    },
+    {
+      "word": "coat",
+      "meaning": "大衣；外套",
+      "phonetic": "/kəʊt/",
+      "unit": 6,
+      "unitName": "Unit 6 · 衣物与季节",
+      "difficulty": 2
+    },
+    {
+      "word": "dress",
+      "meaning": "连衣裙",
+      "phonetic": "/dres/",
+      "unit": 6,
+      "unitName": "Unit 6 · 衣物与季节",
+      "difficulty": 2
+    },
+    {
+      "word": "glove",
+      "meaning": "手套",
+      "phonetic": "/ɡlʌv/",
+      "unit": 6,
+      "unitName": "Unit 6 · 衣物与季节",
+      "difficulty": 2
+    },
+    {
+      "word": "T-shirt",
+      "meaning": "T恤衫",
+      "phonetic": "/ˈtiː ʃɜːt/",
+      "unit": 6,
+      "unitName": "Unit 6 · 衣物与季节",
+      "difficulty": 3
+    },
+    {
+      "word": "which",
+      "meaning": "哪一个；哪些",
+      "phonetic": "/wɪtʃ/",
+      "unit": 6,
+      "unitName": "Unit 6 · 衣物与季节",
+      "difficulty": 3
+    },
+    {
+      "word": "season",
+      "meaning": "季节",
+      "phonetic": "/ˈsiːzn/",
+      "unit": 6,
+      "unitName": "Unit 6 · 衣物与季节",
+      "difficulty": 3
+    },
+    {
+      "word": "winter",
+      "meaning": "冬天",
+      "phonetic": "/ˈwɪntə(r)/",
+      "unit": 6,
+      "unitName": "Unit 6 · 衣物与季节",
+      "difficulty": 3
+    },
+    {
+      "word": "spring",
+      "meaning": "春天",
+      "phonetic": "/sprɪŋ/",
+      "unit": 6,
+      "unitName": "Unit 6 · 衣物与季节",
+      "difficulty": 3
+    },
+    {
+      "word": "summer",
+      "meaning": "夏天",
+      "phonetic": "/ˈsʌmə(r)/",
+      "unit": 6,
+      "unitName": "Unit 6 · 衣物与季节",
+      "difficulty": 3
+    },
+    {
+      "word": "autumn",
+      "meaning": "秋天",
+      "phonetic": "/ˈɔːtəm/",
+      "unit": 6,
+      "unitName": "Unit 6 · 衣物与季节",
+      "difficulty": 3
+    },
+    {
+      "word": "snow",
+      "meaning": "下雪；雪",
+      "phonetic": "/snəʊ/",
+      "unit": 6,
+      "unitName": "Unit 6 · 衣物与季节",
+      "difficulty": 2
+    },
+    {
+      "word": "fall",
+      "meaning": "落下",
+      "phonetic": "/fɔːl/",
+      "unit": 6,
+      "unitName": "Unit 6 · 衣物与季节",
+      "difficulty": 2
+    },
+    {
+      "word": "leaf",
+      "meaning": "叶",
+      "phonetic": "/liːf/",
+      "unit": 6,
+      "unitName": "Unit 6 · 衣物与季节",
+      "difficulty": 2
+    },
+    {
+      "word": "get together",
+      "meaning": "聚会",
+      "phonetic": "/ɡet təˈɡeðə(r)/",
+      "unit": 6,
+      "unitName": "Unit 6 · 衣物与季节",
+      "difficulty": 4
+    },
+    {
+      "word": "then",
+      "meaning": "然后；那时",
+      "phonetic": "/ðen/",
+      "unit": 6,
+      "unitName": "Unit 6 · 衣物与季节",
+      "difficulty": 1
+    }
+  ]
+}

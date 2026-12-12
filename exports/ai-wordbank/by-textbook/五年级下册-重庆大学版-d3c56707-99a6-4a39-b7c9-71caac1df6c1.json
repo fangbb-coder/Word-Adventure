@@ -1,0 +1,456 @@
+{
+  "textbook": {
+    "id": "d3c56707-99a6-4a39-b7c9-71caac1df6c1",
+    "grade": "五年级",
+    "volume": "下册",
+    "version": "重庆大学版",
+    "publisher": "重庆大学出版社",
+    "year": "",
+    "platform": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=d3c56707-99a6-4a39-b7c9-71caac1df6c1"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "name": "Unit 1",
+      "count": 8
+    },
+    {
+      "unit": 2,
+      "name": "UNIT 2",
+      "count": 10
+    },
+    {
+      "unit": 3,
+      "name": "UNIT 3",
+      "count": 12
+    },
+    {
+      "unit": 4,
+      "name": "Unit 4",
+      "count": 13
+    },
+    {
+      "unit": 5,
+      "name": "UNIT 5",
+      "count": 9
+    }
+  ],
+  "words": [
+    {
+      "word": "clean the room",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "make the bed",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "cook the dinner",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "put away the clothes",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "wash the socks",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "do the dishes",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "water the plants",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "take out the rubbish",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "reading a book",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "UNIT 2",
+      "difficulty": 4
+    },
+    {
+      "word": "seeing a film",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "UNIT 2",
+      "difficulty": 4
+    },
+    {
+      "word": "drawing a picture",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "UNIT 2",
+      "difficulty": 4
+    },
+    {
+      "word": "studying",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "UNIT 2",
+      "difficulty": 3
+    },
+    {
+      "word": "drinking",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "UNIT 2",
+      "difficulty": 3
+    },
+    {
+      "word": "watching TV",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "UNIT 2",
+      "difficulty": 4
+    },
+    {
+      "word": "writing an email",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "UNIT 2",
+      "difficulty": 4
+    },
+    {
+      "word": "working",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "UNIT 2",
+      "difficulty": 3
+    },
+    {
+      "word": "eating",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "UNIT 2",
+      "difficulty": 3
+    },
+    {
+      "word": "sleeping",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "UNIT 2",
+      "difficulty": 3
+    },
+    {
+      "word": "spring",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "UNIT 3",
+      "difficulty": 3
+    },
+    {
+      "word": "summer",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "UNIT 3",
+      "difficulty": 3
+    },
+    {
+      "word": "autumn",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "UNIT 3",
+      "difficulty": 3
+    },
+    {
+      "word": "winter",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "UNIT 3",
+      "difficulty": 3
+    },
+    {
+      "word": "season",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "UNIT 3",
+      "difficulty": 3
+    },
+    {
+      "word": "sky",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "UNIT 3",
+      "difficulty": 1
+    },
+    {
+      "word": "river",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "UNIT 3",
+      "difficulty": 2
+    },
+    {
+      "word": "sea",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "UNIT 3",
+      "difficulty": 1
+    },
+    {
+      "word": "woods",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "UNIT 3",
+      "difficulty": 2
+    },
+    {
+      "word": "beach",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "UNIT 3",
+      "difficulty": 2
+    },
+    {
+      "word": "teaching building",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "UNIT 3",
+      "difficulty": 4
+    },
+    {
+      "word": "swimming pool",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "UNIT 3",
+      "difficulty": 4
+    },
+    {
+      "word": "library",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "office",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "toilet",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "school",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "playground",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "classroom",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "lab",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 1
+    },
+    {
+      "word": "garden",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "3rd floor",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "2nd floor",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "1st floor",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "a bottle of juice",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "a piece of bread",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "money",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "UNIT 5",
+      "difficulty": 2
+    },
+    {
+      "word": "a box of candies",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "UNIT 5",
+      "difficulty": 4
+    },
+    {
+      "word": "seventy",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "UNIT 5",
+      "difficulty": 3
+    },
+    {
+      "word": "eighty",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "UNIT 5",
+      "difficulty": 3
+    },
+    {
+      "word": "ninety",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "UNIT 5",
+      "difficulty": 3
+    },
+    {
+      "word": "hundred",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "UNIT 5",
+      "difficulty": 3
+    },
+    {
+      "word": "a pair of chopsticks",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "UNIT 5",
+      "difficulty": 4
+    },
+    {
+      "word": "a cup of coffee",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "UNIT 5",
+      "difficulty": 4
+    },
+    {
+      "word": "a bowl of rice",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "UNIT 5",
+      "difficulty": 4
+    }
+  ]
+}

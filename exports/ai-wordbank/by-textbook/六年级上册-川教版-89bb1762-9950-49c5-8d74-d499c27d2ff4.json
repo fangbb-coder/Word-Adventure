@@ -1,0 +1,1052 @@
+{
+  "textbook": {
+    "id": "89bb1762-9950-49c5-8d74-d499c27d2ff4",
+    "grade": "六年级",
+    "volume": "上册",
+    "version": "川教版",
+    "publisher": "四川教育出版社",
+    "year": "",
+    "platform": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=89bb1762-9950-49c5-8d74-d499c27d2ff4"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "name": "Unit 1",
+      "count": 15
+    },
+    {
+      "unit": 2,
+      "name": "Unit 2",
+      "count": 11
+    },
+    {
+      "unit": 3,
+      "name": "Challenge Yourself A  The Giving Tree",
+      "count": 7
+    },
+    {
+      "unit": 4,
+      "name": "Unit 3 How Much Is It?",
+      "count": 15
+    },
+    {
+      "unit": 5,
+      "name": "Unit 4",
+      "count": 17
+    },
+    {
+      "unit": 6,
+      "name": "Challenge Yourself B  Good or Bad?",
+      "count": 14
+    },
+    {
+      "unit": 7,
+      "name": "Unit 5 What Happened?",
+      "count": 21
+    },
+    {
+      "unit": 8,
+      "name": "Unit 6 What Will You Do?",
+      "count": 16
+    },
+    {
+      "unit": 9,
+      "name": "Challenge Yourself C Mr Donggu and the Wolf",
+      "count": 8
+    }
+  ],
+  "words": [
+    {
+      "word": "poem",
+      "meaning": "诗歌",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "poet",
+      "meaning": "诗人",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "famous",
+      "meaning": "著名的",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "scientist",
+      "meaning": "科学家",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "study",
+      "meaning": "研究",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "writer",
+      "meaning": "作家",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "hear",
+      "meaning": "听见",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "artist",
+      "meaning": "艺术家",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "America",
+      "meaning": "美国",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "England",
+      "meaning": "英国",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "understand",
+      "meaning": "理解",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "nature",
+      "meaning": "自然",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "wrote",
+      "meaning": "写（write的过去式）",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "lots of",
+      "meaning": "许多",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "could",
+      "meaning": "能够（can的过去式）",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "club",
+      "meaning": "俱乐部",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "lab",
+      "meaning": "实验室",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 1
+    },
+    {
+      "word": "put",
+      "meaning": "把……放在",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 1
+    },
+    {
+      "word": "coin",
+      "meaning": "硬币",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "write down",
+      "meaning": "记录",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "float",
+      "meaning": "漂浮",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "sink",
+      "meaning": "下沉",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "many times",
+      "meaning": "多次",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "finding",
+      "meaning": "发现",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "welcome",
+      "meaning": "欢迎",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "science",
+      "meaning": "科学",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "no longer",
+      "meaning": "不再",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Challenge Yourself A  The Giving Tree",
+      "difficulty": 3
+    },
+    {
+      "word": "left",
+      "meaning": "离开（leave的过去时）",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Challenge Yourself A  The Giving Tree",
+      "difficulty": 2
+    },
+    {
+      "word": "for a long time",
+      "meaning": "很长时间",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Challenge Yourself A  The Giving Tree",
+      "difficulty": 4
+    },
+    {
+      "word": "cut off",
+      "meaning": "切断",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Challenge Yourself A  The Giving Tree",
+      "difficulty": 3
+    },
+    {
+      "word": "glad",
+      "meaning": "高兴的",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Challenge Yourself A  The Giving Tree",
+      "difficulty": 2
+    },
+    {
+      "word": "lonely",
+      "meaning": "孤单的",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Challenge Yourself A  The Giving Tree",
+      "difficulty": 3
+    },
+    {
+      "word": "far away",
+      "meaning": "遥远的",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Challenge Yourself A  The Giving Tree",
+      "difficulty": 3
+    },
+    {
+      "word": "dress",
+      "meaning": "连衣裙",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 How Much Is It?",
+      "difficulty": 2
+    },
+    {
+      "word": "skirt",
+      "meaning": "半身裙",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 How Much Is It?",
+      "difficulty": 2
+    },
+    {
+      "word": "shirt",
+      "meaning": "（男士）衬衫",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 How Much Is It?",
+      "difficulty": 2
+    },
+    {
+      "word": "sweater",
+      "meaning": "毛衣",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 How Much Is It?",
+      "difficulty": 3
+    },
+    {
+      "word": "shoes",
+      "meaning": "鞋子",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 How Much Is It?",
+      "difficulty": 2
+    },
+    {
+      "word": "socks",
+      "meaning": "袜子",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 How Much Is It?",
+      "difficulty": 2
+    },
+    {
+      "word": "shorts",
+      "meaning": "短裤",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 How Much Is It?",
+      "difficulty": 3
+    },
+    {
+      "word": "trousers",
+      "meaning": "裤子",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 How Much Is It?",
+      "difficulty": 3
+    },
+    {
+      "word": "gave",
+      "meaning": "给（give的过去式）",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 How Much Is It?",
+      "difficulty": 2
+    },
+    {
+      "word": "cheap",
+      "meaning": "便宜的",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 How Much Is It?",
+      "difficulty": 2
+    },
+    {
+      "word": "expensive",
+      "meaning": "昂贵的",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 How Much Is It?",
+      "difficulty": 4
+    },
+    {
+      "word": "speech contest",
+      "meaning": "演讲比赛",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 How Much Is It?",
+      "difficulty": 4
+    },
+    {
+      "word": "a little",
+      "meaning": "一点儿",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 How Much Is It?",
+      "difficulty": 3
+    },
+    {
+      "word": "look great",
+      "meaning": "看起来很棒",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 How Much Is It?",
+      "difficulty": 4
+    },
+    {
+      "word": "raise money",
+      "meaning": "募捐",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3 How Much Is It?",
+      "difficulty": 4
+    },
+    {
+      "word": "clothes",
+      "meaning": "衣服",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "T-shirt",
+      "meaning": "T恤",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "bag",
+      "meaning": "包",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 1
+    },
+    {
+      "word": "sell",
+      "meaning": "售卖",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "money",
+      "meaning": "钱",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "show",
+      "meaning": "展示",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "online",
+      "meaning": "在网上",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "start",
+      "meaning": "开始",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "reduce",
+      "meaning": "减少",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "reuse",
+      "meaning": "再利用",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "recycle",
+      "meaning": "循环",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "nature",
+      "meaning": "大自然",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "make ... from ...",
+      "meaning": "用……制成",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "in need",
+      "meaning": "需要帮助的",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "turn ... into",
+      "meaning": "把……变成",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "be good for",
+      "meaning": "对……有好处",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "wonderful",
+      "meaning": "极好的",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "wise",
+      "meaning": "明智的",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Challenge Yourself B  Good or Bad?",
+      "difficulty": 2
+    },
+    {
+      "word": "neighbour",
+      "meaning": "邻居",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Challenge Yourself B  Good or Bad?",
+      "difficulty": 4
+    },
+    {
+      "word": "*comfort",
+      "meaning": "安慰",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Challenge Yourself B  Good or Bad?",
+      "difficulty": 3
+    },
+    {
+      "word": "*loss",
+      "meaning": "损失",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Challenge Yourself B  Good or Bad?",
+      "difficulty": 2
+    },
+    {
+      "word": "lose",
+      "meaning": "丢失",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Challenge Yourself B  Good or Bad?",
+      "difficulty": 2
+    },
+    {
+      "word": "a few days later",
+      "meaning": "几天后",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Challenge Yourself B  Good or Bad?",
+      "difficulty": 4
+    },
+    {
+      "word": "to one’s surprise",
+      "meaning": "令某人惊讶的是",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Challenge Yourself B  Good or Bad?",
+      "difficulty": 4
+    },
+    {
+      "word": "handsome",
+      "meaning": "英俊的",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Challenge Yourself B  Good or Bad?",
+      "difficulty": 3
+    },
+    {
+      "word": "Congratulations!",
+      "meaning": "祝贺！",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Challenge Yourself B  Good or Bad?",
+      "difficulty": 4
+    },
+    {
+      "word": "broke",
+      "meaning": "折断（break的过去式）",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Challenge Yourself B  Good or Bad?",
+      "difficulty": 2
+    },
+    {
+      "word": "hide",
+      "meaning": "躲藏",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Challenge Yourself B  Good or Bad?",
+      "difficulty": 2
+    },
+    {
+      "word": "accident",
+      "meaning": "意外",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Challenge Yourself B  Good or Bad?",
+      "difficulty": 3
+    },
+    {
+      "word": "within",
+      "meaning": "在……之内",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Challenge Yourself B  Good or Bad?",
+      "difficulty": 3
+    },
+    {
+      "word": "enemy",
+      "meaning": "敌人",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Challenge Yourself B  Good or Bad?",
+      "difficulty": 2
+    },
+    {
+      "word": "because of",
+      "meaning": "因为",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5 What Happened?",
+      "difficulty": 4
+    },
+    {
+      "word": "be unfit to",
+      "meaning": "不适合做某事",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5 What Happened?",
+      "difficulty": 4
+    },
+    {
+      "word": "soldier",
+      "meaning": "士兵",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5 What Happened?",
+      "difficulty": 3
+    },
+    {
+      "word": "fire",
+      "meaning": "火",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5 What Happened?",
+      "difficulty": 2
+    },
+    {
+      "word": "news",
+      "meaning": "新闻",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5 What Happened?",
+      "difficulty": 2
+    },
+    {
+      "word": "fireman",
+      "meaning": "消防员",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5 What Happened?",
+      "difficulty": 3
+    },
+    {
+      "word": "police",
+      "meaning": "警察",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5 What Happened?",
+      "difficulty": 3
+    },
+    {
+      "word": "fight",
+      "meaning": "搏斗",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5 What Happened?",
+      "difficulty": 2
+    },
+    {
+      "word": "hero",
+      "meaning": "英雄",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5 What Happened?",
+      "difficulty": 2
+    },
+    {
+      "word": "happen",
+      "meaning": "发生",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5 What Happened?",
+      "difficulty": 3
+    },
+    {
+      "word": "foreigner",
+      "meaning": "外国人",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5 What Happened?",
+      "difficulty": 4
+    },
+    {
+      "word": "terrible",
+      "meaning": "糟糕的",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5 What Happened?",
+      "difficulty": 3
+    },
+    {
+      "word": "volunteer",
+      "meaning": "志愿者",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5 What Happened?",
+      "difficulty": 4
+    },
+    {
+      "word": "last",
+      "meaning": "持续",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5 What Happened?",
+      "difficulty": 2
+    },
+    {
+      "word": "firefighting",
+      "meaning": "消防",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5 What Happened?",
+      "difficulty": 4
+    },
+    {
+      "word": "amazing",
+      "meaning": "神奇的",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5 What Happened?",
+      "difficulty": 3
+    },
+    {
+      "word": "local people",
+      "meaning": "当地人",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5 What Happened?",
+      "difficulty": 4
+    },
+    {
+      "word": "because of",
+      "meaning": "由于",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5 What Happened?",
+      "difficulty": 4
+    },
+    {
+      "word": "get worse",
+      "meaning": "变得更糟",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5 What Happened?",
+      "difficulty": 3
+    },
+    {
+      "word": "put out",
+      "meaning": "熄灭",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5 What Happened?",
+      "difficulty": 3
+    },
+    {
+      "word": "more than",
+      "meaning": "超过",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5 What Happened?",
+      "difficulty": 3
+    },
+    {
+      "word": "safety",
+      "meaning": "安全",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 6 What Will You Do?",
+      "difficulty": 3
+    },
+    {
+      "word": "prevent",
+      "meaning": "防止",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 6 What Will You Do?",
+      "difficulty": 3
+    },
+    {
+      "word": "tool",
+      "meaning": "工具",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 6 What Will You Do?",
+      "difficulty": 2
+    },
+    {
+      "word": "shout",
+      "meaning": "大声说",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 6 What Will You Do?",
+      "difficulty": 2
+    },
+    {
+      "word": "forget",
+      "meaning": "忘记",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 6 What Will You Do?",
+      "difficulty": 3
+    },
+    {
+      "word": "call",
+      "meaning": "打电话",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 6 What Will You Do?",
+      "difficulty": 2
+    },
+    {
+      "word": "roll",
+      "meaning": "翻滚",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 6 What Will You Do?",
+      "difficulty": 2
+    },
+    {
+      "word": "adult",
+      "meaning": "成人",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 6 What Will You Do?",
+      "difficulty": 2
+    },
+    {
+      "word": "check",
+      "meaning": "检查",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 6 What Will You Do?",
+      "difficulty": 2
+    },
+    {
+      "word": "learn about",
+      "meaning": "了解",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 6 What Will You Do?",
+      "difficulty": 4
+    },
+    {
+      "word": "get out of",
+      "meaning": "离开……",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 6 What Will You Do?",
+      "difficulty": 3
+    },
+    {
+      "word": "shout for help",
+      "meaning": "呼救",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 6 What Will You Do?",
+      "difficulty": 4
+    },
+    {
+      "word": "catch fire",
+      "meaning": "着火",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 6 What Will You Do?",
+      "difficulty": 4
+    },
+    {
+      "word": "lie down",
+      "meaning": "躺下",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 6 What Will You Do?",
+      "difficulty": 3
+    },
+    {
+      "word": "turn off",
+      "meaning": "关闭",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 6 What Will You Do?",
+      "difficulty": 3
+    },
+    {
+      "word": "remember",
+      "meaning": "记住",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 6 What Will You Do?",
+      "difficulty": 3
+    },
+    {
+      "word": "town",
+      "meaning": "城镇",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Challenge Yourself C Mr Donggu and the Wolf",
+      "difficulty": 2
+    },
+    {
+      "word": "take out",
+      "meaning": "取出",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Challenge Yourself C Mr Donggu and the Wolf",
+      "difficulty": 3
+    },
+    {
+      "word": "Take it easy.",
+      "meaning": "别着急。",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Challenge Yourself C Mr Donggu and the Wolf",
+      "difficulty": 4
+    },
+    {
+      "word": "be quick",
+      "meaning": "快点",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Challenge Yourself C Mr Donggu and the Wolf",
+      "difficulty": 3
+    },
+    {
+      "word": "save",
+      "meaning": "搭救",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Challenge Yourself C Mr Donggu and the Wolf",
+      "difficulty": 2
+    },
+    {
+      "word": "*beat ... to death",
+      "meaning": "把……打死",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Challenge Yourself C Mr Donggu and the Wolf",
+      "difficulty": 4
+    },
+    {
+      "word": "after all",
+      "meaning": "毕竟",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Challenge Yourself C Mr Donggu and the Wolf",
+      "difficulty": 3
+    },
+    {
+      "word": "*show pity on",
+      "meaning": "表示同情",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Challenge Yourself C Mr Donggu and the Wolf",
+      "difficulty": 4
+    }
+  ]
+}

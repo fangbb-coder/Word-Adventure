@@ -1,0 +1,1249 @@
+{
+  "textbook": {
+    "id": "27b8ff2b-75e6-4265-a3ab-d6cee85b939a",
+    "grade": "六年级",
+    "volume": "下册",
+    "version": "教科版（主编：龚亚夫）",
+    "publisher": "教育科学出版社",
+    "year": "",
+    "platform": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=27b8ff2b-75e6-4265-a3ab-d6cee85b939a"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "name": "Unit 1",
+      "count": 22
+    },
+    {
+      "unit": 2,
+      "name": "Unit 2",
+      "count": 6
+    },
+    {
+      "unit": 3,
+      "name": "Unit 3 What animal is it?",
+      "count": 16
+    },
+    {
+      "unit": 4,
+      "name": "Unit 4 We can save the animals",
+      "count": 13
+    },
+    {
+      "unit": 5,
+      "name": "Unit 5 Dr Sun Yatsen",
+      "count": 13
+    },
+    {
+      "unit": 6,
+      "name": "Unit 6 Early years of Deng Jiaxian",
+      "count": 8
+    },
+    {
+      "unit": 7,
+      "name": "Unit 7 It’s the polite thing to do",
+      "count": 15
+    },
+    {
+      "unit": 8,
+      "name": "Unit 8 The magic words",
+      "count": 18
+    },
+    {
+      "unit": 9,
+      "name": "Unit 9 Where will you go?",
+      "count": 27
+    },
+    {
+      "unit": 10,
+      "name": "Unit 10 I can't wait to see you",
+      "count": 10
+    }
+  ],
+  "words": [
+    {
+      "word": "steady",
+      "meaning": "稳健的",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "win",
+      "meaning": "赢，赢得（过去式是won）",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 1
+    },
+    {
+      "word": "carry",
+      "meaning": "携带；扛",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "such",
+      "meaning": "如此",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "in such a hurry",
+      "meaning": "如此匆忙",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "silly",
+      "meaning": "愚蠢的",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "hare",
+      "meaning": "野兔",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "mean",
+      "meaning": "意思是（过去式是meant）",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "tortoise",
+      "meaning": "龟",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "proud",
+      "meaning": "骄傲的",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "careless",
+      "meaning": "不小心的",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "patient",
+      "meaning": "耐心的",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "sad",
+      "meaning": "悲伤的",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 1
+    },
+    {
+      "word": "harder",
+      "meaning": "更努力地",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "another",
+      "meaning": "另一个",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "ground",
+      "meaning": "地面",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "pick up",
+      "meaning": "捡起",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "himself",
+      "meaning": "他自己",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "all day long",
+      "meaning": "整天",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "appear",
+      "meaning": "出现",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "go for it",
+      "meaning": "努力吧；加油",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "happen (to)",
+      "meaning": "发生（于）",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "crash",
+      "meaning": "碰撞",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "into",
+      "meaning": "到；到……上",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "die",
+      "meaning": "死",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 1
+    },
+    {
+      "word": "easy",
+      "meaning": "容易的",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "from then on",
+      "meaning": "从那时候起",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "stop",
+      "meaning": "停止",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "difficult",
+      "meaning": "困难的",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3 What animal is it?",
+      "difficulty": 4
+    },
+    {
+      "word": "frog",
+      "meaning": "青蛙",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3 What animal is it?",
+      "difficulty": 2
+    },
+    {
+      "word": "kangaroo",
+      "meaning": "袋鼠",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3 What animal is it?",
+      "difficulty": 3
+    },
+    {
+      "word": "turn",
+      "meaning": "轮回；轮到的机会",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3 What animal is it?",
+      "difficulty": 2
+    },
+    {
+      "word": "ocean",
+      "meaning": "海洋",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3 What animal is it?",
+      "difficulty": 2
+    },
+    {
+      "word": "starfish",
+      "meaning": "海星",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3 What animal is it?",
+      "difficulty": 3
+    },
+    {
+      "word": "Africa",
+      "meaning": "非洲",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3 What animal is it?",
+      "difficulty": 3
+    },
+    {
+      "word": "tiger",
+      "meaning": "老虎",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3 What animal is it?",
+      "difficulty": 2
+    },
+    {
+      "word": "Asia",
+      "meaning": "亚洲",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3 What animal is it?",
+      "difficulty": 2
+    },
+    {
+      "word": "be called",
+      "meaning": "被称为",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3 What animal is it?",
+      "difficulty": 3
+    },
+    {
+      "word": "lion",
+      "meaning": "狮子",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3 What animal is it?",
+      "difficulty": 2
+    },
+    {
+      "word": "panda",
+      "meaning": "熊猫",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3 What animal is it?",
+      "difficulty": 2
+    },
+    {
+      "word": "elephant",
+      "meaning": "象",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3 What animal is it?",
+      "difficulty": 3
+    },
+    {
+      "word": "giraffe",
+      "meaning": "长颈鹿",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3 What animal is it?",
+      "difficulty": 3
+    },
+    {
+      "word": "neck",
+      "meaning": "脖子",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3 What animal is it?",
+      "difficulty": 2
+    },
+    {
+      "word": "leaf",
+      "meaning": "树叶（复数是 leaves）",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3 What animal is it?",
+      "difficulty": 2
+    },
+    {
+      "word": "save",
+      "meaning": "拯救；节省",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4 We can save the animals",
+      "difficulty": 2
+    },
+    {
+      "word": "only",
+      "meaning": "唯一的\n仅仅",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4 We can save the animals",
+      "difficulty": 2
+    },
+    {
+      "word": "earth",
+      "meaning": "地球",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4 We can save the animals",
+      "difficulty": 2
+    },
+    {
+      "word": "whale",
+      "meaning": "鲸鱼",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4 We can save the animals",
+      "difficulty": 2
+    },
+    {
+      "word": "danger",
+      "meaning": "危险\nin danger 处于危险中",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4 We can save the animals",
+      "difficulty": 3
+    },
+    {
+      "word": "disappear",
+      "meaning": "消失",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4 We can save the animals",
+      "difficulty": 4
+    },
+    {
+      "word": "forever",
+      "meaning": "永远",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4 We can save the animals",
+      "difficulty": 3
+    },
+    {
+      "word": "forest",
+      "meaning": "森林",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4 We can save the animals",
+      "difficulty": 3
+    },
+    {
+      "word": "pollute",
+      "meaning": "污染",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4 We can save the animals",
+      "difficulty": 3
+    },
+    {
+      "word": "made",
+      "meaning": "制造（make的过去式）",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4 We can save the animals",
+      "difficulty": 2
+    },
+    {
+      "word": "make from",
+      "meaning": "用……制造",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4 We can save the animals",
+      "difficulty": 3
+    },
+    {
+      "word": "fur",
+      "meaning": "皮毛",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4 We can save the animals",
+      "difficulty": 1
+    },
+    {
+      "word": "sea",
+      "meaning": "海洋",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4 We can save the animals",
+      "difficulty": 1
+    },
+    {
+      "word": "famous",
+      "meaning": "著名的",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5 Dr Sun Yatsen",
+      "difficulty": 3
+    },
+    {
+      "word": "Dr=Doctor",
+      "meaning": "医生；博士",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5 Dr Sun Yatsen",
+      "difficulty": 3
+    },
+    {
+      "word": "person",
+      "meaning": "人",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5 Dr Sun Yatsen",
+      "difficulty": 3
+    },
+    {
+      "word": "history",
+      "meaning": "历史",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5 Dr Sun Yatsen",
+      "difficulty": 3
+    },
+    {
+      "word": "leader",
+      "meaning": "领袖",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5 Dr Sun Yatsen",
+      "difficulty": 3
+    },
+    {
+      "word": "free",
+      "meaning": "使……自由",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5 Dr Sun Yatsen",
+      "difficulty": 2
+    },
+    {
+      "word": "inventor",
+      "meaning": "发明家",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5 Dr Sun Yatsen",
+      "difficulty": 3
+    },
+    {
+      "word": "invent",
+      "meaning": "发明",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5 Dr Sun Yatsen",
+      "difficulty": 3
+    },
+    {
+      "word": "bulb",
+      "meaning": "灯泡",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5 Dr Sun Yatsen",
+      "difficulty": 2
+    },
+    {
+      "word": "light bulb",
+      "meaning": "灯泡",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5 Dr Sun Yatsen",
+      "difficulty": 4
+    },
+    {
+      "word": "actor",
+      "meaning": "（男）演员",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5 Dr Sun Yatsen",
+      "difficulty": 2
+    },
+    {
+      "word": "movie",
+      "meaning": "电影",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5 Dr Sun Yatsen",
+      "difficulty": 2
+    },
+    {
+      "word": "musician",
+      "meaning": "音乐家",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5 Dr Sun Yatsen",
+      "difficulty": 3
+    },
+    {
+      "word": "scientist",
+      "meaning": "科学家",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6 Early years of Deng Jiaxian",
+      "difficulty": 4
+    },
+    {
+      "word": "atomic",
+      "meaning": "原子的",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6 Early years of Deng Jiaxian",
+      "difficulty": 3
+    },
+    {
+      "word": "province",
+      "meaning": "省",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6 Early years of Deng Jiaxian",
+      "difficulty": 3
+    },
+    {
+      "word": "professor",
+      "meaning": "教授",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6 Early years of Deng Jiaxian",
+      "difficulty": 4
+    },
+    {
+      "word": "university",
+      "meaning": "大学",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6 Early years of Deng Jiaxian",
+      "difficulty": 4
+    },
+    {
+      "word": "physics",
+      "meaning": "物理学",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6 Early years of Deng Jiaxian",
+      "difficulty": 3
+    },
+    {
+      "word": "several",
+      "meaning": "几个",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6 Early years of Deng Jiaxian",
+      "difficulty": 3
+    },
+    {
+      "word": "the United States",
+      "meaning": "美利坚合众国",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6 Early years of Deng Jiaxian",
+      "difficulty": 4
+    },
+    {
+      "word": "☆manners",
+      "meaning": "礼貌",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7 It’s the polite thing to do",
+      "difficulty": 3
+    },
+    {
+      "word": "seat",
+      "meaning": "座位",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7 It’s the polite thing to do",
+      "difficulty": 2
+    },
+    {
+      "word": "impolite",
+      "meaning": "没有礼貌的",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7 It’s the polite thing to do",
+      "difficulty": 3
+    },
+    {
+      "word": "in need",
+      "meaning": "需要（的时候）",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7 It’s the polite thing to do",
+      "difficulty": 3
+    },
+    {
+      "word": "as",
+      "meaning": "当……的时候",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7 It’s the polite thing to do",
+      "difficulty": 1
+    },
+    {
+      "word": "line",
+      "meaning": "队",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7 It’s the polite thing to do",
+      "difficulty": 2
+    },
+    {
+      "word": "in line",
+      "meaning": "排队",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7 It’s the polite thing to do",
+      "difficulty": 3
+    },
+    {
+      "word": "push",
+      "meaning": "推",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7 It’s the polite thing to do",
+      "difficulty": 2
+    },
+    {
+      "word": "push in",
+      "meaning": "插队",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7 It’s the polite thing to do",
+      "difficulty": 3
+    },
+    {
+      "word": "full",
+      "meaning": "满的",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7 It’s the polite thing to do",
+      "difficulty": 2
+    },
+    {
+      "word": "dish",
+      "meaning": "盘子；碟子",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7 It’s the polite thing to do",
+      "difficulty": 2
+    },
+    {
+      "word": "laugh",
+      "meaning": "大笑",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7 It’s the polite thing to do",
+      "difficulty": 2
+    },
+    {
+      "word": "laugh at",
+      "meaning": "嘲笑",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7 It’s the polite thing to do",
+      "difficulty": 3
+    },
+    {
+      "word": "Help yourself to...",
+      "meaning": "随便吃",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7 It’s the polite thing to do",
+      "difficulty": 4
+    },
+    {
+      "word": "throw",
+      "meaning": "扔；掉（过去式是 threw）",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7 It’s the polite thing to do",
+      "difficulty": 2
+    },
+    {
+      "word": "magic",
+      "meaning": "魔术的",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8 The magic words",
+      "difficulty": 2
+    },
+    {
+      "word": "word",
+      "meaning": "词；话语",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8 The magic words",
+      "difficulty": 2
+    },
+    {
+      "word": "long ago",
+      "meaning": "很久以前",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8 The magic words",
+      "difficulty": 3
+    },
+    {
+      "word": "sign",
+      "meaning": "指示牌",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8 The magic words",
+      "difficulty": 2
+    },
+    {
+      "word": "none",
+      "meaning": "没有人",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8 The magic words",
+      "difficulty": 2
+    },
+    {
+      "word": "*upset",
+      "meaning": "失望；难过",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8 The magic words",
+      "difficulty": 2
+    },
+    {
+      "word": "bottom",
+      "meaning": "底部",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8 The magic words",
+      "difficulty": 3
+    },
+    {
+      "word": "inside",
+      "meaning": "在里面",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8 The magic words",
+      "difficulty": 3
+    },
+    {
+      "word": "dark",
+      "meaning": "黑暗的",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8 The magic words",
+      "difficulty": 2
+    },
+    {
+      "word": "except",
+      "meaning": "除了",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8 The magic words",
+      "difficulty": 3
+    },
+    {
+      "word": "except for",
+      "meaning": "除……以外",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8 The magic words",
+      "difficulty": 4
+    },
+    {
+      "word": "carry on (with)...",
+      "meaning": "继续",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8 The magic words",
+      "difficulty": 4
+    },
+    {
+      "word": "light",
+      "meaning": "点燃（过去式是 lit）",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8 The magic words",
+      "difficulty": 2
+    },
+    {
+      "word": "light up",
+      "meaning": "点亮",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8 The magic words",
+      "difficulty": 3
+    },
+    {
+      "word": "brightly",
+      "meaning": "明亮地",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8 The magic words",
+      "difficulty": 3
+    },
+    {
+      "word": "lead",
+      "meaning": "指引；引路（过去式是 led）",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8 The magic words",
+      "difficulty": 2
+    },
+    {
+      "word": "brought",
+      "meaning": "带；携带（bring 的过去式）",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8 The magic words",
+      "difficulty": 3
+    },
+    {
+      "word": "ever",
+      "meaning": "永远；曾经",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8 The magic words",
+      "difficulty": 2
+    },
+    {
+      "word": "abroad",
+      "meaning": "在国外",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9 Where will you go?",
+      "difficulty": 3
+    },
+    {
+      "word": "South Africa",
+      "meaning": "南非",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9 Where will you go?",
+      "difficulty": 4
+    },
+    {
+      "word": "nature",
+      "meaning": "大自然",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9 Where will you go?",
+      "difficulty": 3
+    },
+    {
+      "word": "choose",
+      "meaning": "选择（过去式是chose）",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9 Where will you go?",
+      "difficulty": 3
+    },
+    {
+      "word": "Sydney",
+      "meaning": "悉尼",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9 Where will you go?",
+      "difficulty": 3
+    },
+    {
+      "word": "opera",
+      "meaning": "歌剧",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9 Where will you go?",
+      "difficulty": 2
+    },
+    {
+      "word": "Sydney Opera House",
+      "meaning": "悉尼歌剧院",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9 Where will you go?",
+      "difficulty": 4
+    },
+    {
+      "word": "harbour",
+      "meaning": "海港",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9 Where will you go?",
+      "difficulty": 3
+    },
+    {
+      "word": "bridge",
+      "meaning": "桥",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9 Where will you go?",
+      "difficulty": 3
+    },
+    {
+      "word": "Sydney Harbour Bridge",
+      "meaning": "悉尼海港大桥",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9 Where will you go?",
+      "difficulty": 4
+    },
+    {
+      "word": "Japan",
+      "meaning": "日本",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9 Where will you go?",
+      "difficulty": 2
+    },
+    {
+      "word": "Tokyo",
+      "meaning": "东京",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9 Where will you go?",
+      "difficulty": 2
+    },
+    {
+      "word": "France",
+      "meaning": "法国",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9 Where will you go?",
+      "difficulty": 3
+    },
+    {
+      "word": "Paris",
+      "meaning": "巴黎",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9 Where will you go?",
+      "difficulty": 2
+    },
+    {
+      "word": "capital",
+      "meaning": "首都",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9 Where will you go?",
+      "difficulty": 3
+    },
+    {
+      "word": "San Francisco",
+      "meaning": "（美国）旧金山",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9 Where will you go?",
+      "difficulty": 4
+    },
+    {
+      "word": "Golden Gate Bridge",
+      "meaning": "（美国）金门大桥",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9 Where will you go?",
+      "difficulty": 4
+    },
+    {
+      "word": "tower",
+      "meaning": "塔",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9 Where will you go?",
+      "difficulty": 2
+    },
+    {
+      "word": "Tower Bridge",
+      "meaning": "塔桥",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9 Where will you go?",
+      "difficulty": 4
+    },
+    {
+      "word": "Big Ben",
+      "meaning": "大本钟",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9 Where will you go?",
+      "difficulty": 3
+    },
+    {
+      "word": "New Zealand",
+      "meaning": "新西兰",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9 Where will you go?",
+      "difficulty": 4
+    },
+    {
+      "word": "Wellington",
+      "meaning": "惠灵顿",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9 Where will you go?",
+      "difficulty": 4
+    },
+    {
+      "word": "kiwi",
+      "meaning": "几维鸟",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9 Where will you go?",
+      "difficulty": 2
+    },
+    {
+      "word": "Canada",
+      "meaning": "加拿大",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9 Where will you go?",
+      "difficulty": 3
+    },
+    {
+      "word": "Ottawa",
+      "meaning": "渥太华",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9 Where will you go?",
+      "difficulty": 3
+    },
+    {
+      "word": "maple",
+      "meaning": "枫树",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9 Where will you go?",
+      "difficulty": 2
+    },
+    {
+      "word": "flag",
+      "meaning": "旗",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9 Where will you go?",
+      "difficulty": 2
+    },
+    {
+      "word": "natural",
+      "meaning": "自然的",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Unit 10 I can't wait to see you",
+      "difficulty": 3
+    },
+    {
+      "word": "beauty",
+      "meaning": "美，美丽",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Unit 10 I can't wait to see you",
+      "difficulty": 3
+    },
+    {
+      "word": "waterfall",
+      "meaning": "瀑布",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Unit 10 I can't wait to see you",
+      "difficulty": 4
+    },
+    {
+      "word": "Chinatown",
+      "meaning": "唐人街",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Unit 10 I can't wait to see you",
+      "difficulty": 4
+    },
+    {
+      "word": "Toronto",
+      "meaning": "多伦多",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Unit 10 I can't wait to see you",
+      "difficulty": 3
+    },
+    {
+      "word": "passport",
+      "meaning": "护照",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Unit 10 I can't wait to see you",
+      "difficulty": 3
+    },
+    {
+      "word": "book",
+      "meaning": "订购",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Unit 10 I can't wait to see you",
+      "difficulty": 2
+    },
+    {
+      "word": "ticket",
+      "meaning": "票",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Unit 10 I can't wait to see you",
+      "difficulty": 3
+    },
+    {
+      "word": "airport",
+      "meaning": "飞机场",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Unit 10 I can't wait to see you",
+      "difficulty": 3
+    },
+    {
+      "word": "land",
+      "meaning": "着陆；陆地",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Unit 10 I can't wait to see you",
+      "difficulty": 2
+    }
+  ]
+}

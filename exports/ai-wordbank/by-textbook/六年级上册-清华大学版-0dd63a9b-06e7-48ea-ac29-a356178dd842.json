@@ -1,0 +1,806 @@
+{
+  "textbook": {
+    "id": "0dd63a9b-06e7-48ea-ac29-a356178dd842",
+    "grade": "六年级",
+    "volume": "上册",
+    "version": "清华大学版",
+    "publisher": "清华大学出版社",
+    "year": "",
+    "platform": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=0dd63a9b-06e7-48ea-ac29-a356178dd842"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "name": "Lesson 1",
+      "count": 4
+    },
+    {
+      "unit": 2,
+      "name": "Lesson 2",
+      "count": 3
+    },
+    {
+      "unit": 3,
+      "name": "Lesson 3",
+      "count": 2
+    },
+    {
+      "unit": 4,
+      "name": "Lesson 4",
+      "count": 3
+    },
+    {
+      "unit": 5,
+      "name": "Lesson 5",
+      "count": 10
+    },
+    {
+      "unit": 6,
+      "name": "Lesson 6",
+      "count": 8
+    },
+    {
+      "unit": 7,
+      "name": "Lesson 7",
+      "count": 7
+    },
+    {
+      "unit": 8,
+      "name": "Lesson 8",
+      "count": 3
+    },
+    {
+      "unit": 9,
+      "name": "Lesson 9",
+      "count": 5
+    },
+    {
+      "unit": 10,
+      "name": "Lesson 10",
+      "count": 3
+    },
+    {
+      "unit": 11,
+      "name": "Lesson 11",
+      "count": 5
+    },
+    {
+      "unit": 12,
+      "name": "Lesson 12",
+      "count": 5
+    },
+    {
+      "unit": 13,
+      "name": "Lesson 13",
+      "count": 2
+    },
+    {
+      "unit": 14,
+      "name": "Lesson 14",
+      "count": 4
+    },
+    {
+      "unit": 15,
+      "name": "Lesson 15",
+      "count": 4
+    },
+    {
+      "unit": 16,
+      "name": "Lesson 16",
+      "count": 3
+    },
+    {
+      "unit": 17,
+      "name": "Lesson 17",
+      "count": 6
+    },
+    {
+      "unit": 18,
+      "name": "Lesson 18",
+      "count": 4
+    },
+    {
+      "unit": 19,
+      "name": "Lesson 19",
+      "count": 6
+    }
+  ],
+  "words": [
+    {
+      "word": "capital",
+      "meaning": "首都",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 3
+    },
+    {
+      "word": "grade",
+      "meaning": "年级，分数",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 2
+    },
+    {
+      "word": "reporter",
+      "meaning": "记者",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 3
+    },
+    {
+      "word": "something",
+      "meaning": "某事，某物",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 4
+    },
+    {
+      "word": "baseball",
+      "meaning": "棒球，垒球",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 3
+    },
+    {
+      "word": "tower",
+      "meaning": "塔",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "world",
+      "meaning": "世界",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "hockey",
+      "meaning": "曲棍球，冰球",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 3
+    },
+    {
+      "word": "player",
+      "meaning": "运动员",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 3
+    },
+    {
+      "word": "build",
+      "meaning": "建造",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 4",
+      "difficulty": 2
+    },
+    {
+      "word": "most",
+      "meaning": "最，最多",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 4",
+      "difficulty": 2
+    },
+    {
+      "word": "rugby",
+      "meaning": "英式橄榄球",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 4",
+      "difficulty": 2
+    },
+    {
+      "word": "bladder",
+      "meaning": "气囊",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 5",
+      "difficulty": 3
+    },
+    {
+      "word": "swim bladder",
+      "meaning": "鱼鳔",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 5",
+      "difficulty": 4
+    },
+    {
+      "word": "fin",
+      "meaning": "鱼鳍",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 5",
+      "difficulty": 1
+    },
+    {
+      "word": "invent",
+      "meaning": "发明",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 5",
+      "difficulty": 3
+    },
+    {
+      "word": "scale",
+      "meaning": "鳞片",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 5",
+      "difficulty": 2
+    },
+    {
+      "word": "similar",
+      "meaning": "相似的",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 5",
+      "difficulty": 3
+    },
+    {
+      "word": "sink",
+      "meaning": "下沉",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 5",
+      "difficulty": 2
+    },
+    {
+      "word": "study",
+      "meaning": "研究",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 5",
+      "difficulty": 2
+    },
+    {
+      "word": "submarine",
+      "meaning": "潜艇",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 5",
+      "difficulty": 4
+    },
+    {
+      "word": "understand",
+      "meaning": "理解，明白",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 5",
+      "difficulty": 4
+    },
+    {
+      "word": "airplane",
+      "meaning": "飞机",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Lesson 6",
+      "difficulty": 3
+    },
+    {
+      "word": "beak",
+      "meaning": "鸟喙",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Lesson 6",
+      "difficulty": 2
+    },
+    {
+      "word": "feather",
+      "meaning": "羽毛",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Lesson 6",
+      "difficulty": 3
+    },
+    {
+      "word": "flight",
+      "meaning": "飞行",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Lesson 6",
+      "difficulty": 3
+    },
+    {
+      "word": "protect",
+      "meaning": "保护",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Lesson 6",
+      "difficulty": 3
+    },
+    {
+      "word": "seed",
+      "meaning": "种子，籽",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Lesson 6",
+      "difficulty": 2
+    },
+    {
+      "word": "short",
+      "meaning": "短的，矮的",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Lesson 6",
+      "difficulty": 2
+    },
+    {
+      "word": "wing",
+      "meaning": "翅膀",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Lesson 6",
+      "difficulty": 2
+    },
+    {
+      "word": "barn",
+      "meaning": "谷仓",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Lesson 7",
+      "difficulty": 2
+    },
+    {
+      "word": "best",
+      "meaning": "最好的",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Lesson 7",
+      "difficulty": 2
+    },
+    {
+      "word": "flat",
+      "meaning": "平的，扁平的",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Lesson 7",
+      "difficulty": 2
+    },
+    {
+      "word": "noise",
+      "meaning": "响声，噪声",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Lesson 7",
+      "difficulty": 2
+    },
+    {
+      "word": "owl",
+      "meaning": "猫头鹰",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Lesson 7",
+      "difficulty": 1
+    },
+    {
+      "word": "quiet",
+      "meaning": "安静的",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Lesson 7",
+      "difficulty": 2
+    },
+    {
+      "word": "special",
+      "meaning": "特殊的",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Lesson 7",
+      "difficulty": 3
+    },
+    {
+      "word": "bat",
+      "meaning": "蝙蝠",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Lesson 8",
+      "difficulty": 1
+    },
+    {
+      "word": "frog",
+      "meaning": "青蛙",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Lesson 8",
+      "difficulty": 2
+    },
+    {
+      "word": "radar",
+      "meaning": "雷达",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Lesson 8",
+      "difficulty": 2
+    },
+    {
+      "word": "bulb",
+      "meaning": "灯泡",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Lesson 9",
+      "difficulty": 2
+    },
+    {
+      "word": "firefly",
+      "meaning": "萤火虫",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Lesson 9",
+      "difficulty": 3
+    },
+    {
+      "word": "fly",
+      "meaning": "蝇，苍蝇",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Lesson 9",
+      "difficulty": 1
+    },
+    {
+      "word": "glow",
+      "meaning": "发光",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Lesson 9",
+      "difficulty": 2
+    },
+    {
+      "word": "quietly",
+      "meaning": "安静地",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Lesson 9",
+      "difficulty": 3
+    },
+    {
+      "word": "blackboard",
+      "meaning": "黑板",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Lesson 10",
+      "difficulty": 4
+    },
+    {
+      "word": "greeting",
+      "meaning": "问候",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Lesson 10",
+      "difficulty": 3
+    },
+    {
+      "word": "greeting card",
+      "meaning": "贺卡",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Lesson 10",
+      "difficulty": 4
+    },
+    {
+      "word": "festival",
+      "meaning": "节日，庆祝活动",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Lesson 11",
+      "difficulty": 3
+    },
+    {
+      "word": "holiday",
+      "meaning": "节日，假期",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Lesson 11",
+      "difficulty": 3
+    },
+    {
+      "word": "poem",
+      "meaning": "诗歌",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Lesson 11",
+      "difficulty": 2
+    },
+    {
+      "word": "round",
+      "meaning": "圆的",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Lesson 11",
+      "difficulty": 2
+    },
+    {
+      "word": "symbol",
+      "meaning": "象征",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Lesson 11",
+      "difficulty": 3
+    },
+    {
+      "word": "eve",
+      "meaning": "前夜",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Lesson 12",
+      "difficulty": 1
+    },
+    {
+      "word": "everywhere",
+      "meaning": "到处，每个地方",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Lesson 12",
+      "difficulty": 4
+    },
+    {
+      "word": "decorate",
+      "meaning": "装饰",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Lesson 12",
+      "difficulty": 3
+    },
+    {
+      "word": "member",
+      "meaning": "成员",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Lesson 12",
+      "difficulty": 3
+    },
+    {
+      "word": "relative",
+      "meaning": "亲戚",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Lesson 12",
+      "difficulty": 3
+    },
+    {
+      "word": "hug",
+      "meaning": "拥抱",
+      "phonetic": "",
+      "unit": 13,
+      "unitName": "Lesson 13",
+      "difficulty": 1
+    },
+    {
+      "word": "kiss",
+      "meaning": "亲吻",
+      "phonetic": "",
+      "unit": 13,
+      "unitName": "Lesson 13",
+      "difficulty": 2
+    },
+    {
+      "word": "dumpling",
+      "meaning": "饺子，包子",
+      "phonetic": "",
+      "unit": 14,
+      "unitName": "Lesson 14",
+      "difficulty": 3
+    },
+    {
+      "word": "lantern",
+      "meaning": "灯笼",
+      "phonetic": "",
+      "unit": 14,
+      "unitName": "Lesson 14",
+      "difficulty": 3
+    },
+    {
+      "word": "paper cutting",
+      "meaning": "剪纸",
+      "phonetic": "",
+      "unit": 14,
+      "unitName": "Lesson 14",
+      "difficulty": 4
+    },
+    {
+      "word": "place",
+      "meaning": "放",
+      "phonetic": "",
+      "unit": 14,
+      "unitName": "Lesson 14",
+      "difficulty": 2
+    },
+    {
+      "word": "dare",
+      "meaning": "敢",
+      "phonetic": "",
+      "unit": 15,
+      "unitName": "Lesson 15",
+      "difficulty": 2
+    },
+    {
+      "word": "himself",
+      "meaning": "他自己",
+      "phonetic": "",
+      "unit": 15,
+      "unitName": "Lesson 15",
+      "difficulty": 3
+    },
+    {
+      "word": "shake",
+      "meaning": "摇动",
+      "phonetic": "",
+      "unit": 15,
+      "unitName": "Lesson 15",
+      "difficulty": 2
+    },
+    {
+      "word": "such",
+      "meaning": "如此的",
+      "phonetic": "",
+      "unit": 15,
+      "unitName": "Lesson 15",
+      "difficulty": 2
+    },
+    {
+      "word": "ant",
+      "meaning": "蚂蚁",
+      "phonetic": "",
+      "unit": 16,
+      "unitName": "Lesson 16",
+      "difficulty": 1
+    },
+    {
+      "word": "dove",
+      "meaning": "鸽子",
+      "phonetic": "",
+      "unit": 16,
+      "unitName": "Lesson 16",
+      "difficulty": 2
+    },
+    {
+      "word": "man (复数 men)",
+      "meaning": "男人，人类",
+      "phonetic": "",
+      "unit": 16,
+      "unitName": "Lesson 16",
+      "difficulty": 3
+    },
+    {
+      "word": "become (过去式 became)",
+      "meaning": "成为",
+      "phonetic": "",
+      "unit": 17,
+      "unitName": "Lesson 17",
+      "difficulty": 4
+    },
+    {
+      "word": "dead",
+      "meaning": "死的",
+      "phonetic": "",
+      "unit": 17,
+      "unitName": "Lesson 17",
+      "difficulty": 2
+    },
+    {
+      "word": "helpful",
+      "meaning": "有帮助的",
+      "phonetic": "",
+      "unit": 17,
+      "unitName": "Lesson 17",
+      "difficulty": 3
+    },
+    {
+      "word": "indeed",
+      "meaning": "的确",
+      "phonetic": "",
+      "unit": 17,
+      "unitName": "Lesson 17",
+      "difficulty": 3
+    },
+    {
+      "word": "pretend",
+      "meaning": "假装",
+      "phonetic": "",
+      "unit": 17,
+      "unitName": "Lesson 17",
+      "difficulty": 3
+    },
+    {
+      "word": "remember",
+      "meaning": "记得",
+      "phonetic": "",
+      "unit": 17,
+      "unitName": "Lesson 17",
+      "difficulty": 3
+    },
+    {
+      "word": "fool",
+      "meaning": "傻子",
+      "phonetic": "",
+      "unit": 18,
+      "unitName": "Lesson 18",
+      "difficulty": 2
+    },
+    {
+      "word": "grasshopper",
+      "meaning": "蚱蜢",
+      "phonetic": "",
+      "unit": 18,
+      "unitName": "Lesson 18",
+      "difficulty": 4
+    },
+    {
+      "word": "habit",
+      "meaning": "习惯",
+      "phonetic": "",
+      "unit": 18,
+      "unitName": "Lesson 18",
+      "difficulty": 2
+    },
+    {
+      "word": "sunflower",
+      "meaning": "向日葵",
+      "phonetic": "",
+      "unit": 18,
+      "unitName": "Lesson 18",
+      "difficulty": 4
+    },
+    {
+      "word": "axe",
+      "meaning": "斧子",
+      "phonetic": "",
+      "unit": 19,
+      "unitName": "Lesson 19",
+      "difficulty": 1
+    },
+    {
+      "word": "drop",
+      "meaning": "使掉下，使落下",
+      "phonetic": "",
+      "unit": 19,
+      "unitName": "Lesson 19",
+      "difficulty": 2
+    },
+    {
+      "word": "golden",
+      "meaning": "金的，金色的",
+      "phonetic": "",
+      "unit": 19,
+      "unitName": "Lesson 19",
+      "difficulty": 3
+    },
+    {
+      "word": "iron",
+      "meaning": "铁的；铁",
+      "phonetic": "",
+      "unit": 19,
+      "unitName": "Lesson 19",
+      "difficulty": 2
+    },
+    {
+      "word": "silver",
+      "meaning": "银的；银子",
+      "phonetic": "",
+      "unit": 19,
+      "unitName": "Lesson 19",
+      "difficulty": 3
+    },
+    {
+      "word": "woodcutter",
+      "meaning": "伐木工",
+      "phonetic": "",
+      "unit": 19,
+      "unitName": "Lesson 19",
+      "difficulty": 4
+    }
+  ]
+}

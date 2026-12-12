@@ -1,0 +1,1411 @@
+{
+  "textbook": {
+    "id": "2e28ff79-bb80-46a6-6d79-11a144df2d84",
+    "grade": "四年级",
+    "volume": "上册",
+    "version": "川教版",
+    "publisher": "四川教育出版社",
+    "year": "2026年度",
+    "platform": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=2e28ff79-bb80-46a6-6d79-11a144df2d84"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "name": "Unit 1",
+      "count": 13
+    },
+    {
+      "unit": 2,
+      "name": "Unit 2",
+      "count": 20
+    },
+    {
+      "unit": 3,
+      "name": "Unit 3",
+      "count": 13
+    },
+    {
+      "unit": 4,
+      "name": "Challenge Yourself A The Wolf Is Coming",
+      "count": 8
+    },
+    {
+      "unit": 5,
+      "name": "Unit 4 How’s the Weather?",
+      "count": 18
+    },
+    {
+      "unit": 6,
+      "name": "Unit 5 What Season Is It?",
+      "count": 15
+    },
+    {
+      "unit": 7,
+      "name": "Unit 6",
+      "count": 11
+    },
+    {
+      "unit": 8,
+      "name": "Challenge Yourself B",
+      "count": 6
+    },
+    {
+      "unit": 9,
+      "name": "Unit 7",
+      "count": 18
+    },
+    {
+      "unit": 10,
+      "name": "Unit 8",
+      "count": 14
+    },
+    {
+      "unit": 11,
+      "name": "Unit 9 You Have Healthy Habits",
+      "count": 21
+    },
+    {
+      "unit": 12,
+      "name": "Challenge Yourself C Sunny’s Change",
+      "count": 10
+    }
+  ],
+  "words": [
+    {
+      "word": "pick",
+      "meaning": "摘（花，果）",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "look",
+      "meaning": "看",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "smell",
+      "meaning": "闻",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "stand",
+      "meaning": "站",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "walk",
+      "meaning": "行走",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "grass",
+      "meaning": "草；草地",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "kite",
+      "meaning": "风筝",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "on",
+      "meaning": "在……上面",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 1
+    },
+    {
+      "word": "Can I ...?",
+      "meaning": "我可以干……吗？",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "Look here.",
+      "meaning": "瞧这儿。",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "Please don’t ...",
+      "meaning": "请不要……",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "I’m sorry./Sorry.",
+      "meaning": "对不起。",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "Don’t worry.",
+      "meaning": "别担心。",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "play",
+      "meaning": "玩",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "work",
+      "meaning": "工作",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "sit",
+      "meaning": "坐",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 1
+    },
+    {
+      "word": "share",
+      "meaning": "分享",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "kind",
+      "meaning": "善良的",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "sleep",
+      "meaning": "睡觉",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "talk",
+      "meaning": "说话",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "eat",
+      "meaning": "吃",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 1
+    },
+    {
+      "word": "school rules",
+      "meaning": "校规",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "class rules",
+      "meaning": "班规",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "say hello to",
+      "meaning": "向……打招呼",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "get to school",
+      "meaning": "到达学校",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "on time",
+      "meaning": "准时",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "ask questions",
+      "meaning": "提问",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "work hard",
+      "meaning": "努力工作",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "give up",
+      "meaning": "放弃",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "sit straight",
+      "meaning": "坐直",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "in class",
+      "meaning": "在课堂上",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "share ideas",
+      "meaning": "交流意见",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "Great work!",
+      "meaning": "非常棒！",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "traffic lights",
+      "meaning": "红绿灯",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "window",
+      "meaning": "窗户",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "behind",
+      "meaning": "在……之后",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "car",
+      "meaning": "小汽车",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 1
+    },
+    {
+      "word": "bus stop",
+      "meaning": "公共汽车站",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "should",
+      "meaning": "应该",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "shouldn’t",
+      "meaning": "不应该",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "wear a seat belt",
+      "meaning": "系安全带",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "throw ... out of",
+      "meaning": "把……扔出",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "watch out for",
+      "meaning": "小心提防",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "line up",
+      "meaning": "排队",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "at the bus stop",
+      "meaning": "在公交车站",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "know ... well",
+      "meaning": "熟知",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "cry wolf",
+      "meaning": "狼来了",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Challenge Yourself A The Wolf Is Coming",
+      "difficulty": 3
+    },
+    {
+      "word": "feel bored",
+      "meaning": "感到无聊",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Challenge Yourself A The Wolf Is Coming",
+      "difficulty": 4
+    },
+    {
+      "word": "play a joke on",
+      "meaning": "捉弄……",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Challenge Yourself A The Wolf Is Coming",
+      "difficulty": 4
+    },
+    {
+      "word": "funny",
+      "meaning": "有趣的",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Challenge Yourself A The Wolf Is Coming",
+      "difficulty": 2
+    },
+    {
+      "word": "next",
+      "meaning": "接下来的",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Challenge Yourself A The Wolf Is Coming",
+      "difficulty": 2
+    },
+    {
+      "word": "under",
+      "meaning": "在……之下",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Challenge Yourself A The Wolf Is Coming",
+      "difficulty": 2
+    },
+    {
+      "word": "not ... any more",
+      "meaning": "不再",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Challenge Yourself A The Wolf Is Coming",
+      "difficulty": 4
+    },
+    {
+      "word": "ate",
+      "meaning": "吃（eat的过去式）",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Challenge Yourself A The Wolf Is Coming",
+      "difficulty": 1
+    },
+    {
+      "word": "weather",
+      "meaning": "天气",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4 How’s the Weather?",
+      "difficulty": 3
+    },
+    {
+      "word": "cold",
+      "meaning": "冷的",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4 How’s the Weather?",
+      "difficulty": 2
+    },
+    {
+      "word": "rainy",
+      "meaning": "多雨的",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4 How’s the Weather?",
+      "difficulty": 2
+    },
+    {
+      "word": "coat",
+      "meaning": "外套",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4 How’s the Weather?",
+      "difficulty": 2
+    },
+    {
+      "word": "umbrella",
+      "meaning": "伞",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4 How’s the Weather?",
+      "difficulty": 3
+    },
+    {
+      "word": "hot",
+      "meaning": "热的",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4 How’s the Weather?",
+      "difficulty": 1
+    },
+    {
+      "word": "sunny",
+      "meaning": "天晴的",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4 How’s the Weather?",
+      "difficulty": 2
+    },
+    {
+      "word": "cloudy",
+      "meaning": "多云的",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4 How’s the Weather?",
+      "difficulty": 3
+    },
+    {
+      "word": "pack",
+      "meaning": "收拾",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4 How’s the Weather?",
+      "difficulty": 2
+    },
+    {
+      "word": "interesting",
+      "meaning": "有趣的",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4 How’s the Weather?",
+      "difficulty": 4
+    },
+    {
+      "word": "play football",
+      "meaning": "踢球",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4 How’s the Weather?",
+      "difficulty": 4
+    },
+    {
+      "word": "Class 3",
+      "meaning": "3班",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4 How’s the Weather?",
+      "difficulty": 2
+    },
+    {
+      "word": "rain hard",
+      "meaning": "下大雨",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4 How’s the Weather?",
+      "difficulty": 3
+    },
+    {
+      "word": "rain cats and dogs",
+      "meaning": "倾盆大雨",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4 How’s the Weather?",
+      "difficulty": 4
+    },
+    {
+      "word": "How’s the weather?",
+      "meaning": "天气如何?",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4 How’s the Weather?",
+      "difficulty": 4
+    },
+    {
+      "word": "What are you doing?",
+      "meaning": "你在干什么?",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4 How’s the Weather?",
+      "difficulty": 4
+    },
+    {
+      "word": "What a pity!",
+      "meaning": "真遗憾!",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4 How’s the Weather?",
+      "difficulty": 4
+    },
+    {
+      "word": "I see.",
+      "meaning": "我明白了。",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4 How’s the Weather?",
+      "difficulty": 2
+    },
+    {
+      "word": "season",
+      "meaning": "季节",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 5 What Season Is It?",
+      "difficulty": 3
+    },
+    {
+      "word": "warm",
+      "meaning": "温暖的",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 5 What Season Is It?",
+      "difficulty": 2
+    },
+    {
+      "word": "cool",
+      "meaning": "凉爽的",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 5 What Season Is It?",
+      "difficulty": 2
+    },
+    {
+      "word": "winter",
+      "meaning": "冬天",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 5 What Season Is It?",
+      "difficulty": 3
+    },
+    {
+      "word": "spring",
+      "meaning": "春天",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 5 What Season Is It?",
+      "difficulty": 3
+    },
+    {
+      "word": "summer",
+      "meaning": "夏天",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 5 What Season Is It?",
+      "difficulty": 3
+    },
+    {
+      "word": "autumn",
+      "meaning": "秋天",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 5 What Season Is It?",
+      "difficulty": 3
+    },
+    {
+      "word": "celebrate",
+      "meaning": "庆祝",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 5 What Season Is It?",
+      "difficulty": 4
+    },
+    {
+      "word": "wonderful",
+      "meaning": "极好的",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 5 What Season Is It?",
+      "difficulty": 4
+    },
+    {
+      "word": "them",
+      "meaning": "他们（宾格）",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 5 What Season Is It?",
+      "difficulty": 2
+    },
+    {
+      "word": "Spring Festival",
+      "meaning": "春节",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 5 What Season Is It?",
+      "difficulty": 4
+    },
+    {
+      "word": "set off fireworks",
+      "meaning": "放烟花",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 5 What Season Is It?",
+      "difficulty": 4
+    },
+    {
+      "word": "How are you doing?",
+      "meaning": "你好吗?",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 5 What Season Is It?",
+      "difficulty": 4
+    },
+    {
+      "word": "Not bad.",
+      "meaning": "不错。",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 5 What Season Is It?",
+      "difficulty": 3
+    },
+    {
+      "word": "What’s the weather like?",
+      "meaning": "天气如何?",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 5 What Season Is It?",
+      "difficulty": 4
+    },
+    {
+      "word": "skate",
+      "meaning": "滑冰",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 6",
+      "difficulty": 2
+    },
+    {
+      "word": "swim",
+      "meaning": "游泳",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 6",
+      "difficulty": 2
+    },
+    {
+      "word": "hot pot",
+      "meaning": "火锅",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 6",
+      "difficulty": 3
+    },
+    {
+      "word": "because",
+      "meaning": "因为",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 6",
+      "difficulty": 3
+    },
+    {
+      "word": "moon cake",
+      "meaning": "月饼",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 6",
+      "difficulty": 3
+    },
+    {
+      "word": "ice cream",
+      "meaning": "冰激凌",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 6",
+      "difficulty": 3
+    },
+    {
+      "word": "fly a kite",
+      "meaning": "放风筝",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 6",
+      "difficulty": 3
+    },
+    {
+      "word": "go hiking",
+      "meaning": "去远足",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 6",
+      "difficulty": 3
+    },
+    {
+      "word": "plant trees",
+      "meaning": "植树",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "What’s your favourite season?",
+      "meaning": "你最喜欢什么季节？",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "I like ... best.",
+      "meaning": "我最喜欢……",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "*get ready for",
+      "meaning": "为……做好准备",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Challenge Yourself B",
+      "difficulty": 4
+    },
+    {
+      "word": "sweet",
+      "meaning": "甜的",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Challenge Yourself B",
+      "difficulty": 2
+    },
+    {
+      "word": "full moon",
+      "meaning": "满月",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Challenge Yourself B",
+      "difficulty": 3
+    },
+    {
+      "word": "*different kinds of",
+      "meaning": "各种不同的",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Challenge Yourself B",
+      "difficulty": 4
+    },
+    {
+      "word": "*laugh",
+      "meaning": "笑",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Challenge Yourself B",
+      "difficulty": 2
+    },
+    {
+      "word": "give thanks to",
+      "meaning": "感谢……",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Challenge Yourself B",
+      "difficulty": 4
+    },
+    {
+      "word": "bread",
+      "meaning": "面包",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 7",
+      "difficulty": 2
+    },
+    {
+      "word": "milk",
+      "meaning": "牛奶",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 7",
+      "difficulty": 2
+    },
+    {
+      "word": "egg",
+      "meaning": "鸡蛋",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 7",
+      "difficulty": 1
+    },
+    {
+      "word": "vegetable",
+      "meaning": "蔬菜",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "chicken",
+      "meaning": "鸡肉",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 7",
+      "difficulty": 3
+    },
+    {
+      "word": "meat",
+      "meaning": "肉",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 7",
+      "difficulty": 2
+    },
+    {
+      "word": "fish",
+      "meaning": "鱼肉",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 7",
+      "difficulty": 2
+    },
+    {
+      "word": "rice",
+      "meaning": "米饭",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 7",
+      "difficulty": 2
+    },
+    {
+      "word": "noodles",
+      "meaning": "面条",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 7",
+      "difficulty": 3
+    },
+    {
+      "word": "meal",
+      "meaning": "一餐",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 7",
+      "difficulty": 2
+    },
+    {
+      "word": "breakfast",
+      "meaning": "早餐",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "lunch",
+      "meaning": "午餐",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 7",
+      "difficulty": 2
+    },
+    {
+      "word": "dinner",
+      "meaning": "晚餐",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 7",
+      "difficulty": 3
+    },
+    {
+      "word": "healthy",
+      "meaning": "健康的",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 7",
+      "difficulty": 3
+    },
+    {
+      "word": "talk about",
+      "meaning": "谈论",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "*like a king",
+      "meaning": "像国王一样",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "What do you usually have for ...?",
+      "meaning": "你……通常吃什么？",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "What’s for your lunch?",
+      "meaning": "午饭你吃什么？",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "sports",
+      "meaning": "运动",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Unit 8",
+      "difficulty": 3
+    },
+    {
+      "word": "go swimming",
+      "meaning": "去游泳",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Unit 8",
+      "difficulty": 4
+    },
+    {
+      "word": "jog",
+      "meaning": "跑步",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Unit 8",
+      "difficulty": 1
+    },
+    {
+      "word": "foot",
+      "meaning": "脚",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Unit 8",
+      "difficulty": 2
+    },
+    {
+      "word": "habit",
+      "meaning": "习惯",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Unit 8",
+      "difficulty": 2
+    },
+    {
+      "word": "teach",
+      "meaning": "教",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Unit 8",
+      "difficulty": 2
+    },
+    {
+      "word": "be good for ...",
+      "meaning": "对……有好处",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Unit 8",
+      "difficulty": 4
+    },
+    {
+      "word": "*of course",
+      "meaning": "当然",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Unit 8",
+      "difficulty": 3
+    },
+    {
+      "word": "play football",
+      "meaning": "踢足球",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Unit 8",
+      "difficulty": 4
+    },
+    {
+      "word": "play ping-pong",
+      "meaning": "打乒乓球",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Unit 8",
+      "difficulty": 4
+    },
+    {
+      "word": "play basketball",
+      "meaning": "打篮球",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Unit 8",
+      "difficulty": 4
+    },
+    {
+      "word": "play badminton",
+      "meaning": "打羽毛球",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Unit 8",
+      "difficulty": 4
+    },
+    {
+      "word": "I think so.",
+      "meaning": "我也这么想。",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Unit 8",
+      "difficulty": 3
+    },
+    {
+      "word": "That’s fun.",
+      "meaning": "这真有趣。",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Unit 8",
+      "difficulty": 3
+    },
+    {
+      "word": "always",
+      "meaning": "总是",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Unit 9 You Have Healthy Habits",
+      "difficulty": 3
+    },
+    {
+      "word": "wash my hands",
+      "meaning": "洗我的手",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Unit 9 You Have Healthy Habits",
+      "difficulty": 4
+    },
+    {
+      "word": "every night",
+      "meaning": "每晚",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Unit 9 You Have Healthy Habits",
+      "difficulty": 4
+    },
+    {
+      "word": "before meals",
+      "meaning": "饭前",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Unit 9 You Have Healthy Habits",
+      "difficulty": 4
+    },
+    {
+      "word": "after meals",
+      "meaning": "饭后",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Unit 9 You Have Healthy Habits",
+      "difficulty": 4
+    },
+    {
+      "word": "brush one’s teeth",
+      "meaning": "刷牙",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Unit 9 You Have Healthy Habits",
+      "difficulty": 4
+    },
+    {
+      "word": "play sports",
+      "meaning": "进行体育运动",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Unit 9 You Have Healthy Habits",
+      "difficulty": 4
+    },
+    {
+      "word": "keep ... clean",
+      "meaning": "保持……清洁",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Unit 9 You Have Healthy Habits",
+      "difficulty": 4
+    },
+    {
+      "word": "hair",
+      "meaning": "头发",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Unit 9 You Have Healthy Habits",
+      "difficulty": 2
+    },
+    {
+      "word": "arm",
+      "meaning": "手臂",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Unit 9 You Have Healthy Habits",
+      "difficulty": 1
+    },
+    {
+      "word": "leg",
+      "meaning": "腿",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Unit 9 You Have Healthy Habits",
+      "difficulty": 1
+    },
+    {
+      "word": "feet",
+      "meaning": "脚（foot的复数形式）",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Unit 9 You Have Healthy Habits",
+      "difficulty": 2
+    },
+    {
+      "word": "face",
+      "meaning": "脸",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Unit 9 You Have Healthy Habits",
+      "difficulty": 2
+    },
+    {
+      "word": "head",
+      "meaning": "头",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Unit 9 You Have Healthy Habits",
+      "difficulty": 2
+    },
+    {
+      "word": "eye",
+      "meaning": "眼睛",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Unit 9 You Have Healthy Habits",
+      "difficulty": 1
+    },
+    {
+      "word": "ear",
+      "meaning": "耳朵",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Unit 9 You Have Healthy Habits",
+      "difficulty": 1
+    },
+    {
+      "word": "nose",
+      "meaning": "鼻子",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Unit 9 You Have Healthy Habits",
+      "difficulty": 2
+    },
+    {
+      "word": "mouth",
+      "meaning": "嘴",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Unit 9 You Have Healthy Habits",
+      "difficulty": 2
+    },
+    {
+      "word": "food",
+      "meaning": "食物",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Unit 9 You Have Healthy Habits",
+      "difficulty": 2
+    },
+    {
+      "word": "also",
+      "meaning": "也",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Unit 9 You Have Healthy Habits",
+      "difficulty": 2
+    },
+    {
+      "word": "also",
+      "meaning": "也",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Unit 9 You Have Healthy Habits",
+      "difficulty": 2
+    },
+    {
+      "word": "*nobody",
+      "meaning": "没有人",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Challenge Yourself C Sunny’s Change",
+      "difficulty": 3
+    },
+    {
+      "word": "never",
+      "meaning": "从不",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Challenge Yourself C Sunny’s Change",
+      "difficulty": 2
+    },
+    {
+      "word": "*wash himself",
+      "meaning": "洗澡",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Challenge Yourself C Sunny’s Change",
+      "difficulty": 4
+    },
+    {
+      "word": "do sports",
+      "meaning": "运动",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Challenge Yourself C Sunny’s Change",
+      "difficulty": 3
+    },
+    {
+      "word": "change",
+      "meaning": "改变",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Challenge Yourself C Sunny’s Change",
+      "difficulty": 3
+    },
+    {
+      "word": "use the toilet",
+      "meaning": "上厕所",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Challenge Yourself C Sunny’s Change",
+      "difficulty": 4
+    },
+    {
+      "word": "all the time",
+      "meaning": "一直",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Challenge Yourself C Sunny’s Change",
+      "difficulty": 4
+    },
+    {
+      "word": "such as",
+      "meaning": "例如",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Challenge Yourself C Sunny’s Change",
+      "difficulty": 3
+    },
+    {
+      "word": "*look fit",
+      "meaning": "看上去很健康",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Challenge Yourself C Sunny’s Change",
+      "difficulty": 3
+    },
+    {
+      "word": "*stay up",
+      "meaning": "熬夜",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Challenge Yourself C Sunny’s Change",
+      "difficulty": 3
+    }
+  ]
+}

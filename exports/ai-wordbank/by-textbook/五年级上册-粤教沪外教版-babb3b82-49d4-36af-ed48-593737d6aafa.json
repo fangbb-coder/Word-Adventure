@@ -1,0 +1,1215 @@
+{
+  "textbook": {
+    "id": "babb3b82-49d4-36af-ed48-593737d6aafa",
+    "grade": "五年级",
+    "volume": "上册",
+    "version": "粤教沪外教版",
+    "publisher": "广东教育出版社",
+    "year": "",
+    "platform": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=babb3b82-49d4-36af-ed48-593737d6aafa"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "name": "Unit 1",
+      "count": 20
+    },
+    {
+      "unit": 2,
+      "name": "Unit 2",
+      "count": 15
+    },
+    {
+      "unit": 3,
+      "name": "Unit 3",
+      "count": 16
+    },
+    {
+      "unit": 4,
+      "name": "Lesson 3",
+      "count": 20
+    },
+    {
+      "unit": 5,
+      "name": "Lesson 2",
+      "count": 39
+    },
+    {
+      "unit": 6,
+      "name": "Unit 4",
+      "count": 17
+    },
+    {
+      "unit": 7,
+      "name": "Unit 5",
+      "count": 9
+    },
+    {
+      "unit": 8,
+      "name": "Lesson 1",
+      "count": 9
+    }
+  ],
+  "words": [
+    {
+      "word": "grade",
+      "meaning": "年级",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "lovely",
+      "meaning": "可爱的；美丽的",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "both",
+      "meaning": "两个都",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "best",
+      "meaning": "最好的",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "fan",
+      "meaning": "迷",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 1
+    },
+    {
+      "word": "each other",
+      "meaning": "相互",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "share",
+      "meaning": "分享",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "warm up",
+      "meaning": "做准备活动",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "train",
+      "meaning": "训练",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "clever",
+      "meaning": "聪明的",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "model",
+      "meaning": "模型",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "science",
+      "meaning": "科学",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "hurt",
+      "meaning": "（使）受伤",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "help (sb.) with...",
+      "meaning": "帮着（某人）做……",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "idea",
+      "meaning": "想法，办法",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "write",
+      "meaning": "写",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "get-well card",
+      "meaning": "祝愿康复卡",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "laugh",
+      "meaning": "大笑；发笑",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "study",
+      "meaning": "学习；功课",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "indeed",
+      "meaning": "真正地",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "Chinese",
+      "meaning": "语文",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "Monday",
+      "meaning": "星期一",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "Friday",
+      "meaning": "星期五",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "Thursday",
+      "meaning": "星期四",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "Tuesday",
+      "meaning": "星期二",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "Wednesday",
+      "meaning": "星期三",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "PE",
+      "meaning": "体育",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 1
+    },
+    {
+      "word": "maths",
+      "meaning": "数学",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "subject",
+      "meaning": "科目；课程",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "scientist",
+      "meaning": "科学家",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "learn",
+      "meaning": "学；学习；学会",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "English",
+      "meaning": "英语",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "their",
+      "meaning": "他们的",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "paint",
+      "meaning": "绘画",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "weekend",
+      "meaning": "周末",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "leave",
+      "meaning": "离开，离去",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "Saturday",
+      "meaning": "星期六",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "film",
+      "meaning": "电影",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "Sunday",
+      "meaning": "星期天",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "tomorrow",
+      "meaning": "明天",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "Finland",
+      "meaning": "芬兰",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "village",
+      "meaning": "村庄",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "so",
+      "meaning": "因此，所以",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 1
+    },
+    {
+      "word": "duty",
+      "meaning": "职责",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "sweep",
+      "meaning": "扫",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "rubbish",
+      "meaning": "垃圾",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "will",
+      "meaning": "将，会，要",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "helpful",
+      "meaning": "有用的；愿意帮忙的",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "set",
+      "meaning": "放置",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 1
+    },
+    {
+      "word": "pick up",
+      "meaning": "拾起，捡起",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "plant",
+      "meaning": "植物",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "report",
+      "meaning": "报告",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 3",
+      "difficulty": 3
+    },
+    {
+      "word": "turn in",
+      "meaning": "上交",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 3",
+      "difficulty": 3
+    },
+    {
+      "word": "hour",
+      "meaning": "小时",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 3",
+      "difficulty": 2
+    },
+    {
+      "word": "proud",
+      "meaning": "自豪的",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 3",
+      "difficulty": 2
+    },
+    {
+      "word": "boring",
+      "meaning": "乏味的，无聊的",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 3",
+      "difficulty": 3
+    },
+    {
+      "word": "every day",
+      "meaning": "每天",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 3",
+      "difficulty": 3
+    },
+    {
+      "word": "busy",
+      "meaning": "忙碌的",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 3",
+      "difficulty": 2
+    },
+    {
+      "word": "try one's best",
+      "meaning": "尽（某人）最大的努力",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 3",
+      "difficulty": 4
+    },
+    {
+      "word": "rice",
+      "meaning": "米饭",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 3",
+      "difficulty": 2
+    },
+    {
+      "word": "healthy",
+      "meaning": "（有益）健康的",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 3",
+      "difficulty": 3
+    },
+    {
+      "word": "more",
+      "meaning": "更多的",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 3",
+      "difficulty": 2
+    },
+    {
+      "word": "group",
+      "meaning": "组；群",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 3",
+      "difficulty": 2
+    },
+    {
+      "word": "talk",
+      "meaning": "谈论",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 3",
+      "difficulty": 2
+    },
+    {
+      "word": "enough",
+      "meaning": "足够的，充足的",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 3",
+      "difficulty": 3
+    },
+    {
+      "word": "plenty of",
+      "meaning": "许多；大量",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 3",
+      "difficulty": 3
+    },
+    {
+      "word": "soft drink",
+      "meaning": "软饮料（不含酒精）",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 3",
+      "difficulty": 4
+    },
+    {
+      "word": "talk",
+      "meaning": "说话",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 3",
+      "difficulty": 2
+    },
+    {
+      "word": "exercise",
+      "meaning": "运动，锻炼",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 3",
+      "difficulty": 3
+    },
+    {
+      "word": "young",
+      "meaning": "年轻的",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 3",
+      "difficulty": 2
+    },
+    {
+      "word": "grain",
+      "meaning": "谷物",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 3",
+      "difficulty": 2
+    },
+    {
+      "word": "next",
+      "meaning": "下一个的",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "chore",
+      "meaning": "家务活",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "make the bed",
+      "meaning": "叠被子",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 4
+    },
+    {
+      "word": "dish",
+      "meaning": "碟；盘；餐具",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "do the washing",
+      "meaning": "洗衣服",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 4
+    },
+    {
+      "word": "helper",
+      "meaning": "帮手",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 3
+    },
+    {
+      "word": "rest",
+      "meaning": "休息",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "first",
+      "meaning": "首先",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "do the dishes",
+      "meaning": "（=wash dishes）\n清洗餐具",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 4
+    },
+    {
+      "word": "next",
+      "meaning": "随后",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "at last",
+      "meaning": "最后",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 3
+    },
+    {
+      "word": "enjoy",
+      "meaning": "享受……乐趣；喜爱",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "menu",
+      "meaning": "菜单",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "fried rice",
+      "meaning": "炒饭",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 4
+    },
+    {
+      "word": "think",
+      "meaning": "思考",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "cola",
+      "meaning": "可乐",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "glass",
+      "meaning": "一（玻璃）杯（的量）",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "juice",
+      "meaning": "果汁",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "order",
+      "meaning": "点菜",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "tomato",
+      "meaning": "西红柿",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 3
+    },
+    {
+      "word": "anything",
+      "meaning": "任何事物",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 3
+    },
+    {
+      "word": "else",
+      "meaning": "另外；其他",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "cup",
+      "meaning": "一杯（的量）",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 1
+    },
+    {
+      "word": "save",
+      "meaning": "节约",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "clear",
+      "meaning": "清除干净",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "plate",
+      "meaning": "盘子",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "leftover",
+      "meaning": "吃剩的食物",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 3
+    },
+    {
+      "word": "box",
+      "meaning": "盒子",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 1
+    },
+    {
+      "word": "back",
+      "meaning": "回原处",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "fridge",
+      "meaning": "冰箱",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 3
+    },
+    {
+      "word": "hurt",
+      "meaning": "感到疼痛的；受伤的",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "fall",
+      "meaning": "摔倒",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "wet",
+      "meaning": "湿的；潮湿的",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 1
+    },
+    {
+      "word": "stand up",
+      "meaning": "站起，站立，起立",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 3
+    },
+    {
+      "word": "move",
+      "meaning": "移动",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "ask",
+      "meaning": "要求；请求",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 1
+    },
+    {
+      "word": "leave",
+      "meaning": "（病）假；假期",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "careful",
+      "meaning": "小心的",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 3
+    },
+    {
+      "word": "worry",
+      "meaning": "担心",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "delicious",
+      "meaning": "美味的；可口的",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "world",
+      "meaning": "世界",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "dim sum",
+      "meaning": "点心（中国食品）",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "taste",
+      "meaning": "尝，品（味道）",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "tea",
+      "meaning": "茶",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 4",
+      "difficulty": 1
+    },
+    {
+      "word": "hot pot",
+      "meaning": "火锅",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "fish and chips",
+      "meaning": "炸鱼薯条",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "hot dog",
+      "meaning": "热狗",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "fast food",
+      "meaning": "快餐",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "America",
+      "meaning": "美洲；美国",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "would",
+      "meaning": "打算，想要",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "smell",
+      "meaning": "闻到",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "Dongpo pork",
+      "meaning": "东坡肉",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "dish",
+      "meaning": "菜肴",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "the West",
+      "meaning": "西方（与东方国家相对照的欧洲和北美）",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "pizza",
+      "meaning": "比萨饼",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "salad",
+      "meaning": "沙拉",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "flu",
+      "meaning": "流行性感冒",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 1
+    },
+    {
+      "word": "sore",
+      "meaning": "疼痛的，酸痛的",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "throat",
+      "meaning": "咽喉，喉咙",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "fever",
+      "meaning": "发烧",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "catch",
+      "meaning": "患（病）",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "cold",
+      "meaning": "感冒",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "cough",
+      "meaning": "咳嗽",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "sleep",
+      "meaning": "睡觉",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "feel",
+      "meaning": "感觉到，觉得",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "headache",
+      "meaning": "头疼",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Lesson 1",
+      "difficulty": 3
+    },
+    {
+      "word": "matter",
+      "meaning": "问题",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Lesson 1",
+      "difficulty": 3
+    },
+    {
+      "word": "temperature",
+      "meaning": "体温",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Lesson 1",
+      "difficulty": 4
+    },
+    {
+      "word": "night",
+      "meaning": "夜晚",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Lesson 1",
+      "difficulty": 2
+    },
+    {
+      "word": "medicine",
+      "meaning": "药",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Lesson 1",
+      "difficulty": 3
+    },
+    {
+      "word": "soup",
+      "meaning": "汤",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Lesson 1",
+      "difficulty": 2
+    },
+    {
+      "word": "record",
+      "meaning": "记录",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Lesson 1",
+      "difficulty": 3
+    },
+    {
+      "word": "word",
+      "meaning": "话，言语",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Lesson 1",
+      "difficulty": 2
+    },
+    {
+      "word": "dress",
+      "meaning": "穿衣服",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Lesson 1",
+      "difficulty": 2
+    }
+  ]
+}

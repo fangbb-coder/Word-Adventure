@@ -1,0 +1,1404 @@
+{
+  "textbook": {
+    "id": "1206a3aa-1969-9e64-b354-e6eae4325ed4",
+    "grade": "三年级",
+    "volume": "上册",
+    "version": "译林版",
+    "publisher": "译林出版社",
+    "year": "2024年度",
+    "platform": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=1206a3aa-1969-9e64-b354-e6eae4325ed4"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "name": "Unit 1",
+      "count": 14
+    },
+    {
+      "unit": 2,
+      "name": "Unit 2",
+      "count": 11
+    },
+    {
+      "unit": 3,
+      "name": "Unit 3",
+      "count": 16
+    },
+    {
+      "unit": 4,
+      "name": "Unit 4",
+      "count": 9
+    },
+    {
+      "unit": 5,
+      "name": "Unit 5",
+      "count": 18
+    },
+    {
+      "unit": 6,
+      "name": "Unit 6",
+      "count": 13
+    },
+    {
+      "unit": 7,
+      "name": "Unit 7",
+      "count": 31
+    },
+    {
+      "unit": 8,
+      "name": "Unit 8",
+      "count": 17
+    },
+    {
+      "unit": 9,
+      "name": "字母表 II",
+      "count": 39
+    }
+  ],
+  "words": [
+    {
+      "word": "hello",
+      "meaning": "哈啰，你好",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "hi",
+      "meaning": "喂，嗨",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 1
+    },
+    {
+      "word": "Good morning.",
+      "meaning": "早上好。",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "I",
+      "meaning": "我",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 1
+    },
+    {
+      "word": "am",
+      "meaning": "是",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 1
+    },
+    {
+      "word": "ah",
+      "meaning": "啊",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 1
+    },
+    {
+      "word": "a",
+      "meaning": "一（个）",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 1
+    },
+    {
+      "word": "cat",
+      "meaning": "猫",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 1
+    },
+    {
+      "word": "Miss",
+      "meaning": "小姐，女士",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "Good afternoon.",
+      "meaning": "下午好。",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "class",
+      "meaning": "同学们",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "goodbye",
+      "meaning": "再见，再会",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "bye",
+      "meaning": "再见，再会",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 1
+    },
+    {
+      "word": "class",
+      "meaning": "班级",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "what",
+      "meaning": "什么",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "is",
+      "meaning": "是",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 1
+    },
+    {
+      "word": "your",
+      "meaning": "你的，你们的",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "name",
+      "meaning": "名字",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "my",
+      "meaning": "我的",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 1
+    },
+    {
+      "word": "Nice to meet you!",
+      "meaning": "很高兴认识你!",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "too",
+      "meaning": "也",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 1
+    },
+    {
+      "word": "boy",
+      "meaning": "男孩",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 1
+    },
+    {
+      "word": "and",
+      "meaning": "和，与",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 1
+    },
+    {
+      "word": "girl",
+      "meaning": "女孩",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "Mr (AmE Mr.)",
+      "meaning": "先生",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "are",
+      "meaning": "是",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 1
+    },
+    {
+      "word": "you",
+      "meaning": "你，你们",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 1
+    },
+    {
+      "word": "no",
+      "meaning": "不，不是",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 1
+    },
+    {
+      "word": "not",
+      "meaning": "不，没有",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 1
+    },
+    {
+      "word": "yes",
+      "meaning": "是，对",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 1
+    },
+    {
+      "word": "ha",
+      "meaning": "（笑声）哈",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 1
+    },
+    {
+      "word": "Here I am!",
+      "meaning": "我在这里！",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "but",
+      "meaning": "但是",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 1
+    },
+    {
+      "word": "oh",
+      "meaning": "啊，哦",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 1
+    },
+    {
+      "word": "sorry",
+      "meaning": "对不起",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "twin",
+      "meaning": "双胞胎之一",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "we",
+      "meaning": "我们",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 1
+    },
+    {
+      "word": "excuse me",
+      "meaning": "对不起",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "in",
+      "meaning": "在……内，在……中",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 1
+    },
+    {
+      "word": "with",
+      "meaning": "和，同",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "right",
+      "meaning": "正确的",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "this",
+      "meaning": "这，这个",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "friend",
+      "meaning": "朋友",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "she",
+      "meaning": "她",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 1
+    },
+    {
+      "word": "he",
+      "meaning": "他",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 1
+    },
+    {
+      "word": "it",
+      "meaning": "它",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 1
+    },
+    {
+      "word": "good",
+      "meaning": "好的",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "Thank you.",
+      "meaning": "谢谢你。",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "have",
+      "meaning": "有，持有",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "many",
+      "meaning": "许多",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "mother",
+      "meaning": "母亲，妈妈",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "father",
+      "meaning": "父亲，爸爸",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "dad",
+      "meaning": "爸爸",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 1
+    },
+    {
+      "word": "mum (AmE mom)",
+      "meaning": "妈妈",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "brother",
+      "meaning": "哥哥，弟弟",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "baby",
+      "meaning": "婴儿",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "sister",
+      "meaning": "姐姐，妹妹",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "Good evening.",
+      "meaning": "晚上好。",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "quick",
+      "meaning": "快，快点",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "look",
+      "meaning": "看，瞧",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "the",
+      "meaning": "这个，这些，那个，那些",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 1
+    },
+    {
+      "word": "pond",
+      "meaning": "池塘，水池",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "who",
+      "meaning": "谁，什么人",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 1
+    },
+    {
+      "word": "great",
+      "meaning": "极好的，好棒的",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "come",
+      "meaning": "来",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "meet",
+      "meaning": "相识，结识，被引见介绍（给某人）",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "family",
+      "meaning": "家，家庭",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "say",
+      "meaning": "说",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 1
+    },
+    {
+      "word": "grandfather (grandpa)",
+      "meaning": "祖父，外祖父",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "uncle",
+      "meaning": "舅父，叔父，伯父，姑父，姨父",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 2
+    },
+    {
+      "word": "aunt",
+      "meaning": "姑母，姨母，伯母，婶母，舅母",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 2
+    },
+    {
+      "word": "grandmother (grandma)",
+      "meaning": "祖母，外祖母",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "cousin",
+      "meaning": "堂兄（弟），堂姐（妹），表兄（弟），表姐（妹）",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 3
+    },
+    {
+      "word": "cool",
+      "meaning": "妙极的，酷的",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 2
+    },
+    {
+      "word": "me",
+      "meaning": "我",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 1
+    },
+    {
+      "word": "wow",
+      "meaning": "哇，呀",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 1
+    },
+    {
+      "word": "big",
+      "meaning": "大的",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 1
+    },
+    {
+      "word": "it",
+      "meaning": "指婴儿，尤指性别不详者",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 1
+    },
+    {
+      "word": "happy",
+      "meaning": "幸福的",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 2
+    },
+    {
+      "word": "love",
+      "meaning": "爱，热爱",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 2
+    },
+    {
+      "word": "love",
+      "meaning": "喜好，喜爱",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 2
+    },
+    {
+      "word": "Happy Birthday!",
+      "meaning": "生日快乐！",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "one",
+      "meaning": "一",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 1
+    },
+    {
+      "word": "two",
+      "meaning": "二",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 1
+    },
+    {
+      "word": "three",
+      "meaning": "三",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 2
+    },
+    {
+      "word": "four",
+      "meaning": "四",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 2
+    },
+    {
+      "word": "five",
+      "meaning": "五",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 2
+    },
+    {
+      "word": "six",
+      "meaning": "六",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 1
+    },
+    {
+      "word": "seven",
+      "meaning": "七",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 2
+    },
+    {
+      "word": "eight",
+      "meaning": "八",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 2
+    },
+    {
+      "word": "nine",
+      "meaning": "九",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 2
+    },
+    {
+      "word": "ten",
+      "meaning": "十",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 1
+    },
+    {
+      "word": "now",
+      "meaning": "现在，此刻",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 1
+    },
+    {
+      "word": "want",
+      "meaning": "要，想要",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 2
+    },
+    {
+      "word": "car",
+      "meaning": "小汽车，轿车",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 1
+    },
+    {
+      "word": "book",
+      "meaning": "书",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 2
+    },
+    {
+      "word": "ball",
+      "meaning": "球",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 2
+    },
+    {
+      "word": "cake",
+      "meaning": "蛋糕，糕饼",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 2
+    },
+    {
+      "word": "How lovely!",
+      "meaning": "真可爱！",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "Can I help you?",
+      "meaning": "要帮忙吗？",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "Yes, please.",
+      "meaning": "好的，谢谢。",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "some",
+      "meaning": "一些",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 2
+    },
+    {
+      "word": "toy",
+      "meaning": "玩具",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 1
+    },
+    {
+      "word": "for",
+      "meaning": "给，对，供",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 1
+    },
+    {
+      "word": "OK",
+      "meaning": "对，好，行",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 1
+    },
+    {
+      "word": "How old are you?",
+      "meaning": "你多大了？",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "please",
+      "meaning": "请",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 3
+    },
+    {
+      "word": "here",
+      "meaning": "到这里，在这里",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 2
+    },
+    {
+      "word": "Here you are.",
+      "meaning": "给你。",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "You're welcome.",
+      "meaning": "别客气。不用谢。",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "thanks",
+      "meaning": "谢谢",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 3
+    },
+    {
+      "word": "for",
+      "meaning": "为了",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 1
+    },
+    {
+      "word": "can",
+      "meaning": "能，会",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 1
+    },
+    {
+      "word": "do",
+      "meaning": "做，干，办（某事）",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 1
+    },
+    {
+      "word": "clean",
+      "meaning": "使……干净，打扫",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 2
+    },
+    {
+      "word": "table",
+      "meaning": "桌子",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 2
+    },
+    {
+      "word": "draw",
+      "meaning": "画，描画",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 2
+    },
+    {
+      "word": "sing",
+      "meaning": "唱（歌），演唱",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 2
+    },
+    {
+      "word": "take pictures",
+      "meaning": "拍照",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 4
+    },
+    {
+      "word": "dance",
+      "meaning": "跳舞",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 2
+    },
+    {
+      "word": "Are you OK?",
+      "meaning": "你没事吧？",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 3
+    },
+    {
+      "word": "dizzy",
+      "meaning": "头晕目眩的，眩晕的",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 2
+    },
+    {
+      "word": "picture",
+      "meaning": "图画，绘画；照片",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 3
+    },
+    {
+      "word": "er",
+      "meaning": "哦，嗯",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 1
+    },
+    {
+      "word": "fox",
+      "meaning": "狐狸",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 1
+    },
+    {
+      "word": "get together",
+      "meaning": "聚集，相聚",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 4
+    },
+    {
+      "word": "on",
+      "meaning": "在（某一天）",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 1
+    },
+    {
+      "word": "child (pl. children)",
+      "meaning": "儿童，小孩",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 4
+    },
+    {
+      "word": "thing",
+      "meaning": "事情",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 2
+    },
+    {
+      "word": "a",
+      "meaning": "一（个）",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 1
+    },
+    {
+      "word": "ah",
+      "meaning": "啊",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 1
+    },
+    {
+      "word": "am",
+      "meaning": "是",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 1
+    },
+    {
+      "word": "and",
+      "meaning": "和，与",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 1
+    },
+    {
+      "word": "are",
+      "meaning": "是",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 1
+    },
+    {
+      "word": "Are you OK?",
+      "meaning": "你没事吧？",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 3
+    },
+    {
+      "word": "aunt",
+      "meaning": "姑妈，姨母，伯母，婶母，舅母",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 2
+    },
+    {
+      "word": "baby",
+      "meaning": "婴儿",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 2
+    },
+    {
+      "word": "ball",
+      "meaning": "球",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 2
+    },
+    {
+      "word": "big",
+      "meaning": "大的",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 1
+    },
+    {
+      "word": "book",
+      "meaning": "书",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 2
+    },
+    {
+      "word": "boy",
+      "meaning": "男孩",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 1
+    },
+    {
+      "word": "brother",
+      "meaning": "哥哥，弟弟",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 3
+    },
+    {
+      "word": "but",
+      "meaning": "但是",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 1
+    },
+    {
+      "word": "bye",
+      "meaning": "再见，再会",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 1
+    },
+    {
+      "word": "cake",
+      "meaning": "蛋糕，糕饼",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 2
+    },
+    {
+      "word": "can",
+      "meaning": "能，会",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 1
+    },
+    {
+      "word": "Can I help you?",
+      "meaning": "要帮忙吗？",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 4
+    },
+    {
+      "word": "car",
+      "meaning": "小汽车，轿车",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 1
+    },
+    {
+      "word": "cat",
+      "meaning": "猫",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 1
+    },
+    {
+      "word": "child (pl. children)",
+      "meaning": "儿童，小孩",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 4
+    },
+    {
+      "word": "class",
+      "meaning": "同学们",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 2
+    },
+    {
+      "word": "class",
+      "meaning": "班级",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 2
+    },
+    {
+      "word": "clean",
+      "meaning": "使……干净，打扫",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 2
+    },
+    {
+      "word": "come",
+      "meaning": "来",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 2
+    },
+    {
+      "word": "cool",
+      "meaning": "妙极的，酷的",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 2
+    },
+    {
+      "word": "cousin",
+      "meaning": "堂兄（弟），堂姐（妹），表兄（弟），表姐（妹）",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 3
+    },
+    {
+      "word": "dad",
+      "meaning": "爸爸",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 1
+    },
+    {
+      "word": "dance",
+      "meaning": "跳舞",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 2
+    },
+    {
+      "word": "dizzy",
+      "meaning": "头晕目眩的，眩晕的",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 2
+    },
+    {
+      "word": "do",
+      "meaning": "做，干，办（某事）",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 1
+    },
+    {
+      "word": "draw",
+      "meaning": "画，描画",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 2
+    },
+    {
+      "word": "eight",
+      "meaning": "八",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 2
+    },
+    {
+      "word": "er",
+      "meaning": "哦，嗯",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 1
+    },
+    {
+      "word": "excuse me",
+      "meaning": "对不起",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 3
+    },
+    {
+      "word": "family",
+      "meaning": "家，家庭",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 3
+    },
+    {
+      "word": "father",
+      "meaning": "父亲，爸爸",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 3
+    },
+    {
+      "word": "five",
+      "meaning": "五",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 2
+    },
+    {
+      "word": "for",
+      "meaning": "给，对，供",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "字母表 II",
+      "difficulty": 1
+    }
+  ]
+}

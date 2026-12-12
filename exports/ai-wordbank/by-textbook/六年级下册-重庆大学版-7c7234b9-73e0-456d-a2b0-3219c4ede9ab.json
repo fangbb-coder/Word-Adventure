@@ -1,0 +1,464 @@
+{
+  "textbook": {
+    "id": "7c7234b9-73e0-456d-a2b0-3219c4ede9ab",
+    "grade": "六年级",
+    "volume": "下册",
+    "version": "重庆大学版",
+    "publisher": "重庆大学出版社",
+    "year": "",
+    "platform": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=7c7234b9-73e0-456d-a2b0-3219c4ede9ab"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "name": "UNIT 1",
+      "count": 12
+    },
+    {
+      "unit": 2,
+      "name": "UNIT 2",
+      "count": 9
+    },
+    {
+      "unit": 3,
+      "name": "UNIT 3",
+      "count": 12
+    },
+    {
+      "unit": 4,
+      "name": "UNIT 4",
+      "count": 10
+    },
+    {
+      "unit": 5,
+      "name": "UNIT 5",
+      "count": 10
+    }
+  ],
+  "words": [
+    {
+      "word": "visited the Great Wall",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "UNIT 1",
+      "difficulty": 4
+    },
+    {
+      "word": "went to the zoo",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "UNIT 1",
+      "difficulty": 4
+    },
+    {
+      "word": "did homework",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "UNIT 1",
+      "difficulty": 4
+    },
+    {
+      "word": "played football",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "UNIT 1",
+      "difficulty": 4
+    },
+    {
+      "word": "had a party",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "UNIT 1",
+      "difficulty": 4
+    },
+    {
+      "word": "sang and danced",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "UNIT 1",
+      "difficulty": 4
+    },
+    {
+      "word": "ate and drank",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "UNIT 1",
+      "difficulty": 4
+    },
+    {
+      "word": "read books",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "UNIT 1",
+      "difficulty": 4
+    },
+    {
+      "word": "wrote emails",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "UNIT 1",
+      "difficulty": 4
+    },
+    {
+      "word": "had a fever",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "UNIT 1",
+      "difficulty": 4
+    },
+    {
+      "word": "had a cough",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "UNIT 1",
+      "difficulty": 4
+    },
+    {
+      "word": "cleaned the room",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "UNIT 1",
+      "difficulty": 4
+    },
+    {
+      "word": "had a headache",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "UNIT 2",
+      "difficulty": 4
+    },
+    {
+      "word": "had a cold",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "UNIT 2",
+      "difficulty": 3
+    },
+    {
+      "word": "took care of his mum",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "UNIT 2",
+      "difficulty": 4
+    },
+    {
+      "word": "made the bed",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "UNIT 2",
+      "difficulty": 4
+    },
+    {
+      "word": "cooked a meal",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "UNIT 2",
+      "difficulty": 4
+    },
+    {
+      "word": "pick fruits",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "UNIT 2",
+      "difficulty": 4
+    },
+    {
+      "word": "step on the grass",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "UNIT 2",
+      "difficulty": 4
+    },
+    {
+      "word": "litter",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "UNIT 2",
+      "difficulty": 3
+    },
+    {
+      "word": "smoke",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "UNIT 2",
+      "difficulty": 2
+    },
+    {
+      "word": "hurt animals",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "UNIT 3",
+      "difficulty": 4
+    },
+    {
+      "word": "climb trees",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "UNIT 3",
+      "difficulty": 4
+    },
+    {
+      "word": "run a red light",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "UNIT 3",
+      "difficulty": 4
+    },
+    {
+      "word": "light a fire",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "UNIT 3",
+      "difficulty": 4
+    },
+    {
+      "word": "feed",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "UNIT 3",
+      "difficulty": 2
+    },
+    {
+      "word": "fight",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "UNIT 3",
+      "difficulty": 2
+    },
+    {
+      "word": "shout",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "UNIT 3",
+      "difficulty": 2
+    },
+    {
+      "word": "park",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "UNIT 3",
+      "difficulty": 2
+    },
+    {
+      "word": "rain",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "UNIT 3",
+      "difficulty": 2
+    },
+    {
+      "word": "snow",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "UNIT 3",
+      "difficulty": 2
+    },
+    {
+      "word": "lake",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "UNIT 3",
+      "difficulty": 2
+    },
+    {
+      "word": "star",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "UNIT 3",
+      "difficulty": 2
+    },
+    {
+      "word": "cloud",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "UNIT 4",
+      "difficulty": 2
+    },
+    {
+      "word": "wind",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "UNIT 4",
+      "difficulty": 2
+    },
+    {
+      "word": "sun",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "UNIT 4",
+      "difficulty": 1
+    },
+    {
+      "word": "earth",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "UNIT 4",
+      "difficulty": 2
+    },
+    {
+      "word": "mountain",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "UNIT 4",
+      "difficulty": 3
+    },
+    {
+      "word": "moon",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "UNIT 4",
+      "difficulty": 2
+    },
+    {
+      "word": "tennis player",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "UNIT 4",
+      "difficulty": 4
+    },
+    {
+      "word": "farmer",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "UNIT 4",
+      "difficulty": 3
+    },
+    {
+      "word": "helpful",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "UNIT 4",
+      "difficulty": 3
+    },
+    {
+      "word": "brave",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "UNIT 4",
+      "difficulty": 2
+    },
+    {
+      "word": "artist",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "UNIT 5",
+      "difficulty": 3
+    },
+    {
+      "word": "writer",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "UNIT 5",
+      "difficulty": 3
+    },
+    {
+      "word": "driver",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "UNIT 5",
+      "difficulty": 3
+    },
+    {
+      "word": "policeman",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "UNIT 5",
+      "difficulty": 4
+    },
+    {
+      "word": "worker",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "UNIT 5",
+      "difficulty": 3
+    },
+    {
+      "word": "scientist",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "UNIT 5",
+      "difficulty": 4
+    },
+    {
+      "word": "angry",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "UNIT 5",
+      "difficulty": 2
+    },
+    {
+      "word": "busy",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "UNIT 5",
+      "difficulty": 2
+    },
+    {
+      "word": "honest",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "UNIT 5",
+      "difficulty": 3
+    },
+    {
+      "word": "free",
+      "meaning": "",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "UNIT 5",
+      "difficulty": 2
+    }
+  ]
+}

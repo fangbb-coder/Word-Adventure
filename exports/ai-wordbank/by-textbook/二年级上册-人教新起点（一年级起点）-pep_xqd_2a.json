@@ -1,0 +1,477 @@
+{
+  "textbook": {
+    "id": "pep_xqd_2a",
+    "grade": "二年级",
+    "volume": "上册",
+    "version": "人教新起点（一年级起点）",
+    "publisher": "人民教育出版社",
+    "year": "2013 年审定",
+    "platform": "https://keben.szxuexiao.com/html/8644.html"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "name": "Unit 1",
+      "count": 9
+    },
+    {
+      "unit": 2,
+      "name": "Unit 2",
+      "count": 11
+    },
+    {
+      "unit": 3,
+      "name": "Unit 3",
+      "count": 8
+    },
+    {
+      "unit": 4,
+      "name": "Unit 4",
+      "count": 8
+    },
+    {
+      "unit": 5,
+      "name": "Unit 5",
+      "count": 6
+    },
+    {
+      "unit": 6,
+      "name": "Unit 6",
+      "count": 12
+    }
+  ],
+  "words": [
+    {
+      "word": "father",
+      "meaning": "父亲；爸爸",
+      "phonetic": "/ˈfɑːðə(r)/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "mother",
+      "meaning": "母亲；妈妈",
+      "phonetic": "/ˈmʌðə(r)/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "brother",
+      "meaning": "兄；弟",
+      "phonetic": "/ˈbrʌðə(r)/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "sister",
+      "meaning": "姐；妹",
+      "phonetic": "/ˈsɪstə(r)/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "grandmother",
+      "meaning": "（外）祖母",
+      "phonetic": "/ˈɡrænmʌðə(r)/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "grandfather",
+      "meaning": "（外）祖父",
+      "phonetic": "/ˈɡrænfɑːðə(r)/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "who",
+      "meaning": "谁",
+      "phonetic": "/huː/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 1
+    },
+    {
+      "word": "he",
+      "meaning": "他",
+      "phonetic": "/hiː/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 1
+    },
+    {
+      "word": "she",
+      "meaning": "她",
+      "phonetic": "/ʃiː/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 1
+    },
+    {
+      "word": "classmate",
+      "meaning": "同班同学",
+      "phonetic": "/ˈklɑːsmeɪt/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "friend",
+      "meaning": "朋友",
+      "phonetic": "/frend/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "woman",
+      "meaning": "女人",
+      "phonetic": "/ˈwʊmən/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "girl",
+      "meaning": "女孩",
+      "phonetic": "/ɡɜːl/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "man",
+      "meaning": "男人",
+      "phonetic": "/mæn/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 1
+    },
+    {
+      "word": "boy",
+      "meaning": "男孩",
+      "phonetic": "/bɔɪ/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 1
+    },
+    {
+      "word": "look",
+      "meaning": "看；瞧",
+      "phonetic": "/lʊk/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "his",
+      "meaning": "他的",
+      "phonetic": "/hɪz/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 1
+    },
+    {
+      "word": "name",
+      "meaning": "名字",
+      "phonetic": "/neɪm/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "her",
+      "meaning": "她的",
+      "phonetic": "/hə(r)/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 1
+    },
+    {
+      "word": "or",
+      "meaning": "还是",
+      "phonetic": "/ɔː(r)/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 1
+    },
+    {
+      "word": "big",
+      "meaning": "大的",
+      "phonetic": "/bɪɡ/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 1
+    },
+    {
+      "word": "tall",
+      "meaning": "高的",
+      "phonetic": "/tɔːl/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "pretty",
+      "meaning": "漂亮的，可爱的",
+      "phonetic": "/ˈprɪti/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "thin",
+      "meaning": "瘦的",
+      "phonetic": "/θɪn/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "short",
+      "meaning": "矮的",
+      "phonetic": "/ʃɔːt/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "handsome",
+      "meaning": "漂亮的，英俊的",
+      "phonetic": "/ˈhænsəm/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "new",
+      "meaning": "新的",
+      "phonetic": "/njuː/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 1
+    },
+    {
+      "word": "does",
+      "meaning": "（助动词）",
+      "phonetic": "/dʌz/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "bookshop",
+      "meaning": "书店",
+      "phonetic": "/ˈbʊkʃɒp/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "zoo",
+      "meaning": "动物园",
+      "phonetic": "/zuː/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 1
+    },
+    {
+      "word": "school",
+      "meaning": "学校",
+      "phonetic": "/skuːl/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "supermarket",
+      "meaning": "超市",
+      "phonetic": "/ˈsjuːpəmɑːkɪt/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "park",
+      "meaning": "公园",
+      "phonetic": "/pɑːk/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "hospital",
+      "meaning": "医院",
+      "phonetic": "/ˈhɒspɪtl/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "go",
+      "meaning": "去",
+      "phonetic": "/ɡəʊ/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 1
+    },
+    {
+      "word": "to",
+      "meaning": "向，朝",
+      "phonetic": "/tu , tə/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 1
+    },
+    {
+      "word": "grass",
+      "meaning": "草",
+      "phonetic": "/ɡrɑːs/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "tree",
+      "meaning": "树",
+      "phonetic": "/triː/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "flower",
+      "meaning": "花；花朵",
+      "phonetic": "/ˈflaʊə(r)/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "boat",
+      "meaning": "小船",
+      "phonetic": "/bəʊt/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "lake",
+      "meaning": "湖",
+      "phonetic": "/leɪk/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "hill",
+      "meaning": "小山",
+      "phonetic": "/hɪl/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "Christmas",
+      "meaning": "圣诞节",
+      "phonetic": "/ˈkrɪsməs/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "Father Christmas",
+      "meaning": "圣诞老人",
+      "phonetic": "/ˈfɑːðə(r) ˈkrɪsməs/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "Christmas tree",
+      "meaning": "圣诞树",
+      "phonetic": "/ˈkrɪsməs triː/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "card",
+      "meaning": "贺卡；明信片",
+      "phonetic": "/kɑːd/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 2
+    },
+    {
+      "word": "present",
+      "meaning": "礼物",
+      "phonetic": "/ˈpreznt/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 3
+    },
+    {
+      "word": "New Year",
+      "meaning": "新年",
+      "phonetic": "/njuː jɪə(r)/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 3
+    },
+    {
+      "word": "merry",
+      "meaning": "高兴的；愉快的",
+      "phonetic": "/ˈmeri/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 2
+    },
+    {
+      "word": "too",
+      "meaning": "也；又",
+      "phonetic": "/tuː/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 1
+    },
+    {
+      "word": "here",
+      "meaning": "这儿",
+      "phonetic": "/hɪə(r)/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 2
+    },
+    {
+      "word": "for",
+      "meaning": "（表示接受某事物或从某事物中获益的人）",
+      "phonetic": "/fɔː(r) , fə(r)/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 1
+    },
+    {
+      "word": "thank",
+      "meaning": "谢谢",
+      "phonetic": "/θæŋk/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 2
+    },
+    {
+      "word": "happy",
+      "meaning": "快乐的；幸福的",
+      "phonetic": "/ˈhæpi/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 2
+    }
+  ]
+}

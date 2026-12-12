@@ -1,0 +1,1425 @@
+{
+  "textbook": {
+    "id": "a70bcbcd-12f9-3dd5-8616-9c387bb53f9e",
+    "grade": "三年级",
+    "volume": "下册",
+    "version": "川教版",
+    "publisher": "四川教育出版社",
+    "year": "2025年度",
+    "platform": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=a70bcbcd-12f9-3dd5-8616-9c387bb53f9e"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "name": "Unit 1",
+      "count": 31
+    },
+    {
+      "unit": 2,
+      "name": "Unit 2",
+      "count": 10
+    },
+    {
+      "unit": 3,
+      "name": "Unit 3",
+      "count": 23
+    },
+    {
+      "unit": 4,
+      "name": "Challenge Yourself A What Do You See?",
+      "count": 3
+    },
+    {
+      "unit": 5,
+      "name": "Unit 4",
+      "count": 20
+    },
+    {
+      "unit": 6,
+      "name": "Unit 5",
+      "count": 16
+    },
+    {
+      "unit": 7,
+      "name": "Unit 6",
+      "count": 1
+    },
+    {
+      "unit": 8,
+      "name": "Challenge Yourself B    I Can Swim Now",
+      "count": 25
+    },
+    {
+      "unit": 9,
+      "name": "Unit 8 Is It the Library?",
+      "count": 25
+    },
+    {
+      "unit": 10,
+      "name": "Challenge Yourself C Is My School Great?",
+      "count": 16
+    }
+  ],
+  "words": [
+    {
+      "word": "cow",
+      "meaning": "奶牛",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 1
+    },
+    {
+      "word": "pig",
+      "meaning": "猪",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 1
+    },
+    {
+      "word": "duck",
+      "meaning": "鸭子",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "chicken",
+      "meaning": "小鸡",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "rabbit",
+      "meaning": "兔子",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "bee",
+      "meaning": "蜜蜂",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 1
+    },
+    {
+      "word": "ant",
+      "meaning": "蚂蚁",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 1
+    },
+    {
+      "word": "black and white",
+      "meaning": "黑白花色的",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "What’s this/that in English?",
+      "meaning": "这/那个用英语怎么说？",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "It’s a/an ...",
+      "meaning": "它是……",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "You’re right.",
+      "meaning": "你是对的。",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "What colour is it?",
+      "meaning": "那是什么颜色？",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "It’s ...",
+      "meaning": "这是……",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 1
+    },
+    {
+      "word": "What are these/those in English?",
+      "meaning": "这些/那些用英语怎么说？",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "They’re ...",
+      "meaning": "他们是……",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "farmer",
+      "meaning": "农夫",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "farm",
+      "meaning": "农场",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "animal",
+      "meaning": "动物",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "sheep",
+      "meaning": "绵羊",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "horse",
+      "meaning": "马",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "bird",
+      "meaning": "鸟",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "mouse",
+      "meaning": "老鼠",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "*had",
+      "meaning": "有（have的过去式）",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 1
+    },
+    {
+      "word": "here",
+      "meaning": "这儿",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "there",
+      "meaning": "那儿",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "*everywhere",
+      "meaning": "到处",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "many animals",
+      "meaning": "许多动物",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "many mice",
+      "meaning": "许多老鼠",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "live on the farm",
+      "meaning": "住在农场",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "a song about ...",
+      "meaning": "一首关于……的歌",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "find out",
+      "meaning": "找出",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "fat",
+      "meaning": "肥的",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 1
+    },
+    {
+      "word": "thin",
+      "meaning": "瘦的",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "cute",
+      "meaning": "可爱的",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "fish",
+      "meaning": "鱼",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "big",
+      "meaning": "大的",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 1
+    },
+    {
+      "word": "small",
+      "meaning": "小的",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "clever",
+      "meaning": "聪明的",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "too",
+      "meaning": "太",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 1
+    },
+    {
+      "word": "so",
+      "meaning": "这么",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 1
+    },
+    {
+      "word": "pet shop",
+      "meaning": "宠物店",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "*noisy",
+      "meaning": "嘈杂的",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "*fish tank",
+      "meaning": "鱼缸",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "*the Animal Care Center",
+      "meaning": "动物照顾中心",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "I like ...",
+      "meaning": "我喜欢……",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "Why not?",
+      "meaning": "为什么不？",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "I think ...",
+      "meaning": "我认为……",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "Do you like ...?",
+      "meaning": "你喜欢……吗？",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "Why?",
+      "meaning": "为什么？",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 1
+    },
+    {
+      "word": "Me too.",
+      "meaning": "我也（喜欢）。",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "friend",
+      "meaning": "朋友",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "grandmother",
+      "meaning": "奶奶",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "grandfather",
+      "meaning": "爷爷",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "happy",
+      "meaning": "高兴的",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "cousin",
+      "meaning": "堂/表兄（弟、姐、妹）",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "father",
+      "meaning": "爸爸",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "mother",
+      "meaning": "妈妈",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "lovely",
+      "meaning": "可爱的",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "family photo",
+      "meaning": "家庭合照",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "Come and look at ...",
+      "meaning": "来看看……",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "This is my ...",
+      "meaning": "这是我的……",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "They look ...",
+      "meaning": "他们看起来……",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "Who is this/that?",
+      "meaning": "这/那是谁？",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "She/He is so ...",
+      "meaning": "她/他是那么……",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "fisherman",
+      "meaning": "渔夫",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Challenge Yourself A What Do You See?",
+      "difficulty": 4
+    },
+    {
+      "word": "us",
+      "meaning": "我们",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Challenge Yourself A What Do You See?",
+      "difficulty": 1
+    },
+    {
+      "word": "men",
+      "meaning": "人类；男人（man的复数）",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Challenge Yourself A What Do You See?",
+      "difficulty": 1
+    },
+    {
+      "word": "job",
+      "meaning": "工作",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 1
+    },
+    {
+      "word": "driver",
+      "meaning": "司机",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "policeman",
+      "meaning": "警察（复数 policemen）",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "teacher",
+      "meaning": "老师",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "doctor",
+      "meaning": "医生",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "nurse",
+      "meaning": "护士",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "cook",
+      "meaning": "厨师",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "worker",
+      "meaning": "工人",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "cool",
+      "meaning": "酷的",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "people",
+      "meaning": "人们",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "keep ... safe",
+      "meaning": "保障……安全",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "all jobs",
+      "meaning": "所有的工作",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "help people",
+      "meaning": "帮助人们",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "I’m someone’s ...",
+      "meaning": "我是……的……",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "Welcome!",
+      "meaning": "欢迎！",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "What’s your job?",
+      "meaning": "你的工作是什么？",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "Are you a ...?",
+      "meaning": "你是……吗？",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "You’re great.",
+      "meaning": "你太棒了。",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "You’re right.",
+      "meaning": "你说得对。",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "Thanks.",
+      "meaning": "谢谢。",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "*everyone",
+      "meaning": "每个人",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "*Please guess.",
+      "meaning": "请猜猜。",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "make",
+      "meaning": "做",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "birthday card",
+      "meaning": "生日卡片",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "help",
+      "meaning": "帮助",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "best",
+      "meaning": "最好的",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "love",
+      "meaning": "爱",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "we",
+      "meaning": "我们（主格）",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 1
+    },
+    {
+      "word": "it",
+      "meaning": "它（宾格）",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 1
+    },
+    {
+      "word": "look after",
+      "meaning": "照顾",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "draw pictures",
+      "meaning": "画画",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "make a birthday card",
+      "meaning": "做一张生日卡片",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "make ... together",
+      "meaning": "一起做……",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "take a picture",
+      "meaning": "照相",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "What can we do for ...?",
+      "meaning": "我们能为……做点什么?",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "A birthday card for you.",
+      "meaning": "送您一张生日卡片。",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "say cheese",
+      "meaning": "笑一个",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "swim",
+      "meaning": "游泳",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Challenge Yourself B    I Can Swim Now",
+      "difficulty": 2
+    },
+    {
+      "word": "baby",
+      "meaning": "婴儿",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Challenge Yourself B    I Can Swim Now",
+      "difficulty": 2
+    },
+    {
+      "word": "do",
+      "meaning": "做；干",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Challenge Yourself B    I Can Swim Now",
+      "difficulty": 1
+    },
+    {
+      "word": "Come on!",
+      "meaning": "加油！",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Challenge Yourself B    I Can Swim Now",
+      "difficulty": 3
+    },
+    {
+      "word": "schoolbag",
+      "meaning": "书包",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Challenge Yourself B    I Can Swim Now",
+      "difficulty": 4
+    },
+    {
+      "word": "book",
+      "meaning": "书",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Challenge Yourself B    I Can Swim Now",
+      "difficulty": 2
+    },
+    {
+      "word": "pencil-box",
+      "meaning": "铅笔盒",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Challenge Yourself B    I Can Swim Now",
+      "difficulty": 4
+    },
+    {
+      "word": "ruler",
+      "meaning": "尺子",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Challenge Yourself B    I Can Swim Now",
+      "difficulty": 2
+    },
+    {
+      "word": "eraser",
+      "meaning": "橡皮擦",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Challenge Yourself B    I Can Swim Now",
+      "difficulty": 3
+    },
+    {
+      "word": "pencil",
+      "meaning": "铅笔",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Challenge Yourself B    I Can Swim Now",
+      "difficulty": 3
+    },
+    {
+      "word": "pen",
+      "meaning": "钢笔",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Challenge Yourself B    I Can Swim Now",
+      "difficulty": 1
+    },
+    {
+      "word": "classmate",
+      "meaning": "同班同学",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Challenge Yourself B    I Can Swim Now",
+      "difficulty": 4
+    },
+    {
+      "word": "one day at school",
+      "meaning": "在学校的一天",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Challenge Yourself B    I Can Swim Now",
+      "difficulty": 4
+    },
+    {
+      "word": "another day",
+      "meaning": "另外一天",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Challenge Yourself B    I Can Swim Now",
+      "difficulty": 4
+    },
+    {
+      "word": "I have ...",
+      "meaning": "我有……",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Challenge Yourself B    I Can Swim Now",
+      "difficulty": 2
+    },
+    {
+      "word": "There are ...",
+      "meaning": "这里有……",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Challenge Yourself B    I Can Swim Now",
+      "difficulty": 3
+    },
+    {
+      "word": "May I use your ...?",
+      "meaning": "我可以用你的……?",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Challenge Yourself B    I Can Swim Now",
+      "difficulty": 4
+    },
+    {
+      "word": "Sure.",
+      "meaning": "当然可以。",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Challenge Yourself B    I Can Swim Now",
+      "difficulty": 2
+    },
+    {
+      "word": "That's OK.",
+      "meaning": "不用谢。",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Challenge Yourself B    I Can Swim Now",
+      "difficulty": 3
+    },
+    {
+      "word": "Here you are.",
+      "meaning": "给你。",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Challenge Yourself B    I Can Swim Now",
+      "difficulty": 4
+    },
+    {
+      "word": "Many thanks.",
+      "meaning": "非常感谢。",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Challenge Yourself B    I Can Swim Now",
+      "difficulty": 4
+    },
+    {
+      "word": "You're so kind.",
+      "meaning": "你真是太好了。",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Challenge Yourself B    I Can Swim Now",
+      "difficulty": 4
+    },
+    {
+      "word": "Oh no!",
+      "meaning": "啊，不好!",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Challenge Yourself B    I Can Swim Now",
+      "difficulty": 2
+    },
+    {
+      "word": "Thank you very much.",
+      "meaning": "非常感谢。",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Challenge Yourself B    I Can Swim Now",
+      "difficulty": 4
+    },
+    {
+      "word": "You're welcome.",
+      "meaning": "不客气。",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Challenge Yourself B    I Can Swim Now",
+      "difficulty": 4
+    },
+    {
+      "word": "school",
+      "meaning": "学校",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 8 Is It the Library?",
+      "difficulty": 3
+    },
+    {
+      "word": "beautiful",
+      "meaning": "美丽的",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 8 Is It the Library?",
+      "difficulty": 4
+    },
+    {
+      "word": "playground",
+      "meaning": "操场",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 8 Is It the Library?",
+      "difficulty": 4
+    },
+    {
+      "word": "classroom",
+      "meaning": "教室",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 8 Is It the Library?",
+      "difficulty": 4
+    },
+    {
+      "word": "library",
+      "meaning": "图书馆",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 8 Is It the Library?",
+      "difficulty": 3
+    },
+    {
+      "word": "toilet",
+      "meaning": "厕所",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 8 Is It the Library?",
+      "difficulty": 3
+    },
+    {
+      "word": "teaching building",
+      "meaning": "教学楼",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 8 Is It the Library?",
+      "difficulty": 4
+    },
+    {
+      "word": "great place",
+      "meaning": "很棒的地方",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 8 Is It the Library?",
+      "difficulty": 4
+    },
+    {
+      "word": "There is ... in my school.",
+      "meaning": "在我的学校有……",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 8 Is It the Library?",
+      "difficulty": 4
+    },
+    {
+      "word": "Really?",
+      "meaning": "真的？",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 8 Is It the Library?",
+      "difficulty": 3
+    },
+    {
+      "word": "Let’s take a look.",
+      "meaning": "让我们看看。",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 8 Is It the Library?",
+      "difficulty": 4
+    },
+    {
+      "word": "Be quiet, please.",
+      "meaning": "请安静。",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 8 Is It the Library?",
+      "difficulty": 4
+    },
+    {
+      "word": "Come with me.",
+      "meaning": "跟我来。",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 8 Is It the Library?",
+      "difficulty": 4
+    },
+    {
+      "word": "English",
+      "meaning": "英语",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 8 Is It the Library?",
+      "difficulty": 3
+    },
+    {
+      "word": "PE",
+      "meaning": "体育",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 8 Is It the Library?",
+      "difficulty": 1
+    },
+    {
+      "word": "Chinese",
+      "meaning": "中文",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 8 Is It the Library?",
+      "difficulty": 3
+    },
+    {
+      "word": "maths",
+      "meaning": "数学",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 8 Is It the Library?",
+      "difficulty": 2
+    },
+    {
+      "word": "music",
+      "meaning": "音乐",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 8 Is It the Library?",
+      "difficulty": 2
+    },
+    {
+      "word": "art",
+      "meaning": "美术",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 8 Is It the Library?",
+      "difficulty": 1
+    },
+    {
+      "word": "IT",
+      "meaning": "信息技术",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 8 Is It the Library?",
+      "difficulty": 1
+    },
+    {
+      "word": "helpful",
+      "meaning": "有帮助的",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 8 Is It the Library?",
+      "difficulty": 3
+    },
+    {
+      "word": "speak English very well",
+      "meaning": "英语说得很好",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 8 Is It the Library?",
+      "difficulty": 4
+    },
+    {
+      "word": "be good at ...",
+      "meaning": "擅长……",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 8 Is It the Library?",
+      "difficulty": 3
+    },
+    {
+      "word": "in the same group",
+      "meaning": "在同一组",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 8 Is It the Library?",
+      "difficulty": 4
+    },
+    {
+      "word": "Group 5",
+      "meaning": "第五组",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 8 Is It the Library?",
+      "difficulty": 2
+    },
+    {
+      "word": "grade",
+      "meaning": "年级",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Challenge Yourself C Is My School Great?",
+      "difficulty": 2
+    },
+    {
+      "word": "flower",
+      "meaning": "花",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Challenge Yourself C Is My School Great?",
+      "difficulty": 3
+    },
+    {
+      "word": "Ms",
+      "meaning": "女士",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Challenge Yourself C Is My School Great?",
+      "difficulty": 1
+    },
+    {
+      "word": "kind",
+      "meaning": "亲切友好的",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Challenge Yourself C Is My School Great?",
+      "difficulty": 2
+    },
+    {
+      "word": "story",
+      "meaning": "故事",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Challenge Yourself C Is My School Great?",
+      "difficulty": 2
+    },
+    {
+      "word": "subject",
+      "meaning": "学科",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Challenge Yourself C Is My School Great?",
+      "difficulty": 3
+    },
+    {
+      "word": "observe",
+      "meaning": "观察",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Challenge Yourself C Is My School Great?",
+      "difficulty": 3
+    },
+    {
+      "word": "step",
+      "meaning": "步骤",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Challenge Yourself C Is My School Great?",
+      "difficulty": 2
+    },
+    {
+      "word": "finding",
+      "meaning": "结果",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Challenge Yourself C Is My School Great?",
+      "difficulty": 3
+    },
+    {
+      "word": "have classes",
+      "meaning": "上课",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Challenge Yourself C Is My School Great?",
+      "difficulty": 4
+    },
+    {
+      "word": "help each other",
+      "meaning": "互相帮助",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Challenge Yourself C Is My School Great?",
+      "difficulty": 4
+    },
+    {
+      "word": "class teacher",
+      "meaning": "班主任",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Challenge Yourself C Is My School Great?",
+      "difficulty": 4
+    },
+    {
+      "word": "science class",
+      "meaning": "科学课",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Challenge Yourself C Is My School Great?",
+      "difficulty": 4
+    },
+    {
+      "word": "body part",
+      "meaning": "身体部位",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Challenge Yourself C Is My School Great?",
+      "difficulty": 3
+    },
+    {
+      "word": "every week",
+      "meaning": "每周",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Challenge Yourself C Is My School Great?",
+      "difficulty": 4
+    },
+    {
+      "word": "line up",
+      "meaning": "排队",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Challenge Yourself C Is My School Great?",
+      "difficulty": 3
+    }
+  ]
+}

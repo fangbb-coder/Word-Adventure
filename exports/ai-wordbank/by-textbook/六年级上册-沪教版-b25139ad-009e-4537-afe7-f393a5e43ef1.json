@@ -1,0 +1,890 @@
+{
+  "textbook": {
+    "id": "b25139ad-009e-4537-afe7-f393a5e43ef1",
+    "grade": "六年级",
+    "volume": "上册",
+    "version": "沪教版",
+    "publisher": "上海教育出版社",
+    "year": "",
+    "platform": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=b25139ad-009e-4537-afe7-f393a5e43ef1"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "name": "Unit 1",
+      "count": 13
+    },
+    {
+      "unit": 2,
+      "name": "Unit 2",
+      "count": 13
+    },
+    {
+      "unit": 3,
+      "name": "Unit 3",
+      "count": 12
+    },
+    {
+      "unit": 4,
+      "name": "Unit 4",
+      "count": 14
+    },
+    {
+      "unit": 5,
+      "name": "Unit 5",
+      "count": 21
+    },
+    {
+      "unit": 6,
+      "name": "Unit 6",
+      "count": 16
+    },
+    {
+      "unit": 7,
+      "name": "Proper nouns",
+      "count": 16
+    }
+  ],
+  "words": [
+    {
+      "word": "meet the neighbours",
+      "meaning": "结识邻居",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "make new friends",
+      "meaning": "交新朋友",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "go ice skating",
+      "meaning": "去滑冰",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "throw snowballs",
+      "meaning": "扔雪球",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "ago",
+      "meaning": "以前",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 1
+    },
+    {
+      "word": "postcard",
+      "meaning": "明信片",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "lonely",
+      "meaning": "孤独的",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "miss",
+      "meaning": "想念",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "PS",
+      "meaning": "附言",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 1
+    },
+    {
+      "word": "homeless",
+      "meaning": "无家可归的",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "ski",
+      "meaning": "滑雪",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 1
+    },
+    {
+      "word": "raise money",
+      "meaning": "募捐钱",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "I'm so excited!",
+      "meaning": "我太激动了！",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "ink painting",
+      "meaning": "水墨画",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "oil painting",
+      "meaning": "油画",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "artist",
+      "meaning": "艺术家",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "paintbrush",
+      "meaning": "画笔",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "powerful",
+      "meaning": "有力量的",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "express",
+      "meaning": "表达",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "painter",
+      "meaning": "画家",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "own",
+      "meaning": "自己的",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 1
+    },
+    {
+      "word": "anyone",
+      "meaning": "任何人",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "share",
+      "meaning": "分享",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "touch one's heart",
+      "meaning": "打动某人的心",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "show one's feelings",
+      "meaning": "表现某人的情感",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "be famous for",
+      "meaning": "因……而闻名",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "protect",
+      "meaning": "保护",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "warm up",
+      "meaning": "热身",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "get hurt",
+      "meaning": "受伤",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "call for help",
+      "meaning": "呼叫救援",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "break",
+      "meaning": "（使）破，裂，碎",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "arm",
+      "meaning": "手臂",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 1
+    },
+    {
+      "word": "skatepark",
+      "meaning": "滑板运动场",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "luckily",
+      "meaning": "幸好",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "helmet",
+      "meaning": "头盔",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "X-ray",
+      "meaning": "X 光检查",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "choose",
+      "meaning": "选择",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "lost",
+      "meaning": "迷路的",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "push",
+      "meaning": "推",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "pull",
+      "meaning": "拉",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "heavy",
+      "meaning": "重的",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "light",
+      "meaning": "轻的",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "easy",
+      "meaning": "容易的",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "difficult",
+      "meaning": "难的",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "win",
+      "meaning": "获胜",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 1
+    },
+    {
+      "word": "force",
+      "meaning": "力",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "movement",
+      "meaning": "移动",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "towards",
+      "meaning": "向；朝",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "cause",
+      "meaning": "起因；引起",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "speed",
+      "meaning": "速度",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "tortoise",
+      "meaning": "陆龟；龟",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "yourself",
+      "meaning": "你自己",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "invention",
+      "meaning": "发明",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "slide",
+      "meaning": "滑梯",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "seesaw",
+      "meaning": "跷跷板",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "watch",
+      "meaning": "手表",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "lever",
+      "meaning": "杠杆",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "wheel",
+      "meaning": "轮子",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "simple",
+      "meaning": "简单的",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "machine",
+      "meaning": "机器",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "basic",
+      "meaning": "基本的；基础的",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "everyday",
+      "meaning": "每天的",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "playground",
+      "meaning": "游乐场",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "point",
+      "meaning": "尖端；点",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "truck",
+      "meaning": "卡车",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "inside",
+      "meaning": "在……里",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "tiny",
+      "meaning": "极小的",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "ramp",
+      "meaning": "斜坡；坡道",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "wheelchair",
+      "meaning": "轮椅",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "hill",
+      "meaning": "山丘；小山",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "nature",
+      "meaning": "自然界；大自然",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "board",
+      "meaning": "木板",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "push down",
+      "meaning": "向下按压",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "shopping centre",
+      "meaning": "购物中心",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "art gallery",
+      "meaning": "美术馆",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "amusement park",
+      "meaning": "游乐园",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "historic building",
+      "meaning": "历史建筑",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "modern building",
+      "meaning": "现代建筑",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "snapshot",
+      "meaning": "快照；简介",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 3
+    },
+    {
+      "word": "nobody",
+      "meaning": "无人",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 3
+    },
+    {
+      "word": "bored",
+      "meaning": "厌倦的",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 2
+    },
+    {
+      "word": "emperor",
+      "meaning": "皇帝",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 3
+    },
+    {
+      "word": "once",
+      "meaning": "曾经",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 2
+    },
+    {
+      "word": "opera",
+      "meaning": "歌剧",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 2
+    },
+    {
+      "word": "sell",
+      "meaning": "出售",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 2
+    },
+    {
+      "word": "a mix of",
+      "meaning": "……的混合",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 3
+    },
+    {
+      "word": "thousands of",
+      "meaning": "成千上万的",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "take a trip",
+      "meaning": "去旅行",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "a drop of",
+      "meaning": "一滴",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 3
+    },
+    {
+      "word": "Xu Beihong",
+      "meaning": "徐悲鸿（中国画家）",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Proper nouns",
+      "difficulty": 4
+    },
+    {
+      "word": "Vincent van Gogh",
+      "meaning": "文森特·梵高（荷兰画家）",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Proper nouns",
+      "difficulty": 4
+    },
+    {
+      "word": "Russia",
+      "meaning": "俄罗斯",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Proper nouns",
+      "difficulty": 3
+    },
+    {
+      "word": "USA",
+      "meaning": "美国",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Proper nouns",
+      "difficulty": 1
+    },
+    {
+      "word": "Xi’an Bell Tower",
+      "meaning": "西安钟楼",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Proper nouns",
+      "difficulty": 4
+    },
+    {
+      "word": "Canton Tower",
+      "meaning": "广州塔",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Proper nouns",
+      "difficulty": 4
+    },
+    {
+      "word": "China Art Museum",
+      "meaning": "中华艺术宫",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Proper nouns",
+      "difficulty": 4
+    },
+    {
+      "word": "Olympic Park",
+      "meaning": "奥林匹克公园",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Proper nouns",
+      "difficulty": 4
+    },
+    {
+      "word": "Beijing roast duck",
+      "meaning": "北京烤鸭",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Proper nouns",
+      "difficulty": 4
+    },
+    {
+      "word": "National Centre for the Performing Arts",
+      "meaning": "国家大剧院",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Proper nouns",
+      "difficulty": 4
+    },
+    {
+      "word": "National Stadium",
+      "meaning": "国家体育场",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Proper nouns",
+      "difficulty": 4
+    },
+    {
+      "word": "Olympic Games",
+      "meaning": "奥林匹克运动会",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Proper nouns",
+      "difficulty": 4
+    },
+    {
+      "word": "the Pearl River",
+      "meaning": "珠江",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Proper nouns",
+      "difficulty": 4
+    },
+    {
+      "word": "the Seine River",
+      "meaning": "塞纳河",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Proper nouns",
+      "difficulty": 4
+    },
+    {
+      "word": "Lake Texcoco",
+      "meaning": "特斯科科湖",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Proper nouns",
+      "difficulty": 4
+    },
+    {
+      "word": "Mexico City",
+      "meaning": "墨西哥城",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Proper nouns",
+      "difficulty": 4
+    }
+  ]
+}

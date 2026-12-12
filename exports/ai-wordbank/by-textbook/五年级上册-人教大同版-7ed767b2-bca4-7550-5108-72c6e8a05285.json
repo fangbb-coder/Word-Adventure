@@ -1,0 +1,562 @@
+{
+  "textbook": {
+    "id": "7ed767b2-bca4-7550-5108-72c6e8a05285",
+    "grade": "五年级",
+    "volume": "上册",
+    "version": "人教大同版",
+    "publisher": "大同出版传媒有限公司",
+    "year": "",
+    "platform": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=7ed767b2-bca4-7550-5108-72c6e8a05285"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "name": "Starter",
+      "count": 10
+    },
+    {
+      "unit": 2,
+      "name": "Unit 1",
+      "count": 8
+    },
+    {
+      "unit": 3,
+      "name": "Unit 2",
+      "count": 10
+    },
+    {
+      "unit": 4,
+      "name": "Unit 3",
+      "count": 8
+    },
+    {
+      "unit": 5,
+      "name": "Unit 4",
+      "count": 8
+    },
+    {
+      "unit": 6,
+      "name": "Unit 5",
+      "count": 12
+    },
+    {
+      "unit": 7,
+      "name": "Unit 6",
+      "count": 8
+    }
+  ],
+  "words": [
+    {
+      "word": "clean",
+      "meaning": "干净的",
+      "phonetic": "/kliːn/",
+      "unit": 1,
+      "unitName": "Starter",
+      "difficulty": 2
+    },
+    {
+      "word": "dirty",
+      "meaning": "脏的",
+      "phonetic": "/ˈdɜːti/",
+      "unit": 1,
+      "unitName": "Starter",
+      "difficulty": 2
+    },
+    {
+      "word": "heavy",
+      "meaning": "重的",
+      "phonetic": "/ˈhevi/",
+      "unit": 1,
+      "unitName": "Starter",
+      "difficulty": 2
+    },
+    {
+      "word": "light",
+      "meaning": "轻的",
+      "phonetic": "/laɪt/",
+      "unit": 1,
+      "unitName": "Starter",
+      "difficulty": 2
+    },
+    {
+      "word": "fast",
+      "meaning": "快的",
+      "phonetic": "/fɑːst/",
+      "unit": 1,
+      "unitName": "Starter",
+      "difficulty": 2
+    },
+    {
+      "word": "slow",
+      "meaning": "慢的",
+      "phonetic": "/sləʊ/",
+      "unit": 1,
+      "unitName": "Starter",
+      "difficulty": 2
+    },
+    {
+      "word": "strong",
+      "meaning": "强壮的",
+      "phonetic": "/strɒŋ/",
+      "unit": 1,
+      "unitName": "Starter",
+      "difficulty": 3
+    },
+    {
+      "word": "weak",
+      "meaning": "虚弱的",
+      "phonetic": "/wiːk/",
+      "unit": 1,
+      "unitName": "Starter",
+      "difficulty": 2
+    },
+    {
+      "word": "hard",
+      "meaning": "坚硬的",
+      "phonetic": "/hɑːd/",
+      "unit": 1,
+      "unitName": "Starter",
+      "difficulty": 2
+    },
+    {
+      "word": "soft",
+      "meaning": "软的",
+      "phonetic": "/sɒft/",
+      "unit": 1,
+      "unitName": "Starter",
+      "difficulty": 2
+    },
+    {
+      "word": "ask questions",
+      "meaning": "提问",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "do exercise",
+      "meaning": "锻炼",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "have a healthy diet",
+      "meaning": "有健康的饮食习惯",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "join a school club",
+      "meaning": "参加学校社团",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "keep a diary",
+      "meaning": "写日记",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "make a plan",
+      "meaning": "制订计划",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "read widely",
+      "meaning": "广泛阅读",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "take notes",
+      "meaning": "做笔记",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "Morality and Law",
+      "meaning": "道德与法治",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "Chinese",
+      "meaning": "语文",
+      "phonetic": "/ˌtʃaɪˈniːz/",
+      "unit": 3,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "Maths (Mathematics)",
+      "meaning": "数学",
+      "phonetic": "/mæθs/ /ˌmæθəˈmætɪks/",
+      "unit": 3,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "Labour Education",
+      "meaning": "劳动",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "PE and Health",
+      "meaning": "体育与健康",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "Science",
+      "meaning": "科学",
+      "phonetic": "/ˈsaɪəns/",
+      "unit": 3,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "English",
+      "meaning": "英语",
+      "phonetic": "/ˈɪŋglɪʃ/",
+      "unit": 3,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "Music",
+      "meaning": "音乐",
+      "phonetic": "/ˈmjuːzɪk/",
+      "unit": 3,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "IT (Information Technology)",
+      "meaning": "信息科技",
+      "phonetic": "/ˌaɪ ˈtiː/",
+      "unit": 3,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "Art",
+      "meaning": "美术",
+      "phonetic": "/ɑːt/",
+      "unit": 3,
+      "unitName": "Unit 2",
+      "difficulty": 1
+    },
+    {
+      "word": "cook food",
+      "meaning": "烹饪食物",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "do kung fu",
+      "meaning": "练武术",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "listen to music",
+      "meaning": "听音乐",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "make models",
+      "meaning": "制作模型",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "make paper-cuts",
+      "meaning": "剪纸",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "play Go",
+      "meaning": "下围棋",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "play the drums",
+      "meaning": "打鼓",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "surf the internet",
+      "meaning": "上网；网上冲浪",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "Basketball Club",
+      "meaning": "篮球社团",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "Book Club",
+      "meaning": "阅读社团；读书会",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "Chess Club",
+      "meaning": "国际象棋社团",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "Dance Club",
+      "meaning": "舞蹈社团",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "Drama Club",
+      "meaning": "戏剧社团",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "Film Club",
+      "meaning": "电影社团",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "Music Club",
+      "meaning": "音乐社团",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "Science Club",
+      "meaning": "科学社团",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "hill",
+      "meaning": "山丘；小山",
+      "phonetic": "/hɪl/",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "island",
+      "meaning": "岛",
+      "phonetic": "/ˈaɪlənd/",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "lake",
+      "meaning": "湖泊",
+      "phonetic": "/leɪk/",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "river",
+      "meaning": "河；江",
+      "phonetic": "/ˈrɪvə(r)/",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "city",
+      "meaning": "城市",
+      "phonetic": "/ˈsɪti/",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "town",
+      "meaning": "城镇",
+      "phonetic": "/taʊn/",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "village",
+      "meaning": "乡村",
+      "phonetic": "/ˈvɪlɪdʒ/",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "tower",
+      "meaning": "塔；塔楼",
+      "phonetic": "/ˈtaʊə(r)/",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "north",
+      "meaning": "北；北方的",
+      "phonetic": "/nɔːθ/",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "east",
+      "meaning": "东；东方的",
+      "phonetic": "/iːst/",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "south",
+      "meaning": "南；南方的",
+      "phonetic": "/saʊθ/",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "west",
+      "meaning": "西；西方的",
+      "phonetic": "/west/",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "buy gifts",
+      "meaning": "购买礼物",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 6",
+      "difficulty": 3
+    },
+    {
+      "word": "enjoy the view",
+      "meaning": "欣赏风景",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "have hot pot",
+      "meaning": "吃火锅",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "have noodles",
+      "meaning": "吃面条",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "have street food",
+      "meaning": "吃街头食品",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "see pandas",
+      "meaning": "看熊猫",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "take a boat ride",
+      "meaning": "乘船游览",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "visit old buildings",
+      "meaning": "参观古建筑",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    }
+  ]
+}

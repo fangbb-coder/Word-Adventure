@@ -1,0 +1,1035 @@
+{
+  "textbook": {
+    "id": "54e434c1-5efe-4997-b2b1-50d31902b792",
+    "grade": "五年级",
+    "volume": "下册",
+    "version": "科普版",
+    "publisher": "科学普及出版社",
+    "year": "",
+    "platform": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=54e434c1-5efe-4997-b2b1-50d31902b792"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "name": "Lesson 1",
+      "count": 9
+    },
+    {
+      "unit": 2,
+      "name": "Lesson 2",
+      "count": 8
+    },
+    {
+      "unit": 3,
+      "name": "Lesson 3",
+      "count": 8
+    },
+    {
+      "unit": 4,
+      "name": "Lesson 4",
+      "count": 10
+    },
+    {
+      "unit": 5,
+      "name": "Lesson 5",
+      "count": 9
+    },
+    {
+      "unit": 6,
+      "name": "Lesson 6",
+      "count": 2
+    },
+    {
+      "unit": 7,
+      "name": "Lesson 7",
+      "count": 15
+    },
+    {
+      "unit": 8,
+      "name": "Lesson 8",
+      "count": 12
+    },
+    {
+      "unit": 9,
+      "name": "Lesson 9",
+      "count": 9
+    },
+    {
+      "unit": 10,
+      "name": "Lesson 10",
+      "count": 8
+    },
+    {
+      "unit": 11,
+      "name": "Lesson 11",
+      "count": 11
+    },
+    {
+      "unit": 12,
+      "name": "Lesson 12",
+      "count": 19
+    }
+  ],
+  "words": [
+    {
+      "word": "speak",
+      "meaning": "讲，说",
+      "phonetic": "/spiːk/",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 2
+    },
+    {
+      "word": "afternoon",
+      "meaning": "下午",
+      "phonetic": "/ˌɑːftəˈnuːn/",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 4
+    },
+    {
+      "word": "put",
+      "meaning": "放",
+      "phonetic": "/pʊt/",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 1
+    },
+    {
+      "word": "question",
+      "meaning": "问题",
+      "phonetic": "/ˈkwestʃən/",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 3
+    },
+    {
+      "word": "number",
+      "meaning": "号码，数字",
+      "phonetic": "/ˈnʌmbə/",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 3
+    },
+    {
+      "word": "certainly",
+      "meaning": "当然",
+      "phonetic": "/ˈsɜːtnli/",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 4
+    },
+    {
+      "word": "into",
+      "meaning": "到……里",
+      "phonetic": "/ˈɪntuː/",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 2
+    },
+    {
+      "word": "meat",
+      "meaning": "肉",
+      "phonetic": "/miːt/",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 2
+    },
+    {
+      "word": "job",
+      "meaning": "工作",
+      "phonetic": "/dʒɒb/",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 1
+    },
+    {
+      "word": "must",
+      "meaning": "必须",
+      "phonetic": "/mʌst/",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "street",
+      "meaning": "街道",
+      "phonetic": "/striːt/",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 3
+    },
+    {
+      "word": "light",
+      "meaning": "灯，光线",
+      "phonetic": "/laɪt/",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "cousin",
+      "meaning": "堂/表兄弟姐妹",
+      "phonetic": "/ˈkʌzn/",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 3
+    },
+    {
+      "word": "answer",
+      "meaning": "回答",
+      "phonetic": "/ˈɑːnsə/",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 3
+    },
+    {
+      "word": "cross",
+      "meaning": "穿过",
+      "phonetic": "/krɒs/",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "line",
+      "meaning": "线",
+      "phonetic": "/laɪn/",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "all right",
+      "meaning": "好",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 3
+    },
+    {
+      "word": "blackboard",
+      "meaning": "黑板",
+      "phonetic": "/ˈblækbɔːd/",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 4
+    },
+    {
+      "word": "pupil",
+      "meaning": "小学生",
+      "phonetic": "/ˈpjuːpl/",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 2
+    },
+    {
+      "word": "forty",
+      "meaning": "四十",
+      "phonetic": "/ˈfɔːti/",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 2
+    },
+    {
+      "word": "paper",
+      "meaning": "纸",
+      "phonetic": "/ˈpeɪpə/",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 2
+    },
+    {
+      "word": "dirty",
+      "meaning": "脏的",
+      "phonetic": "/ˈdɜːti/",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 2
+    },
+    {
+      "word": "drop",
+      "meaning": "掉落",
+      "phonetic": "/drɒp/",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 2
+    },
+    {
+      "word": "pick",
+      "meaning": "捡，摘",
+      "phonetic": "/pɪk/",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 2
+    },
+    {
+      "word": "pick up",
+      "meaning": "捡起",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 3
+    },
+    {
+      "word": "live",
+      "meaning": "居住，生活",
+      "phonetic": "/lɪv/",
+      "unit": 4,
+      "unitName": "Lesson 4",
+      "difficulty": 2
+    },
+    {
+      "word": "Ms",
+      "meaning": "女士",
+      "phonetic": "/mɪz/",
+      "unit": 4,
+      "unitName": "Lesson 4",
+      "difficulty": 1
+    },
+    {
+      "word": "kind",
+      "meaning": "种类；和善的",
+      "phonetic": "/kaɪnd/",
+      "unit": 4,
+      "unitName": "Lesson 4",
+      "difficulty": 2
+    },
+    {
+      "word": "mountain",
+      "meaning": "高山",
+      "phonetic": "/ˈmaʊntən/",
+      "unit": 4,
+      "unitName": "Lesson 4",
+      "difficulty": 3
+    },
+    {
+      "word": "smell",
+      "meaning": "闻起来",
+      "phonetic": "/smel/",
+      "unit": 4,
+      "unitName": "Lesson 4",
+      "difficulty": 2
+    },
+    {
+      "word": "sick",
+      "meaning": "病的",
+      "phonetic": "/sɪk/",
+      "unit": 4,
+      "unitName": "Lesson 4",
+      "difficulty": 2
+    },
+    {
+      "word": "medicine",
+      "meaning": "药",
+      "phonetic": "/ˈmedsn/",
+      "unit": 4,
+      "unitName": "Lesson 4",
+      "difficulty": 3
+    },
+    {
+      "word": "suddenly",
+      "meaning": "突然",
+      "phonetic": "/ˈsʌdənli/",
+      "unit": 4,
+      "unitName": "Lesson 4",
+      "difficulty": 3
+    },
+    {
+      "word": "quickly",
+      "meaning": "迅速地",
+      "phonetic": "/ˈkwɪkli/",
+      "unit": 4,
+      "unitName": "Lesson 4",
+      "difficulty": 3
+    },
+    {
+      "word": "come from",
+      "meaning": "来自",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 4",
+      "difficulty": 3
+    },
+    {
+      "word": "farm",
+      "meaning": "农场",
+      "phonetic": "/fɑːm/",
+      "unit": 5,
+      "unitName": "Lesson 5",
+      "difficulty": 2
+    },
+    {
+      "word": "easy",
+      "meaning": "容易的",
+      "phonetic": "/ˈiːzi/",
+      "unit": 5,
+      "unitName": "Lesson 5",
+      "difficulty": 2
+    },
+    {
+      "word": "interesting",
+      "meaning": "有趣的",
+      "phonetic": "/ˈɪntrəstɪŋ/",
+      "unit": 5,
+      "unitName": "Lesson 5",
+      "difficulty": 4
+    },
+    {
+      "word": "policeman",
+      "meaning": "警察",
+      "phonetic": "/pəˈliːsmən/",
+      "unit": 5,
+      "unitName": "Lesson 5",
+      "difficulty": 4
+    },
+    {
+      "word": "manager",
+      "meaning": "经理",
+      "phonetic": "/ˈmænɪdʒə/",
+      "unit": 5,
+      "unitName": "Lesson 5",
+      "difficulty": 3
+    },
+    {
+      "word": "office",
+      "meaning": "办公室",
+      "phonetic": "/ˈɒfɪs/",
+      "unit": 5,
+      "unitName": "Lesson 5",
+      "difficulty": 3
+    },
+    {
+      "word": "choose",
+      "meaning": "选择",
+      "phonetic": "/tʃuːz/",
+      "unit": 5,
+      "unitName": "Lesson 5",
+      "difficulty": 3
+    },
+    {
+      "word": "cleaner",
+      "meaning": "清洁工",
+      "phonetic": "/ˈkliːnə/",
+      "unit": 5,
+      "unitName": "Lesson 5",
+      "difficulty": 3
+    },
+    {
+      "word": "on a farm",
+      "meaning": "在农场",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 5",
+      "difficulty": 3
+    },
+    {
+      "word": "hospital",
+      "meaning": "医院",
+      "phonetic": "/ˈhɒspɪtl/",
+      "unit": 6,
+      "unitName": "Lesson 6",
+      "difficulty": 3
+    },
+    {
+      "word": "thirty",
+      "meaning": "三十",
+      "phonetic": "/ˈθɜːti/",
+      "unit": 6,
+      "unitName": "Lesson 6",
+      "difficulty": 3
+    },
+    {
+      "word": "breakfast",
+      "meaning": "早餐",
+      "phonetic": "/ˈbrekfəst/",
+      "unit": 7,
+      "unitName": "Lesson 7",
+      "difficulty": 4
+    },
+    {
+      "word": "Monday",
+      "meaning": "星期一",
+      "phonetic": "/ˈmʌndeɪ/",
+      "unit": 7,
+      "unitName": "Lesson 7",
+      "difficulty": 3
+    },
+    {
+      "word": "fifty",
+      "meaning": "五十",
+      "phonetic": "/ˈfɪfti/",
+      "unit": 7,
+      "unitName": "Lesson 7",
+      "difficulty": 2
+    },
+    {
+      "word": "way",
+      "meaning": "路",
+      "phonetic": "/weɪ/",
+      "unit": 7,
+      "unitName": "Lesson 7",
+      "difficulty": 1
+    },
+    {
+      "word": "try",
+      "meaning": "尝试",
+      "phonetic": "/traɪ/",
+      "unit": 7,
+      "unitName": "Lesson 7",
+      "difficulty": 1
+    },
+    {
+      "word": "ready",
+      "meaning": "准备好的",
+      "phonetic": "/ˈredi/",
+      "unit": 7,
+      "unitName": "Lesson 7",
+      "difficulty": 2
+    },
+    {
+      "word": "Tuesday",
+      "meaning": "星期二",
+      "phonetic": "/ˈtjuːzdeɪ/",
+      "unit": 7,
+      "unitName": "Lesson 7",
+      "difficulty": 3
+    },
+    {
+      "word": "Thursday",
+      "meaning": "星期四",
+      "phonetic": "/ˈθɜːzdeɪ/",
+      "unit": 7,
+      "unitName": "Lesson 7",
+      "difficulty": 3
+    },
+    {
+      "word": "Wednesday",
+      "meaning": "星期三",
+      "phonetic": "/ˈwenzdeɪ/",
+      "unit": 7,
+      "unitName": "Lesson 7",
+      "difficulty": 4
+    },
+    {
+      "word": "hole",
+      "meaning": "洞，孔",
+      "phonetic": "/həʊl/",
+      "unit": 7,
+      "unitName": "Lesson 7",
+      "difficulty": 2
+    },
+    {
+      "word": "out",
+      "meaning": "在外",
+      "phonetic": "/aʊt/",
+      "unit": 7,
+      "unitName": "Lesson 7",
+      "difficulty": 1
+    },
+    {
+      "word": "deep",
+      "meaning": "深的",
+      "phonetic": "/diːp/",
+      "unit": 7,
+      "unitName": "Lesson 7",
+      "difficulty": 2
+    },
+    {
+      "word": "fill",
+      "meaning": "填满",
+      "phonetic": "/fɪl/",
+      "unit": 7,
+      "unitName": "Lesson 7",
+      "difficulty": 2
+    },
+    {
+      "word": "smile",
+      "meaning": "微笑",
+      "phonetic": "/smaɪl/",
+      "unit": 7,
+      "unitName": "Lesson 7",
+      "difficulty": 2
+    },
+    {
+      "word": "on the way",
+      "meaning": "在……路上",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Lesson 7",
+      "difficulty": 3
+    },
+    {
+      "word": "maths",
+      "meaning": "数学（美 math）",
+      "phonetic": "/mæθs/",
+      "unit": 8,
+      "unitName": "Lesson 8",
+      "difficulty": 2
+    },
+    {
+      "word": "art",
+      "meaning": "艺术",
+      "phonetic": "/ɑːt/",
+      "unit": 8,
+      "unitName": "Lesson 8",
+      "difficulty": 1
+    },
+    {
+      "word": "lesson",
+      "meaning": "课，功课",
+      "phonetic": "/ˈlesn/",
+      "unit": 8,
+      "unitName": "Lesson 8",
+      "difficulty": 3
+    },
+    {
+      "word": "when",
+      "meaning": "什么时候",
+      "phonetic": "/wen/",
+      "unit": 8,
+      "unitName": "Lesson 8",
+      "difficulty": 2
+    },
+    {
+      "word": "PE",
+      "meaning": "体育",
+      "phonetic": "/ˌpiː ˈiː/",
+      "unit": 8,
+      "unitName": "Lesson 8",
+      "difficulty": 1
+    },
+    {
+      "word": "song",
+      "meaning": "歌曲",
+      "phonetic": "/sɒŋ/",
+      "unit": 8,
+      "unitName": "Lesson 8",
+      "difficulty": 2
+    },
+    {
+      "word": "science",
+      "meaning": "科学",
+      "phonetic": "/ˈsaɪəns/",
+      "unit": 8,
+      "unitName": "Lesson 8",
+      "difficulty": 3
+    },
+    {
+      "word": "subject",
+      "meaning": "学科，主题",
+      "phonetic": "/ˈsʌbdʒɪkt/",
+      "unit": 8,
+      "unitName": "Lesson 8",
+      "difficulty": 3
+    },
+    {
+      "word": "learn",
+      "meaning": "学习",
+      "phonetic": "/lɜːn/",
+      "unit": 8,
+      "unitName": "Lesson 8",
+      "difficulty": 2
+    },
+    {
+      "word": "American",
+      "meaning": "美国人（的）",
+      "phonetic": "/əˈmerɪkən/",
+      "unit": 8,
+      "unitName": "Lesson 8",
+      "difficulty": 3
+    },
+    {
+      "word": "hope",
+      "meaning": "希望",
+      "phonetic": "/həʊp/",
+      "unit": 8,
+      "unitName": "Lesson 8",
+      "difficulty": 2
+    },
+    {
+      "word": "soon",
+      "meaning": "不久",
+      "phonetic": "/suːn/",
+      "unit": 8,
+      "unitName": "Lesson 8",
+      "difficulty": 2
+    },
+    {
+      "word": "rice",
+      "meaning": "米饭",
+      "phonetic": "/raɪs/",
+      "unit": 9,
+      "unitName": "Lesson 9",
+      "difficulty": 2
+    },
+    {
+      "word": "soup",
+      "meaning": "汤",
+      "phonetic": "/suːp/",
+      "unit": 9,
+      "unitName": "Lesson 9",
+      "difficulty": 2
+    },
+    {
+      "word": "exercise",
+      "meaning": "练习，体操",
+      "phonetic": "/ˈeksəsaɪz/",
+      "unit": 9,
+      "unitName": "Lesson 9",
+      "difficulty": 3
+    },
+    {
+      "word": "kitchen",
+      "meaning": "厨房",
+      "phonetic": "/ˈkɪtʃɪn/",
+      "unit": 9,
+      "unitName": "Lesson 9",
+      "difficulty": 3
+    },
+    {
+      "word": "toilet",
+      "meaning": "厕所",
+      "phonetic": "/ˈtɔɪlət/",
+      "unit": 9,
+      "unitName": "Lesson 9",
+      "difficulty": 3
+    },
+    {
+      "word": "early",
+      "meaning": "早的",
+      "phonetic": "/ˈɜːli/",
+      "unit": 9,
+      "unitName": "Lesson 9",
+      "difficulty": 2
+    },
+    {
+      "word": "usually",
+      "meaning": "通常",
+      "phonetic": "/ˈjuːʒuəli/",
+      "unit": 9,
+      "unitName": "Lesson 9",
+      "difficulty": 3
+    },
+    {
+      "word": "bedroom",
+      "meaning": "卧室",
+      "phonetic": "/ˈbedruːm; -rʊm/",
+      "unit": 9,
+      "unitName": "Lesson 9",
+      "difficulty": 3
+    },
+    {
+      "word": "have lunch",
+      "meaning": "吃午饭",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Lesson 9",
+      "difficulty": 4
+    },
+    {
+      "word": "before",
+      "meaning": "在……以前",
+      "phonetic": "/bɪˈfɔː/",
+      "unit": 10,
+      "unitName": "Lesson 10",
+      "difficulty": 3
+    },
+    {
+      "word": "afraid",
+      "meaning": "担心的，害怕的",
+      "phonetic": "/əˈfreɪd/",
+      "unit": 10,
+      "unitName": "Lesson 10",
+      "difficulty": 3
+    },
+    {
+      "word": "stand",
+      "meaning": "站",
+      "phonetic": "/stænd/",
+      "unit": 10,
+      "unitName": "Lesson 10",
+      "difficulty": 2
+    },
+    {
+      "word": "someone",
+      "meaning": "某人",
+      "phonetic": "/ˈsʌmwʌn/",
+      "unit": 10,
+      "unitName": "Lesson 10",
+      "difficulty": 3
+    },
+    {
+      "word": "throw",
+      "meaning": "扔",
+      "phonetic": "/θrəʊ/",
+      "unit": 10,
+      "unitName": "Lesson 10",
+      "difficulty": 2
+    },
+    {
+      "word": "should",
+      "meaning": "应该",
+      "phonetic": "/ʃʊd/",
+      "unit": 10,
+      "unitName": "Lesson 10",
+      "difficulty": 3
+    },
+    {
+      "word": "get out",
+      "meaning": "出去",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Lesson 10",
+      "difficulty": 3
+    },
+    {
+      "word": "each other",
+      "meaning": "互相",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Lesson 10",
+      "difficulty": 4
+    },
+    {
+      "word": "far",
+      "meaning": "远的",
+      "phonetic": "/fɑː/",
+      "unit": 11,
+      "unitName": "Lesson 11",
+      "difficulty": 1
+    },
+    {
+      "word": "minute",
+      "meaning": "分钟，一会儿",
+      "phonetic": "/ˈmɪnɪt/",
+      "unit": 11,
+      "unitName": "Lesson 11",
+      "difficulty": 3
+    },
+    {
+      "word": "by",
+      "meaning": "按照，乘（车等）",
+      "phonetic": "/baɪ/",
+      "unit": 11,
+      "unitName": "Lesson 11",
+      "difficulty": 1
+    },
+    {
+      "word": "slow",
+      "meaning": "慢的",
+      "phonetic": "/sləʊ/",
+      "unit": 11,
+      "unitName": "Lesson 11",
+      "difficulty": 2
+    },
+    {
+      "word": "daughter",
+      "meaning": "女儿",
+      "phonetic": "/ˈdɔːtə/",
+      "unit": 11,
+      "unitName": "Lesson 11",
+      "difficulty": 3
+    },
+    {
+      "word": "telephone",
+      "meaning": "电话",
+      "phonetic": "/ˈtelɪfəʊn/",
+      "unit": 11,
+      "unitName": "Lesson 11",
+      "difficulty": 4
+    },
+    {
+      "word": "ring",
+      "meaning": "（电话）响铃",
+      "phonetic": "/rɪŋ/",
+      "unit": 11,
+      "unitName": "Lesson 11",
+      "difficulty": 2
+    },
+    {
+      "word": "by bus",
+      "meaning": "乘坐公共汽车",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Lesson 11",
+      "difficulty": 2
+    },
+    {
+      "word": "on foot",
+      "meaning": "步行",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Lesson 11",
+      "difficulty": 3
+    },
+    {
+      "word": "have breakfast",
+      "meaning": "吃早餐",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Lesson 11",
+      "difficulty": 4
+    },
+    {
+      "word": "for a minute",
+      "meaning": "一会儿",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Lesson 11",
+      "difficulty": 4
+    },
+    {
+      "word": "cinema",
+      "meaning": "电影院",
+      "phonetic": "/ˈsɪnəmə/",
+      "unit": 12,
+      "unitName": "Lesson 12",
+      "difficulty": 3
+    },
+    {
+      "word": "after",
+      "meaning": "在……之后",
+      "phonetic": "/ˈɑːftə/",
+      "unit": 12,
+      "unitName": "Lesson 12",
+      "difficulty": 2
+    },
+    {
+      "word": "wonderful",
+      "meaning": "极好的",
+      "phonetic": "/ˈwʌndəfl/",
+      "unit": 12,
+      "unitName": "Lesson 12",
+      "difficulty": 4
+    },
+    {
+      "word": "fan",
+      "meaning": "风扇，爱好者",
+      "phonetic": "/fæn/",
+      "unit": 12,
+      "unitName": "Lesson 12",
+      "difficulty": 1
+    },
+    {
+      "word": "night",
+      "meaning": "夜晚",
+      "phonetic": "/naɪt/",
+      "unit": 12,
+      "unitName": "Lesson 12",
+      "difficulty": 2
+    },
+    {
+      "word": "Internet",
+      "meaning": "互联网",
+      "phonetic": "/ˈɪntənet/",
+      "unit": 12,
+      "unitName": "Lesson 12",
+      "difficulty": 3
+    },
+    {
+      "word": "mobile",
+      "meaning": "可移动的",
+      "phonetic": "/ˈməʊbaɪl/",
+      "unit": 12,
+      "unitName": "Lesson 12",
+      "difficulty": 3
+    },
+    {
+      "word": "everything",
+      "meaning": "每件事",
+      "phonetic": "/ˈevriθɪŋ/",
+      "unit": 12,
+      "unitName": "Lesson 12",
+      "difficulty": 4
+    },
+    {
+      "word": "leave",
+      "meaning": "离开",
+      "phonetic": "/liːv/",
+      "unit": 12,
+      "unitName": "Lesson 12",
+      "difficulty": 2
+    },
+    {
+      "word": "wall",
+      "meaning": "墙",
+      "phonetic": "/wɔːl/",
+      "unit": 12,
+      "unitName": "Lesson 12",
+      "difficulty": 2
+    },
+    {
+      "word": "lose",
+      "meaning": "丢失",
+      "phonetic": "/luːz/",
+      "unit": 12,
+      "unitName": "Lesson 12",
+      "difficulty": 2
+    },
+    {
+      "word": "key",
+      "meaning": "钥匙",
+      "phonetic": "/kiː/",
+      "unit": 12,
+      "unitName": "Lesson 12",
+      "difficulty": 1
+    },
+    {
+      "word": "just",
+      "meaning": "正好，仅仅",
+      "phonetic": "/dʒʌst/",
+      "unit": 12,
+      "unitName": "Lesson 12",
+      "difficulty": 2
+    },
+    {
+      "word": "life",
+      "meaning": "生活，生命",
+      "phonetic": "/laɪf/",
+      "unit": 12,
+      "unitName": "Lesson 12",
+      "difficulty": 2
+    },
+    {
+      "word": "mobile phone",
+      "meaning": "手机",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Lesson 12",
+      "difficulty": 4
+    },
+    {
+      "word": "turn off",
+      "meaning": "关掉",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Lesson 12",
+      "difficulty": 3
+    },
+    {
+      "word": "turn on",
+      "meaning": "打开",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Lesson 12",
+      "difficulty": 3
+    },
+    {
+      "word": "get up",
+      "meaning": "起床",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Lesson 12",
+      "difficulty": 2
+    },
+    {
+      "word": "do morning exercises",
+      "meaning": "做早操",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Lesson 12",
+      "difficulty": 4
+    }
+  ]
+}

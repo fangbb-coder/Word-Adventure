@@ -1,0 +1,691 @@
+{
+  "textbook": {
+    "id": "3f675da4-c5c7-45dc-85d1-a181a411df52",
+    "grade": "五年级",
+    "volume": "下册",
+    "version": "接力社版",
+    "publisher": "接力出版社",
+    "year": "",
+    "platform": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=3f675da4-c5c7-45dc-85d1-a181a411df52"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "name": "Lesson 1",
+      "count": 10
+    },
+    {
+      "unit": 2,
+      "name": "Lesson 2",
+      "count": 3
+    },
+    {
+      "unit": 3,
+      "name": "Lesson 3",
+      "count": 5
+    },
+    {
+      "unit": 4,
+      "name": "Lesson 4",
+      "count": 8
+    },
+    {
+      "unit": 5,
+      "name": "Lesson 5",
+      "count": 8
+    },
+    {
+      "unit": 6,
+      "name": "Revision 1",
+      "count": 7
+    },
+    {
+      "unit": 7,
+      "name": "Lesson 6",
+      "count": 6
+    },
+    {
+      "unit": 8,
+      "name": "Lesson 7",
+      "count": 2
+    },
+    {
+      "unit": 9,
+      "name": "Lesson 8",
+      "count": 4
+    },
+    {
+      "unit": 10,
+      "name": "Lesson 9",
+      "count": 3
+    },
+    {
+      "unit": 11,
+      "name": "Lesson 10",
+      "count": 6
+    },
+    {
+      "unit": 12,
+      "name": "Revision 2",
+      "count": 15
+    }
+  ],
+  "words": [
+    {
+      "word": "season",
+      "meaning": "季节",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 3
+    },
+    {
+      "word": "spring",
+      "meaning": "春天",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 3
+    },
+    {
+      "word": "summer",
+      "meaning": "夏天",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 3
+    },
+    {
+      "word": "autumn",
+      "meaning": "秋天",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 3
+    },
+    {
+      "word": "winter",
+      "meaning": "冬天",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 3
+    },
+    {
+      "word": "snow",
+      "meaning": "雪，雪花",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 2
+    },
+    {
+      "word": "us",
+      "meaning": "我们（宾格）",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 1
+    },
+    {
+      "word": "best",
+      "meaning": "最，最好的",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 2
+    },
+    {
+      "word": "mountain",
+      "meaning": "山",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 3
+    },
+    {
+      "word": "snowman",
+      "meaning": "雪人",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 3
+    },
+    {
+      "word": "difficult",
+      "meaning": "困难的，难懂的",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 4
+    },
+    {
+      "word": "photo",
+      "meaning": "照片",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "hobby",
+      "meaning": "爱好",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "room",
+      "meaning": "房间",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 2
+    },
+    {
+      "word": "beside",
+      "meaning": "在……旁边",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 3
+    },
+    {
+      "word": "floor",
+      "meaning": "地板",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 2
+    },
+    {
+      "word": "closet",
+      "meaning": "衣橱",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 3
+    },
+    {
+      "word": "shelf",
+      "meaning": "书架",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 2
+    },
+    {
+      "word": "minute",
+      "meaning": "分钟",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 4",
+      "difficulty": 3
+    },
+    {
+      "word": "talk",
+      "meaning": "讲话，谈话",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 4",
+      "difficulty": 2
+    },
+    {
+      "word": "night",
+      "meaning": "夜晚，晚上",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 4",
+      "difficulty": 2
+    },
+    {
+      "word": "over",
+      "meaning": "越过",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 4",
+      "difficulty": 2
+    },
+    {
+      "word": "fence",
+      "meaning": "护栏",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 4",
+      "difficulty": 2
+    },
+    {
+      "word": "crosswalk",
+      "meaning": "人行横道",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 4",
+      "difficulty": 4
+    },
+    {
+      "word": "sidewalk",
+      "meaning": "人行道",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 4",
+      "difficulty": 3
+    },
+    {
+      "word": "sign",
+      "meaning": "标志，标记",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 4",
+      "difficulty": 2
+    },
+    {
+      "word": "beautiful",
+      "meaning": "漂亮的，美丽的",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 5",
+      "difficulty": 4
+    },
+    {
+      "word": "any",
+      "meaning": "任何的",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 5",
+      "difficulty": 1
+    },
+    {
+      "word": "city",
+      "meaning": "城市",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 5",
+      "difficulty": 2
+    },
+    {
+      "word": "call",
+      "meaning": "打电话",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 5",
+      "difficulty": 2
+    },
+    {
+      "word": "place",
+      "meaning": "地方",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 5",
+      "difficulty": 2
+    },
+    {
+      "word": "film",
+      "meaning": "电影",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 5",
+      "difficulty": 2
+    },
+    {
+      "word": "farm",
+      "meaning": "农场",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 5",
+      "difficulty": 2
+    },
+    {
+      "word": "gym",
+      "meaning": "体育馆",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Lesson 5",
+      "difficulty": 1
+    },
+    {
+      "word": "dear",
+      "meaning": "哎呀（用以表示惊奇、不耐烦、惊恶等）",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Revision 1",
+      "difficulty": 2
+    },
+    {
+      "word": "supermarket",
+      "meaning": "超市",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Revision 1",
+      "difficulty": 4
+    },
+    {
+      "word": "picnic",
+      "meaning": "野餐",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Revision 1",
+      "difficulty": 3
+    },
+    {
+      "word": "post office",
+      "meaning": "邮政局",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Revision 1",
+      "difficulty": 4
+    },
+    {
+      "word": "bookshop",
+      "meaning": "书店",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Revision 1",
+      "difficulty": 3
+    },
+    {
+      "word": "pick",
+      "meaning": "采摘",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Revision 1",
+      "difficulty": 2
+    },
+    {
+      "word": "rule",
+      "meaning": "规则，规章",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Revision 1",
+      "difficulty": 2
+    },
+    {
+      "word": "way",
+      "meaning": "路",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Lesson 6",
+      "difficulty": 1
+    },
+    {
+      "word": "know",
+      "meaning": "知道",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Lesson 6",
+      "difficulty": 2
+    },
+    {
+      "word": "ask",
+      "meaning": "问，询问",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Lesson 6",
+      "difficulty": 1
+    },
+    {
+      "word": "sorry",
+      "meaning": "对不起，抱歉",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Lesson 6",
+      "difficulty": 2
+    },
+    {
+      "word": "far",
+      "meaning": "远的",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Lesson 6",
+      "difficulty": 1
+    },
+    {
+      "word": "station",
+      "meaning": "车站，火车站",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Lesson 6",
+      "difficulty": 3
+    },
+    {
+      "word": "sad",
+      "meaning": "难过的",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Lesson 7",
+      "difficulty": 1
+    },
+    {
+      "word": "yesterday",
+      "meaning": "昨天",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Lesson 7",
+      "difficulty": 4
+    },
+    {
+      "word": "clothes",
+      "meaning": "衣服",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Lesson 8",
+      "difficulty": 3
+    },
+    {
+      "word": "sheep",
+      "meaning": "羊",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Lesson 8",
+      "difficulty": 2
+    },
+    {
+      "word": "busy",
+      "meaning": "忙碌的",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Lesson 8",
+      "difficulty": 2
+    },
+    {
+      "word": "last",
+      "meaning": "上次的，最后的",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Lesson 8",
+      "difficulty": 2
+    },
+    {
+      "word": "holiday",
+      "meaning": "假期",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Lesson 9",
+      "difficulty": 3
+    },
+    {
+      "word": "duck",
+      "meaning": "鸭子",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Lesson 9",
+      "difficulty": 2
+    },
+    {
+      "word": "no",
+      "meaning": "没有，无",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Lesson 9",
+      "difficulty": 1
+    },
+    {
+      "word": "after",
+      "meaning": "以后，后来",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Lesson 10",
+      "difficulty": 2
+    },
+    {
+      "word": "ping-pong",
+      "meaning": "乒乓球运动",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Lesson 10",
+      "difficulty": 3
+    },
+    {
+      "word": "grandparent",
+      "meaning": "祖父（母）\n外祖父（母）",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Lesson 10",
+      "difficulty": 4
+    },
+    {
+      "word": "hamburger",
+      "meaning": "汉堡包",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Lesson 10",
+      "difficulty": 4
+    },
+    {
+      "word": "learn",
+      "meaning": "学习",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Lesson 10",
+      "difficulty": 2
+    },
+    {
+      "word": "sixty-four",
+      "meaning": "六十四",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Lesson 10",
+      "difficulty": 4
+    },
+    {
+      "word": "before",
+      "meaning": "在……以前",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Revision 2",
+      "difficulty": 3
+    },
+    {
+      "word": "homework",
+      "meaning": "家庭作业",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Revision 2",
+      "difficulty": 3
+    },
+    {
+      "word": "trip",
+      "meaning": "旅行",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Revision 2",
+      "difficulty": 2
+    },
+    {
+      "word": "play with",
+      "meaning": "玩……",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Revision 2",
+      "difficulty": 3
+    },
+    {
+      "word": "wait a minute",
+      "meaning": "等一会儿",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Revision 2",
+      "difficulty": 4
+    },
+    {
+      "word": "by the way",
+      "meaning": "顺便提一下",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Revision 2",
+      "difficulty": 3
+    },
+    {
+      "word": "by bus",
+      "meaning": "乘公共汽车",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Revision 2",
+      "difficulty": 2
+    },
+    {
+      "word": "over there",
+      "meaning": "那边",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Revision 2",
+      "difficulty": 4
+    },
+    {
+      "word": "the Great Wall",
+      "meaning": "长城",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Revision 2",
+      "difficulty": 4
+    },
+    {
+      "word": "have a good time",
+      "meaning": "玩得高兴",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Revision 2",
+      "difficulty": 4
+    },
+    {
+      "word": "Beijing Roast Duck",
+      "meaning": "北京烤鸭",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Revision 2",
+      "difficulty": 4
+    },
+    {
+      "word": "on the way home",
+      "meaning": "回家的路上",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Revision 2",
+      "difficulty": 4
+    },
+    {
+      "word": "after school",
+      "meaning": "放学后",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Revision 2",
+      "difficulty": 4
+    },
+    {
+      "word": "go shopping",
+      "meaning": "购物，买东西",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Revision 2",
+      "difficulty": 4
+    },
+    {
+      "word": "take a trip",
+      "meaning": "旅行",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Revision 2",
+      "difficulty": 4
+    }
+  ]
+}

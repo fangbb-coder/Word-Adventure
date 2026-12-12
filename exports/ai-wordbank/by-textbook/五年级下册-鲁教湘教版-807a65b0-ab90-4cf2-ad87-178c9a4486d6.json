@@ -1,0 +1,1129 @@
+{
+  "textbook": {
+    "id": "807a65b0-ab90-4cf2-ad87-178c9a4486d6",
+    "grade": "五年级",
+    "volume": "下册",
+    "version": "鲁教湘教版",
+    "publisher": "湖南教育出版社",
+    "year": "",
+    "platform": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=807a65b0-ab90-4cf2-ad87-178c9a4486d6"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "name": "Unit 1",
+      "count": 11
+    },
+    {
+      "unit": 2,
+      "name": "Unit 2",
+      "count": 11
+    },
+    {
+      "unit": 3,
+      "name": "Unit 3",
+      "count": 14
+    },
+    {
+      "unit": 4,
+      "name": "Unit 4",
+      "count": 12
+    },
+    {
+      "unit": 5,
+      "name": "Unit 5",
+      "count": 19
+    },
+    {
+      "unit": 6,
+      "name": "Unit 6",
+      "count": 8
+    },
+    {
+      "unit": 7,
+      "name": "Unit 7",
+      "count": 12
+    },
+    {
+      "unit": 8,
+      "name": "Unit 8",
+      "count": 19
+    },
+    {
+      "unit": 9,
+      "name": "Unit 9",
+      "count": 17
+    },
+    {
+      "unit": 10,
+      "name": "Unit 10",
+      "count": 10
+    }
+  ],
+  "words": [
+    {
+      "word": "American",
+      "meaning": "美国的；美国人",
+      "phonetic": "/ə'merɪkən/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "subject",
+      "meaning": "科目",
+      "phonetic": "/'sʌbdzɪkt, -dʒe-/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "difficult",
+      "meaning": "困难的",
+      "phonetic": "/'dɪfɪkəlt/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "science",
+      "meaning": "科学",
+      "phonetic": "/'saɪəns/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "IT",
+      "meaning": "信息技术课",
+      "phonetic": "/ˌaɪ 'tiː/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 1
+    },
+    {
+      "word": "a lot",
+      "meaning": "许多的，大量的",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "timetable",
+      "meaning": "课程表",
+      "phonetic": "/'taɪm,teɪbl/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "Computer Studies",
+      "meaning": "计算机课",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "Social Studies",
+      "meaning": "社会科学课",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "French",
+      "meaning": "法语课；法语",
+      "phonetic": "/frentʃ/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "Home Science",
+      "meaning": "家政课",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "around",
+      "meaning": "围绕，到处",
+      "phonetic": "/ə'raʊnd/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "lab",
+      "meaning": "实验室",
+      "phonetic": "/læb/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 1
+    },
+    {
+      "word": "sports field",
+      "meaning": "体育场",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "gym",
+      "meaning": "体育馆",
+      "phonetic": "/dʒɪm/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 1
+    },
+    {
+      "word": "each",
+      "meaning": "每，每个",
+      "phonetic": "/iːtʃ/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "word",
+      "meaning": "词",
+      "phonetic": "/wɜːd/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "fold",
+      "meaning": "折叠",
+      "phonetic": "/fəʊld/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "mime",
+      "meaning": "演哑剧",
+      "phonetic": "/maɪm/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "action",
+      "meaning": "动作",
+      "phonetic": "/'ækʃən/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "listen",
+      "meaning": "听",
+      "phonetic": "/'lɪsən/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "dance",
+      "meaning": "跳舞",
+      "phonetic": "/dɑːns; dæns/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "get a telephone call",
+      "meaning": "接电话",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "get up",
+      "meaning": "起床",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "really",
+      "meaning": "实在，很",
+      "phonetic": "/'rɪəli, 'riːli/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "put on",
+      "meaning": "穿上，戴上",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "brush",
+      "meaning": "刷",
+      "phonetic": "/brʌʃ/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "teeth",
+      "meaning": "（tooth 的复数形式）牙齿",
+      "phonetic": "/tiːθ/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "breakfast",
+      "meaning": "早餐",
+      "phonetic": "/'brekfəst/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "half",
+      "meaning": "半，一半",
+      "phonetic": "/hɑːf; hæf/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "past",
+      "meaning": "晚于，过",
+      "phonetic": "/pɑːst; pæst/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "have to",
+      "meaning": "必须，不得不",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "ride",
+      "meaning": "骑，乘",
+      "phonetic": "/raɪd/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "France",
+      "meaning": "法国",
+      "phonetic": "/frɑːns, fræns/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "never",
+      "meaning": "从不",
+      "phonetic": "/'nevə(r)/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "on time",
+      "meaning": "准时",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "come",
+      "meaning": "来",
+      "phonetic": "/kʌm/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "boarding school",
+      "meaning": "寄宿学校",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "after",
+      "meaning": "在……之后",
+      "phonetic": "/'ɑːftə(r); 'æf-/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "free time",
+      "meaning": "空闲时间",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "bed time",
+      "meaning": "就寝时间",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "tired",
+      "meaning": "疲倦的",
+      "phonetic": "/'taɪəd/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "all",
+      "meaning": "所有的；全部的",
+      "phonetic": "/ɔːl/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 1
+    },
+    {
+      "word": "must",
+      "meaning": "必须",
+      "phonetic": "/mʌst/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "canteen",
+      "meaning": "餐厅，食堂",
+      "phonetic": "/kæn'tiːn/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "over",
+      "meaning": "结束",
+      "phonetic": "/ˈəʊvə(r)/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "from … to …",
+      "meaning": "从……到……",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "between … and …",
+      "meaning": "在……到……之间",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "rule",
+      "meaning": "规则",
+      "phonetic": "/ruːl/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "late",
+      "meaning": "迟的，晚的",
+      "phonetic": "/leɪt/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "before",
+      "meaning": "在……之前",
+      "phonetic": "/bɪˈfɔː(r)/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "yesterday",
+      "meaning": "昨天",
+      "phonetic": "/ˈjestədi, -deɪ/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "early",
+      "meaning": "早的",
+      "phonetic": "/ˈɜːlɪ/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "cellphone",
+      "meaning": "手机",
+      "phonetic": "/ˈselfəʊn/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "traffic",
+      "meaning": "交通",
+      "phonetic": "/ˈtræfɪk/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "right",
+      "meaning": "右侧的；正确的",
+      "phonetic": "/raɪt/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "side",
+      "meaning": "侧，边",
+      "phonetic": "/saɪd/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "wait in line",
+      "meaning": "排队等候",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "shout",
+      "meaning": "喊叫",
+      "phonetic": "/ʃaʊt/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "push",
+      "meaning": "推，挤",
+      "phonetic": "/pʊʃ/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "anyone",
+      "meaning": "任何人",
+      "phonetic": "/ˈenɪwʌn/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "clear",
+      "meaning": "清除，变干净",
+      "phonetic": "/klɪə(r)/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "throw",
+      "meaning": "投，掷，丢",
+      "phonetic": "/θrəʊ/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "rubbish",
+      "meaning": "垃圾",
+      "phonetic": "/ˈrʌbɪʃ/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "bin",
+      "meaning": "垃圾箱",
+      "phonetic": "/bɪn/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 1
+    },
+    {
+      "word": "wall",
+      "meaning": "墙",
+      "phonetic": "/wɔːl/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "someone",
+      "meaning": "某人",
+      "phonetic": "/ˈsʌmwʌn, -wən/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "tower",
+      "meaning": "塔",
+      "phonetic": "/ˈtaʊə(r)/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 2
+    },
+    {
+      "word": "cinema",
+      "meaning": "电影院",
+      "phonetic": "/ˈsɪnəmə/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 3
+    },
+    {
+      "word": "go past",
+      "meaning": "经过",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 3
+    },
+    {
+      "word": "over there",
+      "meaning": "那里",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "earthquake",
+      "meaning": "地震",
+      "phonetic": "/ˈɜːθkweɪk/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "street",
+      "meaning": "街道",
+      "phonetic": "/striːt/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 3
+    },
+    {
+      "word": "terrible",
+      "meaning": "可怕的，极坏的",
+      "phonetic": "/ˈterəbl/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 3
+    },
+    {
+      "word": "place",
+      "meaning": "地方",
+      "phonetic": "/pleɪs/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 2
+    },
+    {
+      "word": "weekend",
+      "meaning": "周末",
+      "phonetic": "/ˌwiːkˈend, ˈwɪkend/",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 3
+    },
+    {
+      "word": "cook",
+      "meaning": "厨师；烹饪",
+      "phonetic": "/kʊk/",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 2
+    },
+    {
+      "word": "cleaner",
+      "meaning": "清洁工人",
+      "phonetic": "/ˈkliːnə(r)/",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 3
+    },
+    {
+      "word": "bus stop",
+      "meaning": "公共汽车站",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 3
+    },
+    {
+      "word": "police station",
+      "meaning": "派出所，警察局",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "sell",
+      "meaning": "卖",
+      "phonetic": "/sel/",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 2
+    },
+    {
+      "word": "friendly",
+      "meaning": "友好的，亲切的",
+      "phonetic": "/ˈfrendlɪ/",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 3
+    },
+    {
+      "word": "be good at",
+      "meaning": "擅长于",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 3
+    },
+    {
+      "word": "careful",
+      "meaning": "小心的，谨慎的",
+      "phonetic": "/ˈkeəfl/",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 3
+    },
+    {
+      "word": "feed",
+      "meaning": "喂养；饲养",
+      "phonetic": "/fiːd/",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 2
+    },
+    {
+      "word": "send",
+      "meaning": "送；寄",
+      "phonetic": "/send/",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 2
+    },
+    {
+      "word": "Mrs",
+      "meaning": "夫人，太太",
+      "phonetic": "/mɪsɪz/",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 1
+    },
+    {
+      "word": "space",
+      "meaning": "宇宙，太空",
+      "phonetic": "/speɪs/",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 2
+    },
+    {
+      "word": "astronaut",
+      "meaning": "宇航员",
+      "phonetic": "/ˈæstrənɔːt/",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 4
+    },
+    {
+      "word": "spaceman",
+      "meaning": "宇航员",
+      "phonetic": "/ˈspeɪsmæn/",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 3
+    },
+    {
+      "word": "fly",
+      "meaning": "飞，飞行",
+      "phonetic": "/flaɪ/",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 1
+    },
+    {
+      "word": "rocket",
+      "meaning": "火箭",
+      "phonetic": "/ˈrɒkɪt/",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 3
+    },
+    {
+      "word": "outer space",
+      "meaning": "外太空",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 4
+    },
+    {
+      "word": "moon",
+      "meaning": "月亮，月球",
+      "phonetic": "/muːn/",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 2
+    },
+    {
+      "word": "star",
+      "meaning": "星",
+      "phonetic": "/stɑː(r)/",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 2
+    },
+    {
+      "word": "one day",
+      "meaning": "某一天；有一天",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 3
+    },
+    {
+      "word": "Mars",
+      "meaning": "火星",
+      "phonetic": "/mɑːz/",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 2
+    },
+    {
+      "word": "dark",
+      "meaning": "黑暗的",
+      "phonetic": "/dɑːk/",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 2
+    },
+    {
+      "word": "other",
+      "meaning": "其他的",
+      "phonetic": "/ˈʌðə(r)/",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 2
+    },
+    {
+      "word": "bright",
+      "meaning": "明亮的",
+      "phonetic": "/braɪt/",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 3
+    },
+    {
+      "word": "scientist",
+      "meaning": "科学家",
+      "phonetic": "/ˈsaɪəntɪst/",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 4
+    },
+    {
+      "word": "space station",
+      "meaning": "太空站",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 4
+    },
+    {
+      "word": "build",
+      "meaning": "建立，建造",
+      "phonetic": "/bɪld/",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 2
+    },
+    {
+      "word": "only",
+      "meaning": "仅仅，只有",
+      "phonetic": "/ˈəʊnli/",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 2
+    },
+    {
+      "word": "a few",
+      "meaning": "一些",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 2
+    },
+    {
+      "word": "clever",
+      "meaning": "聪明的",
+      "phonetic": "/ˈklevə(r)/",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 3
+    },
+    {
+      "word": "Children’s Day",
+      "meaning": "儿童节",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9",
+      "difficulty": 4
+    },
+    {
+      "word": "theme park",
+      "meaning": "主题公园",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9",
+      "difficulty": 4
+    },
+    {
+      "word": "a kind of",
+      "meaning": "一种",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9",
+      "difficulty": 3
+    },
+    {
+      "word": "roller coaster",
+      "meaning": "过山车",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9",
+      "difficulty": 4
+    },
+    {
+      "word": "big wheel",
+      "meaning": "大转轮",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9",
+      "difficulty": 3
+    },
+    {
+      "word": "afraid",
+      "meaning": "害怕的",
+      "phonetic": "/əˈfreɪd/",
+      "unit": 9,
+      "unitName": "Unit 9",
+      "difficulty": 3
+    },
+    {
+      "word": "merry-go-round",
+      "meaning": "旋转木马",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9",
+      "difficulty": 4
+    },
+    {
+      "word": "slow",
+      "meaning": "慢的",
+      "phonetic": "/sləʊ/",
+      "unit": 9,
+      "unitName": "Unit 9",
+      "difficulty": 2
+    },
+    {
+      "word": "bumper car",
+      "meaning": "碰碰车",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9",
+      "difficulty": 4
+    },
+    {
+      "word": "teacup",
+      "meaning": "旋转茶杯",
+      "phonetic": "/ˈtiːkʌp/",
+      "unit": 9,
+      "unitName": "Unit 9",
+      "difficulty": 3
+    },
+    {
+      "word": "history",
+      "meaning": "历史",
+      "phonetic": "/ˈhɪstəri/",
+      "unit": 9,
+      "unitName": "Unit 9",
+      "difficulty": 3
+    },
+    {
+      "word": "special",
+      "meaning": "特别的",
+      "phonetic": "/ˈspeʃəl/",
+      "unit": 9,
+      "unitName": "Unit 9",
+      "difficulty": 3
+    },
+    {
+      "word": "cartoon",
+      "meaning": "动画，漫画",
+      "phonetic": "/kɑːˈtuːn/",
+      "unit": 9,
+      "unitName": "Unit 9",
+      "difficulty": 3
+    },
+    {
+      "word": "for example",
+      "meaning": "例如",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 9",
+      "difficulty": 4
+    },
+    {
+      "word": "culture",
+      "meaning": "文化",
+      "phonetic": "/ˈkʌltʃə(r)/",
+      "unit": 9,
+      "unitName": "Unit 9",
+      "difficulty": 3
+    },
+    {
+      "word": "group",
+      "meaning": "组，团体",
+      "phonetic": "/gruːp/",
+      "unit": 9,
+      "unitName": "Unit 9",
+      "difficulty": 2
+    },
+    {
+      "word": "part",
+      "meaning": "部分，局部",
+      "phonetic": "/pɑːt/",
+      "unit": 9,
+      "unitName": "Unit 9",
+      "difficulty": 2
+    },
+    {
+      "word": "famous",
+      "meaning": "著名的，有名的",
+      "phonetic": "/ˈfeɪməs/",
+      "unit": 10,
+      "unitName": "Unit 10",
+      "difficulty": 3
+    },
+    {
+      "word": "mountain",
+      "meaning": "山，山脉",
+      "phonetic": "/ˈmaʊntən/",
+      "unit": 10,
+      "unitName": "Unit 10",
+      "difficulty": 3
+    },
+    {
+      "word": "temple",
+      "meaning": "寺庙",
+      "phonetic": "/ˈtempl/",
+      "unit": 10,
+      "unitName": "Unit 10",
+      "difficulty": 3
+    },
+    {
+      "word": "travel",
+      "meaning": "旅行",
+      "phonetic": "/ˈtrævəl/",
+      "unit": 10,
+      "unitName": "Unit 10",
+      "difficulty": 3
+    },
+    {
+      "word": "City Square",
+      "meaning": "城市广场",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Unit 10",
+      "difficulty": 4
+    },
+    {
+      "word": "try",
+      "meaning": "尝试",
+      "phonetic": "/traɪ/",
+      "unit": 10,
+      "unitName": "Unit 10",
+      "difficulty": 1
+    },
+    {
+      "word": "fried",
+      "meaning": "油炸的",
+      "phonetic": "/fraɪd/",
+      "unit": 10,
+      "unitName": "Unit 10",
+      "difficulty": 2
+    },
+    {
+      "word": "dish",
+      "meaning": "菜肴",
+      "phonetic": "/dɪʃ/",
+      "unit": 10,
+      "unitName": "Unit 10",
+      "difficulty": 2
+    },
+    {
+      "word": "the Great Wall",
+      "meaning": "长城",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Unit 10",
+      "difficulty": 4
+    },
+    {
+      "word": "delicious",
+      "meaning": "美味的",
+      "phonetic": "/dɪˈlɪʃəs/",
+      "unit": 10,
+      "unitName": "Unit 10",
+      "difficulty": 4
+    }
+  ]
+}

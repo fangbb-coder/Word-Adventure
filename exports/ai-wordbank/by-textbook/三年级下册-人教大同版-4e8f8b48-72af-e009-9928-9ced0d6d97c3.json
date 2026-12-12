@@ -1,0 +1,506 @@
+{
+  "textbook": {
+    "id": "4e8f8b48-72af-e009-9928-9ced0d6d97c3",
+    "grade": "三年级",
+    "volume": "下册",
+    "version": "人教大同版",
+    "publisher": "大同出版传媒有限公司",
+    "year": "2025年度",
+    "platform": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=4e8f8b48-72af-e009-9928-9ced0d6d97c3"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "name": "Starter",
+      "count": 10
+    },
+    {
+      "unit": 2,
+      "name": "Unit 1",
+      "count": 7
+    },
+    {
+      "unit": 3,
+      "name": "Unit 2",
+      "count": 8
+    },
+    {
+      "unit": 4,
+      "name": "Unit 3",
+      "count": 8
+    },
+    {
+      "unit": 5,
+      "name": "Unit 4",
+      "count": 8
+    },
+    {
+      "unit": 6,
+      "name": "Unit 5",
+      "count": 8
+    },
+    {
+      "unit": 7,
+      "name": "Unit 6",
+      "count": 8
+    }
+  ],
+  "words": [
+    {
+      "word": "black",
+      "meaning": "黑色（的）",
+      "phonetic": "/blæk/",
+      "unit": 1,
+      "unitName": "Starter",
+      "difficulty": 2
+    },
+    {
+      "word": "blue",
+      "meaning": "蓝色（的）",
+      "phonetic": "/bluː/",
+      "unit": 1,
+      "unitName": "Starter",
+      "difficulty": 2
+    },
+    {
+      "word": "brown",
+      "meaning": "棕色（的）；褐色（的）",
+      "phonetic": "/braʊn/",
+      "unit": 1,
+      "unitName": "Starter",
+      "difficulty": 2
+    },
+    {
+      "word": "green",
+      "meaning": "绿色（的）",
+      "phonetic": "/griːn/",
+      "unit": 1,
+      "unitName": "Starter",
+      "difficulty": 2
+    },
+    {
+      "word": "orange",
+      "meaning": "橙红色（的）；橘黄色（的）",
+      "phonetic": "/ˈɒrɪndʒ/",
+      "unit": 1,
+      "unitName": "Starter",
+      "difficulty": 3
+    },
+    {
+      "word": "pink",
+      "meaning": "粉红色（的）",
+      "phonetic": "/pɪŋk/",
+      "unit": 1,
+      "unitName": "Starter",
+      "difficulty": 2
+    },
+    {
+      "word": "red",
+      "meaning": "红色（的）",
+      "phonetic": "/red/",
+      "unit": 1,
+      "unitName": "Starter",
+      "difficulty": 1
+    },
+    {
+      "word": "white",
+      "meaning": "白色（的）",
+      "phonetic": "/waɪt/",
+      "unit": 1,
+      "unitName": "Starter",
+      "difficulty": 2
+    },
+    {
+      "word": "yellow",
+      "meaning": "黄色（的）",
+      "phonetic": "/ˈjeləʊ/",
+      "unit": 1,
+      "unitName": "Starter",
+      "difficulty": 3
+    },
+    {
+      "word": "orange",
+      "meaning": "橙子",
+      "phonetic": "/ˈɒrɪndʒ/",
+      "unit": 1,
+      "unitName": "Starter",
+      "difficulty": 3
+    },
+    {
+      "word": "apple",
+      "meaning": "苹果",
+      "phonetic": "/ˈæpl/",
+      "unit": 2,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "banana",
+      "meaning": "香蕉",
+      "phonetic": "/bəˈnɑːnə/",
+      "unit": 2,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "grape",
+      "meaning": "葡萄",
+      "phonetic": "/greɪp/",
+      "unit": 2,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "lemon",
+      "meaning": "柠檬",
+      "phonetic": "/ˈlemən/",
+      "unit": 2,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "pear",
+      "meaning": "梨",
+      "phonetic": "/peə(r)/",
+      "unit": 2,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "strawberry",
+      "meaning": "草莓",
+      "phonetic": "/ˈstrɔːbəri/",
+      "unit": 2,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "watermelon",
+      "meaning": "西瓜",
+      "phonetic": "/ˈwɔːtəmelən/",
+      "unit": 2,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "ball",
+      "meaning": "球",
+      "phonetic": "/bɔːl/",
+      "unit": 3,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "doll",
+      "meaning": "玩偶；玩具娃娃",
+      "phonetic": "/dɒl/",
+      "unit": 3,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "kite",
+      "meaning": "风筝",
+      "phonetic": "/kaɪt/",
+      "unit": 3,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "robot",
+      "meaning": "机器人",
+      "phonetic": "/ˈrəʊbɒt/",
+      "unit": 3,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "teddy bear",
+      "meaning": "泰迪熊（一种柔软的毛绒玩具）",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "toy car",
+      "meaning": "玩具汽车",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "toy plane",
+      "meaning": "玩具飞机",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "toy train",
+      "meaning": "玩具火车",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "ant",
+      "meaning": "蚂蚁",
+      "phonetic": "/ænt/",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 1
+    },
+    {
+      "word": "bee",
+      "meaning": "蜜蜂",
+      "phonetic": "/biː/",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 1
+    },
+    {
+      "word": "bird",
+      "meaning": "鸟",
+      "phonetic": "/bɜːd/",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "butterfly",
+      "meaning": "蝴蝶",
+      "phonetic": "/ˈbʌtəflaɪ/",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "duck",
+      "meaning": "鸭",
+      "phonetic": "/dʌk/",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "flower",
+      "meaning": "花",
+      "phonetic": "/ˈflaʊə(r)/",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "tree",
+      "meaning": "树",
+      "phonetic": "/triː/",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "grass",
+      "meaning": "草",
+      "phonetic": "/grɑːs/",
+      "unit": 4,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "draw",
+      "meaning": "画；描画",
+      "phonetic": "/drɔː/",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "drink",
+      "meaning": "喝",
+      "phonetic": "/drɪŋk/",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "eat",
+      "meaning": "吃",
+      "phonetic": "/iːt/",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 1
+    },
+    {
+      "word": "laugh",
+      "meaning": "笑；发笑",
+      "phonetic": "/lɑːf/",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "play",
+      "meaning": "玩耍；玩乐",
+      "phonetic": "/pleɪ/",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "read",
+      "meaning": "读；朗读",
+      "phonetic": "/riːd/",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "sing",
+      "meaning": "唱（歌）",
+      "phonetic": "/sɪŋ/",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "sleep",
+      "meaning": "睡觉",
+      "phonetic": "/sliːp/",
+      "unit": 5,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "cap",
+      "meaning": "帽子",
+      "phonetic": "/kæp/",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 1
+    },
+    {
+      "word": "dress",
+      "meaning": "连衣裙",
+      "phonetic": "/dres/",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "shirt",
+      "meaning": "衬衫",
+      "phonetic": "/ʃɜːt/",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "skirt",
+      "meaning": "裙子",
+      "phonetic": "/skɜːt/",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "shoes",
+      "meaning": "[复]鞋",
+      "phonetic": "/ʃuːz/",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "shorts",
+      "meaning": "[复]短裤",
+      "phonetic": "/ʃɔːts/",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "socks",
+      "meaning": "[复]短袜",
+      "phonetic": "/sɒks/",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "trousers",
+      "meaning": "[复]裤子",
+      "phonetic": "/ˈtraʊzəz/",
+      "unit": 6,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "cat",
+      "meaning": "猫",
+      "phonetic": "/kæt/",
+      "unit": 7,
+      "unitName": "Unit 6",
+      "difficulty": 1
+    },
+    {
+      "word": "dog",
+      "meaning": "狗",
+      "phonetic": "/dɒg/",
+      "unit": 7,
+      "unitName": "Unit 6",
+      "difficulty": 1
+    },
+    {
+      "word": "fish",
+      "meaning": "鱼",
+      "phonetic": "/fɪʃ/",
+      "unit": 7,
+      "unitName": "Unit 6",
+      "difficulty": 2
+    },
+    {
+      "word": "rabbit",
+      "meaning": "兔",
+      "phonetic": "/ˈræbɪt/",
+      "unit": 7,
+      "unitName": "Unit 6",
+      "difficulty": 3
+    },
+    {
+      "word": "fly",
+      "meaning": "飞；飞翔",
+      "phonetic": "/flaɪ/",
+      "unit": 7,
+      "unitName": "Unit 6",
+      "difficulty": 1
+    },
+    {
+      "word": "jump",
+      "meaning": "跳；跳跃",
+      "phonetic": "/dʒʌmp/",
+      "unit": 7,
+      "unitName": "Unit 6",
+      "difficulty": 2
+    },
+    {
+      "word": "run",
+      "meaning": "跑；奔跑",
+      "phonetic": "/rʌn/",
+      "unit": 7,
+      "unitName": "Unit 6",
+      "difficulty": 1
+    },
+    {
+      "word": "swim",
+      "meaning": "游泳",
+      "phonetic": "/swɪm/",
+      "unit": 7,
+      "unitName": "Unit 6",
+      "difficulty": 2
+    }
+  ]
+}

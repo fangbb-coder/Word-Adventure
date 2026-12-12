@@ -1,0 +1,1012 @@
+{
+  "textbook": {
+    "id": "d07478ce-cc45-4867-bc21-067c03a79896",
+    "grade": "三年级",
+    "volume": "下册",
+    "version": "教科版（主编：龚亚夫）",
+    "publisher": "教育科学出版社",
+    "year": "2024年度",
+    "platform": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=d07478ce-cc45-4867-bc21-067c03a79896"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "name": "Unit 1",
+      "count": 20
+    },
+    {
+      "unit": 2,
+      "name": "Unit 2",
+      "count": 3
+    },
+    {
+      "unit": 3,
+      "name": "Unit 3",
+      "count": 15
+    },
+    {
+      "unit": 4,
+      "name": "Unit 4",
+      "count": 18
+    },
+    {
+      "unit": 5,
+      "name": "Unit 5",
+      "count": 13
+    },
+    {
+      "unit": 6,
+      "name": "Unit 6",
+      "count": 8
+    },
+    {
+      "unit": 7,
+      "name": "Unit 7",
+      "count": 17
+    },
+    {
+      "unit": 8,
+      "name": "Unit 8",
+      "count": 14
+    },
+    {
+      "unit": 9,
+      "name": "Review",
+      "count": 11
+    }
+  ],
+  "words": [
+    {
+      "word": "get up",
+      "meaning": "起床",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "get dressed",
+      "meaning": "穿衣",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "brush my teeth",
+      "meaning": "刷牙",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "wash my face",
+      "meaning": "洗脸",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "comb my hair",
+      "meaning": "梳头",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "have breakfast",
+      "meaning": "吃早饭",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "I ...",
+      "meaning": "我……",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 1
+    },
+    {
+      "word": "Then, I ...",
+      "meaning": "然后，我……",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "After that, I ...",
+      "meaning": "那之后，我……",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "Don’t forget to ...",
+      "meaning": "别忘了……",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "ten thirty",
+      "meaning": "十点三十分",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "have class",
+      "meaning": "上课",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "go home",
+      "meaning": "回家",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "go to school",
+      "meaning": "去上学",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "go to bed",
+      "meaning": "去睡觉",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "hurry up",
+      "meaning": "快点",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "What time is it?",
+      "meaning": "现在几点了？",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "It’s ...",
+      "meaning": "现在……了。",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 1
+    },
+    {
+      "word": "It’s time to ...",
+      "meaning": "是该……的时候了。",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "I’m late!",
+      "meaning": "我起晚了！",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "dream",
+      "meaning": "梦",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "ten o’clock",
+      "meaning": "十点整",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "half past ten",
+      "meaning": "十点半",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "nine ten",
+      "meaning": "九点十分",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "eight twenty",
+      "meaning": "八点二十分",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "seven forty",
+      "meaning": "七点四十分",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "six fifty",
+      "meaning": "六点五十分",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "have dinner",
+      "meaning": "吃晚饭",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "read books",
+      "meaning": "看书",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "play sports",
+      "meaning": "做运动",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "watch TV",
+      "meaning": "看电视",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "have lunch",
+      "meaning": "吃午饭",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "go to a school club",
+      "meaning": "参加学校社团",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "pack my schoolbag",
+      "meaning": "收拾书包",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "half an hour",
+      "meaning": "半小时",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "What time do you ...?",
+      "meaning": "你一般几点……?",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "I ... at ...",
+      "meaning": "我一般……的时候……",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 1
+    },
+    {
+      "word": "I ... from ... to ...",
+      "meaning": "我一般从……到……之间……",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "sure",
+      "meaning": "当然",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "Do you want to join us?",
+      "meaning": "你想加入我们吗?",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "Do you want to try?",
+      "meaning": "你想试试吗?",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "Can I join you?",
+      "meaning": "我能加入你们吗?",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "You’re up next!",
+      "meaning": "下一个该你了!",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "Come and play!",
+      "meaning": "来玩吧!",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "I’d love to!",
+      "meaning": "我很愿意!",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "No, thanks! ... is just not my thing.",
+      "meaning": "不了，谢谢! 我不是很喜欢……",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "That looks like fun.",
+      "meaning": "看起来真有趣。",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "Can I have a turn?",
+      "meaning": "我能玩一次吗?",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "You can go first.",
+      "meaning": "你先来。",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "hand out food",
+      "meaning": "分发食物",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "hand out papers",
+      "meaning": "分发试卷",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "put away books",
+      "meaning": "整理书本",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "What do you want to be?",
+      "meaning": "你想当什么？",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "I want to be a/an ...",
+      "meaning": "我想当一个……",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "What do you want to do?",
+      "meaning": "你想做什么？",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 4
+    },
+    {
+      "word": "I want to ...",
+      "meaning": "我想做……",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "poster",
+      "meaning": "海报",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "classroom rules",
+      "meaning": "班规",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "don’t run in the classroom",
+      "meaning": "不要在教室里奔跑",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "do your best",
+      "meaning": "尽自己最大努力",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "take turns to speak",
+      "meaning": "轮流说话",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "say nice words",
+      "meaning": "用语得体",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "give a helping hand",
+      "meaning": "向别人伸出援手",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "put away your things",
+      "meaning": "收拾好自己的东西",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "listen carefully",
+      "meaning": "仔细听",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "What rules do you like?",
+      "meaning": "你喜欢哪些规则？",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "I like “…” .",
+      "meaning": "我喜欢“……”。",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "What are the rules in your class?",
+      "meaning": "你们班有什么班规？",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "They are “…”, “…” and “…”.",
+      "meaning": "我们的班规有“……”“……”和“……”。",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "job",
+      "meaning": "工作",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 1
+    },
+    {
+      "word": "on duty",
+      "meaning": "值日",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 3
+    },
+    {
+      "word": "line leader",
+      "meaning": "列队小帮手",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "lunch helper",
+      "meaning": "午饭小帮手",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "teacher helper",
+      "meaning": "老师小帮手",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "help everyone stand in line",
+      "meaning": "帮助大家站好队",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "lead the way",
+      "meaning": "在队列中带路",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "carry food boxes",
+      "meaning": "搬运餐盒",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "Art",
+      "meaning": "美术",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 1
+    },
+    {
+      "word": "PE",
+      "meaning": "体育",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 1
+    },
+    {
+      "word": "Science",
+      "meaning": "科学",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 3
+    },
+    {
+      "word": "Maths",
+      "meaning": "数学",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 2
+    },
+    {
+      "word": "Chinese",
+      "meaning": "语文",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 3
+    },
+    {
+      "word": "keep to the right",
+      "meaning": "靠右行走",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "get in line",
+      "meaning": "排队",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "hold the door",
+      "meaning": "扶住门",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "say “excuse me”",
+      "meaning": "说“不好意思”",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "don’t run in the hallway",
+      "meaning": "不要在走廊里奔跑",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "keep your voice down",
+      "meaning": "小声说话",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "don’t eat or drink",
+      "meaning": "不要吃喝",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "in the toilet",
+      "meaning": "在厕所",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "What should we do at school?",
+      "meaning": "我们在学校里应该怎么做？",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "We should ... and ...",
+      "meaning": "我们应该……和……",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "Oh, sorry!",
+      "meaning": "噢，抱歉！",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 3
+    },
+    {
+      "word": "It’s okay.",
+      "meaning": "没关系。",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Unit 7",
+      "difficulty": 3
+    },
+    {
+      "word": "fan",
+      "meaning": "电风扇",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 1
+    },
+    {
+      "word": "blackboard",
+      "meaning": "黑板",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 4
+    },
+    {
+      "word": "piano",
+      "meaning": "钢琴",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 2
+    },
+    {
+      "word": "desk",
+      "meaning": "书桌",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 2
+    },
+    {
+      "word": "chair",
+      "meaning": "椅子",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 2
+    },
+    {
+      "word": "polite",
+      "meaning": "礼貌的",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 3
+    },
+    {
+      "word": "close the window",
+      "meaning": "关上窗户",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 4
+    },
+    {
+      "word": "turn on the lights",
+      "meaning": "开灯",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 4
+    },
+    {
+      "word": "use the computer with care",
+      "meaning": "小心使用电脑",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 4
+    },
+    {
+      "word": "wash your hands",
+      "meaning": "洗手",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 4
+    },
+    {
+      "word": "music classroom",
+      "meaning": "音乐教室",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 4
+    },
+    {
+      "word": "lunchroom",
+      "meaning": "食堂",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 4
+    },
+    {
+      "word": "computer classroom",
+      "meaning": "电脑教室",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 4
+    },
+    {
+      "word": "What do you do in ...?",
+      "meaning": "你在……的时候会怎么做?",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 8",
+      "difficulty": 4
+    },
+    {
+      "word": "team",
+      "meaning": "团队",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Review",
+      "difficulty": 2
+    },
+    {
+      "word": "road sign",
+      "meaning": "路标",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Review",
+      "difficulty": 3
+    },
+    {
+      "word": "safety rules",
+      "meaning": "安全守则",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Review",
+      "difficulty": 4
+    },
+    {
+      "word": "stop on red",
+      "meaning": "红灯停",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Review",
+      "difficulty": 4
+    },
+    {
+      "word": "before you go",
+      "meaning": "在你走之前",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Review",
+      "difficulty": 4
+    },
+    {
+      "word": "look left",
+      "meaning": "向左看",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Review",
+      "difficulty": 3
+    },
+    {
+      "word": "look right",
+      "meaning": "向右看",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Review",
+      "difficulty": 4
+    },
+    {
+      "word": "go on green",
+      "meaning": "绿灯行",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Review",
+      "difficulty": 4
+    },
+    {
+      "word": "be careful",
+      "meaning": "小心",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Review",
+      "difficulty": 4
+    },
+    {
+      "word": "What would you like to do?",
+      "meaning": "你想做什么工作?",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Review",
+      "difficulty": 4
+    },
+    {
+      "word": "I’d like to ...",
+      "meaning": "我想做……",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Review",
+      "difficulty": 3
+    }
+  ]
+}

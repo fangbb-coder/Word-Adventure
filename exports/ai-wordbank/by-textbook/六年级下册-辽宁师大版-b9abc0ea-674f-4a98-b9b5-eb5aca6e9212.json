@@ -1,0 +1,581 @@
+{
+  "textbook": {
+    "id": "b9abc0ea-674f-4a98-b9b5-eb5aca6e9212",
+    "grade": "六年级",
+    "volume": "下册",
+    "version": "辽宁师大版",
+    "publisher": "辽宁师范大学出版社",
+    "year": "",
+    "platform": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=b9abc0ea-674f-4a98-b9b5-eb5aca6e9212"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "name": "Unit 1",
+      "count": 10
+    },
+    {
+      "unit": 2,
+      "name": "Unit 2",
+      "count": 12
+    },
+    {
+      "unit": 3,
+      "name": "Unit 3",
+      "count": 21
+    },
+    {
+      "unit": 4,
+      "name": "Unit 4",
+      "count": 1
+    },
+    {
+      "unit": 5,
+      "name": "Unit 5",
+      "count": 12
+    },
+    {
+      "unit": 6,
+      "name": "Unit 6",
+      "count": 11
+    }
+  ],
+  "words": [
+    {
+      "word": "happy",
+      "meaning": "幸福的，高兴的",
+      "phonetic": "/ˈhæpi/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "feel",
+      "meaning": "感觉",
+      "phonetic": "/fiːl/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "sad",
+      "meaning": "难过的",
+      "phonetic": "/sæd/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 1
+    },
+    {
+      "word": "leave",
+      "meaning": "离开，出发",
+      "phonetic": "/liːv/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "back",
+      "meaning": "后面；返回",
+      "phonetic": "/bæk/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "worry",
+      "meaning": "担心，烦恼",
+      "phonetic": "/ˈwʌri/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "angry",
+      "meaning": "生气的",
+      "phonetic": "/ˈæŋgri/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "tired",
+      "meaning": "疲惫的，累的",
+      "phonetic": "/ˈtaɪəd/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "bored",
+      "meaning": "枯燥的，无聊的",
+      "phonetic": "/bɔːd/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "excited",
+      "meaning": "兴奋的",
+      "phonetic": "/ɪkˈsaɪtɪd/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "terrible",
+      "meaning": "可怕的，糟糕的",
+      "phonetic": "/ˈterəbl/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "matter",
+      "meaning": "原因；事件",
+      "phonetic": "/ˈmætə/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "stomachache",
+      "meaning": "胃疼",
+      "phonetic": "/ˈstʌməkeɪk/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "wrong",
+      "meaning": "错误",
+      "phonetic": "/rɒŋ/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "medicine",
+      "meaning": "药",
+      "phonetic": "/ˈmedsn/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "rest",
+      "meaning": "休息",
+      "phonetic": "/rest/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 2
+    },
+    {
+      "word": "better",
+      "meaning": "更好的",
+      "phonetic": "/ˈbetə/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "pleasure",
+      "meaning": "快乐",
+      "phonetic": "/ˈpleʒə/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "headache",
+      "meaning": "头疼",
+      "phonetic": "/ˈhedeɪk/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "have a fever",
+      "meaning": "发烧",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "have a cold",
+      "meaning": "感冒",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "ill",
+      "meaning": "生病的",
+      "phonetic": "/ɪl/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 1
+    },
+    {
+      "word": "wonderful",
+      "meaning": "极好的，奇妙的",
+      "phonetic": "/ˈwʌndəful/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "paper",
+      "meaning": "纸",
+      "phonetic": "/ˈpeɪpə/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "paper cutting",
+      "meaning": "剪纸",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "animal",
+      "meaning": "动物",
+      "phonetic": "/ˈænɪml/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "sign",
+      "meaning": "符号，记号",
+      "phonetic": "/saɪn/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "animal sign",
+      "meaning": "生肖，属相",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "were",
+      "meaning": "are 的过去式",
+      "phonetic": "/wɜː/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "was",
+      "meaning": "am, is 的过去式",
+      "phonetic": "/wɒz/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 1
+    },
+    {
+      "word": "be born",
+      "meaning": "出生",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "year",
+      "meaning": "年，年份",
+      "phonetic": "/jɪə/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "mouse",
+      "meaning": "老鼠",
+      "phonetic": "/maʊs/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "dragon",
+      "meaning": "龙",
+      "phonetic": "/ˈdrægən/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "snake",
+      "meaning": "蛇",
+      "phonetic": "/sneɪk/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "watched cartoons",
+      "meaning": "（过去式）看卡通片",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "little",
+      "meaning": "小的;很少的",
+      "phonetic": "/'lɪtl/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "stayed at home",
+      "meaning": "（过去式）待在家",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "housework",
+      "meaning": "家务",
+      "phonetic": "/ˈhaʊswɜːk/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "cleaned the room",
+      "meaning": "（过去式）打扫房间",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "washed clothes",
+      "meaning": "（过去式）洗衣服",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "cooked dinner",
+      "meaning": "（过去式）做饭",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "watered the flowers",
+      "meaning": "（过去式）浇花",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "did",
+      "meaning": "do的过去式",
+      "phonetic": "/dɪd/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 1
+    },
+    {
+      "word": "last",
+      "meaning": "最后，上一个",
+      "phonetic": "/lɑːst/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "went to a party",
+      "meaning": "（过去式）参加聚会",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "neighbor",
+      "meaning": "邻居",
+      "phonetic": "/'neɪbə/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "sang and danced",
+      "meaning": "（过去式）唱歌跳舞",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "played games",
+      "meaning": "（过去式）做游戏",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "different",
+      "meaning": "不同的",
+      "phonetic": "/'dɪfrənt/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "read",
+      "meaning": "read的过去式",
+      "phonetic": "/red/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "read a storybook",
+      "meaning": "（过去式）看故事书",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "saw a film",
+      "meaning": "（过去式）看电影",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "How come?",
+      "meaning": "怎么啦？为什么？",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "I'm an England Team's fan.",
+      "meaning": "我是英格兰队的球迷。",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "I can't wait for it.",
+      "meaning": "我等不及了。",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "last night",
+      "meaning": "昨天晚上",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "until",
+      "meaning": "在……以前;到……为止",
+      "phonetic": "/ən'tɪl/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 2
+    },
+    {
+      "word": "exciting",
+      "meaning": "令人兴奋的",
+      "phonetic": "/ɪk'saɪtɪŋ/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 3
+    },
+    {
+      "word": "won the game",
+      "meaning": "（过去式）在比赛中获胜",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "champion",
+      "meaning": "冠军",
+      "phonetic": "/'tʃæmpiən/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 3
+    },
+    {
+      "word": "fan",
+      "meaning": "迷，爱好者",
+      "phonetic": "/fæn/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 1
+    },
+    {
+      "word": "got up",
+      "meaning": "（过去式）起床",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 2
+    },
+    {
+      "word": "went shopping",
+      "meaning": "（过去式）去购物",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "did homework",
+      "meaning": "（过去式）做作业",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "had breakfast",
+      "meaning": "（过去式）吃早餐",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "went to school",
+      "meaning": "（过去式）上学",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    }
+  ]
+}

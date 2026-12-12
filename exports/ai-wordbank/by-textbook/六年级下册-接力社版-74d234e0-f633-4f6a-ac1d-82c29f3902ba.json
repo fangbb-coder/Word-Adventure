@@ -1,0 +1,449 @@
+{
+  "textbook": {
+    "id": "74d234e0-f633-4f6a-ac1d-82c29f3902ba",
+    "grade": "六年级",
+    "volume": "下册",
+    "version": "接力社版",
+    "publisher": "接力出版社",
+    "year": "",
+    "platform": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=74d234e0-f633-4f6a-ac1d-82c29f3902ba"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "name": "Lesson 1",
+      "count": 5
+    },
+    {
+      "unit": 2,
+      "name": "Lesson 2",
+      "count": 6
+    },
+    {
+      "unit": 3,
+      "name": "Lesson 3",
+      "count": 1
+    },
+    {
+      "unit": 4,
+      "name": "Lesson 4",
+      "count": 5
+    },
+    {
+      "unit": 5,
+      "name": "Revision 1",
+      "count": 7
+    },
+    {
+      "unit": 6,
+      "name": "Lesson 5",
+      "count": 1
+    },
+    {
+      "unit": 7,
+      "name": "Lesson 6",
+      "count": 5
+    },
+    {
+      "unit": 8,
+      "name": "Lesson 7",
+      "count": 2
+    },
+    {
+      "unit": 9,
+      "name": "Lesson 8",
+      "count": 3
+    },
+    {
+      "unit": 10,
+      "name": "Revision 2",
+      "count": 13
+    }
+  ],
+  "words": [
+    {
+      "word": "cousin",
+      "meaning": "堂（表）兄弟，\n堂（表）姐妹",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 3
+    },
+    {
+      "word": "Ms",
+      "meaning": "女士",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 1
+    },
+    {
+      "word": "which",
+      "meaning": "哪一个",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 2
+    },
+    {
+      "word": "T-shirt",
+      "meaning": "T恤衫",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 3
+    },
+    {
+      "word": "hold",
+      "meaning": "抱住，夹住",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Lesson 1",
+      "difficulty": 2
+    },
+    {
+      "word": "study",
+      "meaning": "学习",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "easy",
+      "meaning": "容易的",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "way",
+      "meaning": "方法",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 1
+    },
+    {
+      "word": "thing",
+      "meaning": "东西，事物",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "circle",
+      "meaning": "圆圈",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 3
+    },
+    {
+      "word": "catch",
+      "meaning": "接住，捉住",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Lesson 2",
+      "difficulty": 2
+    },
+    {
+      "word": "next",
+      "meaning": "下一个",
+      "phonetic": "",
+      "unit": 3,
+      "unitName": "Lesson 3",
+      "difficulty": 2
+    },
+    {
+      "word": "lake",
+      "meaning": "湖",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 4",
+      "difficulty": 2
+    },
+    {
+      "word": "plan",
+      "meaning": "计划",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 4",
+      "difficulty": 2
+    },
+    {
+      "word": "mount",
+      "meaning": "山；山峰",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 4",
+      "difficulty": 2
+    },
+    {
+      "word": "west",
+      "meaning": "西",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 4",
+      "difficulty": 2
+    },
+    {
+      "word": "sound",
+      "meaning": "听起来好像",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Lesson 4",
+      "difficulty": 2
+    },
+    {
+      "word": "police",
+      "meaning": "警察",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Revision 1",
+      "difficulty": 3
+    },
+    {
+      "word": "shorts",
+      "meaning": "短裤",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Revision 1",
+      "difficulty": 3
+    },
+    {
+      "word": "trousers",
+      "meaning": "裤子",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Revision 1",
+      "difficulty": 3
+    },
+    {
+      "word": "cry",
+      "meaning": "哭",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Revision 1",
+      "difficulty": 1
+    },
+    {
+      "word": "missing",
+      "meaning": "丢失的，失踪的",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Revision 1",
+      "difficulty": 3
+    },
+    {
+      "word": "north",
+      "meaning": "北方",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Revision 1",
+      "difficulty": 2
+    },
+    {
+      "word": "ice",
+      "meaning": "冰",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Revision 1",
+      "difficulty": 1
+    },
+    {
+      "word": "healthy",
+      "meaning": "健康的",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Lesson 5",
+      "difficulty": 3
+    },
+    {
+      "word": "map",
+      "meaning": "地图",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Lesson 6",
+      "difficulty": 1
+    },
+    {
+      "word": "travel",
+      "meaning": "旅行",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Lesson 6",
+      "difficulty": 3
+    },
+    {
+      "word": "row",
+      "meaning": "划（船）",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Lesson 6",
+      "difficulty": 1
+    },
+    {
+      "word": "around",
+      "meaning": "围绕；到处",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Lesson 6",
+      "difficulty": 3
+    },
+    {
+      "word": "famous",
+      "meaning": "著名的",
+      "phonetic": "",
+      "unit": 7,
+      "unitName": "Lesson 6",
+      "difficulty": 3
+    },
+    {
+      "word": "its",
+      "meaning": "它的",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Lesson 7",
+      "difficulty": 1
+    },
+    {
+      "word": "seafood",
+      "meaning": "海鲜",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Lesson 7",
+      "difficulty": 3
+    },
+    {
+      "word": "kind",
+      "meaning": "亲切的，友好的",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Lesson 8",
+      "difficulty": 2
+    },
+    {
+      "word": "wish",
+      "meaning": "祝愿",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Lesson 8",
+      "difficulty": 2
+    },
+    {
+      "word": "happiness",
+      "meaning": "幸福",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Lesson 8",
+      "difficulty": 4
+    },
+    {
+      "word": "beach",
+      "meaning": "海滩",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Revision 2",
+      "difficulty": 2
+    },
+    {
+      "word": "market",
+      "meaning": "市场",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Revision 2",
+      "difficulty": 3
+    },
+    {
+      "word": "stomachache",
+      "meaning": "肚子痛；胃痛",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Revision 2",
+      "difficulty": 4
+    },
+    {
+      "word": "the Summer Palace",
+      "meaning": "颐和园",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Revision 2",
+      "difficulty": 4
+    },
+    {
+      "word": "have a try",
+      "meaning": "试一试",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Revision 2",
+      "difficulty": 3
+    },
+    {
+      "word": "the West Lake",
+      "meaning": "西湖",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Revision 2",
+      "difficulty": 4
+    },
+    {
+      "word": "many kinds of",
+      "meaning": "很多种",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Revision 2",
+      "difficulty": 4
+    },
+    {
+      "word": "ask for",
+      "meaning": "请求，恳求（给予）",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Revision 2",
+      "difficulty": 3
+    },
+    {
+      "word": "the north of",
+      "meaning": "……北边",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Revision 2",
+      "difficulty": 4
+    },
+    {
+      "word": "the Tian’anmen Square",
+      "meaning": "天安门广场",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Revision 2",
+      "difficulty": 4
+    },
+    {
+      "word": "walk around...",
+      "meaning": "在……闲逛",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Revision 2",
+      "difficulty": 4
+    },
+    {
+      "word": "have a look",
+      "meaning": "看一看",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Revision 2",
+      "difficulty": 4
+    },
+    {
+      "word": "Beijing Opera",
+      "meaning": "京剧",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Revision 2",
+      "difficulty": 4
+    }
+  ]
+}

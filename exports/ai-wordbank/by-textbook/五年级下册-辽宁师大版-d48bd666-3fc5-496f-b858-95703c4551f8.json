@@ -1,0 +1,1069 @@
+{
+  "textbook": {
+    "id": "d48bd666-3fc5-496f-b858-95703c4551f8",
+    "grade": "五年级",
+    "volume": "下册",
+    "version": "辽宁师大版",
+    "publisher": "辽宁师范大学出版社",
+    "year": "",
+    "platform": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=d48bd666-3fc5-496f-b858-95703c4551f8"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "name": "Unit 1",
+      "count": 10
+    },
+    {
+      "unit": 2,
+      "name": "Unit 2",
+      "count": 7
+    },
+    {
+      "unit": 3,
+      "name": "Unit 3",
+      "count": 6
+    },
+    {
+      "unit": 4,
+      "name": "Unit 4",
+      "count": 12
+    },
+    {
+      "unit": 5,
+      "name": "Unit 5",
+      "count": 15
+    },
+    {
+      "unit": 6,
+      "name": "Unit 6",
+      "count": 16
+    },
+    {
+      "unit": 7,
+      "name": "Review 1",
+      "count": 1
+    },
+    {
+      "unit": 8,
+      "name": "Unit 7",
+      "count": 8
+    },
+    {
+      "unit": 9,
+      "name": "Unit 8",
+      "count": 9
+    },
+    {
+      "unit": 10,
+      "name": "Unit 9",
+      "count": 10
+    },
+    {
+      "unit": 11,
+      "name": "Unit 10",
+      "count": 7
+    },
+    {
+      "unit": 12,
+      "name": "Unit 11",
+      "count": 14
+    },
+    {
+      "unit": 13,
+      "name": "Unit 12",
+      "count": 7
+    },
+    {
+      "unit": 14,
+      "name": "Review 2",
+      "count": 1
+    }
+  ],
+  "words": [
+    {
+      "word": "large",
+      "meaning": "大的",
+      "phonetic": "/lɑ:dʒ/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 2
+    },
+    {
+      "word": "there are",
+      "meaning": "有（复数）",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "classroom",
+      "meaning": "教室",
+      "phonetic": "/ˈklɑ:sru:m/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "playground",
+      "meaning": "操场",
+      "phonetic": "/ˈpleɪɡraʊnd/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "there is",
+      "meaning": "有（单数）",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "gym",
+      "meaning": "体育馆",
+      "phonetic": "/dʒɪm/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 1
+    },
+    {
+      "word": "behind",
+      "meaning": "在……的后边",
+      "phonetic": "/bɪˈhaɪnd/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "library",
+      "meaning": "图书馆",
+      "phonetic": "/ˈlaɪbrəri/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "really",
+      "meaning": "确实，的确",
+      "phonetic": "/ˈrɪ:əli/",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 3
+    },
+    {
+      "word": "in front of",
+      "meaning": "在……前面",
+      "phonetic": "",
+      "unit": 1,
+      "unitName": "Unit 1",
+      "difficulty": 4
+    },
+    {
+      "word": "canteen",
+      "meaning": "食堂，餐厅",
+      "phonetic": "/kænˈti:n/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "art room",
+      "meaning": "美术室",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "any",
+      "meaning": "任何的（用于一般疑问句和否定句中）",
+      "phonetic": "/ˈeni/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 1
+    },
+    {
+      "word": "computer room",
+      "meaning": "电脑室",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "between",
+      "meaning": "在……之间",
+      "phonetic": "/bɪˈtwi:n/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "teachers' office",
+      "meaning": "教师办公室",
+      "phonetic": "",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 4
+    },
+    {
+      "word": "beside",
+      "meaning": "在……旁边",
+      "phonetic": "/bɪˈsaɪd/",
+      "unit": 2,
+      "unitName": "Unit 2",
+      "difficulty": 3
+    },
+    {
+      "word": "community",
+      "meaning": "社区",
+      "phonetic": "/kəˈmju:nəti/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "restaurant",
+      "meaning": "餐馆，餐厅",
+      "phonetic": "/ˈrestrɒnt/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "shop",
+      "meaning": "商店",
+      "phonetic": "/ʃɒp/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 2
+    },
+    {
+      "word": "supermarket",
+      "meaning": "超市",
+      "phonetic": "/ˈsu:pəmɑ:kɪt/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 4
+    },
+    {
+      "word": "cinema",
+      "meaning": "电影院",
+      "phonetic": "/ˈsɪnəmə/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "toilet",
+      "meaning": "厕所，洗手间",
+      "phonetic": "/ˈtɔɪlət/",
+      "unit": 3,
+      "unitName": "Unit 3",
+      "difficulty": 3
+    },
+    {
+      "word": "stop",
+      "meaning": "停下",
+      "phonetic": "/stɒp/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "field",
+      "meaning": "田地，牧场",
+      "phonetic": "/fi:ld/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "right",
+      "meaning": "右边",
+      "phonetic": "/raɪt/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "near",
+      "meaning": "在……附近",
+      "phonetic": "/nɪə/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "river",
+      "meaning": "河；江",
+      "phonetic": "/ˈrɪvə/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "how many",
+      "meaning": "（提问数量）多少",
+      "phonetic": "",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 3
+    },
+    {
+      "word": "goat",
+      "meaning": "山羊",
+      "phonetic": "/ɡəʊt/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "dear",
+      "meaning": "亲爱的",
+      "phonetic": "/dɪə/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "count",
+      "meaning": "数数，计算总数",
+      "phonetic": "/kaʊnt/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "last",
+      "meaning": "最后的，最末的",
+      "phonetic": "/lɑ:st/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "hill",
+      "meaning": "小山",
+      "phonetic": "/hɪl/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "lake",
+      "meaning": "湖",
+      "phonetic": "/leɪk/",
+      "unit": 4,
+      "unitName": "Unit 4",
+      "difficulty": 2
+    },
+    {
+      "word": "China",
+      "meaning": "中国",
+      "phonetic": "/ˈtʃaɪnə/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "at",
+      "meaning": "在……（钟点或地点）",
+      "phonetic": "/æt/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 1
+    },
+    {
+      "word": "every",
+      "meaning": "每，每隔；每个",
+      "phonetic": "/ˈevri/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "begin",
+      "meaning": "开始",
+      "phonetic": "/biˈgɪn/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "do homework",
+      "meaning": "做作业",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "after",
+      "meaning": "在……之后",
+      "phonetic": "/ˈɑːftə/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "watch cartoons",
+      "meaning": "看动画片",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "evening",
+      "meaning": "晚上；傍晚",
+      "phonetic": "/ˈiːvnɪŋ/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "before",
+      "meaning": "在……以前",
+      "phonetic": "/bɪˈfɔː/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 3
+    },
+    {
+      "word": "quite",
+      "meaning": "相当，十分，非常",
+      "phonetic": "/kwaɪt/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "different",
+      "meaning": "不同的，有区别的",
+      "phonetic": "/ˈdɪfrənt/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "life",
+      "meaning": "生活；生命",
+      "phonetic": "/laɪf/",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 2
+    },
+    {
+      "word": "do housework",
+      "meaning": "做家务",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "have class",
+      "meaning": "上课",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "do morning exercises",
+      "meaning": "做早操",
+      "phonetic": "",
+      "unit": 5,
+      "unitName": "Unit 5",
+      "difficulty": 4
+    },
+    {
+      "word": "Mrs",
+      "meaning": "太太，夫人",
+      "phonetic": "/mɪsɪz/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 1
+    },
+    {
+      "word": "early",
+      "meaning": "早；早的",
+      "phonetic": "/ˈɜːlɪ/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 2
+    },
+    {
+      "word": "on duty",
+      "meaning": "值日",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 3
+    },
+    {
+      "word": "week",
+      "meaning": "周，星期",
+      "phonetic": "/wiːk/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 2
+    },
+    {
+      "word": "usually",
+      "meaning": "通常",
+      "phonetic": "/ˈjuːʒuəlɪ/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 3
+    },
+    {
+      "word": "open",
+      "meaning": "开；打开",
+      "phonetic": "/ˈəʊpən/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 2
+    },
+    {
+      "word": "door",
+      "meaning": "门",
+      "phonetic": "/dɔː/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 2
+    },
+    {
+      "word": "sweep the floor",
+      "meaning": "扫地",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "help",
+      "meaning": "帮助，协助",
+      "phonetic": "/help/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 2
+    },
+    {
+      "word": "helper",
+      "meaning": "帮手，助手",
+      "phonetic": "/ˈhelpə/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 3
+    },
+    {
+      "word": "clean",
+      "meaning": "打扫",
+      "phonetic": "/kliːn/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 2
+    },
+    {
+      "word": "desk",
+      "meaning": "书桌，写字台",
+      "phonetic": "/desk/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 2
+    },
+    {
+      "word": "chair",
+      "meaning": "椅子",
+      "phonetic": "/tʃeə/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 2
+    },
+    {
+      "word": "blackboard",
+      "meaning": "黑板",
+      "phonetic": "/ˈblækbɔːd/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "window",
+      "meaning": "窗，窗户",
+      "phonetic": "/ˈwɪndəʊ/",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 3
+    },
+    {
+      "word": "take out the trash",
+      "meaning": "倒垃圾",
+      "phonetic": "",
+      "unit": 6,
+      "unitName": "Unit 6",
+      "difficulty": 4
+    },
+    {
+      "word": "pyramid",
+      "meaning": "金字塔",
+      "phonetic": "/ˈpɪrəmɪd/",
+      "unit": 7,
+      "unitName": "Review 1",
+      "difficulty": 3
+    },
+    {
+      "word": "over",
+      "meaning": "结束",
+      "phonetic": "/ˈəʊvə/",
+      "unit": 8,
+      "unitName": "Unit 7",
+      "difficulty": 2
+    },
+    {
+      "word": "often",
+      "meaning": "时常，常常",
+      "phonetic": "/ˈɒfn/",
+      "unit": 8,
+      "unitName": "Unit 7",
+      "difficulty": 2
+    },
+    {
+      "word": "play the piano",
+      "meaning": "弹钢琴",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "play sports",
+      "meaning": "做运动",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "go swimming",
+      "meaning": "去游泳",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "visit friends",
+      "meaning": "访友",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "go shopping",
+      "meaning": "去购物",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 7",
+      "difficulty": 4
+    },
+    {
+      "word": "watch TV",
+      "meaning": "看电视",
+      "phonetic": "",
+      "unit": 8,
+      "unitName": "Unit 7",
+      "difficulty": 3
+    },
+    {
+      "word": "weekend",
+      "meaning": "周末",
+      "phonetic": "/ˌwiːkˈend/",
+      "unit": 9,
+      "unitName": "Unit 8",
+      "difficulty": 3
+    },
+    {
+      "word": "parent",
+      "meaning": "父亲；母亲",
+      "phonetic": "/ˈpɛərənt/",
+      "unit": 9,
+      "unitName": "Unit 8",
+      "difficulty": 3
+    },
+    {
+      "word": "lesson",
+      "meaning": "课；课程",
+      "phonetic": "/ˈlesn/",
+      "unit": 9,
+      "unitName": "Unit 8",
+      "difficulty": 3
+    },
+    {
+      "word": "by bike",
+      "meaning": "骑自行车",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 8",
+      "difficulty": 3
+    },
+    {
+      "word": "study",
+      "meaning": "学习",
+      "phonetic": "/ˈstʌdi/",
+      "unit": 9,
+      "unitName": "Unit 8",
+      "difficulty": 2
+    },
+    {
+      "word": "have a picnic",
+      "meaning": "野餐",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 8",
+      "difficulty": 4
+    },
+    {
+      "word": "by car",
+      "meaning": "乘坐轿车",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 8",
+      "difficulty": 2
+    },
+    {
+      "word": "by taxi",
+      "meaning": "乘出租车",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 8",
+      "difficulty": 3
+    },
+    {
+      "word": "on foot",
+      "meaning": "步行",
+      "phonetic": "",
+      "unit": 9,
+      "unitName": "Unit 8",
+      "difficulty": 3
+    },
+    {
+      "word": "with",
+      "meaning": "和……一起",
+      "phonetic": "/wɪð/",
+      "unit": 10,
+      "unitName": "Unit 9",
+      "difficulty": 2
+    },
+    {
+      "word": "also",
+      "meaning": "也，同样",
+      "phonetic": "/ˈɔːlsəʊ/",
+      "unit": 10,
+      "unitName": "Unit 9",
+      "difficulty": 2
+    },
+    {
+      "word": "far",
+      "meaning": "远",
+      "phonetic": "/fɑː/",
+      "unit": 10,
+      "unitName": "Unit 9",
+      "difficulty": 1
+    },
+    {
+      "word": "work",
+      "meaning": "工作，劳动",
+      "phonetic": "/wɜːk/",
+      "unit": 10,
+      "unitName": "Unit 9",
+      "difficulty": 2
+    },
+    {
+      "word": "busy",
+      "meaning": "忙碌的",
+      "phonetic": "/ˈbɪzi/",
+      "unit": 10,
+      "unitName": "Unit 9",
+      "difficulty": 2
+    },
+    {
+      "word": "cleaning the windows",
+      "meaning": "（进行时）擦窗户",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Unit 9",
+      "difficulty": 4
+    },
+    {
+      "word": "sweeping the floor",
+      "meaning": "（进行时）扫地",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Unit 9",
+      "difficulty": 4
+    },
+    {
+      "word": "doing the dishes",
+      "meaning": "（进行时）洗餐具",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Unit 9",
+      "difficulty": 4
+    },
+    {
+      "word": "free",
+      "meaning": "空闲的",
+      "phonetic": "/friː/",
+      "unit": 10,
+      "unitName": "Unit 9",
+      "difficulty": 2
+    },
+    {
+      "word": "washing clothes",
+      "meaning": "（进行时）洗衣服",
+      "phonetic": "",
+      "unit": 10,
+      "unitName": "Unit 9",
+      "difficulty": 4
+    },
+    {
+      "word": "cleaning the room",
+      "meaning": "（进行时）打扫房间",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Unit 10",
+      "difficulty": 4
+    },
+    {
+      "word": "never",
+      "meaning": "从不，从未",
+      "phonetic": "/ˈnevə/",
+      "unit": 11,
+      "unitName": "Unit 10",
+      "difficulty": 2
+    },
+    {
+      "word": "need",
+      "meaning": "需要",
+      "phonetic": "/niːd/",
+      "unit": 11,
+      "unitName": "Unit 10",
+      "difficulty": 2
+    },
+    {
+      "word": "clean",
+      "meaning": "干净的",
+      "phonetic": "/kliːn/",
+      "unit": 11,
+      "unitName": "Unit 10",
+      "difficulty": 2
+    },
+    {
+      "word": "cooking dinner",
+      "meaning": "（进行时）做饭",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Unit 10",
+      "difficulty": 4
+    },
+    {
+      "word": "reading a book",
+      "meaning": "（进行时）看书",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Unit 10",
+      "difficulty": 4
+    },
+    {
+      "word": "setting the table",
+      "meaning": "（进行时）摆餐具，摆餐桌",
+      "phonetic": "",
+      "unit": 11,
+      "unitName": "Unit 10",
+      "difficulty": 4
+    },
+    {
+      "word": "get",
+      "meaning": "变得（更好，更坏等）",
+      "phonetic": "/get/",
+      "unit": 12,
+      "unitName": "Unit 11",
+      "difficulty": 1
+    },
+    {
+      "word": "reading a newspaper",
+      "meaning": "（进行时）看报纸",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Unit 11",
+      "difficulty": 4
+    },
+    {
+      "word": "for",
+      "meaning": "给，对，为了",
+      "phonetic": "/fɔː/",
+      "unit": 12,
+      "unitName": "Unit 11",
+      "difficulty": 1
+    },
+    {
+      "word": "us",
+      "meaning": "（we 的宾格）我们",
+      "phonetic": "/ʌs/",
+      "unit": 12,
+      "unitName": "Unit 11",
+      "difficulty": 1
+    },
+    {
+      "word": "sleep",
+      "meaning": "睡觉",
+      "phonetic": "/sliːp/",
+      "unit": 12,
+      "unitName": "Unit 11",
+      "difficulty": 2
+    },
+    {
+      "word": "answer",
+      "meaning": "回答",
+      "phonetic": "/ˈɑːnsə/",
+      "unit": 12,
+      "unitName": "Unit 11",
+      "difficulty": 3
+    },
+    {
+      "word": "answering the phone",
+      "meaning": "（进行时）接电话",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Unit 11",
+      "difficulty": 4
+    },
+    {
+      "word": "watering the flowers",
+      "meaning": "（进行时）浇花",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Unit 11",
+      "difficulty": 4
+    },
+    {
+      "word": "climbing the hill",
+      "meaning": "（进行时）爬山",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Unit 11",
+      "difficulty": 4
+    },
+    {
+      "word": "taking pictures",
+      "meaning": "（进行时）拍照",
+      "phonetic": "",
+      "unit": 12,
+      "unitName": "Unit 11",
+      "difficulty": 4
+    },
+    {
+      "word": "amazing",
+      "meaning": "惊人的，令人惊叹的",
+      "phonetic": "/əˈmeɪzɪŋ/",
+      "unit": 12,
+      "unitName": "Unit 11",
+      "difficulty": 3
+    },
+    {
+      "word": "children",
+      "meaning": "（复数）儿童，小孩",
+      "phonetic": "/ˈtʃɪldrən/",
+      "unit": 12,
+      "unitName": "Unit 11",
+      "difficulty": 3
+    },
+    {
+      "word": "grass",
+      "meaning": "草，草地",
+      "phonetic": "/grɑːs/",
+      "unit": 12,
+      "unitName": "Unit 11",
+      "difficulty": 2
+    },
+    {
+      "word": "eating",
+      "meaning": "eat的进行时",
+      "phonetic": "/ˈiːtɪŋ/",
+      "unit": 12,
+      "unitName": "Unit 11",
+      "difficulty": 3
+    },
+    {
+      "word": "eat",
+      "meaning": "吃",
+      "phonetic": "/iːt/",
+      "unit": 13,
+      "unitName": "Unit 12",
+      "difficulty": 1
+    },
+    {
+      "word": "drink",
+      "meaning": "喝，饮用；饮料",
+      "phonetic": "/drɪŋk/",
+      "unit": 13,
+      "unitName": "Unit 12",
+      "difficulty": 2
+    },
+    {
+      "word": "drinking",
+      "meaning": "drink的进行时",
+      "phonetic": "/ˈdrɪŋkɪŋ/",
+      "unit": 13,
+      "unitName": "Unit 12",
+      "difficulty": 3
+    },
+    {
+      "word": "planting a tree",
+      "meaning": "（进行时）植树",
+      "phonetic": "",
+      "unit": 13,
+      "unitName": "Unit 12",
+      "difficulty": 4
+    },
+    {
+      "word": "sleeping",
+      "meaning": "sleep的进行时",
+      "phonetic": "/ˈsliːpɪŋ/",
+      "unit": 13,
+      "unitName": "Unit 12",
+      "difficulty": 3
+    },
+    {
+      "word": "dancing",
+      "meaning": "dance的进行时",
+      "phonetic": "/ˈdɑːnsɪŋ/",
+      "unit": 13,
+      "unitName": "Unit 12",
+      "difficulty": 3
+    },
+    {
+      "word": "singing",
+      "meaning": "sing的进行时",
+      "phonetic": "/ˈsɪŋɪŋ/",
+      "unit": 13,
+      "unitName": "Unit 12",
+      "difficulty": 3
+    },
+    {
+      "word": "scared",
+      "meaning": "害怕",
+      "phonetic": "/skeəd/",
+      "unit": 14,
+      "unitName": "Review 2",
+      "difficulty": 3
+    }
+  ]
+}
